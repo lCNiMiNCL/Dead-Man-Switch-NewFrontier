@@ -1,8 +1,11 @@
 # 03 · 生产方面与全派系能力模型
 
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：殖民发展页所使用的生产方面与能力判定
-> 状态：开发指导稿
+> 状态：开发规格（CPCB 映射后置）
+> 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 设计目标
 
@@ -67,87 +70,118 @@
 6. 不展示具体通过基地名称；
 7. 不把不同方面汇总为总完整度。
 
-### 4.2 原材料获取
+### 4.2 检测语义
+
+#### 4.2.1 种植区
+
+- 基地范围内任意地图存在 `RimWorld.Zone_Growing`；
+- 该种植区至少有一个 cell；
+- 不需要实际有作物；
+- 不需要检查肥力、温度、屋顶、水培或电力；
+- 只要存在玩家种植区，即视为原材料获取具备。
+
+#### 4.2.2 建筑
+
+- 只统计 `Building` 类型；
+- 建筑必须 `Spawned`、未摧毁、属于玩家派系；
+- `def.defName` 必须在方面检测集合中；
+- 不统计蓝图、框架、未完工建筑；
+- 不要求通电、未被禁用、有工人或正在执行 bill；
+- 同一建筑可以同时计入多个方面。
+
+#### 4.2.3 遍历范围
+
+- 仅遍历玩家手动纳入派系范围的基地地图；
+- 任一地图满足即视为全派系具备；
+- 不自动回退到当前地图；
+- 基地范围为空时，全部方面为未具备，原因是“尚未纳入派系基地范围”。
+
+### 4.3 原材料获取
 
 满足以下任一条件即可：
 
-- 地图上存在玩家种植区；
-- 地图上存在 `HydroponicsBasin`；
-- 地图上存在采掘/钻井设施，例如：
+- 地图上存在任意 `Zone_Growing`，且至少一个 cell；
+- 地图上存在以下任一建筑：
+  - `HydroponicsBasin`；
   - `DeepDrill`；
   - `DMSNF_Improved_Deep_Drill`；
   - `DMSNF_DeepDrill_Auto`；
-  - `DMSNF_Fueldrillingwell`；
-- 后续明确的其他原料生产设施。
+  - `DMSNF_Fueldrillingwell`。
 
-从宽规则：
+### 4.4 基本制造业
 
-- 不要求水培设施；
-- 不检查实际作物、肥力、温度或产量；
-- 只要地图存在玩家种植区，即视为具备原材料获取能力。
+满足以下任一建筑检测对象即可：
 
-### 4.3 基本制造业
+- Core：
+  - `CraftingSpot`；
+  - `ElectricSmithy`；
+  - `FueledSmithy`；
+  - `TableMachining`；
+  - `ElectricSmelter`；
+  - `TableStonecutter`；
+  - `BiofuelRefinery`；
+  - `ElectricStove`；
+  - `FueledStove`；
+  - `ButcherSpot`；
+  - `TableButcher`；
+  - `HandTailoringBench`；
+  - `ElectricTailoringBench`；
+  - `TableSculpting`；
+  - `Brewery`；
+  - `FermentingBarrel`。
+- DMS / DMSNF：
+  - `DMS_AutoMill`；
+  - `DMS_LabFurnace`；
+  - `DMS_Furnace`；
+  - `DMS_LabReactor`；
+  - `DMS_ReactionChamber`；
+  - `DMSNF_Continuous_Sintering_Furnace`；
+  - `DMSNF_ManualPress`；
+  - `DMSNF_ICS`。
 
-满足以下任一条件即可：
+家具不纳入本方面。食品、服装、艺术当前归入本方面，但不在 UI 中显示子分类。
 
-- 存在相应工作台/生产设施；
-- 判定对象为当前已实装的工作台；
-- 不额外检查生物群系或自然环境；
-- 家具不纳入判定；
-- 食品、服装、艺术等子分类暂不单独成方面，后续随 CPCB 细化。
+### 4.5 医药制造
 
-第一版建议检测对象（非最终穷举）：
+满足以下任一建筑检测对象即可：
 
-- Core：`ElectricSmithy`、`FueledSmithy`、`TableMachining`、`ElectricSmelter`、`TableStonecutter`、`BiofuelRefinery`、`ElectricStove`、`FueledStove`、`ButcherSpot`、`TableButcher`、`HandTailoringBench`、`ElectricTailoringBench`、`CraftingSpot`、`TableSculpting`；
-- DMS / DMSNF：`DMS_AutoMill`、`DMS_LabFurnace`、`DMS_Furnace`、`DMS_LabReactor`、`DMSNF_Continuous_Sintering_Furnace`、`DMSNF_ManualPress`、`DMSNF_ICS`。
+- `DrugLab`；
+- `DMSNF_Cleanbench`；
+- `DMSNF_Biochemical_Reactor`；
+- `DMS_TableArtifuscle`；
+- `DMS_ReactionChamber`。
 
-### 4.4 医药制造
+### 4.6 精密制造业
 
-满足以下任一条件即可：
+满足以下任一建筑检测对象即可：
 
-- 存在相应医药/生物生产设施；
-- 不额外检查自然环境；
-- 具体检测对象后续与 CPCB-PM 对齐。
+- `FabricationBench`；
+- `TableMachining`；
+- `DMS_TableMachinePrinter`；
+- `DMS_TableStampManual`；
+- `DMS_TableArtifuscle`；
+- `DMS_ReactionChamber`；
+- `DMSNF_ManualPress`。
 
-第一版建议检测对象：
+### 4.7 军火制造
 
-- Core：`DrugLab`；
-- DMS / DMSNF：`DMSNF_Cleanbench`、`DMSNF_Biochemical_Reactor`、`DMS_TableArtifuscle`、`DMS_ReactionChamber`。
+满足以下任一建筑检测对象即可：
 
-### 4.5 精密制造业
+- `ElectricSmithy`；
+- `FueledSmithy`；
+- `TableMachining`；
+- `FabricationBench`；
+- `DMS_TableMachinePrinter`。
 
-满足以下任一条件即可：
-
-- 存在相应精密制造工作台；
-- 不额外检查自然环境；
-- 具体检测对象后续与 CPCB-SE 对齐。
-
-第一版建议检测对象：
-
-- Core：`FabricationBench`、`TableMachining`；
-- DMS / DMSNF：`DMS_TableMachinePrinter`、`DMS_TableArtifuscle`、`DMS_ReactionChamber`、`DMSNF_ManualPress`。
-
-### 4.6 军火制造
-
-满足以下任一条件即可：
-
-- 存在相应军火生产工作台；
-- 不额外检查自然环境；
-- 具体检测对象后续与 CPCB-WP 对齐。
-
-第一版建议检测对象：
-
-- Core：`ElectricSmithy`、`FueledSmithy`、`TableMachining`、`FabricationBench`；
-- DMS / DMSNF：`DMS_TableMachinePrinter`。
-
-### 4.7 多方面重叠
+### 4.8 多方面重叠
 
 同一工作台可以同时计入多个方面，例如：
 
 - `TableMachining` 可同时计入基本制造业、精密制造业、军火制造；
 - `FabricationBench` 可同时计入精密制造业、军火制造；
 - `DMS_TableMachinePrinter` 可同时计入基本制造业、精密制造业、军火制造；
-- `DMS_TableArtifuscle` 可同时计入医药制造、精密制造业。
+- `DMS_TableArtifuscle` 可同时计入医药制造、精密制造业；
+- `DMS_ReactionChamber` 可同时计入基本制造业、医药制造、精密制造业。
 
 不要求为每个工作台指定唯一方面。
 

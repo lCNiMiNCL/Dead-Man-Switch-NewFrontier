@@ -1,8 +1,11 @@
 # 01 · 殖民办公室信息架构
 
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：仅殖民办公室及其 UI
-> 状态：开发指导稿
+> 状态：开发规格（最终导航结构已定案）
+> 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 目标
 
@@ -20,16 +23,17 @@
 
 ### 2.1 一级视角
 
-办公室目标信息架构包含两个一级视角：
+最终确定三个一级页面：
 
 1. **主页 / 合作门户**：官方接待、公告、FAQ、值班官、跑马灯、结盟权益概览。
 2. **殖民发展**：五类生产方面的全派系能力状态、路线引导、基地范围管理入口。
+3. **合作事务**：五个业务页的容器。
 
-「殖民发展」不是第七个平级业务 Tab，也不是普通业务页。其信息权重应高于五个业务页。
+「殖民发展」不是第七个平级业务 Tab，也不是普通业务页。
 
-### 2.2 二级业务层
+### 2.2 合作事务二级页面
 
-以下页面作为「合作事务 / 业务办理」层：
+「合作事务」内部固定包含：
 
 - 资格许可；
 - 物资配给；
@@ -37,15 +41,26 @@
 - 特许采办；
 - 支援服务（包括 VEF 外部雇佣 / 合同区域）。
 
-建议的实现形态（二选一）：
+主导航只显示：
 
-- **方案 A：** 一级导航显示「主页 / 殖民发展 / 合作事务」；合作事务展开后显示五个业务页；
-- **方案 B：** 保留当前壳层可见 Tab 数量，但把「殖民发展」作为主页的核心主入口与完整页面，业务页不再与它等权。
+- 主页；
+- 殖民发展；
+- 合作事务。
 
-不允许的形态：
+五个业务页作为合作事务的二级导航，不再作为一级主导航中的平级页面。
 
-- 将殖民发展作为第七个与五个业务页完全等权的普通 Tab；
-- 将殖民发展埋为普通主页卡片。
+### 2.3 最终导航结构
+
+| 层级 | 页面 | 页面 ID | 导航标签 |
+|---|---|---|---|
+| 一级 | 主页 | `Home` | 主页 |
+| 一级 | 殖民发展 | `Development` | 殖民发展 |
+| 一级 | 合作事务 | `Affairs` | 合作事务 |
+| 二级 | 资格许可 | `Qualification` | 资格许可 |
+| 二级 | 物资配给 | `Materiel` | 物资配给 |
+| 二级 | 任务承接 | `Tasks` | 任务承接 |
+| 二级 | 特许采办 | `Procurement` | 特许采办 |
+| 二级 | 支援服务 | `Support` | 支援服务 |
 
 ## 3. 内容所有权
 
@@ -68,17 +83,17 @@
 
 保留现有 `cf://colony-office/...` 壳层。
 
-建议路径：
+固定路径：
 
 - `cf://colony-office/home/`
 - `cf://colony-office/development/`
-- `cf://colony-office/qualification/`
-- `cf://colony-office/materiel/`
-- `cf://colony-office/tasks/`
-- `cf://colony-office/procurement/`
-- `cf://colony-office/support/`
+- `cf://colony-office/affairs/qualification/`
+- `cf://colony-office/affairs/materiel/`
+- `cf://colony-office/affairs/tasks/`
+- `cf://colony-office/affairs/procurement/`
+- `cf://colony-office/affairs/support/`
 
-「殖民发展」需要独立的一级路径，不嵌在主页路径下。
+「殖民发展」使用独立一级路径；业务页使用 `affairs/` 路径段。
 
 ### 4.2 历史栈
 
@@ -91,7 +106,8 @@
 ### 4.3 跨页跳转
 
 - 主页 → 殖民发展：进入完整发展页；
-- 主页 → 业务页：进入对应业务页；
+- 主页 → 合作事务：进入默认的资格许可页；
+- 合作事务 → 业务页：通过二级导航切换；
 - 殖民发展 → 资格许可：仅用于查看 CPCB 能力证明；
 - 殖民发展 → 业务页：仅用于办理与该生产方面相关的具体事务；
 - 业务页 → 主页：通过 Home 键或 URL；
@@ -109,6 +125,7 @@
 
 - 基地选择、地图新增/销毁、地图归属变化后，发展页下次进入时刷新；
 - 基地范围变化立即影响 CPCB 和发展页的能力判定；
+- 共享范围为空时不得自动回退到当前地图；发展页和 CPCB 均显示空范围状态；
 - 如果页面当前打开，管理弹窗关闭后刷新发展页。
 
 ### 5.3 工作台与种植区
@@ -144,6 +161,7 @@
 - 主页：[04_Home_Page.md](./04_Home_Page.md)
 - 发展页：[05_Development_Page.md](./05_Development_Page.md)
 - 业务页：[06_Business_And_Support_Pages.md](./06_Business_And_Support_Pages.md)
+- 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 - 文案：[07_Copy_Terminology_And_Localization.md](./07_Copy_Terminology_And_Localization.md)
 - 验收：[08_Acceptance_And_Test_Plan.md](./08_Acceptance_And_Test_Plan.md)
 - 已知差异：[09_Known_Gaps_And_Open_Questions.md](./09_Known_Gaps_And_Open_Questions.md)

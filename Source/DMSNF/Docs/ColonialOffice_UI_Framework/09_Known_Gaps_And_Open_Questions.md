@@ -1,8 +1,12 @@
 # 09 · 已知差异、开放问题与实现前置条件
 
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：殖民办公室 UI 重构前的差异登记与开放问题
-> 状态：开发指导稿；本文不替代 TODO 表
+> 状态：开放问题登记（不替代 TODO 表）
+> 基线：`origin/main` @ `df6efc7`，文档版本 v1.1
+> 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 用途
 
@@ -77,9 +81,11 @@
 - 统一为“派系基地范围”；
 - CPCB 与发展页共用同一范围；
 - 发展页不显示具体基地名称；
-- 地图管理界面可以显示必要标识。
-
-后续实现时需决定是否保留“主要基地”概念，或直接改成统一的基地集合。
+- 地图管理界面可以显示必要标识；
+- 保留 `PrimaryAuditMapUniqueId` 作为 CPCB 季度日历的基准；
+- 发展页有效范围 = 主基地 + 已勾选附加基地；
+- 没有主基地时，范围为空，不自动回退当前地图；
+- 若 CPCB 重构决定取消主基地概念，必须另行更新本文件与 `10`。
 
 ### 2.7 子分类映射
 
@@ -97,12 +103,14 @@
 
 VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，且 DMSNF 桥接层没有额外关系门槛。
 
-待完成：
+最终规则：
 
-- 确认其在新发展页 / 支援页中的最终位置；
-- 确认 VEF 缺失时显示隐藏、不可用还是空状态；
-- 确保不进入主页结盟权益概览；
-- 不额外添加盟友门槛。
+- 作为支援页的独立外部区域；
+- VEF 未启用时隐藏该区域；
+- VEF 已启用但没有可用 Hireable 时显示正式空状态；
+- 不进入主页结盟权益概览；
+- 不额外添加盟友门槛；
+- 敌对时办公室整体封锁，因此不可用。
 
 ## 3. 开放问题
 
@@ -128,11 +136,12 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 
 需要开发前核对：
 
-- 当前可用的工作台和设施完整清单；
-- 各生产方面检测对象是否已实装；
-- 家具排除后基本制造业的检测对象；
-- 民生产品的最终检测对象；
-- 种植区检测所需的字段与边缘情形。
+- 当前可用的工作台和设施是否都存在于当前 Defs；
+- 五类检测集合中的 Def 是否全部实装；
+- 家具排除后基本制造业检测集合是否不包含家具；
+- 民用生产目前统一归入基本制造业，具体子分类后置；
+- `Zone_Growing` 的实际 API 与地图边界情形；
+- 工作台属于 blueprint/frame/未完工时是否被正确排除。
 
 ### 3.4 可读性和文案
 
@@ -142,7 +151,7 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 - 不可用支援服务的正式说明；
 - 派系名称/领导人头衔的插入与回退；
 - 准确成本的中文格式；
-- 英文回退策略；
+- 英文回退策略已确定为中文回退，仍需实现；
 - 长文本在 1280×720 下的最终长度约束。
 
 ### 3.5 验收与测试细节
@@ -172,7 +181,7 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 
 后续应使用 `Source/DMSNF/Docs/TODO_ColonialOffice.md` 建立任务：
 
-建议任务分组：
+任务分组：
 
 1. IA / 导航 / 内容所有权；
 2. 关系门槛与支援页；
@@ -185,3 +194,45 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 9. 验收场景与回归测试。
 
 具体优先级、依赖、负责人在 TODO 表中安排，本文只提供设计依据。
+
+
+---
+
+## 6. 差异登记表
+
+| ID | 差异/问题 | 当前实现位置 | 影响 | 阻塞级别 | 处理阶段 |
+|---|---|---|---|---|---|
+| COUI-GAP-01 | 火力支援未检查盟友 | `ColonialOfficeSupportPermitBridge` | 中立可能请求支援 | P0 | UI 重构前 |
+| COUI-GAP-02 | 工人队未检查盟友 | `ColonialOfficeSupportPermitBridge` | 中立可能请求支援 | P0 | UI 重构前 |
+| COUI-GAP-03 | 支援页显示关系标签 | `DMSNF_ColonialOffice_Support_*` Keyed | 违反无标签规则 | P1 | 文案阶段 |
+| COUI-GAP-04 | 军事增援/商队好感度成本未明确显示 | `Page_Cooperation` | 违反成本可见规则 | P0 | UI 重构前 |
+| COUI-GAP-05 | 主页档案含“办公室随舰队撤离” | `Page_Home` / About 文案 | 与开局叙事冲突 | P2 | 文案阶段 |
+| COUI-GAP-06 | CPCB 范围使用“主要/附属定居点”术语 | `GameComponent_DMSNFColonialOfficeColonyScope` | 与发展页“基地范围”不一致 | P1 | UI 重构前 |
+| COUI-GAP-07 | `CollectAuditScopeMaps` 空范围回退当前地图 | `ColonialOfficeColonyScopeUtility` | 发展页可能误用当前地图 | P0 | UI 重构前 |
+| COUI-GAP-08 | 民用生产子分类未与 CPCB 对齐 | CPCB / 发展页 | 不能最终确定子分类展示 | P2 | CPCB 重构 |
+| COUI-GAP-09 | SpaceProject 映射未完成 | 发展页 / CPCB | 发展页不能展示完整路线 | P2 | CPCB/SpaceProject 重构 |
+| COUI-GAP-10 | VEF 外部区域的实现细节尚未接入 | `Page_Cooperation` / `VefColonialOfficeBridge` | 外部区可能位置不清 | P1 | UI 重构前 |
+| COUI-GAP-11 | 英文环境回退未实现 | Keyed 文案 | 可能显示原始 Key 或空白 | P1 | 文案阶段 |
+| COUI-GAP-12 | 家具排除未反映到检测集合 | 发展页检测规则 | 可能误判基本制造业 | P0 | UI 重构前 |
+
+## 7. 任务映射
+
+后续 TODO 表可直接使用以下需求 ID 拆任务：
+
+- `COUI-NAV-01`：三顶层导航、Affairs 子页；
+- `COUI-NAV-02`：URL/历史栈；
+- `COUI-SCOPE-01`：共享基地范围；
+- `COUI-PROD-01`：五类方面状态；
+- `COUI-PROD-02`：种植区检测；
+- `COUI-PROD-03`：工作台检测；
+- `COUI-REL-01`：关系与支援门槛；
+- `COUI-COST-01`：成本显示；
+- `COUI-HOME-01`：主页区域；
+- `COUI-DEV-01`：发展页区域；
+- `COUI-BIZ-01`：业务页保留与回归；
+- `COUI-SUPPORT-01`：支援页状态；
+- `COUI-VEF-01`：VEF 外部区域；
+- `COUI-COPY-01`：文案 Key 与英文回退；
+- `COUI-TEST-01`：验收测试。
+
+具体优先级、依赖、负责人和验证方式在 `TODO_ColonialOffice.md` 中安排。

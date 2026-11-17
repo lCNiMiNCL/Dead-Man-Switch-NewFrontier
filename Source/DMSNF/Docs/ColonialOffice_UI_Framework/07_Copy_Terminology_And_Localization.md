@@ -1,8 +1,11 @@
 # 07 · 文案、术语与本地化指导
 
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：殖民办公室 UI 文案与中文优先本地化
-> 状态：开发指导稿；具体成稿文案可继续调整
+> 状态：开发规格（文案可润色，Key 与状态不可省略）
+> 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 文案总基调
 
@@ -62,7 +65,7 @@
 
 ## 4. 关系状态变化的表现
 
-关系状态不应通过标签表达，建议通过以下信号：
+关系状态不应通过标签表达，通过以下信号：
 
 1. 欢迎语和介绍语的变化；
 2. 官方公告的主题和措辞；
@@ -146,7 +149,7 @@
 
 - 英文语言环境下不能显示原始 Key；
 - 不能显示空白；
-- 建议采用中文回退，并记录为已知限制；
+- 采用中文回退，并记录为已知限制；
 - 不得为了叙事而丢弃操作层准确数值。
 
 未来英文本地化时，需要重新处理：
@@ -191,3 +194,165 @@
 - [ ] 中文长文案在 1280×720 下可读；
 - [ ] 英文环境不显示原始 Key 或空白；
 - [ ] 主页、发展页、业务页的文案职责不互相越界。
+
+
+---
+
+## 12. 可实现的文案 Key 表
+
+### 12.1 导航与页面标题
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Nav_Home` | 主页 |
+| `DMSNF_ColonialOffice_Nav_Development` | 殖民发展 |
+| `DMSNF_ColonialOffice_Nav_Affairs` | 合作事务 |
+| `DMSNF_ColonialOffice_Nav_QualificationLicense` | 资格许可 |
+| `DMSNF_ColonialOffice_Nav_MaterialAllocation` | 物资配给 |
+| `DMSNF_ColonialOffice_Nav_TaskUndertaking` | 任务承接 |
+| `DMSNF_ColonialOffice_Nav_PeriodicProcurement` | 特许采办 |
+| `DMSNF_ColonialOffice_Nav_FleetSupport` | 支援服务 |
+| `DMSNF_ColonialOffice_Development_Title` | 殖民发展 |
+| `DMSNF_ColonialOffice_Home_Title` | 殖民办公室 |
+
+### 12.2 主页欢迎语
+
+| Key | 中文初稿 | 使用条件 |
+|---|---|---|
+| `DMSNF_ColonialOffice_Home_Welcome_Neutral` | 殖民办公室谨向{0}的{1}致意。当前双方合作事务按既定框架办理。 | 中立 |
+| `DMSNF_ColonialOffice_Home_Welcome_Ally` | 殖民办公室谨向{0}的{1}致意。感谢贵方长期协作，双方共同建设事务仍按既定框架推进。 | 盟友 |
+| `DMSNF_ColonialOffice_Home_Welcome_Fallback` | 殖民办公室谨向贵方代表致意。当前合作事务按既定框架办理。 | 派系名/头衔不可用 |
+
+动态参数：
+
+- `{0}` = 派系名称；
+- `{1}` = 领导人头衔；
+- 任一缺失时使用 `Home_Welcome_Fallback`；
+- 不显示“敌对 / 中立 / 盟友”标签；
+- 不显示好感度数值。
+
+### 12.3 主页权益概览
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Home_Benefits_Title` | 合作权益概览 |
+| `DMSNF_ColonialOffice_Home_Benefits_Qualification` | 资格与发展 |
+| `DMSNF_ColonialOffice_Home_Benefits_Materiel` | 物资与采办 |
+| `DMSNF_ColonialOffice_Home_Benefits_Tasks` | 任务与协作 |
+| `DMSNF_ColonialOffice_Home_Benefits_Support` | 舰队支援 |
+
+规则：
+
+- 不展示 VEF 外部雇佣为结盟权益；
+- 不展示具体成本；
+- 不展示当前可用性标签；
+- 不展示当前好感度。
+
+### 12.4 主页公告与入口
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Home_Notice_Title` | 官方公告 |
+| `DMSNF_ColonialOffice_Home_Notice_Fallback` | 暂无新的官方公告。 |
+| `DMSNF_ColonialOffice_Home_DevelopmentCta` | 查看殖民发展 |
+| `DMSNF_ColonialOffice_Home_AffairsCta` | 办理合作事务 |
+
+主页公告来源：
+
+- 优先复用现有 `NewsEntryDef` / `ColonialOfficeMarqueeText` 新闻池；
+- 只选择当前关系分类的一条；
+- 没有合适条目时使用 `Home_Notice_Fallback`。
+
+### 12.5 殖民发展页
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Development_ScopeSummary` | 能力判定基于当前纳入派系的基地范围。 |
+| `DMSNF_ColonialOffice_Development_ManageScope` | 管理基地范围 |
+| `DMSNF_ColonialOffice_Development_Status_Available` | 具备 |
+| `DMSNF_ColonialOffice_Development_Status_Missing` | 未具备 |
+| `DMSNF_ColonialOffice_Development_Reason_NoScope` | 尚未纳入派系基地范围 |
+| `DMSNF_ColonialOffice_Development_Reason_MissingFacility` | 缺少相应生产设施或种植区 |
+| `DMSNF_ColonialOffice_Development_Cpcb_Qualified` | 能力证明：已取得 |
+| `DMSNF_ColonialOffice_Development_Cpcb_NotQualified` | 能力证明：未取得 |
+| `DMSNF_ColonialOffice_Development_Cpcb_Unmapped` | 能力证明：暂无对应资格 |
+| `DMSNF_ColonialOffice_Development_Aspect_RawMaterials` | 原材料获取 |
+| `DMSNF_ColonialOffice_Development_Aspect_BasicManufacturing` | 基本制造业 |
+| `DMSNF_ColonialOffice_Development_Aspect_Pharmaceutical` | 医药制造 |
+| `DMSNF_ColonialOffice_Development_Aspect_PrecisionManufacturing` | 精密制造业 |
+| `DMSNF_ColonialOffice_Development_Aspect_ArmsManufacturing` | 军火制造 |
+
+### 12.6 基地范围
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Scope_Title` | 派系基地范围 |
+| `DMSNF_ColonialOffice_Scope_Description` | 选择纳入派系能力评定的基地。CPCB 评定与殖民发展共用此范围。 |
+| `DMSNF_ColonialOffice_Scope_Empty` | 尚未纳入任何基地。 |
+| `DMSNF_ColonialOffice_Scope_Primary` | 主要基地 |
+| `DMSNF_ColonialOffice_Scope_Annex` | 附加基地 |
+
+### 12.7 支援成本与状态
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_Support_Cost_Goodwill` | 舰队关系影响：−{0} |
+| `DMSNF_ColonialOffice_Support_Cost_Quota` | 配额点数：−{0} |
+| `DMSNF_ColonialOffice_Support_Cost_MilitaryPoints` | 军事支援点数：−{0} |
+| `DMSNF_ColonialOffice_Support_Cost_Silver` | 白银：{0} |
+| `DMSNF_ColonialOffice_Support_Unavailable_Relationship` | 当前合作范围暂不包含该项支援。 |
+| `DMSNF_ColonialOffice_Support_Unavailable_Condition` | 当前条件尚未满足。 |
+| `DMSNF_ColonialOffice_Support_Suspended` | 合作事务暂停中。 |
+| `DMSNF_ColonialOffice_Support_Result_NoCharge` | 本次请求未扣除资源。 |
+| `DMSNF_ColonialOffice_Support_Result_Charged` | 本次请求已扣除资源。 |
+| `DMSNF_ColonialOffice_Support_Result_Partial` | 本次支援未能完全确认，已保留/扣除的资源见明细。 |
+
+### 12.8 外部雇佣 / 合同
+
+| Key | 中文初稿 |
+|---|---|
+| `DMSNF_ColonialOffice_External_Title` | 外部雇佣 / 合同 |
+| `DMSNF_ColonialOffice_External_Unavailable` | 当前未启用外部雇佣系统。 |
+| `DMSNF_ColonialOffice_External_Empty` | 当前没有可用的外部雇佣项目。 |
+
+外部雇佣的具体价格、期限、风险由 VEF 页面显示，不在 DMSNF 文案中重复。
+
+---
+
+## 13. 英文回退最终规则
+
+- 文字语言默认简体中文；
+- 新增殖民办公室文案不要求完整英文翻译；
+- 英文环境缺少对应键时，使用中文回退；
+- 不得显示原始 Key；
+- 不得显示空白；
+- 现有英文键可保持原样，不强制与中文逐句同步；
+- 英文回退视为已知限制，记录在 `09`；
+- 未来英文本地化需重新处理官方语气、动态头衔、成本行和长文本布局。
+
+验收标准：
+
+- [ ] 中文环境所有新增 Key 有中文文本；
+- [ ] 英文环境新增 Key 显示中文回退，而不是原始 Key 或空白；
+- [ ] 不要求英文版逐句与中文一致；
+- [ ] 成本行、关系状态和禁用说明在回退后仍然可理解。
+
+---
+
+## 14. 文案长度与动态参数
+
+- 欢迎语最多 2 行中文，目标 40–90 个汉字；
+- 主页公告最多 2 行，目标 40–100 个汉字；
+- 支援不可用说明最多 1 行，目标不超过 40 个汉字；
+- 成本行最多 1 行；
+- 派系名称过长时允许换行，但不能挤压页面导航；
+- 动态参数不得改变成本格式；
+- 所有成本数字使用实际结算值，不使用中文数字或“较高”。
+
+动态参数约定：
+
+- `{0}` = 派系名称或当前上下文的第一个参数；
+- `{1}` = 领导人头衔或第二个参数；
+- 成本 Key 的 `{0}` = 数额；
+- 白银 Key 的 `{0}` = 数额；
+- 具体 Key 的参数顺序在实现时固定，不得在不同页面交换。

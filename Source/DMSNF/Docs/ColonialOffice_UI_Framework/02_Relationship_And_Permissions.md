@@ -1,8 +1,11 @@
 # 02 · 关系模型与业务权限
 
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：殖民办公室及与其直接相关的 UI 权限展示
-> 状态：开发指导稿
+> 状态：开发规格
+> 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 设计原则
 
@@ -72,7 +75,7 @@ DMSNF 自身支援服务至少包括：
 - 合作方可以看到服务名称、说明和具体成本；
 - 所有 DMSNF 支援请求按钮不可用；
 - 不显示关系标签；
-- 可以使用正式说明，例如“当前合作范围暂不包含该支援”；
+- 使用正式说明“当前合作范围暂不包含该支援”；
 - 不扣除任何资源。
 
 ### 4.3 盟友状态
@@ -181,3 +184,77 @@ VEF 1.7 核实依据：
 - [ ] 不显示当前好感度总值；
 - [ ] VEF 外部雇佣 / 合同按 VEF 规则工作，不被错误地设为盟友专属；
 - [ ] 敌对、无 DMS_Army、Royalty 缺失、VEF 缺失时均无未处理异常与误导性可用按钮。
+
+
+---
+
+## 10. 动作级实现契约
+
+### 10.1 服务动作表
+
+| 服务 ID | 当前实现入口 | 关系门槛 | 成本 | 其他条件 | 中立 UI 状态 |
+|---|---|---|---|---|---|
+| `MilitaryAid` | `ColonialOfficeMilitaryAidUtility` | `FactionRelationKind.Ally` | 好感度 `−25` | 冷却、温度、组合许可、在场敌对单位 | 可见、按钮禁用、显示成本 |
+| `FireSupport` | `ColonialOfficeSupportPermitBridge` | 盟友（目标规则） | 配额，按弹种/类型 | 冷却、配额、许可、目标 | 可见、按钮禁用、显示成本 |
+| `TradeCaravan` | `ColonialOfficeCaravanRequestUtility` | `FactionRelationKind.Ally` | 好感度 `−15` | 温度、冷却、商队类型、许可 | 可见、按钮禁用、显示成本 |
+| `WorkerTeam` | `ColonialOfficeSupportPermitBridge` | 盟友（目标规则） | 配额 `1024` | Royalty 许可、冷却、配额 | 可见、按钮禁用、显示成本 |
+| `ExternalHire` | `VefColonialOfficeBridge` | VEF 自身规则 | 白银、期限、风险 | VEF 自身条件 | 按 VEF 规则 |
+
+### 10.2 服务状态枚举
+
+实现如下状态：
+
+```text
+SupportServiceState
+├── Available
+├── LockedByRelationship
+├── LockedByConditions
+├── Suspended
+├── UnavailableDlc
+└── UnavailableVef
+```
+
+状态优先级：
+
+1. 办公室敌对；
+2. 全局服务暂停；
+3. DLC/依赖不可用；
+4. 关系门槛不足；
+5. 其他具体条件不足；
+6. 可执行。
+
+### 10.3 服务暂停
+
+`ColonialOfficeRelationUtility.IsServiceSuspended()` 当前会在以下情况返回 true：
+
+- 办公室敌对；
+- 本季度特许采办违约。
+
+新 UI 对这两种情况必须区分：
+
+- 敌对：整页封锁，不进入支援页；
+- 违约暂停：支援页可浏览，但 DMSNF 支援服务显示“合作事务暂停中”，不显示关系标签。
+
+### 10.4 中立状态成本显示
+
+支援页在中立状态仍应显示：
+
+- 服务名称；
+- 服务说明；
+- 本次操作的具体成本；
+- 当前不可用的正式说明；
+- 其他必须满足的条件。
+
+按钮不可用，但不隐藏成本。
+
+### 10.5 关系刷新
+
+关系相关状态的刷新点固定为：
+
+- 打开办公室时；
+- 从主页/发展页切换到业务页时；
+- 在执行会改变好感度的操作前；
+- 操作完成后重新读取；
+- 关系变化后再次进入受影响的页面。
+
+不在用户阅读静态长文时立即改写欢迎语。
