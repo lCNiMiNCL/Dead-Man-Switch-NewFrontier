@@ -1,11 +1,11 @@
 # TODO - ColonialOffice
 
-> 最后更新：2026-11-17
+> 最后更新：2026-11-18
 > 当前分支：`feat/colonial-office-ui-rework`（实际分支名；未使用 `docs/colonial-office-ui-framework`）
 > 代码基线：`origin/main` @ `df6efc7`
-> 文档分支提交：`eedc855`
-> 当前阶段：只维护 TODO 与设计文档，不写代码
-> 本轮目标：为 2026-11 殖民办公室 UI 重构建立可执行的 COUI 任务清单，补充视觉基线、GameFont/色板/描边/控件继承与视觉回归要求，保留历史验收记录，并清理过时状态。
+> 文档基线：`b9af346`（`docs(colonial-office): add visual baseline to UI rework TODO`）
+> 当前阶段：前端重构准备阶段；文档冻结结束，前端 UI 可增量实现；后端业务逻辑可暂缓。
+> 本轮目标：以现有源码 UI 为唯一基座，前端优先完成导航、页面、视觉、文案与空状态；不新建平行窗口或页面框架，不保留玩家可见的占位字符、调试说明和临时文本。
 
 ---
 
@@ -35,7 +35,8 @@
 2. `ColonialOffice.md` 与 `DMSNF_ColonialOffice_Frontend_DevGuide.md` 描述当前实现与现有视觉基线；视觉继承的强制口径以 §1.0 和 `COUI-VISUAL-01` 为准。若它们与新框架冲突，以新框架为准；现有实现细节仍用于定位代码、评估兼容和回归。
 3. `09_Known_Gaps_And_Open_Questions.md` 只登记差异和开放问题，不替代本 TODO。未决内容不得在实现中临时猜测。
 4. 历史 `✅` 表示当时验收通过，不代表 2026-11 新框架已经实现。旧壳层/旧页面在新框架下仍需重构或回归。
-5. 本轮只更新文档，不创建、不修改任何 C#、XML 或资源文件。
+5. 文档冻结阶段结束；自本轮起允许并优先修改前端 UI 源码与本地化 Key。后端业务逻辑除前端契约所必需外暂缓，不得以“等后端完成”阻塞前端结构、视觉和文案工作。
+6. 所有实现必须基于现有源码 UI；具体强制口径见 §0.4。
 
 ### 0.3 本轮状态清理结论
 
@@ -44,6 +45,15 @@
 - `CO-001`、`CO-003`、`CO-004` 的业务闭环历史保留；其中旧六 Tab 壳层与旧页面布局由本轮 `COUI-NAV-01`～`COUI-DEV-01` 覆盖。
 - `CO-008` 旧条目与旧 `GAP-03` 编号已与新框架发生歧义，且新框架未定义其四个 TipCard 场景；现转为“暂缓/待复核”，不进入 COUI 排期。
 - 当前“待办”不再混放已完成项；活动工作统一归入第 1 章 COUI 任务。
+
+### 0.4 现有源码重构与最终版口径（强制）
+
+1. **现有源码是唯一基座**：所有改动优先落在现有 `Dialog_DMSColonialOffice`、`IColonialOfficePage`、`Page_*`、`ColonialOfficeUIUtility`、`Dialog_DMSColonialOfficeColonyScope` 与现有 Keyed 文本上；不得另建第二套窗口、导航、色板、页面壳或“新版/旧版”双轨界面。
+2. **根窗口与页面契约**：`Dialog_DMSColonialOffice` 是唯一根窗口；`IColonialOfficePage` 继续作为页面契约；现有 `Page_*` 必须继续复用；未来新增 `Page_Development` 时也必须实现 `IColonialOfficePage` 并挂在现有壳层内，不得新增平行导航或独立页面框架。
+3. **前端优先**：先完成壳层、导航、页面布局、视觉层级、组件状态、空状态和最终文案；后端数据模型、结算逻辑、权限执行路径可暂缓。前端不得用假数据冒充已接通，也不得因后端未完成而留下调试字符。
+4. **最终版目标**：玩家可见界面只允许出现最终文案。不得出现占位字符、调试说明、临时标记、原始 Key 或未完成提示；缺数据时必须使用正式空状态，说明当前状态、原因与下一步入口，而不是使用 `—`、`……` 或空值。
+5. **视觉工具**：继续使用 `ColonialOfficeUIUtility` 作为色板、控件、描边、按钮、状态和动效的唯一工具层；颜色和视觉 token 的权威源仍为该类中的实际常量。
+6. **单轨交付**：不以“先放占位、以后再换”为实施方式；每个进入游戏画面的字符串和控件都必须按最终版标准完成。
 
 ---
 
@@ -62,20 +72,39 @@
 
 本轮视觉风格固定为：
 
-> **磁带盒未来主义 + 复古未来主义 + 瑞士国际主义**
+> **瑞士国际主义 + 磁带盒未来主义 + 复古未来主义**
 
-三者作为现有色板的视觉语法，而不是新的独立设计系统：
+三者不是三套皮肤，而是同一视觉体系的三个层面：
 
-- **磁带盒未来主义**：暗色终端、状态条、分割线、L 形角标、仪表读数；
-- **复古未来主义**：军绿、暖铜、冷青、工程/轨道/工业感；
-- **瑞士国际主义**：严格网格、层级清晰、少色、强调色只用于状态与重点。
+- **瑞士国际主义：结构骨架。** 负责网格、栏宽、gutter、留白、非对称阅读顺序、`GameFont` 层级、信息优先、功能主义与去装饰；禁止用装饰替代结构，禁止 ASCII Art。
+- **磁带盒未来主义：组件语法与设备感。** 负责暗色设备面板、状态条、1px 分隔线、L 形角标、仪表读数、编号状态槽、模块化功能块、矩形按钮与固定字段。Cassette Futurism 是 Retro-futurism 的子方向，不独立决定页面布局或品牌色。
+- **复古未来主义：色彩语义与时代气质。** 负责军绿、暖铜、冷青、工程/轨道/舰队/工业感；不直接决定布局或组件结构。
+
+最终公式：
+
+> **瑞士国际主义搭骨架，磁带盒未来主义做控件，复古未来主义定色彩与时代气质。**
+
+固定色彩语义：
+
+- 暖铜：主操作、成本、关键焦点；
+- 军绿：军事、可用状态、次操作；
+- 冷青：技术信息、殖民发展页；
+- 琥珀：警告、未满足、暂停；
+- 危险红：失败、不可逆操作、敌对封锁。
+
+> NASA Punk 只保留在风格研究文档中作为外部参照，不属于 DMSNF 殖民办公室 UI 的已确认三风格，不得引入游戏界面。
+
+> 瑞士国际主义的图例、检索结论与 IMGUI 转化规则见 [ColonialOffice_UI_Swiss_Design_Reference.md](./ColonialOffice_UI_Swiss_Design_Reference.md)。
 
 禁止：
 
 - 米色塑料外壳、奶油色家电面板；
 - CRT 绿色荧光、扫描线、像素化复古游戏风；
 - 霓虹紫粉渐变、赛博朋克高饱和发光；
-- 圆角网页卡片、现代 SaaS 仪表盘；
+- 圆角网页卡片、现代 SaaS 仪表盘、网页式卡片墙；
+- 将“卡片”作为主内容容器的设计语言；页面主内容必须组织为设备面板、功能模块、读数区或状态槽；
+- 用 ASCII 字符拼设备边框、假表格、假仪表、伪图标或装饰性图案；
+- 让 L 形角标、纹理、叠影、双线等装饰压过成本、状态和主操作；
 - 新图标体系、新插画风格、新字体文件。
 
 #### 1.0.2 视觉权威源
@@ -85,6 +114,7 @@
 3. 禁止在页面代码中新写 `new Color(...)` 或 `#RRGGBB`；必须引用 `ColonialOfficeUIUtility` 常量。
 4. 如确实需要新语义色，必须先登记到 `ColonialOfficeUIUtility` 和本 TODO，再使用；不得在页面局部创建近似色。
 5. 不要按常量名称猜测颜色；例如 `SpecShareCyan` 的实际值是 `#D48C3C`（暖铜），`SpecAccentCyan` 是 `SpecAccentMilitary` 的别名。
+6. 三风格的分层口径以 §1.0.1 为唯一规则：瑞士国际主义管结构，磁带盒未来主义管组件，复古未来主义管色彩；NASA Punk 不属于 DMSNF UI 三风格。
 
 #### 1.0.3 色板 token 与用途
 
@@ -93,62 +123,68 @@
 | `ColWindowBg` | `#0D1018` | 窗口底、URL 栏、底栏 |
 | `ColHeaderBg` | `#1C222C` | 顶栏、顶部信息区 |
 | `SpecBarBg` | `#1C222C` | 主导航、二级导航、状态条底色 |
-| `SpecPanelBg` | `#151A22` | 普通面板、卡片、内容底 |
-| `SpecPanelBgHighlight` | `#1A1F28` | 选中卡片、展开区、当前 Tab |
-| `SpecPanelBgHover` | `#1A2029` | 卡片/面板悬停 |
+| `SpecPanelBg` | `#151A22` | 普通设备面板、功能模块、内容底 |
+| `SpecPanelBgHighlight` | `#1A1F28` | 选中/展开设备面板、当前 Tab |
+| `SpecPanelBgHover` | `#1A2029` | 设备面板/可点击行悬停 |
 | `SpecOptionHoverBg` | `#252C38` | 可点击行、次级选项悬停 |
-| `SpecDivider` | `#2E343D` | 1px 分割线、普通 L 形角标 |
-| `ColBorder` | `rgba(255,255,255,0.08)` | 外框、面板弱边框 |
+| `SpecDivider` | `#2E343D` | 1px 分割线、焦点/危险 L 形角标 |
+| `ColBorder` | `rgba(255,255,255,0.08)` | 普通面板弱边框 |
 | `SpecTextTitle` | `#E6ECF2` | 标题、主文字 |
 | `ColTextBody` | `#E6ECF2` | 正文 |
-| `SpecTextMutedBlue` | `#889196` | 次级说明、标签、元信息 |
-| `SpecWarmCopper` | `#D48C3C` | 主强调、主按钮、成本数值 |
+| `SpecTextMutedBlue` | `#889196` | 次级说明、标签、元信息、禁用原因 |
+| `SpecWarmCopper` | `#D48C3C` | 主操作、成本数值、关键焦点 |
 | `SpecWarmCopperHover` | `#E4A060` | 暖铜悬停 |
-| `SpecMilitaryButton` | `#5A7A4A` | 次按钮、支援/可用状态按钮 |
+| `SpecMilitaryButton` | `#5A7A4A` | 军事、可用状态、次操作按钮 |
 | `SpecMilitaryButtonHover` | `#6B8E5A` | 军绿按钮悬停 |
-| `SpecColdCyan` | `#3A8A7A` | 技术信息、发展页强调、外部区域 |
+| `SpecColdCyan` | `#3A8A7A` | 技术信息、殖民发展页结构强调 |
 | `SpecColdCyanHover` | `#4A9A8A` | 冷青悬停 |
 | `SpecAmber` | `#F4A261` | 警告、未满足、暂停、不足 |
 | `SpecDanger` | `#E76F51` | 危险、不可逆操作、严重失败 |
-| `SpecStatusGreen` | `#6B8E5A` | 成功、已完成、可用状态文字 |
-| `SpecDisabledBg` | `#4A5568` | 禁用按钮、禁用边界 |
-| `SpecWarmWhite` | `#FAF7F2` | 深色按钮上的高对比文字 |
-| `SpecMarqueeText` | `#4E5868` | 底栏跑马灯文字 |
+| `SpecStatusGreen` | `#6B8E5A` | 成功、已完成、可用状态文字；不承担导航装饰 |
+| `SpecDisabledBg` | `#4A5568` | 禁用按钮背景、弱边界；不用于正文文字色 |
+| `SpecWarmWhite` | `#FAF7F2` | 深色/军绿背景上的高对比文字；不得用于暖铜、琥珀、危险红填充背景 |
+| `SpecMarqueeText` | `#4E5868` | 历史跑马灯 token；底栏正式文字优先使用 `SpecTextMutedBlue` 以满足可读性 |
 
 **每页强调色上限：**
 
-- 主页：暖铜为主；冷青只用于信息，军绿只用于可用/状态；
-- 殖民发展页：冷青为主；军绿/琥珀只用于方面状态；暖铜只用于主操作；
-- 合作事务/支援页：军绿为主；暖铜用于成本，琥珀用于不可用/暂停，危险红只用于失败。
+- 每页只保留一个结构性强调色；
+- 主页：暖铜为结构强调；冷青只用于信息文字；军绿用于可用状态和次操作；
+- 殖民发展页：冷青为结构强调；军绿/琥珀只用于方面状态；暖铜只用于主操作；
+- 合作事务/支援页：军绿为结构强调；暖铜只用于成本；琥珀只用于不可用/暂停；危险红只用于失败；
+- 频道识别只能使用当前选中线、文本或小状态点，不得整块更换频道底色；
+- 冷青不得扩张为后勤、外部或通用按钮色；军绿不得代替一级导航选中强调；暖铜不得承担成功、警告或失败语义；
+- 所有语义状态必须“颜色 + 可见文字”双编码，禁止只靠颜色区分。
 
 #### 1.0.4 页面/控件/状态颜色映射
 
 | 页面或控件 | 普通状态 | 悬停/选中 | 禁用/不可用 |
 |---|---|---|---|
-| 主导航未选中 | `SpecBarBg` + `SpecTextMutedBlue` | `SpecPanelBgHover` + `SpecTextTitle` | `SpecDisabledBg` 文字，无悬停 |
-| 主导航选中 | `SpecPanelBgHighlight` + `SpecTextTitle` + `SpecWarmCopper` 强调 | 保持选中色 | — |
-| 二级导航未选中 | `SpecBarBg` + `SpecTextMutedBlue` | `SpecPanelBgHover` | `SpecDisabledBg` |
-| 二级导航选中 | `SpecPanelBgHighlight` + `SpecTextTitle` + `SpecWarmCopper` 强调 | 保持选中色 | — |
-| 普通面板/卡片 | `SpecPanelBg` + `ColBorder` | `SpecPanelBgHover` | 不整卡降透明；仅在内容/按钮表示不可用 |
-| 选中/展开卡片 | `SpecPanelBgHighlight` + 页面强调色 L 形角标 | — | — |
-| 主按钮 | `SpecWarmCopper` + `SpecWarmWhite` | `SpecWarmCopperHover` | `SpecDisabledBg` + `SpecTextMutedBlue` |
-| 次按钮 | `SpecMilitaryButton` + `SpecWarmWhite` | `SpecMilitaryButtonHover` | `SpecDisabledBg` + `SpecTextMutedBlue` |
-| 危险按钮 | `SpecDanger` + `SpecWarmWhite` | `SpecAmber` | `SpecDisabledBg` |
-| 普通链接 | `SpecTextMutedBlue` | `SpecWarmCopperHover` | `SpecDisabledBg` |
+| 主导航未选中 | `SpecBarBg` + `SpecTextMutedBlue` | `SpecPanelBgHover` + `SpecTextTitle` | `SpecDisabledBg` 背景 + `SpecTextTitle` 文字，无悬停；封锁页说明原因 |
+| 主导航选中 | `SpecPanelBgHighlight` + `SpecTextTitle` + `SpecWarmCopper` 强调 | 保持选中色 | 不使用军绿伪装禁用 |
+| 二级导航未选中 | `SpecBarBg` + `SpecTextMutedBlue` | `SpecPanelBgHover` | `SpecDisabledBg` 背景 + `SpecTextTitle` 文字 + 可见原因 |
+| 二级导航选中 | `SpecPanelBgHighlight` + `SpecTextTitle` + `SpecWarmCopper` 强调 | 保持选中色 | 不使用军绿伪装禁用 |
+| 普通设备面板 | `SpecPanelBg` + `ColBorder` | `SpecPanelBgHover` | 不整面板降透明；只在内容/按钮表示不可用 |
+| 选中/展开设备面板 | `SpecPanelBgHighlight` + 页面强调色单一焦点信号 | — | — |
+| 主按钮 | `SpecWarmCopper` + `ColWindowBg` | `SpecWarmCopperHover` + `ColWindowBg` | `SpecDisabledBg` + `SpecTextTitle`；旁边显示 `SpecTextMutedBlue` 原因 |
+| 次按钮 | `SpecMilitaryButton` + `SpecWarmWhite` | `SpecMilitaryButtonHover` + `SpecWarmWhite` | `SpecDisabledBg` + `SpecTextTitle`；旁边显示原因 |
+| 危险按钮 | `SpecDanger` + `ColWindowBg` | 保持 `SpecDanger`，以 1px 边框/文字对比表示悬停 | `SpecDisabledBg` + `SpecTextTitle`；旁边显示原因 |
+| 普通链接 | `SpecTextMutedBlue` | `SpecWarmCopperHover` | `SpecTextMutedBlue` + 无命中 |
 | 分割线 | `SpecDivider` | — | — |
-| 普通 L 形角标 | `SpecDivider` | 选中时页面强调色 | `SpecDisabledBg` |
+| L 形角标 | 仅当前焦点/选中/危险状态使用 | 页面强调色或 `SpecDanger` | 普通面板不使用 L 形角标 |
 | Tooltip | `SpecPanelBg` | — | — |
-| 跑马灯 | `ColWindowBg` + `SpecMarqueeText` | — | — |
+| 跑马灯 | `ColWindowBg` + `SpecTextMutedBlue` | — | 敌对时只保留条带，不显示文字 |
 
 **页面级补充：**
 
 | 页面/区域 | 背景 | 标题/正文 | 强调/状态 |
 |---|---|---|---|
 | 主页欢迎区 | `SpecPanelBg` | `SpecTextTitle` / `ColTextBody` | L 形角标 `SpecWarmCopper` |
-| 主页权益卡片 | `SpecPanelBg` | `SpecTextTitle` / `SpecTextMutedBlue` | 悬停 `SpecPanelBgHover` |
-| 主页公告 | `SpecPanelBg` | `SpecTextTitle` / `ColTextBody` | 信息强调 `SpecColdCyan`；日期 `SpecTextMutedBlue` |
-| 主页主 CTA | `SpecWarmCopper` | `SpecWarmWhite` | 悬停 `SpecWarmCopperHover` |
-| 主页次 CTA | `SpecMilitaryButton` | `SpecWarmWhite` | 悬停 `SpecMilitaryButtonHover` |
+| 主页权益模块 | `SpecPanelBg` | `SpecTextTitle` / `SpecTextMutedBlue` | 使用四列文字模块与 1px 分隔线，不做卡片墙 |
+| 主页公告 | `SpecPanelBg` | `SpecTextTitle` / `ColTextBody` | 信息文字 `SpecColdCyan`；日期 `SpecTextMutedBlue` |
+| 主页主 CTA | `SpecWarmCopper` | `ColWindowBg` | 悬停 `SpecWarmCopperHover` + `ColWindowBg` |
+| 主页次 CTA | `SpecMilitaryButton` | `SpecWarmWhite` | 悬停 `SpecMilitaryButtonHover` + `SpecWarmWhite` |
+
+> 主页“进入殖民发展”和“合作事务”两个入口的主次映射尚未确定，下一轮 UI 设计研究再定。本表只固定主/次 CTA 的视觉配方，不预设哪一个按钮为主 CTA。
 | 发展页范围摘要 | `SpecPanelBg` | `SpecTextMutedBlue` | 管理按钮 `SpecMilitaryButton` |
 | 发展页方面行 | `SpecPanelBg` | `SpecTextTitle` / `SpecTextMutedBlue` | 选中 `SpecPanelBgHighlight` + `SpecColdCyan` 左侧强调 |
 | 发展页“具备” | — | `SpecStatusGreen` | — |
@@ -156,48 +192,59 @@
 | 发展页 CPCB 已取得 | — | `SpecStatusGreen` | — |
 | 发展页 CPCB 未取得 | — | `SpecAmber` | — |
 | 发展页 CPCB 未映射 | — | `SpecTextMutedBlue` | — |
-| 支援频道：商贸 | — | `SpecWarmCopper` | — |
-| 支援频道：军事 | — | `SpecMilitaryButton` | — |
-| 支援频道：后勤 | — | `SpecColdCyan` | — |
-| 支援频道：外部 | — | `SpecColdCyan` | — |
-| 支援卡可用 | `SpecPanelBg` | 标题 `SpecTextTitle` | 状态/按钮 `SpecStatusGreen` / `SpecMilitaryButton` |
-| 支援卡关系不足 | `SpecPanelBg` | 标题 `SpecTextTitle`，说明 `SpecTextMutedBlue` | 原因 `SpecAmber`；按钮 `SpecDisabledBg` |
-| 支援卡条件不足 | `SpecPanelBg` | 标题 `SpecTextTitle` | 具体条件 `SpecAmber`；按钮 `SpecDisabledBg` |
-| 支援卡暂停 | `SpecPanelBg` | 标题 `SpecTextTitle` | 状态 `SpecAmber`；按钮 `SpecDisabledBg` |
-| 支援失败/危险 | `SpecPanelBg` | `SpecDanger` | — |
-| VEF 外部区域 | `SpecPanelBg` | 标题 `SpecTextTitle` | 外部标识 `SpecColdCyan` |
+| 支援频道未选中 | `SpecBarBg` | `SpecTextMutedBlue` | 无频道专用填充色 |
+| 支援频道选中 | `SpecPanelBgHighlight` | `SpecTextTitle` + `SpecMilitaryButton` 选中线 | 一次只显示一个服务面板 |
+| 支援服务可用 | `SpecPanelBg` | 标题 `SpecTextTitle` | 状态文字 `SpecStatusGreen`；按钮 `SpecMilitaryButton` |
+| 支援服务关系不足 | `SpecPanelBg` | 标题 `SpecTextTitle`，说明 `SpecTextMutedBlue` | 原因文字 `SpecAmber`；按钮 `SpecDisabledBg`；成本仍用暖铜 |
+| 支援服务条件不足 | `SpecPanelBg` | 标题 `SpecTextTitle` | 具体条件文字 `SpecAmber`；按钮 `SpecDisabledBg`；成本仍用暖铜 |
+| 支援服务暂停 | `SpecPanelBg` | 标题 `SpecTextTitle` | 状态文字 `SpecAmber`；按钮 `SpecDisabledBg`；成本仍用暖铜 |
+| 支援失败/危险 | `SpecPanelBg` | `SpecDanger` 状态文字 | 不得与警告态混用 |
+| VEF 外部区域 | `SpecPanelBg` | 标题 `SpecTextTitle` | 外部系统标识使用 `SpecTextMutedBlue`；不使用冷青扩张语义 |
 
 **成本行固定规则：**
 
-- 成本标签：`SpecTextMutedBlue`；
-- 成本数值：`SpecWarmCopper`；
-- 成本不足/惩罚：数值 `SpecDanger`；
-- 支援不可用：成本仍显示为 `SpecWarmCopper`，不得把整张卡降低透明度；
-- 不可用原因：`SpecTextMutedBlue` 说明 + `SpecAmber` 状态行；
-- 禁用按钮：背景 `SpecDisabledBg`，文字 `SpecTextMutedBlue`；
-- 禁止用全局 `GUI.color` 淡化整卡，导致成本数值不可读。
+- 成本标签：`SpecTextMutedBlue`，`GameFont.Tiny`；
+- 成本数值：`SpecWarmCopper`，`GameFont.Small`，右对齐；
+- 成本不足/惩罚：数值 `SpecDanger`，旁边必须有可见原因；
+- 支援不可用：成本仍显示为 `SpecWarmCopper`，不得把整个设备面板降低透明度；
+- 不可用原因：`SpecTextMutedBlue` 可见文字 + `SpecAmber` 状态文字；
+- 禁用按钮：背景 `SpecDisabledBg`，文字 `SpecTextTitle`；按钮旁显示 `SpecTextMutedBlue` 原因；
+- 禁止用全局 `GUI.color` 淡化整个面板，导致成本数值不可读；
+- 禁止只显示颜色不显示状态文字。
+
+**对比度硬性约束：**
+
+- `SpecWarmWhite` 不得放在 `SpecWarmCopper`、`SpecAmber` 或 `SpecDanger` 填充背景上；
+- 暖铜主按钮、危险按钮使用 `ColWindowBg` 作为文字色；
+- 禁用按钮使用 `SpecDisabledBg` 背景 + `SpecTextTitle` 文字，并在按钮外显示 `SpecTextMutedBlue` 原因；
+- `SpecTextMutedBlue` 不得作为 `SpecDisabledBg` 上的按钮正文；
+- 底栏正式文字使用 `SpecTextMutedBlue`，不使用低对比的 `SpecMarqueeText`；
+- 任何新 token 组合在进入验收前必须记录实际对比度；低于可读标准的组合不得以“视觉风格”为由保留。
 
 #### 1.0.5 GameFont、描边与控件视觉
 
 **字体：**
 
 - 仅使用现有 `GameFont.Tiny / Small / Medium`；
-- `GameFont.Medium`：页面标题、主要区块标题；
-- `GameFont.Small`：正文、按钮、Tab、卡片标题、列表正文；
-- `GameFont.Tiny`：URL 栏、成本行、状态元信息、Tooltip；
+- `GameFont.Medium`：页面标题、主要设备面板标题；
+- `GameFont.Small`：正文、按钮、Tab、设备面板标题、列表正文、成本数值、状态文字；
+- `GameFont.Tiny`：URL 栏、成本标签与单位、表头、日期、Tooltip、次级元信息；
 - 不引入自定义字体文件，不使用网页字体；
-- 保留现有 `Text.Anchor` 语义；数字读数使用右对齐；
-- 成本行、状态行不得使用比正文更大的突出字号。
+- 保留现有 `Text.Anchor` 语义；数字读数与成本值右对齐；
+- 不用阴影、描边、叠字或字符加粗模拟字重；RimWorld 内只通过字号、位置、对齐和留白建立层级；
+- 成本值和状态文字不得超过正文主字号；`GameFont.Small` 已足够作为关键决策信息层级。
 
 **描边与装饰：**
 
-- 普通面板边框：`ColBorder`；
-- 分割线、普通 L 形角标：`SpecDivider`；
-- 选中/强调 L 形角标：主页暖铜、发展页冷青、支援页军绿；
-- 危险态角标：`SpecDanger`；
-- 不使用圆角卡片、渐变、阴影、发光、扫描线；
-- 不新增图标体系，沿用现有图标和绘制方式；
-- 控件沿用现有按钮、Tab、Tooltip、滚动条和悬停反馈语义。
+- 普通设备面板：1px `ColBorder`，不使用 L 形角标；
+- 分割线：1px `SpecDivider`，只用于真实内容分界；
+- L 形角标只用于当前焦点、选中项或危险页，同一面板不同时叠加边框、L 形角标、状态色条与背景高亮；
+- 选中/强调 L 形角标：主页暖铜、发展页冷青、支援页军绿；危险页使用 `SpecDanger`；
+- 不使用圆角卡片、渐变、阴影、发光、扫描线、纤维纹理、污渍块、双线或装饰性网格；
+- 不使用字符拼边框、假表格、假仪表、伪图标或装饰性 ASCII；
+- 不新增图标体系，沿用现有图标和绘制方式；缺失字形时使用正式中文文字或原版已有图标；
+- 控件沿用现有按钮、Tab、Tooltip、滚动条和悬停反馈语义；
+- 界面主内容按设备面板/状态槽/读数区组织，禁止卡片墙。
 
 **增量修改：**
 
@@ -208,14 +255,62 @@
 
 #### 1.0.6 视觉验收
 
+- [ ] 三风格按“瑞士结构、磁带盒组件、复古色彩”分层，未把三风格当成三套皮肤；
+- [ ] 主内容按设备面板/功能模块/读数区组织，未出现网页式卡片墙；
+- [ ] 每页只有一个结构性强调色；强调色未承担多重语义；
 - [ ] 色值全部来自 `ColonialOfficeUIUtility`，无未登记十六进制或 `new Color(...)`；
-- [ ] 仅使用现有 `GameFont`；
-- [ ] L 形角标、分割线、按钮、Tooltip 风格统一；
+- [ ] 仅使用现有 `GameFont`；标题 Medium、正文与关键成本 Small、元信息 Tiny；
+- [ ] 成本数值使用 Small 且右对齐；成本不足有可见原因；
+- [ ] 普通面板只使用 1px `ColBorder`；L 形角标只用于焦点、选中或危险状态；
+- [ ] 状态均采用文字 + 颜色双编码，不存在只靠颜色区分的控件；
+- [ ] 禁用按钮使用可读文字并显示可见原因，未用整面板透明代替；
 - [ ] 主页、发展页、合作事务/支援页提供 1280×720 前后截图；
-- [ ] 支援不可用态成本仍可读；
-- [ ] 禁用按钮不得用整卡透明代替；
-- [ ] 未出现米色塑料、CRT 绿、霓虹紫粉、圆角网页卡片或新图标体系；
+- [ ] 未出现米色塑料、CRT 绿、霓虹紫粉、圆角网页卡片、阴影、发光、扫描线、纤维纹理、污渍块或新图标体系；
+- [ ] 未出现用字符拼出的边框、表格、仪表、伪图标或装饰性 ASCII；
 - [ ] `COUI-TEST-01` 纳入视觉回归。
+
+#### 1.0.7 最终版文本、符号与空状态规则（强制）
+
+适用对象：所有进入游戏画面的标题、正文、按钮、成本行、状态行、Tooltip、空状态、错误反馈、地址栏和跑马灯。
+
+**允许：**
+
+- 有语义的数字、负数、百分比、编号和单位；
+- 有文字伴随的状态符号；
+- 真实文本截断时由绘制逻辑产生的省略号；
+- 由 UI 绘制代码生成的线条、边框、L 形角标和分隔线；
+- 中文行文中具有正常语义的破折号。
+
+**禁止：**
+
+- 将孤立 `—` 用作字段空值、空状态或缺失数据占位；
+- 孤立 `??`、`[待定义]`、`<missing>`、`[待补充]`、`N/A`、`TODO`、`TBD`；
+- “占位”“后续版本接入”“调试”“参考件”“原型”“模拟”等实现说明进入普通玩家界面；
+- 用字符堆砌的假边框、假日志、假表格或装饰性 ASCII；
+- 空的方括号、空引号、空字段值，以及只有符号没有语义的字段值；
+- 原始 Key、未替换参数、未知本地化回退和英文调试标签。
+
+**`—` 与 `…` 的边界：**
+
+- `—` 在正常中文行文中作为破折号使用是允许的；
+- `—` 不得作为没有数据的字段值、空状态或占位符；
+- `…` 只能用于真实文本截断；
+- `……` 不得用作空状态、字段缺失或未完成提示。
+
+**空状态的最低组成：**
+
+1. 当前状态或缺失对象；
+2. 为什么不可用或为什么为空；
+3. 玩家可采取的下一步入口；
+4. 若有成本或条件，必须显示真实数值与条件说明。
+
+**实现约束：**
+
+- 所有固定的玩家可见自然语言文本必须进入 Keyed XML；
+- 动态派系名、人物名、物品名、游戏 Def 标签、数字、百分比和时间不强制进入 Keyed XML；
+- 技术日志、异常和诊断信息只能写入日志；
+- 需要展示给开发者的调试 UI 必须由 DevMode 独立入口打开，不得混入普通业务页；
+- 所有旧占位字符串在 `COUI-COPY-01` 中逐项清除，清除前不得把相关页面标记为完成。
 
 ### 1.1 任务总表
 
@@ -229,7 +324,7 @@
 | `COUI-PROD-02` | 种植区检测 | T1 | `COUI-SCOPE-01` | 生产模型 | S2 |
 | `COUI-PROD-03` | 工作台/建筑检测与检测集合 | T1 | `COUI-SCOPE-01` | `COUI-GAP-12` | S2 |
 | `COUI-PROD-01` | 五类方面聚合、状态与刷新 | T1 | `COUI-SCOPE-01`、`COUI-PROD-02`、`COUI-PROD-03` | 生产模型 | S2 |
-| `COUI-SUPPORT-01` | 支援页状态、卡片与门槛展示 | T0 | `COUI-NAV-01`、`COUI-REL-01`、`COUI-COST-01` | `COUI-GAP-01`、`COUI-GAP-02`、`COUI-GAP-03` | S2 |
+| `COUI-SUPPORT-01` | 支援页状态、设备面板与门槛展示 | T0 | `COUI-NAV-01`、`COUI-REL-01`、`COUI-COST-01` | `COUI-GAP-01`、`COUI-GAP-02`、`COUI-GAP-03` | S2 |
 | `COUI-HOME-01` | 主页区域重构与结盟权益概览 | T1 | `COUI-NAV-01`、`COUI-NAV-02`、`COUI-REL-01` | `COUI-GAP-05` | S2 |
 | `COUI-BIZ-01` | 资格/物资/任务/采办四业务页保留与回归 | T1 | `COUI-NAV-01`、`COUI-REL-01`；采办成本需与 `COUI-COST-01` 对齐 | 业务页边界 | S2 |
 | `COUI-DEV-01` | 殖民发展页布局、状态与 CPCB/SpaceProject 桥接 | T1 | `COUI-NAV-01`、`COUI-NAV-02`、`COUI-SCOPE-01`、`COUI-PROD-01` | `COUI-GAP-09`（仅骨架） | S3 |
@@ -424,7 +519,7 @@
   - `Source/DMSNF/ColonialOffice/Procurement/ProcurementSuspensionRules.cs`
   - `1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml`
 - **执行要点**：
-  1. 支援卡固定显示成本行，使用实际结算来源而不是页面手写旧数值；当前基线为军事增援好感 `−25`、商队好感 `−15`、工人队配额 `1024`、火力支援按弹种/类型计算。
+  1. 每张支援服务设备面板固定显示成本行，使用实际结算来源而不是页面手写旧数值；当前基线为军事增援好感 `−25`、商队好感 `−15`、工人队配额 `1024`、火力支援按弹种/类型计算。
   2. 中立不可用状态仍显示准确成本；不显示当前好感度、不显示操作后预计总量、不使用“高/中/低”等模糊表述。
   3. 采办违约好感惩罚在确认/结果路径中可见，数值与实际结算一致。
   4. 成功、取消、失败、派发不完整分别给出是否扣除、保留或需重试的明确反馈；禁止只有日志没有 UI 反馈。
@@ -570,7 +665,7 @@
   - [ ] 从业务页返回时发展页上下文保持，不因页面切换丢失展开方面。
 - **备注**：`COUI-GAP-09` 的详细 SpaceProject 映射未完成，本任务只接受 `NotMapped` 隐藏与已有实装摘要两种行为；不得为通过验收自行创建映射。
 
-#### 1.3.10 `COUI-SUPPORT-01` — 支援页状态、卡片与门槛展示
+#### 1.3.10 `COUI-SUPPORT-01` — 支援页状态、设备面板与门槛展示
 
 - **状态**：⬜ 待办
 - **优先级**：T0
@@ -594,7 +689,7 @@
   - `1.7/Languages/English/Keyed/DMSNF_ColonialOffice.xml`
 - **执行要点**：
   1. 保留 `Trade`、`Military`、`Logistics`、`External` 四个支援渠道；外部区域的具体 VEF 行为由 `COUI-VEF-01` 完成。
-  2. 每张 DMSNF 支援卡固定包含名称、简介、状态说明、成本行、具体条件行和请求按钮。
+  2. 每张 DMSNF 支援服务设备面板固定包含名称、简介、状态文字、成本行、具体条件行和请求按钮；同一频道一次只显示一个主服务面板。
   3. 实现并统一映射 `Available`、`LockedByRelationship`、`LockedByConditions`、`Suspended`、`UnavailableDlc`、`UnavailableVef` 状态。
   4. 中立时页面可见、服务卡可见、成本可见、按钮禁用；盟友时按其他条件开放；违约暂停时显示“合作事务暂停中”，不与敌对封锁混淆。
   5. 无 Royalty 时火力支援、工人队应隐藏或显示正式不可用状态，不显示可点击按钮；军事增援仍按盟友与其他条件判断；VEF 不受 Royalty 影响。
@@ -790,7 +885,7 @@
   1. 盘点现有 `ColonialOfficeUIUtility` 颜色、`GameFont` 层级、L 形角标、分割线、按钮、Tab、Tooltip、滚动条和悬停/选中态。
   2. 以 §1.0 的 token 表为唯一视觉基线：颜色只引用 `ColonialOfficeUIUtility`，不新增十六进制或 `new Color(...)`。
   3. 逐页检查主页、殖民发展、合作事务及支援页；只允许在现有页面结构上增量修改，不另建平行 UI。
-  4. 逐项检查成本行、禁用态、支援不可用态、暂停态、危险态和空状态的颜色映射；不可用卡片不得整卡降低透明度。
+  4. 逐项检查成本行、禁用态、支援不可用态、暂停态、危险态和空状态的颜色映射；不可用设备面板不得整块降低透明度，成本数值仍须可读。
   5. 保存 1280×720 前后截图，至少覆盖主页、殖民发展、合作事务/支援页和支援不可用态。
   6. 将视觉检查项同步到 `COUI-TEST-01`，确保视觉不是“看起来差不多”，而是可逐项核对的验收项。
 - **验收标准**：
@@ -798,7 +893,7 @@
   - [ ] 仅使用 `GameFont.Tiny / Small / Medium`；无自定义字体文件。
   - [ ] 页面标题、正文、次级说明、URL、成本行和状态元信息的字体层级符合 §1.0.5。
   - [ ] L 形角标、分割线、按钮、Tab、Tooltip、滚动条和悬停/选中态符合现有视觉语义。
-  - [ ] 支援卡可用/关系不足/条件不足/暂停/失败状态的颜色符合 §1.0.4。
+  - [ ] 支援服务面板可用/关系不足/条件不足/暂停/失败状态均有可见文字，颜色映射符合 §1.0.4。
   - [ ] 成本行标签、数值、不足/惩罚颜色符合 §1.0.4；不可用时成本仍可读。
   - [ ] 禁用按钮使用 `SpecDisabledBg` / `SpecTextMutedBlue`，不使用整卡降透明代替。
   - [ ] 未引入米色塑料、CRT 绿、霓虹紫粉、圆角网页卡片或新图标体系。
@@ -872,6 +967,35 @@
 - VEF 反射接口兼容性由运行时检测承担；VEF 版本变化时先记录风险，不修改 VEF 自身关系逻辑。
 - `CO-008` 的四个 TipCard 场景不在 `01`～`10` 的 2026-11 规格中，暂缓，待 UI 重构完成后重新确认是否保留。
 
+### 1.6 RimSage 检索与绘制接口记录（2026-11-18）
+
+| 任务 | 状态 | 结果 |
+|---|---|---|
+| `RIMSAGE-01` RimSage 官方索引重建 | ✅ 已完成 | RimWorld `1.7.5013 rev95`；C# 源文件 `11447`、类型索引 `12668`；Def XML `1562`、Def 索引 `13436`；旧索引备份至 `D:\PJ\RimSage_DB\backups\dist_1.7.5005_rev1082`。 |
+| `RIMSAGE-02` 当前窗口绘制接口检索 | ✅ 已完成 | 当前游戏内窗口仍以 `Verse.Window` / `Verse.WindowStack` 为入口，`DoWindowContents(Rect)` 为内容绘制契约；自定义窗口框架使用 `Verse.IWindowDrawing` / `DefaultWindowDrawing`。当前绘制后端为 `UnityStubs.Gui.IGuiBackend` / `GuiBackend.Current`，由 `RimWorld.Imgui.ImGuiGuiBackend` 实现；`RimWorld.Imgui` 为当前 ImGui 后端命名空间。`Waylith.Windowing` 是独立原生窗口层，不是游戏内 UI 窗口 API。 |
+
+关键路径：
+
+- `Assembly-CSharp/Assembly-CSharp/Verse/Window.cs`
+- `Assembly-CSharp/Assembly-CSharp/Verse/WindowStack.cs`
+- `Assembly-CSharp/Assembly-CSharp/Verse/IWindowDrawing.cs`
+- `Assembly-CSharp/Assembly-CSharp/Verse/DefaultWindowDrawing.cs`
+- `UnityStubs/UnityStubs/Gui/IGuiBackend.cs`
+- `UnityStubs/UnityStubs/Gui/GuiBackend.cs`
+- `RimWorld/RimWorld/Imgui/ImGuiGuiBackend.cs`
+- `Waylith.Windowing/Waylith.Windowing/IWindow.cs`
+- `Waylith.Windowing/Waylith.Windowing/IWindowHandler.cs`
+- `Waylith.Windowing/Waylith.Windowing/WindowOptions.cs`
+
+接口要点：
+
+- `Window.DoWindowContents(Rect inRect)` 仍是由派生窗口覆写的唯一内容绘制入口。
+- `Window(IWindowDrawing customWindowDrawing = null)` 允许替换窗口背景、关闭按钮、分组和灰化等框架绘制。
+- `IWindowDrawing` 当前方法：`EmptyStyle`、`DoWindowBackground`、`DoCloseButton`、`DoClostButtonSmall`、`BeginGroup`、`EndGroup`、`DoGrayOut`。
+- `GUI.Window(...)` 只把窗口加入待处理队列；`GUI.ProcessPendingWindows()` 由 `ImguiDispatch` 执行，实际绘制通过 `GuiBackend.Current`。
+- `IGuiBackend` 当前新增/保留的文字与绘制接口包括 `RegisterFont`、`UnregisterFont`、`DrawText`、`FillRect`、`PushGroup`、`PopGroup`、`BeginWindowContent`、`EndWindowContent`、`PushClipRect`、`PopClipRect`、`ScreenToGuiPoint`、`GuiToScreenPoint`、`GuiToDevicePoint`。
+- `Waylith.Windowing.IWindow` / `IWindowHandler` / `WindowOptions` 是操作系统原生窗口层；不要把它们与 `Verse.Window` 混用。
+
 ---
 
 ## 2. 历史遗留与暂缓项
@@ -929,7 +1053,7 @@
 
 ### 3.2 已完成业务项
 - ✅ `CO-007`（T2）— 火力支援 UI 恢复 + 后端接通（GAP-01）
-  - 验收标准：① `FireSupportBriefUiEnabled = true` 打开且 UI 无红字 ✅；② 迫击炮 / 榴弹炮分段切换正常，KV 效果表刷新 ✅；③ 条件列表真实显示并通过/失败 ✅；④ 点击按钮进入真实选点，发起时按弹种扣配额（192～1024）并记录冷却 ✅；⑤ 已取消原版 LineOfSight 与请求者距离限制，远程可越视距/越距离选点 ✅；开始选点时自动关闭办公室 UI ✅；⑥ 作战支援卡原功能无回退 ✅；⑦ CE 环境下可正常生成炮弹（与 DMS 原版一致的非 CE 弹头回退路径）✅。
+  - 验收标准：① `FireSupportBriefUiEnabled = true` 打开且 UI 无红字 ✅；② 迫击炮 / 榴弹炮分段切换正常，KV 效果表刷新 ✅；③ 条件列表真实显示并通过/失败 ✅；④ 点击按钮进入真实选点，发起时按弹种扣配额（192～1024）并记录冷却 ✅；⑤ 已取消原版 LineOfSight 与请求者距离限制，远程可越视距/越距离选点 ✅；开始选点时自动关闭办公室 UI ✅；⑥ 作战支援设备面板原功能无回退 ✅；⑦ CE 环境下可正常生成炮弹（与 DMS 原版一致的非 CE 弹头回退路径）✅。
   - 关联文件：`Source/DMSNF/ColonialOffice/Pages/Page_Cooperation.cs`、`Source/DMSNF/ColonialOffice/Support/ColonialOfficeSupportPermitBridge.cs`、`Source/DMSNF/ColonialOffice/Support/ColonialOfficeFireSupportEffectUtility.cs`、`Source/DMSNF/ColonialOffice/Support/ColonialOfficeFireSupportAmmo.cs`、`Source/DMSNF/ColonialOffice/GameComponents/GameComponent_DMSNFColonialOfficeSupportDeployments.cs`
   - 备注：2026-08-13 完成 Phase C-1 前端-only 占位模式；后续已接通后端：效果表动态读取 DMS Core `AirSupportDef`、发起时扣配额 + 记录 DMSNF 独立冷却、取消视线/距离限制、条件文案区分迫击炮/榴弹炮，并支持迫击炮多弹种选择；CE 兼容采用 DMS 原版同款非 CE 弹头回退路径；已完成 code-review 清理：移除 mock 与 legacy 方法、反射改缓存委托、克隆 `AirSupportComp_Bombard` 避免修改共享 Def、缓存 Def/弹种标签。
 
@@ -943,7 +1067,7 @@
     - B-1 顶栏右侧定居点控件长文案保护（超长春/俄/德语派系名 0.38 安全宽钳制 + "…" 截断 + Tooltip 全量）
     - B-2 主导航 Tab 字体自适应兜底（长译名超 0.92 均分宽时降 Tiny）
     - B-3 物资三栏纵向层次强化（购物车 2% alpha 提亮）
-    - B-4 征购 55:40 右栏收益分配卡片化（已含 DrawPanelChrome L 角标 + 描边，无需改动）
+    - B-4 征购 55:40 右栏收益分配设备面板化（已含 DrawPanelChrome L 角标 + 描边，无需改动）
     - B-5 主页三卡悬停动效一致化（左 4px 竖条 0↔4px ease-out 0.12s 荧光衰减插值）
     - B-6 FAQ 条目分割线 78% 宽左边距 12% 对齐问句 "›" 起始
   - 关联文件：`Source/DMSNF/ColonialOffice/Shell/Dialog_DMSColonialOffice.cs`，`Page_Home.cs`，`Page_MaterialAllocation.cs`，`Page_ProcurementContract.cs`（Phase B 设计文档原位于本地 `.trae` 工作区，未纳入仓库）
@@ -1062,3 +1186,4 @@
 - 实现契约：[10_Implementation_Contracts.md](./ColonialOffice_UI_Framework/10_Implementation_Contracts.md)
 - 当前实现说明：[ColonialOffice.md](./ColonialOffice.md)
 - 当前前端开发资料：[DMSNF_ColonialOffice_Frontend_DevGuide.md](./DMSNF_ColonialOffice_Frontend_DevGuide.md)
+- 瑞士国际主义设计参考：[ColonialOffice_UI_Swiss_Design_Reference.md](./ColonialOffice_UI_Swiss_Design_Reference.md)

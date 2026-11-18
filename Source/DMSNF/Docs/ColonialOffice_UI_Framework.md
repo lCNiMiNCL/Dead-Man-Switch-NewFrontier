@@ -1,7 +1,7 @@
 # 殖民办公室 UI 框架设计索引
 
 > 文档版本：v1.1
-> 最后更新：2026-11-17
+> 最后更新：2026-11-18
 > 文档状态：可交接开发规格（未定项集中在 `09`）
 > 范围：仅殖民办公室及其 UI，不涉及其他系统改造
 > 基线分支：`feat/colonial-office-ui-rework`
@@ -17,8 +17,9 @@
 实现殖民办公室 UI 时，除本目录外还必须阅读：
 
 - `Source/DMSNF/Docs/ColonialOffice.md`：当前实现、页面结构、业务数据、性能和已知限制；
-- `Source/DMSNF/Docs/DMSNF_ColonialOffice_Frontend_DevGuide.md`：当前前端实现与色板/布局约束；
-- `Source/DMSNF/Docs/TODO_ColonialOffice.md`：任务表和现有验收项；
+- `Source/DMSNF/Docs/DMSNF_ColonialOffice_Frontend_DevGuide.md`：当前前端实现说明；仅用于定位旧代码，不作为视觉验收规范；
+- `Source/DMSNF/Docs/TODO_ColonialOffice.md`：任务表、三风格强制基线与现有验收项；其中 §1.0.1 是三风格分层的唯一权威口径；
+- `Source/DMSNF/Docs/ColonialOffice_UI_Swiss_Design_Reference.md`：瑞士国际主义结构规则、海报图例与 IMGUI 转化规则；必须与 TODO §1.0.1 配套使用；
 - `Source/DMSNF/ColonialOffice/`：当前 C# 实现；
 - `1.7/Defs/ColonialOffice/`：当前 Def 数据；
 - `1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml`：当前文案键。
@@ -32,7 +33,8 @@
 
 ### 1.3 文档状态标记
 
-- **开发规格**：可直接据此设计和实现；
+- **开发规格**：可直接据此设计和实现；视觉规则以 `TODO_ColonialOffice.md` §1.0.1 的三风格分层为最高约束；
+- **现状说明**：只用于定位当前代码，不得作为新视觉规则的依据；
 - **开发规格（CPCB 映射后置）**：结构已定，具体 CPCB 映射可在重构阶段补充，不阻塞页面骨架；
 - **开发规格（文案可润色）**：结构、Key 和状态已定，中文措辞可后续润色；
 - **开放问题**：不得自行猜测，需记录到 `09` 后由负责人决定。

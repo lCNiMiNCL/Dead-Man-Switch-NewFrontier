@@ -74,6 +74,8 @@ ColonialOfficeNavigationState
 - 进入殖民发展：`DevelopmentAspect = null`，显示方面列表；
 - 关闭窗口：清空历史栈并重置到 Home/Landing。
 
+`HomeSubview.Faq` 表示 FAQ 覆盖层的打开状态，不表示独立业务页面。FAQ 仍以覆盖层呈现；关闭覆盖层后恢复打开者，历史帧只负责恢复该状态。
+
 ### 1.4 历史帧
 
 每个历史帧至少保存：
@@ -393,7 +395,9 @@ HomeState
 
 - 敌对不进入正常 Home，显示封锁页；
 - `RelationTone` 只决定文案选择，不显示文字标签；
-- 主页不持有当前目标、好感度数值、发展方面状态。
+- 主页不持有当前目标、好感度数值、发展方面状态；
+- `HomeSubview.Faq` 是覆盖层状态，不是独立页面；
+- 主页视觉执行 `04_Home_Page.md` 的单阅读路径与首屏主入口规则。
 
 ### 5.2 Development
 
