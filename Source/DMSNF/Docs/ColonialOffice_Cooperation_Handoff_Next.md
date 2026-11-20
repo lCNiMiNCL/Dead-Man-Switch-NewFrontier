@@ -33,7 +33,9 @@ python build_cooperation_nav_draft.py s1     # 出支援页可用态
 
 | 项 | 值 |
 |---|---|
-| 分支 | `feat/colonial-office-ui-rework` |
+| 分支 | `feat/colonial-office-ui-rework`（已推到 origin） |
+| 起手命令 | `git fetch origin && git switch --track origin/feat/colonial-office-ui-rework` |
+| 本文件所在提交 | `docs(colonial-office): 合作事务导航骨架与支援页设计稿（方案 C 定稿）` |
 | 生成器 | `Source/DMSNF/Docs/ui-review-assets/cooperation-nav/build_cooperation_nav_draft.py` |
 | 评审图 | 同目录 `ColonialOffice_Cooperation_{Nav,Support,Channels,}_V1*.{svg,png}` |
 | 导航稿 | `Source/DMSNF/Docs/ColonialOffice_Cooperation_Nav_Draft_V1.md` |
