@@ -262,7 +262,7 @@ RimWorld 模组 DMSNF「殖民办公室一体化联络平台」的**产业概况
 | **跑马灯体量与门控** | `ColonialOfficeMarqueeText.cs` 510 行；`NewsEntryDef` 29 条且唯一消费者是跑马灯；设置项 `colonialOfficeMarqueeEnabled` 默认开 |
 | **跑马灯对比度最低** | `#4E5868` on `#0D1018` = **2.64:1**（银白 14.67 / 元信息 5.44 / 军火绿 4.69 / 危险红 5.65 / 琥珀 8.02） |
 | 状态词已在 Keyed | `Qualification_Status_Certified / PendingReview / NotMet`（413–415） |
-| 页脚「切换原版通讯」带装饰点 | `Home_SwitchVanillaComms` 原值 `· 切换原版通讯 ·`，已按 I-30 改为「切换原版通讯」（**主页 SVG 尚未重出**） |
+| 页脚「切换原版通讯」带装饰点 | `Home_SwitchVanillaComms` 原值 `· 切换原版通讯 ·`，已按 I-30 改为「切换原版通讯」。**V10 稿已于 2026-11-19 重出，页脚已是干净串**（2026-11-20 核对） |
 
 ---
 
@@ -303,7 +303,7 @@ RimWorld 模组 DMSNF「殖民办公室一体化联络平台」的**产业概况
 V2-V28 与 Home V1-V9 的原始图已归档到 `ui-review-assets/archive/ui-history-2026-11.zip`（生成器无法重出，这是唯一副本）；本表可作为解压后的索引。
 
 主页另有 V10 定稿：`ColonialOffice_IntegratedLiaisonPlatform_Home_V10_{Default,AboutExpanded,FaqOverlay}.svg`
-（注：V10 页脚用 `· 切换原版通讯 ·`，该 Keyed 串已改，**主页 SVG 尚未重出**）
+（注：V10 页脚已是干净的「切换原版通讯」，2026-11-19 重出时已修；**但 Tab 2 仍写「殖民发展」**，与现在统一的「产业概况」不一致——见 `ColonialOffice_Cooperation_Handoff_Next.md` §3）
 
 ---
 
