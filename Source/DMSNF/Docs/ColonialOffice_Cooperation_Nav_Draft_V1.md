@@ -1,6 +1,6 @@
 # 合作事务 · 导航骨架 · V1 设计稿
 
-> 状态：**待定稿**（两方案待选，见 §5；推荐 C）
+> 状态：**已定稿（2026-11-20）：方案 C**。方案 A 与封锁态留档备查（§2.2 / §2.3）；§7 的未定问题仍然有效
 > 日期：2026-11-20
 > 前置：`ColonialOffice_Cooperation_Handoff.md`（范围已定为 **B 分两步**：先骨架，再支援页；本轮只出设计稿，不动代码）
 > 坐标真源：`ui-review-assets/cooperation-nav/build_cooperation_nav_draft.py`（跑一次出 SVG + PNG；**本文件所有数字都是它的打印值，不是手抄**）
