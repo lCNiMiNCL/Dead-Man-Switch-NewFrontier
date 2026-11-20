@@ -32,7 +32,7 @@
   <path d="M 32 226 L 32 210 L 48 210" fill="none" stroke="#D48C3C" stroke-width="1"/>
   <text x="48" y="280" font-size="14" fill="#889196">欢迎来到</text>
   <text x="48" y="322" font-size="26" fill="#E6ECF2">殖民办公室</text>
-  <text x="48" y="382" font-size="14" fill="#D8D2C7">殖民办公室谨向武装殖民舰队的代表致意。</text>
+  <text x="48" y="382" font-size="14" fill="#D8D2C7">殖民办公室谨向{0}的代表致意。</text>
   <text x="48" y="408" font-size="14" fill="#D8D2C7">当前双方合作事务按既定框架办理。</text>
   <text x="48" y="434" font-size="14" fill="#D8D2C7">贵方可查阅长期发展方向，或直接办理具体事务。</text>
   <line x1="32" y1="496" x2="1248" y2="496" stroke="#2E343D" stroke-width="1" shape-rendering="crispEdges"/>
