@@ -300,6 +300,8 @@ RimWorld 模组 DMSNF「殖民办公室一体化联络平台」的**产业概况
 | **V29 / V29t / V29e** | **内边距 16、状态 730、两恒常 + 条件行、底边 528、零 `·`** | **当前稿，待验收** |
 | V29f | 同上 + 跑马灯关闭态（不画带子与线） | 参考稿 |
 
+V2-V28 与 Home V1-V9 的原始图已归档到 `ui-review-assets/archive/ui-history-2026-11.zip`（生成器无法重出，这是唯一副本）；本表可作为解压后的索引。
+
 主页另有 V10 定稿：`ColonialOffice_IntegratedLiaisonPlatform_Home_V10_{Default,AboutExpanded,FaqOverlay}.svg`
 （注：V10 页脚用 `· 切换原版通讯 ·`，该 Keyed 串已改，**主页 SVG 尚未重出**）
 

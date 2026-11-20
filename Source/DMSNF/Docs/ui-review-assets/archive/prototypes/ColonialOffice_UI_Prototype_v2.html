@@ -1,0 +1,2603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colonial Office UI Prototype v2</title>
+<style>
+:root {
+  --col-window-bg: #0D1018;
+  --col-header-bg: #1C222C;
+  --spec-bar-bg: #1C222C;
+  --spec-panel-bg: #151A22;
+  --spec-panel-bg-highlight: #1A1F28;
+  --spec-panel-bg-hover: #1A2029;
+  --spec-option-hover-bg: #252C38;
+  --spec-divider: #2E343D;
+  --col-border: rgba(255, 255, 255, 0.08);
+  --spec-text-title: #E6ECF2;
+  --col-text-body: #E6ECF2;
+  --spec-text-muted-blue: #889196;
+  --spec-warm-copper: #D48C3C;
+  --spec-warm-copper-hover: #E4A060;
+  --spec-military-button: #5A7A4A;
+  --spec-military-button-hover: #6B8E5A;
+  --spec-cold-cyan: #3A8A7A;
+  --spec-cold-cyan-hover: #4A9A8A;
+  --spec-amber: #F4A261;
+  --spec-danger: #E76F51;
+  --spec-status-green: #6B8E5A;
+  --spec-disabled-bg: #4A5568;
+  --spec-warm-white: #FAF7F2;
+  --spec-marquee-text: #4E5868;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--col-window-bg); }
+body {
+  min-width: 1280px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 12px 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--col-window-bg);
+  color: var(--col-text-body);
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+::selection { background: var(--spec-cold-cyan); color: var(--spec-warm-white); }
+button, select, input { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+button { border-radius: 0; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible, .info-dot:focus-visible {
+  outline: 2px solid var(--spec-warm-copper);
+  outline-offset: 1px;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h2, h3, h4 { color: var(--spec-text-title); font-weight: 600; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--spec-panel-bg); }
+::-webkit-scrollbar-thumb { background: var(--spec-option-hover-bg); border: 2px solid var(--spec-panel-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--spec-divider); }
+* { scrollbar-color: var(--spec-option-hover-bg) var(--spec-panel-bg); scrollbar-width: thin; }
+
+.prototype-debug {
+  width: 1280px;
+  min-height: 96px;
+  padding: 9px 12px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  position: relative;
+  background: var(--spec-panel-bg);
+  border: 1px solid var(--spec-divider);
+}
+.debug-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--spec-divider);
+}
+.debug-head strong { color: var(--spec-warm-copper); font-size: 12px; letter-spacing: 0.04em; }
+.debug-head span { color: var(--spec-text-muted-blue); font-size: 10px; }
+.debug-readout {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--spec-text-muted-blue);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+.debug-group { display: flex; flex-direction: column; gap: 3px; min-width: 88px; }
+.debug-group > label { color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.04em; }
+.debug-select { position: relative; }
+.debug-select::after {
+  content: "▾";
+  position: absolute;
+  right: 6px;
+  top: 3px;
+  color: var(--spec-text-muted-blue);
+  font-size: 9px;
+  pointer-events: none;
+}
+.debug-group select {
+  width: 100%;
+  height: 24px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 3px 20px 3px 6px;
+  border: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-panel-bg-highlight);
+  color: var(--spec-text-body);
+  font-size: 10px;
+}
+.debug-group select:hover { background: var(--spec-option-hover-bg); }
+.debug-btn { height: 24px; padding: 2px 9px; white-space: nowrap; }
+.debug-gap-note {
+  width: 100%;
+  margin-top: 2px;
+  padding-top: 7px;
+  border-top: 1px solid var(--spec-divider);
+  color: var(--spec-text-muted-blue);
+  font-size: 9px;
+}
+.debug-gap-note .debug-gap-amber { color: var(--spec-amber); }
+
+.office-canvas {
+  width: 1280px;
+  height: 720px;
+  flex: 0 0 720px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--col-window-bg);
+  border: 1px solid var(--col-border);
+}
+.urlbar {
+  height: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  background: var(--col-window-bg);
+  border-bottom: 1px solid var(--spec-divider);
+  font-size: 10px;
+}
+.url-back {
+  height: 20px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 10px;
+}
+.url-back:hover:not(:disabled) { background: var(--spec-option-hover-bg); color: var(--spec-warm-copper-hover); }
+.url-back:disabled { background: var(--spec-disabled-bg); border-color: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.url-address { min-width: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 7px; }
+.url-protocol { flex: 0 0 auto; color: var(--spec-text-muted-blue); letter-spacing: 0.12em; }
+.url-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--spec-text-muted-blue); }
+.url-context, .url-history { flex: 0 0 auto; color: var(--spec-text-muted-blue); white-space: nowrap; }
+.url-history { color: var(--spec-amber); }
+.office-topbar {
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 0 18px;
+  background: var(--col-header-bg);
+  border-bottom: 1px solid var(--spec-divider);
+}
+.brand-lockup { min-width: 0; }
+.brand-kicker { color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.12em; white-space: nowrap; }
+.brand-title { color: var(--spec-text-title); font-size: 19px; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; }
+.topbar-readouts { display: flex; align-items: stretch; gap: 16px; }
+.readout { min-width: 128px; padding-left: 12px; border-left: 1px solid var(--spec-divider); }
+.readout-label { display: block; color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.05em; }
+.readout-value { display: block; color: var(--spec-text-title); font-size: 11px; font-weight: 500; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.readout-status { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 2px; }
+.readout-status .readout-value { font-size: 10px; }
+.status-meter { display: inline-flex; align-items: center; gap: 3px; }
+.status-meter > i { display: block; width: 14px; height: 4px; background: var(--spec-disabled-bg); }
+.status-meter > i.on { background: var(--spec-status-green); }
+.status-meter > i.info { background: var(--spec-cold-cyan); }
+.status-meter > i.warn { background: var(--spec-amber); }
+.status-meter > i.danger { background: var(--spec-danger); }
+
+.btn {
+  min-height: 28px;
+  padding: 4px 11px;
+  border: 1px solid var(--col-border);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-title);
+  font-size: 11px;
+  line-height: 1.2;
+}
+.btn:hover:not(:disabled) { background: var(--spec-option-hover-bg); }
+.btn-primary { background: var(--spec-warm-copper); border-color: var(--spec-warm-copper); color: var(--spec-warm-white); }
+.btn-primary:hover:not(:disabled) { background: var(--spec-warm-copper-hover); border-color: var(--spec-warm-copper-hover); }
+.btn-secondary { background: var(--spec-military-button); border-color: var(--spec-military-button); color: var(--spec-warm-white); }
+.btn-secondary:hover:not(:disabled) { background: var(--spec-military-button-hover); border-color: var(--spec-military-button-hover); }
+.btn-danger { background: var(--spec-danger); border-color: var(--spec-danger); color: var(--spec-warm-white); }
+.btn-danger:hover:not(:disabled) { background: var(--spec-amber); border-color: var(--spec-amber); }
+.btn:disabled { background: var(--spec-disabled-bg); border-color: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.btn-small { min-height: 23px; padding: 2px 8px; font-size: 10px; }
+
+.primary-nav {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: stretch;
+  padding: 0 12px;
+  background: var(--spec-bar-bg);
+  border-bottom: 1px solid var(--spec-divider);
+}
+.primary-tab {
+  min-width: 152px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-top: 2px solid var(--spec-bar-bg);
+  border-right: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-bar-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 12px;
+  text-align: left;
+}
+.primary-tab:first-child { border-left: 1px solid var(--spec-divider); }
+.primary-tab:hover:not(:disabled) { background: var(--spec-panel-bg-hover); color: var(--spec-text-title); }
+.primary-tab.active { background: var(--spec-panel-bg-highlight); border-top-color: var(--spec-warm-copper); color: var(--spec-text-title); }
+.primary-tab:disabled { background: var(--spec-disabled-bg); border-color: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.nav-index { color: var(--spec-text-muted-blue); font-size: 9px; }
+.primary-tab.active .nav-index { color: var(--spec-warm-copper); }
+.nav-route-meta { display: inline-flex; align-items: center; margin-left: auto; padding-left: 14px; color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.08em; }
+.secondary-nav {
+  height: 36px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: stretch;
+  padding: 0 18px;
+  background: var(--spec-bar-bg);
+  border-bottom: 1px solid var(--spec-divider);
+}
+.secondary-tab {
+  min-width: 106px;
+  padding: 0 11px;
+  border: 0;
+  border-right: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-bar-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 11px;
+}
+.secondary-tab:first-child { border-left: 1px solid var(--spec-divider); }
+.secondary-tab:hover:not(:disabled) { background: var(--spec-panel-bg-hover); color: var(--spec-text-title); }
+.secondary-tab.active { background: var(--spec-panel-bg-highlight); color: var(--spec-text-title); border-bottom: 2px solid var(--spec-warm-copper); }
+.secondary-tab:disabled { background: var(--spec-disabled-bg); border-color: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.secondary-meta { margin-left: auto; display: inline-flex; align-items: center; color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.08em; }
+.feedback-bar {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 5px 18px;
+  background: var(--spec-panel-bg-highlight);
+  border-bottom: 1px solid var(--spec-divider);
+  color: var(--spec-text-muted-blue);
+  font-size: 10px;
+}
+.feedback-bar.tone-success { color: var(--spec-status-green); }
+.feedback-bar.tone-warn { color: var(--spec-amber); }
+.feedback-bar.tone-danger { color: var(--spec-danger); }
+.content-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 15px 18px 24px;
+}
+.marquee-bar {
+  height: 26px;
+  flex: 0 0 26px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--col-window-bg);
+  border-top: 1px solid var(--spec-divider);
+}
+.marquee-track {
+  display: flex;
+  gap: 70px;
+  min-width: max-content;
+  padding-left: 18px;
+  color: var(--spec-marquee-text);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  animation: marquee-scroll 28s linear infinite;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+.page-view { width: 100%; }
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--spec-divider);
+}
+.eyebrow { color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
+.page-title { margin: 2px 0 0; color: var(--spec-text-title); font-size: 22px; font-weight: 600; line-height: 1.15; }
+.page-meta { color: var(--spec-text-muted-blue); font-size: 9px; text-align: right; white-space: nowrap; }
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--spec-panel-bg);
+  border: 1px solid var(--col-border);
+  border-radius: 0;
+}
+.bracket::before,
+.bracket::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.bracket::before { top: -1px; left: -1px; border-top: 2px solid var(--spec-divider); border-left: 2px solid var(--spec-divider); }
+.bracket::after { right: -1px; bottom: -1px; border-right: 2px solid var(--spec-divider); border-bottom: 2px solid var(--spec-divider); }
+.bracket.accent-copper::before, .bracket.accent-copper::after { border-color: var(--spec-warm-copper); }
+.bracket.accent-military::before, .bracket.accent-military::after { border-color: var(--spec-military-button); }
+.bracket.accent-cyan::before, .bracket.accent-cyan::after { border-color: var(--spec-cold-cyan); }
+.bracket.accent-danger::before, .bracket.accent-danger::after { border-color: var(--spec-danger); }
+.section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.section-title { margin: 0; color: var(--spec-text-title); font-size: 15px; font-weight: 600; }
+.section-kicker { margin-bottom: 3px; color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.07em; }
+.section-meta { color: var(--spec-text-muted-blue); font-size: 9px; text-align: right; white-space: nowrap; }
+.tiny-note { color: var(--spec-text-muted-blue); font-size: 10px; line-height: 1.45; }
+.gap-inline { color: var(--spec-text-muted-blue); font-size: 9px; }
+.divider { height: 1px; margin: 10px 0; border: 0; background: var(--spec-divider); }
+.status-green { color: var(--spec-status-green); }
+.status-amber { color: var(--spec-amber); }
+.status-danger { color: var(--spec-danger); }
+.status-muted { color: var(--spec-text-muted-blue); }
+.text-copper { color: var(--spec-warm-copper); }
+.text-cyan { color: var(--spec-cold-cyan); }
+.text-military { color: var(--spec-military-button); }
+
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 12px; }
+.welcome-panel { min-height: 150px; }
+.benefits-panel { min-height: 150px; }
+.notice-panel, .home-entry-grid, .aux-grid, .prototype-gap-note { grid-column: 1 / -1; }
+.benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; }
+.benefit-item { min-width: 0; padding: 7px 0 5px; border-top: 1px solid var(--spec-divider); }
+.benefit-item strong { display: block; color: var(--spec-text-title); font-size: 11px; font-weight: 600; }
+.benefit-item span { display: block; margin-top: 2px; color: var(--spec-text-muted-blue); font-size: 9px; }
+.announcement { padding: 9px 10px; background: var(--spec-panel-bg-highlight); border-left: 3px solid var(--spec-cold-cyan); }
+.announcement h4 { margin: 3px 0 4px; font-size: 13px; }
+.announcement p { margin-bottom: 7px; color: var(--spec-text-muted-blue); font-size: 11px; }
+.notice-footer { display: flex; align-items: center; gap: 10px; color: var(--spec-text-muted-blue); font-size: 9px; }
+.home-entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.entry-card {
+  min-height: 91px;
+  padding: 13px 15px;
+  display: block;
+  position: relative;
+  text-align: left;
+  border: 1px solid var(--col-border);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-body);
+}
+.entry-card:hover:not(:disabled) { background: var(--spec-panel-bg-hover); }
+.entry-card:disabled { background: var(--spec-disabled-bg); border-color: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.entry-kicker { display: block; color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.08em; }
+.entry-title { display: block; margin-top: 3px; color: var(--spec-text-title); font-size: 16px; font-weight: 600; }
+.entry-copy { display: block; max-width: 88%; margin-top: 4px; color: var(--spec-text-muted-blue); font-size: 10px; }
+.entry-arrow { position: absolute; right: 14px; top: 14px; color: var(--spec-warm-copper); font-size: 18px; }
+.entry-card.secondary-entry .entry-arrow { color: var(--spec-military-button); }
+.aux-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.link-row {
+  width: 100%;
+  min-height: 29px;
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  border-top: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 11px;
+  text-align: left;
+}
+.link-row:hover:not(:disabled) { padding-left: 4px; background: var(--spec-panel-bg-hover); color: var(--spec-warm-copper-hover); }
+.link-row:disabled { background: var(--spec-disabled-bg); color: var(--spec-text-muted-blue); }
+.link-row span:last-child { color: var(--spec-warm-copper); }
+.prototype-gap-note {
+  padding: 8px 10px;
+  background: var(--spec-panel-bg);
+  border: 1px dashed var(--spec-divider);
+  color: var(--spec-text-muted-blue);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.prototype-gap-note strong { margin-right: 7px; color: var(--spec-amber); font-weight: 500; }
+.subview-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--spec-divider); }
+.subview-bar .tiny-note { margin-left: auto; }
+.faq-row { padding: 9px 0; border-top: 1px solid var(--spec-divider); }
+.faq-row strong { display: block; color: var(--spec-text-title); font-size: 12px; }
+.faq-row span { display: block; margin-top: 3px; color: var(--spec-text-muted-blue); font-size: 10px; }
+
+.dev-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr); gap: 12px; align-items: start; }
+.dev-main { min-width: 0; display: grid; gap: 12px; }
+.scope-summary-panel { min-height: 102px; }
+.scope-summary-line { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+.scope-summary-line .tiny-note { flex: 1 1 auto; }
+.scope-summary-line .status-meter { flex: 0 0 auto; }
+.aspect-list-panel { padding-bottom: 10px; }
+.aspect-list { border-top: 1px solid var(--spec-divider); }
+.aspect-row {
+  width: 100%;
+  min-height: 45px;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: 30px minmax(140px, 1fr) 82px minmax(160px, 1.25fr) 18px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid var(--spec-divider);
+  border-left: 3px solid var(--spec-panel-bg);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-title);
+  text-align: left;
+}
+.aspect-row:first-child { border-top: 0; }
+.aspect-row:hover { background: var(--spec-panel-bg-hover); }
+.aspect-row.selected { background: var(--spec-panel-bg-highlight); border-left-color: var(--spec-cold-cyan); }
+.aspect-index { color: var(--spec-text-muted-blue); font-size: 9px; }
+.aspect-name { min-width: 0; color: var(--spec-text-title); font-size: 12px; font-weight: 500; }
+.aspect-state { color: var(--spec-text-muted-blue); font-size: 10px; font-weight: 600; text-align: right; white-space: nowrap; }
+.aspect-state.available { color: var(--spec-status-green); }
+.aspect-state.unavailable { color: var(--spec-amber); }
+.aspect-reason { min-width: 0; overflow: hidden; color: var(--spec-text-muted-blue); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.aspect-arrow { color: var(--spec-text-muted-blue); font-size: 16px; text-align: right; }
+.aspect-row.selected .aspect-arrow { color: var(--spec-cold-cyan); }
+.aspect-detector-map { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 9px; }
+.aspect-detector-map strong { color: var(--spec-cold-cyan); font-weight: 500; }
+.empty-state { padding: 12px; background: var(--spec-panel-bg); border: 1px dashed var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.empty-state strong { display: block; margin-bottom: 3px; color: var(--spec-text-title); font-size: 11px; font-weight: 500; }
+.dev-detail { position: relative; min-width: 0; }
+.detail-stack { display: grid; gap: 10px; }
+.key-value-grid { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 7px 10px; margin: 9px 0; font-size: 11px; }
+.key-value-grid dt { color: var(--spec-text-muted-blue); font-size: 10px; }
+.key-value-grid dd { min-width: 0; margin: 0; color: var(--spec-text-title); text-align: right; overflow-wrap: anywhere; }
+.proof-panel { margin-top: 9px; padding: 9px; background: var(--spec-panel-bg-highlight); border-left: 3px solid var(--spec-cold-cyan); }
+.proof-panel .section-kicker { margin-bottom: 4px; }
+.proof-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+.space-project-panel { margin-top: 9px; padding: 9px; border: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.space-project-panel strong { display: block; margin-bottom: 3px; color: var(--spec-cold-cyan); font-size: 11px; font-weight: 500; }
+
+.biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.biz-grid.three-column { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) minmax(0, 1fr); }
+.inline-banner { margin-bottom: 10px; padding: 8px 10px; background: var(--spec-panel-bg-highlight); border: 1px solid var(--spec-divider); border-left: 3px solid var(--spec-amber); color: var(--spec-text-muted-blue); font-size: 10px; }
+.inline-banner strong { color: var(--spec-amber); font-weight: 500; }
+.record-list { display: grid; border-top: 1px solid var(--spec-divider); }
+.record-row {
+  min-height: 39px;
+  padding: 7px 9px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--spec-divider);
+  border-left: 3px solid var(--spec-panel-bg);
+  border-radius: 0;
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 10px;
+  text-align: left;
+}
+.record-row:hover { background: var(--spec-panel-bg-hover); }
+.record-row.selected { background: var(--spec-panel-bg-highlight); border-left-color: var(--spec-warm-copper); color: var(--spec-text-title); }
+.record-index { color: var(--spec-text-muted-blue); font-size: 9px; }
+.record-row.selected .record-index { color: var(--spec-warm-copper); }
+.record-label { min-width: 0; }
+.record-state { color: var(--spec-text-muted-blue); font-size: 9px; white-space: nowrap; }
+.record-row.selected .record-state { color: var(--spec-status-green); }
+.condition-list { display: grid; gap: 5px; margin: 8px 0; }
+.condition-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.condition-line strong { color: var(--spec-amber); font-size: 10px; font-weight: 500; text-align: right; }
+.cost-row { min-height: 25px; display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; line-height: 1.35; }
+.cost-label { color: var(--spec-text-muted-blue); font-size: 10px; }
+.cost-value { color: var(--spec-warm-copper); font-size: 10px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cost-value.is-danger { color: var(--spec-danger); }
+.cost-state-tag { color: var(--spec-text-muted-blue); font-size: 9px; white-space: nowrap; }
+.cost-state-tag.is-danger { color: var(--spec-danger); }
+.cost-row.is-danger .cost-state-tag { color: var(--spec-danger); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+.action-stack { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 9px; }
+.action-stack .btn { width: 100%; }
+.disabled-reason { color: var(--spec-text-muted-blue); font-size: 9px; }
+.materiel-catalog-list { display: grid; gap: 5px; margin-top: 8px; }
+.catalog-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; background: var(--spec-panel-bg-highlight); border-left: 2px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.catalog-row strong { color: var(--spec-text-title); font-size: 10px; font-weight: 500; }
+.batch-stepper { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--spec-divider); }
+.batch-stepper .btn { width: 27px; min-height: 25px; padding: 0; font-size: 13px; }
+.batch-value { min-width: 64px; padding: 4px 7px; border: 1px solid var(--spec-divider); background: var(--spec-panel-bg); color: var(--spec-text-muted-blue); font-size: 10px; text-align: center; }
+.small-status { display: inline-flex; align-items: center; gap: 5px; color: var(--spec-text-muted-blue); font-size: 9px; }
+.small-status::before { content: ""; display: block; width: 12px; height: 3px; background: var(--spec-divider); }
+.small-status.available { color: var(--spec-status-green); }
+.small-status.available::before { background: var(--spec-status-green); }
+.small-status.warn { color: var(--spec-amber); }
+.small-status.warn::before { background: var(--spec-amber); }
+
+.support-page { position: relative; }
+.support-heading-tools { display: flex; align-items: center; gap: 8px; }
+.info-dot {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--spec-divider);
+  border-radius: 0;
+  background: var(--spec-panel-bg-highlight);
+  color: var(--spec-text-muted-blue);
+  font-size: 10px;
+}
+.info-dot:hover, .info-dot:focus { background: var(--spec-option-hover-bg); color: var(--spec-warm-copper); }
+.tooltip {
+  display: none;
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 250px;
+  padding: 8px;
+  border: 1px solid var(--spec-divider);
+  background: var(--spec-panel-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 10px;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+.info-dot:hover .tooltip, .info-dot:focus .tooltip { display: block; }
+.support-state-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; margin-bottom: 10px; }
+.support-context-box { padding: 8px 10px; background: var(--spec-panel-bg-highlight); border-left: 3px solid var(--spec-cold-cyan); color: var(--spec-text-muted-blue); font-size: 10px; }
+.support-context-box.is-warn { border-left-color: var(--spec-amber); }
+.support-context-box strong { color: var(--spec-text-title); font-weight: 500; }
+.support-context-box.is-warn strong { color: var(--spec-amber); }
+.channel-tabs { display: flex; align-items: stretch; background: var(--spec-bar-bg); border: 1px solid var(--spec-divider); margin-bottom: 6px; }
+.channel-tab {
+  min-width: 112px;
+  padding: 8px 13px;
+  border: 0;
+  border-right: 1px solid var(--spec-divider);
+  border-bottom: 2px solid var(--spec-bar-bg);
+  border-radius: 0;
+  background: var(--spec-bar-bg);
+  color: var(--spec-text-muted-blue);
+  font-size: 11px;
+  text-align: left;
+}
+.channel-tab:hover { background: var(--spec-panel-bg-hover); color: var(--spec-text-title); }
+.channel-tab.active { background: var(--spec-panel-bg-highlight); color: var(--spec-text-title); }
+.channel-tab[data-channel="trade"].active { border-bottom-color: var(--spec-warm-copper); }
+.channel-tab[data-channel="military"].active { border-bottom-color: var(--spec-military-button); }
+.channel-tab[data-channel="logistics"].active, .channel-tab[data-channel="external"].active { border-bottom-color: var(--spec-cold-cyan); }
+.channel-tab[data-channel="trade"] .channel-mark { color: var(--spec-warm-copper); }
+.channel-tab[data-channel="military"] .channel-mark { color: var(--spec-military-button); }
+.channel-tab[data-channel="logistics"] .channel-mark, .channel-tab[data-channel="external"] .channel-mark { color: var(--spec-cold-cyan); }
+.channel-mark { margin-right: 6px; font-size: 9px; }
+.channel-note { min-height: 17px; margin-bottom: 9px; color: var(--spec-text-muted-blue); font-size: 9px; }
+.support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.support-card { min-height: 190px; display: flex; flex-direction: column; }
+.support-card.is-unavailable { background: var(--spec-panel-bg); }
+.service-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.channel-tag { color: var(--spec-text-muted-blue); font-size: 9px; letter-spacing: 0.04em; }
+.service-status { font-size: 9px; font-weight: 600; white-space: nowrap; }
+.status-chip { display: inline-flex; align-items: center; min-height: 18px; padding: 1px 6px; border: 1px solid var(--spec-divider); background: var(--spec-panel-bg); color: var(--spec-text-muted-blue); font-size: 9px; white-space: nowrap; }
+.status-chip.state-available { border-color: var(--spec-status-green); color: var(--spec-status-green); }
+.status-chip.state-warn { border-color: var(--spec-amber); color: var(--spec-amber); }
+.status-chip.state-danger { border-color: var(--spec-danger); color: var(--spec-danger); }
+.status-chip.state-muted { border-color: var(--spec-divider); color: var(--spec-text-muted-blue); }
+.service-title { margin: 0 0 3px; color: var(--spec-text-title); font-size: 15px; font-weight: 600; }
+.service-desc { min-height: 27px; margin-bottom: 5px; color: var(--spec-text-muted-blue); font-size: 10px; }
+.service-condition { min-height: 31px; margin: 5px 0 7px; color: var(--spec-text-muted-blue); font-size: 10px; }
+.service-condition .condition-mark { margin-right: 5px; color: var(--spec-amber); }
+.service-action { width: 100%; margin-top: auto; }
+.support-result-panel { margin-top: 12px; }
+.result-box { min-height: 31px; padding: 7px 9px; background: var(--spec-panel-bg-highlight); border-left: 3px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.result-box.tone-success { border-left-color: var(--spec-status-green); color: var(--spec-status-green); }
+.result-box.tone-cancel { border-left-color: var(--spec-cold-cyan); color: var(--spec-cold-cyan); }
+.result-box.tone-warn { border-left-color: var(--spec-amber); color: var(--spec-amber); }
+.result-box.tone-danger { border-left-color: var(--spec-danger); color: var(--spec-danger); }
+.vef-panel { margin-top: 12px; border-left: 3px solid var(--spec-cold-cyan); }
+.vef-title-row { display: flex; align-items: center; gap: 8px; }
+.vef-title-row .external-mark { color: var(--spec-cold-cyan); font-size: 9px; }
+.vef-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.blocked-panel { max-width: 680px; margin: 54px auto 0; padding: 22px 24px; background: var(--spec-panel-bg); }
+.blocked-panel h2 { margin-bottom: 6px; font-size: 22px; }
+.blocked-panel p { color: var(--spec-text-muted-blue); font-size: 11px; }
+.blocked-status { display: flex; align-items: center; gap: 9px; margin: 12px 0; color: var(--spec-amber); font-size: 11px; }
+
+.modal-layer { position: absolute; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--col-window-bg); }
+.modal-panel { width: 560px; max-height: 590px; overflow-y: auto; padding: 18px; background: var(--spec-panel-bg); border: 1px solid var(--col-border); }
+.modal-title { margin: 0; color: var(--spec-text-title); font-size: 19px; }
+.modal-close { width: 26px; height: 26px; padding: 0; border: 1px solid var(--spec-divider); border-radius: 0; background: var(--spec-panel-bg-highlight); color: var(--spec-text-muted-blue); font-size: 15px; }
+.modal-close:hover { background: var(--spec-option-hover-bg); color: var(--spec-warm-copper-hover); }
+.scope-options { display: grid; gap: 6px; margin: 12px 0; }
+.scope-option { display: flex; align-items: center; gap: 8px; padding: 8px 9px; background: var(--spec-panel-bg-highlight); border-left: 2px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 11px; }
+.scope-option:hover { background: var(--spec-option-hover-bg); color: var(--spec-text-title); }
+input[type="checkbox"] { width: 13px; height: 13px; flex: 0 0 auto; appearance: none; -webkit-appearance: none; margin: 0; border: 1px solid var(--spec-divider); border-radius: 0; background: var(--spec-panel-bg); }
+input[type="checkbox"]:checked { border-color: var(--spec-military-button); background: var(--spec-military-button); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.prototype-mini-label { display: inline-block; margin-left: 5px; color: var(--spec-amber); font-size: 9px; }
+.two-column-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.small-panel-line { padding: 7px 0; border-top: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 10px; }
+.small-panel-line strong { color: var(--spec-text-title); font-weight: 500; }
+.attached-note { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--spec-divider); color: var(--spec-text-muted-blue); font-size: 9px; }
+</style>
+</head>
+<body>
+<div class="prototype-debug" id="prototypeDebug" data-todo-id="COUI-TEST-01">
+  <div class="debug-head">
+    <strong>原型调试</strong>
+    <span>非正式游戏 UI · 仅用于切换 TODO 已定义的状态</span>
+    <output class="debug-readout" id="debugReadout">REL=NEUTRAL / SUPPORT=AUTO / BASE=PRESENT / VEF=AVAILABLE</output>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugRelation">关系</label>
+    <div class="debug-select">
+      <select id="debugRelation">
+        <option value="enemy">敌对</option>
+        <option value="neutral" selected>中立</option>
+        <option value="ally">盟友</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugSupport">支援态</label>
+    <div class="debug-select">
+      <select id="debugSupport">
+        <option value="auto" selected>自动（随关系）</option>
+        <option value="relationship">关系不足</option>
+        <option value="conditions">条件不足</option>
+        <option value="suspended">暂停</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugBase">基地范围</label>
+    <div class="debug-select">
+      <select id="debugBase">
+        <option value="empty">空</option>
+        <option value="present" selected>有基地</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugProduction">生产样例</label>
+    <div class="debug-select">
+      <select id="debugProduction">
+        <option value="none">无设施</option>
+        <option value="partial" selected>部分具备</option>
+        <option value="all">全部具备</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugVef">VEF</label>
+    <div class="debug-select">
+      <select id="debugVef">
+        <option value="absent">未启用</option>
+        <option value="available" selected>有可用对象</option>
+        <option value="empty">无可用对象</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugNotice">公告</label>
+    <div class="debug-select">
+      <select id="debugNotice">
+        <option value="present" selected>有公告</option>
+        <option value="empty">无公告</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugTarget">当前目标</label>
+    <div class="debug-select">
+      <select id="debugTarget">
+        <option value="present" selected>有</option>
+        <option value="missing">无</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugCost">成本行</label>
+    <div class="debug-select">
+      <select id="debugCost">
+        <option value="normal" selected>正常</option>
+        <option value="insufficient">不足</option>
+        <option value="penalty">惩罚</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugRoyalty">Royalty</label>
+    <div class="debug-select">
+      <select id="debugRoyalty">
+        <option value="yes" selected>有</option>
+        <option value="no">无</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugCpcb">CPCB</label>
+    <div class="debug-select">
+      <select id="debugCpcb">
+        <option value="NotMapped">NotMapped</option>
+        <option value="NotQualified" selected>NotQualified</option>
+        <option value="Qualified">Qualified</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugSpaceProject">SpaceProject</label>
+    <div class="debug-select">
+      <select id="debugSpaceProject">
+        <option value="notMapped" selected>未映射</option>
+        <option value="mapped">已映射摘要</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label for="debugResult">结果反馈</label>
+    <div class="debug-select">
+      <select id="debugResult">
+        <option value="none" selected>无</option>
+        <option value="success">成功</option>
+        <option value="cancel">取消</option>
+        <option value="failure">失败</option>
+        <option value="incomplete">派发不完整</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group" data-todo-id="COUI-COPY-01">
+    <label for="debugLocale">文案模式</label>
+    <div class="debug-select">
+      <select id="debugLocale">
+        <option value="zh" selected>中文优先</option>
+        <option value="enfallback">英文回退示例</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="debug-group">
+    <label>操作</label>
+    <button class="btn btn-secondary debug-btn" type="button" id="debugReopen">模拟重开</button>
+  </div>
+
+  <div class="debug-gap-note">
+    <span class="debug-gap-amber">[待补充]</span>
+    07 的完整 Key 表、精确按钮/Tooltip/反馈文案与动态参数源未在本 TODO 展开；现有滚动条、Tooltip 与控件的精确尺寸也未展开。调试栏仅用于本原型状态演示，不是正式游戏 UI。
+  </div>
+</div>
+
+<div class="office-canvas" id="officeCanvas" data-todo-id="COUI-VISUAL-01">
+  <div class="urlbar" data-todo-id="COUI-NAV-02">
+    <button class="url-back" type="button" id="backButton" aria-label="返回上一路由" disabled>← <span>返回</span></button>
+    <div class="url-address">
+      <span class="url-protocol">ADDR</span>
+      <span class="url-text" id="urlText">cf://colony-office/home/</span>
+    </div>
+    <div class="url-context" id="urlContext">HOME / LANDING</div>
+    <div class="url-history" id="historyIndicator">HIST 00</div>
+  </div>
+
+  <header class="office-topbar" data-todo-id="COUI-SCOPE-01">
+    <div class="brand-lockup">
+      <div class="brand-kicker">DMS COLONIAL OFFICE // TERMINAL</div>
+      <div class="brand-title">殖民办公室</div>
+    </div>
+    <div class="topbar-readouts">
+      <div class="readout">
+        <span class="readout-label">派系基地范围</span>
+        <div class="readout-status">
+          <span class="status-meter" id="topScopeMeter" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          </span>
+          <strong class="readout-value" id="topScopeText">已登记</strong>
+        </div>
+      </div>
+      <div class="readout">
+        <span class="readout-label">当前路由</span>
+        <strong class="readout-value" id="topRouteText">主页 / Landing</strong>
+      </div>
+    </div>
+    <button class="btn btn-secondary btn-small" type="button" id="topScopeBtn" data-action="open-scope">管理范围</button>
+  </header>
+
+  <nav class="primary-nav" data-todo-id="COUI-NAV-01" aria-label="主导航">
+    <button class="primary-tab active" type="button" data-nav="home">
+      <span class="nav-index">01</span><span>主页</span>
+    </button>
+    <button class="primary-tab" type="button" data-nav="development">
+      <span class="nav-index">02</span><span>殖民发展</span>
+    </button>
+    <button class="primary-tab" type="button" data-nav="affairs">
+      <span class="nav-index">03</span><span>合作事务</span>
+    </button>
+    <span class="nav-route-meta">PRIMARY / 03 ROUTES</span>
+  </nav>
+
+  <nav class="secondary-nav" id="secondaryNav" data-todo-id="COUI-NAV-01" aria-label="合作事务二级导航" hidden>
+    <button class="secondary-tab" type="button" data-affairs="qualification">资格许可</button>
+    <button class="secondary-tab" type="button" data-affairs="materiel">物资配给</button>
+    <button class="secondary-tab" type="button" data-affairs="tasks">任务承接</button>
+    <button class="secondary-tab" type="button" data-affairs="procurement">特许采办</button>
+    <button class="secondary-tab" type="button" data-affairs="support">支援服务</button>
+    <span class="secondary-meta">AFFAIRS / 05 SUBPAGES</span>
+  </nav>
+
+  <div class="feedback-bar" id="globalFeedback" role="status" aria-live="polite" hidden>
+    <span id="globalFeedbackText"></span>
+  </div>
+
+  <main class="content-scroll" id="contentScroll">
+    <section class="page-view" id="page-home" data-page-view="home" data-todo-id="COUI-HOME-01">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">HOME / LANDING</div>
+          <h2 class="page-title">主页</h2>
+        </div>
+        <div class="page-meta">会话交接 / 官方公告 / 主入口</div>
+      </div>
+
+      <div class="home-grid" id="homeLanding">
+        <section class="panel bracket accent-copper welcome-panel">
+          <div class="section-kicker">WELCOME / 01</div>
+          <h3 class="section-title" id="welcomeTitle">欢迎，贵方代表</h3>
+          <p class="tiny-note" id="welcomeCopy">
+            殖民办公室已接通。当前可按既有事务规则查阅合作信息与入口。
+          </p>
+          <div class="status-meter" aria-hidden="true" style="margin-top:10px">
+            <i class="info"></i><i class="info"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          </div>
+          <p class="attached-note">
+            动态派系名、领导人头衔与正式欢迎语：[待补充: 动态参数来源、缺失回退文案与中立/盟友语气正文]
+          </p>
+        </section>
+
+        <section class="panel bracket benefits-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">BENEFITS / OVERVIEW</div>
+              <h3 class="section-title">结盟权益概览</h3>
+            </div>
+            <span class="section-meta">仅四个高层分类</span>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit-item"><strong>资格与发展</strong><span>能力记录与生产方面 · 说明占位</span></article>
+            <article class="benefit-item"><strong>物资与采办</strong><span>配额与采办链路 · 说明占位</span></article>
+            <article class="benefit-item"><strong>任务与协作</strong><span>委托与任务入口 · 说明占位</span></article>
+            <article class="benefit-item"><strong>舰队支援</strong><span>支援服务入口 · 说明占位</span></article>
+          </div>
+          <p class="attached-note">概览不包含 VEF 外部雇佣、具体成本或具体可用性状态。</p>
+        </section>
+
+        <section class="panel bracket notice-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">NOTICE / SINGLE ENTRY</div>
+              <h3 class="section-title">官方公告 / 近期事务</h3>
+            </div>
+            <span class="status-chip state-available">LIVE</span>
+          </div>
+          <div class="announcement" id="homeNoticePresent">
+            <span class="tiny-note">公告池 · 最多一条</span>
+            <h4>〔公告标题结构占位〕</h4>
+            <p>〔公告正文结构占位；来源为现有新闻池，按当前关系池取一条。〕</p>
+            <div class="notice-footer">
+              <span>来源：现有新闻池</span>
+              <span>信息强调：冷青</span>
+            </div>
+          </div>
+          <div class="empty-state" id="homeNoticeEmpty" hidden>
+            <strong>暂无公告</strong>
+            <span>[待补充: 主页公告回退文案与正式空状态表现]</span>
+          </div>
+        </section>
+
+        <div class="home-entry-grid">
+          <button class="entry-card bracket accent-copper" type="button" data-action="go-development">
+            <span class="entry-arrow">→</span>
+            <span class="entry-kicker">PRIMARY DESTINATION / 01</span>
+            <span class="entry-title">进入殖民发展</span>
+            <span class="entry-copy">查看派系基地范围、五类生产方面与能力证明摘要。</span>
+          </button>
+          <button class="entry-card secondary-entry bracket accent-military" type="button" data-action="go-affairs">
+            <span class="entry-arrow">→</span>
+            <span class="entry-kicker">PRIMARY DESTINATION / 02</span>
+            <span class="entry-title">合作事务</span>
+            <span class="entry-copy">资格、物资、任务、采办与支援服务。</span>
+          </button>
+        </div>
+
+        <div class="aux-grid">
+          <section class="panel bracket">
+            <div class="section-header">
+              <h3 class="section-title">FAQ / 值班官</h3>
+              <span class="section-meta">子视图进入历史栈</span>
+            </div>
+            <button class="link-row" type="button" data-action="home-faq">
+              <span>常见问题</span><span>›</span>
+            </button>
+            <button class="link-row" type="button" data-action="home-officer">
+              <span>值班官</span><span>›</span>
+            </button>
+            <p class="attached-note">[待补充: FAQ 与值班官条目、正文、展开方式及返回恢复规则]</p>
+          </section>
+
+          <section class="panel bracket">
+            <div class="section-header">
+              <h3 class="section-title">底部辅助入口</h3>
+              <span class="section-meta">既有入口</span>
+            </div>
+            <button class="link-row" type="button" data-action="comm-console">
+              <span>切换原版通讯</span><span>›</span>
+            </button>
+            <button class="link-row" type="button" data-action="devmode">
+              <span>DevMode 开发者入口</span><span>›</span>
+            </button>
+            <p class="attached-note">[待补充: 两项入口的可见条件、精确 Key 与返回行为]</p>
+          </section>
+        </div>
+
+        <div class="prototype-gap-note">
+          <strong>原型缺口注释</strong>
+          欢迎语动态参数、权益说明、公告池/回退正文、FAQ/值班官子视图及底部辅助入口布局与文案，均需由未展开的规格补充。
+        </div>
+      </div>
+
+      <div class="home-subview" id="homeFaqView" hidden>
+        <div class="subview-bar">
+          <button class="btn btn-secondary btn-small" type="button" data-action="back">← 返回主页</button>
+          <span class="tiny-note">HOME / FAQ / SUBVIEW</span>
+        </div>
+        <section class="panel bracket accent-copper">
+          <div class="section-kicker">FAQ / STRUCTURAL PLACEHOLDER</div>
+          <h2 class="page-title">常见问题</h2>
+          <div class="faq-row"><strong>问题结构占位 01</strong><span>答案结构占位；[待补充: 原文、展开/折叠行为与数据来源]</span></div>
+          <div class="faq-row"><strong>问题结构占位 02</strong><span>答案结构占位；[待补充: 原文、展开/折叠行为与数据来源]</span></div>
+          <div class="faq-row"><strong>问题结构占位 03</strong><span>答案结构占位；[待补充: 原文、展开/折叠行为与数据来源]</span></div>
+          <p class="attached-note">[待补充: FAQ 子视图的正式标题、条目与返回恢复验收所需文案]</p>
+        </section>
+      </div>
+
+      <div class="home-subview" id="homeOfficerView" hidden>
+        <div class="subview-bar">
+          <button class="btn btn-secondary btn-small" type="button" data-action="back">← 返回主页</button>
+          <span class="tiny-note">HOME / DUTY OFFICER / SUBVIEW</span>
+        </div>
+        <section class="panel bracket accent-copper">
+          <div class="section-kicker">DUTY OFFICER / STRUCTURAL PLACEHOLDER</div>
+          <h2 class="page-title">值班官</h2>
+          <div class="empty-state">
+            <strong>值班官子视图结构占位</strong>
+            <span>[待补充: 值班官正文、通讯按钮、可交互条件与返回上下文表现]</span>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="page-view" id="page-development" data-page-view="development" data-todo-id="COUI-DEV-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">DEVELOPMENT / PRODUCTION CAPABILITY</div>
+          <h2 class="page-title">殖民发展</h2>
+        </div>
+        <div class="page-meta">单列纵向结构 / 固定五方面顺序</div>
+      </div>
+
+      <div class="dev-layout">
+        <div class="dev-main">
+          <section class="panel bracket accent-cyan scope-summary-panel" data-todo-id="COUI-SCOPE-01">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">SCOPE / SHARED SOURCE</div>
+                <h3 class="section-title">派系基地范围</h3>
+              </div>
+              <button class="btn btn-secondary btn-small" type="button" data-action="open-scope">管理基地范围</button>
+            </div>
+            <div class="scope-summary-line">
+              <span class="tiny-note" id="devScopeSummary">已登记派系基地范围；主区域不显示具体基地名、数量或逐基地明细。</span>
+              <span class="status-meter" id="devScopeMeter" aria-hidden="true">
+                <i class="info"></i><i class="info"></i><i class="info"></i><i class="info"></i><i class="info"></i>
+              </span>
+            </div>
+            <p class="attached-note">范围管理属于模态子流程，不进入主历史栈；关闭后刷新发展页与 CPCB 状态。</p>
+          </section>
+
+          <div class="empty-state" id="devEmptyScope" hidden>
+            <strong>派系基地范围为空</strong>
+            <span>五个生产方面全部为“未具备”，原因显示“尚未纳入派系基地范围”；不会回退当前地图。</span>
+          </div>
+
+          <section class="panel bracket aspect-list-panel" data-todo-id="COUI-PROD-01">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">ASPECTS / FIXED ORDER / 05</div>
+                <h3 class="section-title">生产方面</h3>
+              </div>
+              <span class="section-meta">具备 = 绿 / 未具备 = 琥珀</span>
+            </div>
+            <div class="aspect-list" id="aspectList">
+              <button class="aspect-row" type="button" data-aspect="0" data-todo-id="COUI-PROD-02">
+                <span class="aspect-index">01</span>
+                <span class="aspect-name">原材料获取</span>
+                <span class="aspect-state" id="aspectState0">未具备</span>
+                <span class="aspect-reason" id="aspectReason0">尚未纳入派系基地范围</span>
+                <span class="aspect-arrow">›</span>
+              </button>
+              <button class="aspect-row" type="button" data-aspect="1">
+                <span class="aspect-index">02</span>
+                <span class="aspect-name">基本制造业</span>
+                <span class="aspect-state" id="aspectState1">未具备</span>
+                <span class="aspect-reason" id="aspectReason1">尚未纳入派系基地范围</span>
+                <span class="aspect-arrow">›</span>
+              </button>
+              <button class="aspect-row" type="button" data-aspect="2">
+                <span class="aspect-index">03</span>
+                <span class="aspect-name">医药制造</span>
+                <span class="aspect-state" id="aspectState2">未具备</span>
+                <span class="aspect-reason" id="aspectReason2">尚未纳入派系基地范围</span>
+                <span class="aspect-arrow">›</span>
+              </button>
+              <button class="aspect-row" type="button" data-aspect="3">
+                <span class="aspect-index">04</span>
+                <span class="aspect-name">精密制造业</span>
+                <span class="aspect-state" id="aspectState3">未具备</span>
+                <span class="aspect-reason" id="aspectReason3">尚未纳入派系基地范围</span>
+                <span class="aspect-arrow">›</span>
+              </button>
+              <button class="aspect-row" type="button" data-aspect="4">
+                <span class="aspect-index">05</span>
+                <span class="aspect-name">军火制造</span>
+                <span class="aspect-state" id="aspectState4">未具备</span>
+                <span class="aspect-reason" id="aspectReason4">尚未纳入派系基地范围</span>
+                <span class="aspect-arrow">›</span>
+              </button>
+            </div>
+            <div class="aspect-detector-map" data-todo-id="COUI-PROD-03">
+              <strong>检测结构：</strong>种植区与玩家拥有建筑集合的展示层级在此汇总；同一建筑可影响多个方面。<br>
+              [待补充: 检测集合 Def 明细、家具排除展示、MissingDetector/NoImplementedContent 的正式 UI 与隐藏策略]
+            </div>
+          </section>
+        </div>
+
+        <aside class="dev-detail">
+          <section class="panel bracket accent-cyan" id="aspectDetail">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">SELECTED ASPECT / DETAIL</div>
+                <h3 class="section-title">选中方面详情</h3>
+              </div>
+              <span class="section-meta">默认无选中</span>
+            </div>
+
+            <div class="empty-state" id="aspectDetailEmpty">
+              <strong>尚未选择方面</strong>
+              <span>点击左侧任一方面，查看简短原因、CPCB 能力证明与已映射的 SpaceProject 摘要。</span>
+            </div>
+
+            <div id="aspectDetailContent" hidden>
+              <div class="detail-stack">
+                <div>
+                  <div class="section-kicker">ASPECT / SELECTED</div>
+                  <h3 class="section-title" id="detailAspectName">原材料获取</h3>
+                  <p class="tiny-note" id="detailAspectReason">尚未纳入派系基地范围</p>
+                </div>
+                <dl class="key-value-grid">
+                  <dt>当前状态</dt>
+                  <dd><span class="aspect-state" id="detailAspectState">未具备</span></dd>
+                  <dt>刷新原因</dt>
+                  <dd class="tiny-note">〔RefreshReason 结构占位〕</dd>
+                </dl>
+                <div class="proof-panel">
+                  <div class="section-kicker">CPCB / READ-ONLY PROOF</div>
+                  <div class="proof-line">
+                    <span class="tiny-note">能力证明状态</span>
+                    <strong id="detailCpcbStatus">未取得</strong>
+                  </div>
+                  <p class="attached-note" style="margin-bottom:0">
+                    [待补充: NotMapped / NotQualified / Qualified 的正式 UI 文案]
+                  </p>
+                </div>
+                <div class="space-project-panel" id="spaceProjectRegion" hidden>
+                  <strong>SpaceProject 摘要</strong>
+                  <span id="spaceProjectText">〔已映射摘要结构占位〕</span>
+                  <div class="attached-note">[待补充: SpaceProject 节点到生产方面的映射与摘要字段]</div>
+                </div>
+                <button class="btn btn-primary btn-small" type="button" data-action="navigate-qualification">
+                  进入资格许可
+                </button>
+              </div>
+            </div>
+
+            <p class="attached-note">
+              [待补充: 五方面简短原因、RefreshReason、CPCB 状态与 SpaceProject 摘要的正式展示文案]
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        范围摘要只演示“空/有基地”和固定五方面状态；生产结果为本原型调试样例，不代表检测逻辑。选中方面恢复、范围管理弹窗布局、CPCB/SpaceProject 文案仍待补充。
+      </div>
+    </section>
+
+    <section class="page-view" id="page-qualification" data-page-view="qualification" data-todo-id="COUI-BIZ-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">AFFAIRS / QUALIFICATION / 01</div>
+          <h2 class="page-title">资格许可</h2>
+        </div>
+        <div class="page-meta">五档评定记录 / CPCB / 配额经济</div>
+      </div>
+
+      <div class="inline-banner" id="qualScopeBanner" hidden>
+        <strong>派系基地范围为空</strong><br>
+        CPCB 页面显示空范围状态并拒绝申请；不会静默使用当前地图。
+      </div>
+      <div class="inline-banner" id="qualSuspensionBanner" hidden>
+        <strong>合作事务暂停中</strong><br>
+        本页操作按钮不可用；[待补充: 暂停原因与恢复条件的正式文案]
+      </div>
+
+      <div class="biz-grid">
+        <section class="panel bracket accent-copper">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">CPCB / RECORDS</div>
+              <h3 class="section-title">评定记录</h3>
+            </div>
+            <span class="section-meta">五档 / 结构占位</span>
+          </div>
+          <div class="record-list">
+            <button class="record-row selected" type="button" data-record="01">
+              <span class="record-index">01</span><span class="record-label">档位记录 01 · 名称待补充</span><span class="record-state">选中</span>
+            </button>
+            <button class="record-row" type="button" data-record="02">
+              <span class="record-index">02</span><span class="record-label">档位记录 02 · 名称待补充</span><span class="record-state">记录</span>
+            </button>
+            <button class="record-row" type="button" data-record="03">
+              <span class="record-index">03</span><span class="record-label">档位记录 03 · 名称待补充</span><span class="record-state">记录</span>
+            </button>
+            <button class="record-row" type="button" data-record="04">
+              <span class="record-index">04</span><span class="record-label">档位记录 04 · 名称待补充</span><span class="record-state">记录</span>
+            </button>
+            <button class="record-row" type="button" data-record="05">
+              <span class="record-index">05</span><span class="record-label">档位记录 05 · 名称待补充</span><span class="record-state">记录</span>
+            </button>
+          </div>
+          <p class="attached-note">[待补充: 五档名称、顺序、评定条件与配额经济具体值]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">RECORD / DETAIL</div>
+              <h3 class="section-title">记录详情</h3>
+            </div>
+            <span class="section-meta" id="qualSelectedRecord">档位 01</span>
+          </div>
+          <dl class="key-value-grid">
+            <dt>能力证明</dt><dd><strong id="qualProofStatus" class="status-green">已取得</strong><span class="prototype-mini-label">[待补充: 正式文案]</span></dd>
+            <dt>评定状态</dt><dd><span class="status-amber">条件失败原因占位</span></dd>
+            <dt>发证入口</dt><dd><span class="tiny-note">申请 / 发证结构占位</span></dd>
+          </dl>
+          <div class="condition-list">
+            <div class="condition-line"><span>条件组结构占位 01</span><strong>未满足 / 待补充</strong></div>
+            <div class="condition-line"><span>条件组结构占位 02</span><strong>满足 / 待补充</strong></div>
+            <div class="condition-line"><span>条件组结构占位 03</span><strong>未满足 / 待补充</strong></div>
+          </div>
+          <div class="cost-row">
+            <span class="cost-label">配额点数</span>
+            <strong class="cost-value" id="qualCostValue">〔待成本源〕</strong>
+            <span class="cost-state-tag" id="qualCostTag"></span>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary biz-action" type="button" id="qualApplyBtn" data-action="qual-apply">申请评定</button>
+            <span class="tiny-note">[待补充: 按钮 Key、申请/发证文案与失败原因]</span>
+          </div>
+          <p class="attached-note">发展页只读 CPCB 能力证明状态；本页不重复判定或展示当前目标/关系标签/好感度。</p>
+        </section>
+      </div>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        本页仅保留 TODO 明示的五档记录、申请/发证/配额经济结构。具体五档名称、条件、配额数值、失败原因、发证流程与所有正式 Key 均未展开。
+      </div>
+    </section>
+    <section class="page-view" id="page-materiel" data-page-view="materiel" data-todo-id="COUI-BIZ-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">AFFAIRS / MATERIEL / 02</div>
+          <h2 class="page-title">物资配给</h2>
+        </div>
+        <div class="page-meta">配额 / 目录 / 草稿 / 空投选址</div>
+      </div>
+
+      <div class="inline-banner" id="materielSuspensionBanner" hidden>
+        <strong>合作事务暂停中</strong><br>
+        物资操作不可用；[待补充: 暂停原因与恢复条件的正式文案]
+      </div>
+
+      <div class="biz-grid three-column">
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">QUOTA / CATALOG ELIGIBILITY</div>
+              <h3 class="section-title">配额与目录资格</h3>
+            </div>
+            <span class="small-status available">结构占位</span>
+          </div>
+          <dl class="key-value-grid">
+            <dt>配额点数</dt><dd><span class="cost-value" id="materielQuotaValue">〔待成本源〕</span></dd>
+            <dt>目录资格</dt><dd>〔目录资格结构占位〕</dd>
+            <dt>批量步进</dt><dd>〔步长待补充〕</dd>
+          </dl>
+          <div class="status-meter" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+          </div>
+          <p class="attached-note">[待补充: 配额、目录资格、批量步进、数量下限与取整的正式字段及数值]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">CATALOG / CATEGORY</div>
+              <h3 class="section-title">物资目录</h3>
+            </div>
+            <span class="section-meta">列表正文 / Small</span>
+          </div>
+          <div class="materiel-catalog-list">
+            <div class="catalog-row"><span>〔目录条目 A 占位〕</span><strong>配额：待补充</strong></div>
+            <div class="catalog-row"><span>〔目录条目 B 占位〕</span><strong>配额：待补充</strong></div>
+            <div class="catalog-row"><span>〔目录条目 C 占位〕</span><strong>配额：待补充</strong></div>
+          </div>
+          <div class="batch-stepper">
+            <button class="btn btn-secondary biz-action" type="button" data-action="materiel-minus">−</button>
+            <span class="batch-value">批量：—</span>
+            <button class="btn btn-secondary biz-action" type="button" data-action="materiel-plus">+</button>
+            <span class="tiny-note">[待补充: 步进与数量下限]</span>
+          </div>
+          <p class="attached-note">[待补充: 目录条目数据、分类、空目录状态与选择后的批量步进规则]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">DRAFT / DROP SITE</div>
+              <h3 class="section-title">购物车草稿 / 空投选址</h3>
+            </div>
+            <span class="section-meta">取消选址恢复</span>
+          </div>
+          <div class="empty-state">
+            <strong>草稿为空</strong>
+            <span>草稿结构占位；取消选址后应保留或恢复购物车/草稿。</span>
+          </div>
+          <div class="action-stack">
+            <button class="btn btn-primary biz-action" type="button" data-action="materiel-place">选择空投坐标</button>
+            <button class="btn btn-secondary biz-action" type="button" id="materielCancelBtn" data-action="materiel-cancel" data-keep-disabled="true" disabled>取消选址并恢复草稿</button>
+          </div>
+          <p class="disabled-reason">禁用原因：当前没有待取消的选址流程（原型状态）。</p>
+          <div class="cost-row">
+            <span class="cost-label">配额点数</span>
+            <strong class="cost-value" id="materielCostValue">〔待成本源〕</strong>
+            <span class="cost-state-tag" id="materielCostTag"></span>
+          </div>
+          <p class="attached-note">[待补充: 草稿字段、空投选址、取消/恢复与正式成本反馈文案]</p>
+        </section>
+      </div>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        本页只展示 TODO 明示的配额、目录资格、批量步进、购物车草稿与空投选址结构，所有具体目录条目、数量规则、成本数值、空状态文案及操作反馈均未展开。
+      </div>
+    </section>
+
+    <section class="page-view" id="page-tasks" data-page-view="tasks" data-todo-id="COUI-BIZ-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">AFFAIRS / TASKS / 03</div>
+          <h2 class="page-title">任务承接</h2>
+        </div>
+        <div class="page-meta">委托板 / 发布到原版任务页</div>
+      </div>
+
+      <div class="inline-banner" id="taskSuspensionBanner" hidden>
+        <strong>合作事务暂停中</strong><br>
+        任务发布与刷新不可用；[待补充: 暂停原因、恢复条件与正式反馈]
+      </div>
+
+      <div class="biz-grid">
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">COMMISSION BOARD / EMPTY LIST</div>
+              <h3 class="section-title">委托板</h3>
+            </div>
+            <button class="btn btn-secondary btn-small biz-action" type="button" data-action="task-refresh">刷新</button>
+          </div>
+          <div class="empty-state" id="taskBoardEmpty">
+            <strong>当前没有可显示的委托</strong>
+            <span>[待补充: 委托条目字段、选择态、刷新规则与正式空状态文案]</span>
+          </div>
+          <p class="attached-note">办公室内不承接或提交任务；任务完成后回到原版任务页。</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">PUBLISH / VANILLA QUEST</div>
+              <h3 class="section-title">发布到原版任务页</h3>
+            </div>
+            <span class="section-meta">只读选择</span>
+          </div>
+          <dl class="key-value-grid">
+            <dt>所选委托</dt><dd>未选择</dd>
+            <dt>跳转目标</dt><dd>原版任务页 · 结构占位</dd>
+          </dl>
+          <div class="action-stack">
+            <button class="btn btn-primary biz-action" type="button" id="taskPublishBtn" data-action="task-publish" data-keep-disabled="true" disabled>发布</button>
+          </div>
+          <p class="disabled-reason">禁用原因：尚未选择委托（原型状态）。</p>
+          <p class="attached-note">[待补充: 委托选择、发布按钮 Key、原版任务页跳转参数与结果反馈]</p>
+        </section>
+      </div>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        委托板字段、刷新逻辑、发布入口与空列表文案未在 TODO 展开；本页只保留结构、空状态和明确禁用原因。
+      </div>
+    </section>
+
+    <section class="page-view" id="page-procurement" data-page-view="procurement" data-todo-id="COUI-BIZ-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">AFFAIRS / PROCUREMENT / 04</div>
+          <h2 class="page-title">特许采办</h2>
+        </div>
+        <div class="page-meta">草案 / 签署 / 核验 / 结算 / 违约</div>
+      </div>
+
+      <div class="inline-banner" id="procurementSuspensionBanner" hidden>
+        <strong>合作事务暂停中</strong><br>
+        采办操作不可用；[待补充: 暂停原因、恢复条件与正式反馈]
+      </div>
+
+      <div class="biz-grid">
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">DRAFT / SIGN</div>
+              <h3 class="section-title">草案与签署</h3>
+            </div>
+            <span class="status-chip state-warn">结构占位</span>
+          </div>
+          <dl class="key-value-grid">
+            <dt>合约草案</dt><dd>〔草案结构占位〕</dd>
+            <dt>签署状态</dt><dd>未签署</dd>
+          </dl>
+          <div class="action-bar">
+            <button class="btn btn-primary biz-action" type="button" data-action="procurement-sign">签署草案</button>
+          </div>
+          <p class="attached-note">[待补充: 草案字段、签署条件与按钮 Key]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">CONTAINER / MANIFEST</div>
+              <h3 class="section-title">货柜 / 封缄清单</h3>
+            </div>
+            <span class="section-meta">精确核验</span>
+          </div>
+          <div class="empty-state">
+            <strong>尚未生成货柜</strong>
+            <span>货柜与封缄清单结构占位；核验失败原因待补充。</span>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-secondary biz-action" type="button" data-action="procurement-verify">精确核验</button>
+          </div>
+          <p class="attached-note">[待补充: 货柜、封缄清单、精确核验与失败反馈]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">SETTLEMENT / COST</div>
+              <h3 class="section-title">结算</h3>
+            </div>
+            <span class="section-meta">预览与实际同源</span>
+          </div>
+          <div class="cost-row" id="procurementCostRow">
+            <span class="cost-label" id="procurementCostLabel">收益预览</span>
+            <strong class="cost-value" id="procurementCostValue">〔收益计算占位〕</strong>
+            <span class="cost-state-tag" id="procurementCostTag"></span>
+          </div>
+          <p class="tiny-note">预览与实际结算必须使用同一收益计算来源；不显示当前好感度或操作后预计总量。</p>
+          <div class="action-bar">
+            <button class="btn btn-primary biz-action" type="button" data-action="procurement-settle">结算合约</button>
+          </div>
+          <p class="attached-note">[待补充: 收益分配、结算状态、取消/失败/不完整派发反馈与精确文案]</p>
+        </section>
+
+        <section class="panel bracket">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">BREACH / SUSPENSION</div>
+              <h3 class="section-title">违约 / 暂停</h3>
+            </div>
+            <span class="status-chip state-warn">演示状态</span>
+          </div>
+          <div class="condition-list">
+            <div class="condition-line"><span>违约惩罚</span><strong id="procurementPenaltyLine">〔实际数值待成本源〕</strong></div>
+            <div class="condition-line"><span>恢复条件</span><strong>〔待补充〕</strong></div>
+          </div>
+          <div class="status-meter" aria-hidden="true">
+            <i></i><i></i><i class="warn"></i><i></i><i></i>
+          </div>
+          <p class="attached-note">[待补充: 违约确认/结果路径、实际好感惩罚、暂停恢复条件与正式文案]</p>
+        </section>
+      </div>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        采办链路的具体草案/货柜/清单字段、精确核验规则、收益数值、违约惩罚数值与反馈文案未在 TODO 展开；本页不编造这些业务数值。
+      </div>
+    </section>
+    <section class="page-view support-page" id="page-support" data-page-view="support" data-todo-id="COUI-SUPPORT-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">AFFAIRS / SUPPORT / 05</div>
+          <h2 class="page-title">支援服务</h2>
+        </div>
+        <div class="support-heading-tools">
+          <span class="page-meta">四个 DMSNF 服务 / VEF 外部独立区域</span>
+          <button class="info-dot" type="button" aria-label="支援成本与状态说明" aria-describedby="supportTooltip">?
+            <span class="tooltip" role="tooltip" id="supportTooltip">
+              成本与状态来自同一结算/状态源。不可用状态仍保留成本行；具体 Tooltip 文案待补充。
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="support-state-strip" data-todo-id="COUI-REL-01">
+        <div class="support-context-box" id="supportTargetContext">
+          <strong>当前目标：已提供</strong><br>
+          <span>目标条件由同一状态源检查；[待补充: 哪些服务依赖当前目标]</span>
+        </div>
+        <div class="support-context-box">
+          <strong>成本行始终可见</strong><br>
+          <span>关系不足、条件不足或暂停时，不降低整卡透明度；成本数值保持可读。</span>
+        </div>
+      </div>
+
+      <div class="inline-banner" id="supportSuspensionBanner" hidden>
+        <strong>合作事务暂停中</strong><br>
+        这是暂停状态，不是敌对封锁。 [待补充: 暂停原因与恢复条件的正式文案]
+      </div>
+
+      <nav class="channel-tabs" aria-label="支援渠道">
+        <button class="channel-tab active" type="button" data-channel="trade">
+          <span class="channel-mark">01</span>商贸
+        </button>
+        <button class="channel-tab" type="button" data-channel="military">
+          <span class="channel-mark">02</span>军事
+        </button>
+        <button class="channel-tab" type="button" data-channel="logistics">
+          <span class="channel-mark">03</span>后勤
+        </button>
+        <button class="channel-tab" type="button" data-channel="external" id="externalChannelTab">
+          <span class="channel-mark">04</span>外部
+        </button>
+      </nav>
+      <div class="channel-note" id="supportChannelNote">
+        渠道：商贸。服务卡先按服务维度完整展示；渠道与服务卡片的正式映射待补充。
+      </div>
+
+      <div class="support-grid" data-todo-id="COUI-COST-01">
+        <article class="panel bracket support-card" data-service="militaryAid">
+          <div class="service-topline">
+            <span class="channel-tag">DMSNF / 渠道归属待补充</span>
+            <span class="status-chip state-warn service-status" id="status-militaryAid">关系条件未满足</span>
+          </div>
+          <h3 class="service-title">军事增援</h3>
+          <p class="service-desc">[待补充: 服务简介原文]</p>
+          <div class="cost-row">
+            <span class="cost-label">舰队关系影响</span>
+            <strong class="cost-value" id="cost-militaryAid">−25</strong>
+            <span class="cost-state-tag" id="costTag-militaryAid"></span>
+          </div>
+          <p class="service-condition" id="condition-militaryAid"><span class="condition-mark">—</span>当前关系未达到服务请求条件；成本按实际显示。</p>
+          <button class="btn btn-secondary service-action" type="button" data-action="service-request" data-service-request="militaryAid" disabled>请求</button>
+        </article>
+
+        <article class="panel bracket support-card" data-service="caravan">
+          <div class="service-topline">
+            <span class="channel-tag">DMSNF / 渠道归属待补充</span>
+            <span class="status-chip state-warn service-status" id="status-caravan">关系条件未满足</span>
+          </div>
+          <h3 class="service-title">商贸商队</h3>
+          <p class="service-desc">[待补充: 服务简介原文]</p>
+          <div class="cost-row">
+            <span class="cost-label">舰队关系影响</span>
+            <strong class="cost-value" id="cost-caravan">−15</strong>
+            <span class="cost-state-tag" id="costTag-caravan"></span>
+          </div>
+          <p class="service-condition" id="condition-caravan"><span class="condition-mark">—</span>当前关系未达到服务请求条件；成本按实际显示。</p>
+          <button class="btn btn-secondary service-action" type="button" data-action="service-request" data-service-request="caravan" disabled>请求</button>
+        </article>
+
+        <article class="panel bracket support-card" data-service="workerTeam">
+          <div class="service-topline">
+            <span class="channel-tag">DMSNF / 渠道归属待补充</span>
+            <span class="status-chip state-warn service-status" id="status-workerTeam">关系条件未满足</span>
+          </div>
+          <h3 class="service-title">舰队工人队</h3>
+          <p class="service-desc">[待补充: 服务简介原文]</p>
+          <div class="cost-row">
+            <span class="cost-label">配额点数</span>
+            <strong class="cost-value" id="cost-workerTeam">−1024</strong>
+            <span class="cost-state-tag" id="costTag-workerTeam"></span>
+          </div>
+          <p class="service-condition" id="condition-workerTeam"><span class="condition-mark">—</span>当前关系未达到服务请求条件；成本按实际显示。</p>
+          <button class="btn btn-secondary service-action" type="button" data-action="service-request" data-service-request="workerTeam" disabled>请求</button>
+        </article>
+
+        <article class="panel bracket support-card" data-service="fireSupport">
+          <div class="service-topline">
+            <span class="channel-tag">DMSNF / 渠道归属待补充</span>
+            <span class="status-chip state-warn service-status" id="status-fireSupport">关系条件未满足</span>
+          </div>
+          <h3 class="service-title">火力支援</h3>
+          <p class="service-desc">[待补充: 服务简介原文]</p>
+          <div class="cost-row">
+            <span class="cost-label">配额点数</span>
+            <strong class="cost-value" id="cost-fireSupport">按弹种/类型</strong>
+            <span class="cost-state-tag" id="costTag-fireSupport">[待补充: 当前类型与准确数值]</span>
+          </div>
+          <p class="service-condition" id="condition-fireSupport"><span class="condition-mark">—</span>当前关系未达到服务请求条件；成本按实际显示。</p>
+          <button class="btn btn-secondary service-action" type="button" data-action="service-request" data-service-request="fireSupport" disabled>请求</button>
+        </article>
+      </div>
+
+      <section class="panel bracket support-result-panel">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">RESULT / FEEDBACK</div>
+            <h3 class="section-title">操作结果反馈</h3>
+          </div>
+          <span class="section-meta">成功 / 取消 / 失败 / 不完整</span>
+        </div>
+        <div class="result-box" id="supportResultBox">暂无操作结果。</div>
+      </section>
+
+      <section class="panel bracket vef-panel" id="vefRegion" data-todo-id="COUI-VEF-01">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">EXTERNAL / VEF BRIDGE</div>
+            <div class="vef-title-row">
+              <h3 class="section-title">VEF 外部雇佣 / 合同</h3>
+              <span class="external-mark">EXTERNAL</span>
+            </div>
+          </div>
+          <span class="section-meta">独立区域 / 不进入权益概览</span>
+        </div>
+        <div id="vefAvailable">
+          <p class="tiny-note">按 VEF 自身规则处理；不并入 DMSNF 支援服务，不额外添加关系门槛。敌对时整页封锁。</p>
+          <div class="vef-actions">
+            <button class="btn btn-secondary" type="button" data-action="vef-hire">新订雇佣</button>
+            <button class="btn btn-secondary" type="button" data-action="vef-contract">合同管理</button>
+          </div>
+          <p class="attached-note">[待补充: 两个入口的正式按钮 Key、桥接失败与通讯去重反馈文案]</p>
+        </div>
+        <div class="empty-state" id="vefEmpty" hidden>
+          <strong>VEF 已启用，但当前没有可用 Hireable</strong>
+          <span>[待补充: 正式空状态文案；不显示误导性按钮或 DMSNF 支援内容]</span>
+        </div>
+      </section>
+
+      <div class="prototype-gap-note" style="margin-top:12px">
+        <strong>原型缺口注释</strong>
+        四渠道与四类服务卡的映射、服务简介、每卡具体条件、请求按钮 Key、暂停原因/恢复条件、火力支援当前弹种/类型与准确配额、VEF 正式文案均未在本 TODO 展开。
+      </div>
+    </section>
+    <section class="page-view" id="page-blocked" data-page-view="blocked" data-todo-id="COUI-REL-01" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">ACCESS CONTROL / BLOCKED</div>
+          <h2 class="page-title">访问受限</h2>
+        </div>
+        <div class="page-meta">业务入口已禁用</div>
+      </div>
+      <section class="panel bracket accent-danger blocked-panel">
+        <div class="section-kicker">RELATION GATE / EXECUTION PATH</div>
+        <h2>当前无法进入殖民地业务区域</h2>
+        <p>合作条件未满足。主导航与顶栏业务入口已停用，底栏跑马灯无文字；支援页不进入正常浏览。</p>
+        <div class="blocked-status">
+          <span class="status-meter" aria-hidden="true"><i class="danger"></i><i class="danger"></i><i class="danger"></i><i></i><i></i></span>
+          <span>关系条件未满足 / 访问受限</span>
+        </div>
+        <button class="btn" type="button" disabled>返回通讯台</button>
+        <p class="attached-note">[待补充: 封锁页正式标题、正文、恢复指引与按钮 Key]</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="marquee-bar" aria-label="底栏跑马灯">
+    <div class="marquee-track" id="marqueeTrack">
+      <span id="marqueeText">DMS COLONIAL OFFICE // 事务频道在线 // 主页 · 殖民发展 · 合作事务</span>
+      <span aria-hidden="true" id="marqueeTextDuplicate">DMS COLONIAL OFFICE // 事务频道在线 // 主页 · 殖民发展 · 合作事务</span>
+    </div>
+  </footer>
+
+  <div class="modal-layer" id="scopeModal" hidden>
+    <section class="panel bracket accent-cyan modal-panel" role="dialog" aria-modal="true" aria-labelledby="scopeModalTitle" data-todo-id="COUI-SCOPE-01">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">SCOPE / MODAL SUBFLOW</div>
+          <h2 class="modal-title" id="scopeModalTitle">派系基地范围管理</h2>
+        </div>
+        <button class="modal-close" type="button" data-action="close-scope" aria-label="关闭基地范围管理">×</button>
+      </div>
+      <p class="tiny-note">管理弹窗可显示地图名称/口袋地图标识；主内容发展页不得显示具体基地名、数量或逐基地明细。关闭弹窗后刷新发展页与 CPCB 状态。</p>
+      <div class="scope-options">
+        <label class="scope-option"><input type="checkbox" name="scopeMap" id="scopeMainMap"> <span>主基地：〔地图标识占位〕</span></label>
+        <label class="scope-option"><input type="checkbox" name="scopeMap" id="scopeAnnexA"> <span>附加基地 A：〔口袋地图标识占位〕</span></label>
+        <label class="scope-option"><input type="checkbox" name="scopeMap" id="scopeAnnexB"> <span>附加基地 B：〔口袋地图标识占位〕</span></label>
+      </div>
+      <div class="empty-state">
+        [待补充: 地图名称/口袋地图标识展示、主基地与附加基地勾选规则、失效地图剔除状态、持久化与保存反馈文案]
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-action="close-scope">取消</button>
+        <button class="btn btn-primary" type="button" data-action="save-scope">保存范围</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ROUTES = {
+    home: { url: "cf://colony-office/home/", context: "HOME / LANDING", primary: "home", label: "主页 / Landing" },
+    development: { url: "cf://colony-office/development/", context: "DEVELOPMENT / PRIMARY", primary: "development", label: "殖民发展 / Development" },
+    qualification: { url: "cf://colony-office/affairs/qualification/", context: "AFFAIRS / QUALIFICATION / 01", primary: "affairs", label: "合作事务 / 资格许可" },
+    materiel: { url: "cf://colony-office/affairs/materiel/", context: "AFFAIRS / MATERIEL / 02", primary: "affairs", label: "合作事务 / 物资配给" },
+    tasks: { url: "cf://colony-office/affairs/tasks/", context: "AFFAIRS / TASKS / 03", primary: "affairs", label: "合作事务 / 任务承接" },
+    procurement: { url: "cf://colony-office/affairs/procurement/", context: "AFFAIRS / PROCUREMENT / 04", primary: "affairs", label: "合作事务 / 特许采办" },
+    support: { url: "cf://colony-office/affairs/support/", context: "AFFAIRS / SUPPORT / 05", primary: "affairs", label: "合作事务 / 支援服务" },
+    blocked: { url: "cf://colony-office/home/", context: "ACCESS CONTROL / BLOCKED", primary: "home", label: "访问受限" }
+  };
+
+  var AFFAIRS_ROUTES = ["qualification", "materiel", "tasks", "procurement", "support"];
+  var ASPECTS = [
+    { name: "原材料获取" },
+    { name: "基本制造业" },
+    { name: "医药制造" },
+    { name: "精密制造业" },
+    { name: "军火制造" }
+  ];
+  var SERVICE_NAMES = {
+    militaryAid: "军事增援",
+    caravan: "商贸商队",
+    workerTeam: "舰队工人队",
+    fireSupport: "火力支援"
+  };
+  var CHANNEL_LABELS = {
+    trade: "商贸",
+    military: "军事",
+    logistics: "后勤",
+    external: "外部"
+  };
+
+  var state = {
+    relation: "neutral",
+    supportMode: "auto",
+    base: "present",
+    production: "partial",
+    vef: "available",
+    notice: "present",
+    target: "present",
+    cost: "normal",
+    royalty: "yes",
+    cpcb: "NotQualified",
+    spaceProject: "notMapped",
+    result: "none",
+    locale: "zh",
+    route: "home",
+    affairsPage: "qualification",
+    homeSubview: null,
+    selectedAspect: null,
+    selectedRecord: "01",
+    selectedChannel: "trade",
+    history: []
+  };
+
+  var $ = function (selector, root) {
+    return (root || document).querySelector(selector);
+  };
+  var $$ = function (selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  };
+
+  var canvas = $("#officeCanvas");
+  var contentScroll = $("#contentScroll");
+  var urlText = $("#urlText");
+  var urlContext = $("#urlContext");
+  var historyIndicator = $("#historyIndicator");
+  var backButton = $("#backButton");
+  var topScopeBtn = $("#topScopeBtn");
+  var topScopeText = $("#topScopeText");
+  var topScopeMeter = $("#topScopeMeter");
+  var topRouteText = $("#topRouteText");
+  var secondaryNav = $("#secondaryNav");
+  var globalFeedback = $("#globalFeedback");
+  var globalFeedbackText = $("#globalFeedbackText");
+  var marqueeText = $("#marqueeText");
+  var marqueeTextDuplicate = $("#marqueeTextDuplicate");
+  var scopeModal = $("#scopeModal");
+  var scopeMainMap = $("#scopeMainMap");
+  var scopeAnnexA = $("#scopeAnnexA");
+  var scopeAnnexB = $("#scopeAnnexB");
+  var pageViews = $$("[data-page-view]");
+  var primaryTabs = $$("[data-nav]");
+  var secondaryTabs = $$("[data-affairs]");
+  var recordRows = $$("[data-record]");
+  var channelTabs = $$("[data-channel]");
+  var debugReadout = $("#debugReadout");
+  var feedbackTimer = null;
+
+  var debugControls = {
+    relation: $("#debugRelation"),
+    support: $("#debugSupport"),
+    base: $("#debugBase"),
+    production: $("#debugProduction"),
+    vef: $("#debugVef"),
+    notice: $("#debugNotice"),
+    target: $("#debugTarget"),
+    cost: $("#debugCost"),
+    royalty: $("#debugRoyalty"),
+    cpcb: $("#debugCpcb"),
+    spaceProject: $("#debugSpaceProject"),
+    result: $("#debugResult"),
+    locale: $("#debugLocale")
+  };
+
+  function snapshot() {
+    return {
+      route: state.route,
+      affairsPage: state.affairsPage,
+      homeSubview: state.homeSubview,
+      selectedAspect: state.selectedAspect,
+      selectedRecord: state.selectedRecord,
+      selectedChannel: state.selectedChannel,
+      scrollTop: contentScroll ? contentScroll.scrollTop : 0
+    };
+  }
+
+  function isEnemy() {
+    return state.relation === "enemy";
+  }
+
+  function isAffairsRoute(route) {
+    return AFFAIRS_ROUTES.indexOf(route) !== -1;
+  }
+
+  function currentVisibleRoute() {
+    return isEnemy() ? "blocked" : state.route;
+  }
+
+  function navigate(route) {
+    if (isEnemy() || !ROUTES[route] || route === "blocked") {
+      return;
+    }
+
+    var samePage = route === state.route;
+    var clearHomeSubview = route === "home" && state.homeSubview !== null;
+    if (samePage && !clearHomeSubview) {
+      return;
+    }
+
+    state.history.push(snapshot());
+    state.route = route;
+
+    if (isAffairsRoute(route)) {
+      state.affairsPage = route;
+    }
+    if (route === "home") {
+      state.homeSubview = null;
+    }
+    if (route === "development") {
+      state.selectedAspect = null;
+    }
+    if (route !== "home") {
+      state.homeSubview = null;
+    }
+
+    render();
+    contentScroll.scrollTop = 0;
+  }
+
+  function openAffairs() {
+    if (isAffairsRoute(state.route)) {
+      return;
+    }
+    navigate("qualification");
+  }
+
+  function openHomeSubview(subview) {
+    if (state.route !== "home" || isEnemy() || state.homeSubview === subview) {
+      return;
+    }
+    state.history.push(snapshot());
+    state.homeSubview = subview;
+    render();
+    contentScroll.scrollTop = 0;
+  }
+
+  function goBack() {
+    if (isEnemy() || state.history.length === 0) {
+      return;
+    }
+    var previous = state.history.pop();
+    state.route = previous.route;
+    state.affairsPage = previous.affairsPage;
+    state.homeSubview = previous.homeSubview;
+    state.selectedAspect = previous.selectedAspect;
+    state.selectedRecord = previous.selectedRecord;
+    state.selectedChannel = previous.selectedChannel;
+    render();
+    var restoreScroll = previous.scrollTop || 0;
+    contentScroll.scrollTop = restoreScroll;
+    window.requestAnimationFrame(function () {
+      contentScroll.scrollTop = restoreScroll;
+    });
+  }
+
+  function resetToLanding() {
+    state.history = [];
+    state.route = "home";
+    state.affairsPage = "qualification";
+    state.homeSubview = null;
+    state.selectedAspect = null;
+    state.selectedRecord = "01";
+    state.selectedChannel = "trade";
+    scopeModal.hidden = true;
+    render();
+    contentScroll.scrollTop = 0;
+    showGlobalFeedback("原型窗口已重新打开：返回主页 Landing，历史栈为空。", "info");
+  }
+
+  function setMeter(element, mode) {
+    if (!element) {
+      return;
+    }
+    var segments = $$("i", element);
+    segments.forEach(function (segment, index) {
+      segment.className = "";
+      if (mode === "present") {
+        segment.className = "on";
+      } else if (mode === "info") {
+        segment.className = "info";
+      } else if (mode === "warn" && index === 2) {
+        segment.className = "warn";
+      } else if (mode === "danger" && index < 3) {
+        segment.className = "danger";
+      }
+    });
+  }
+
+  function updateNavigation() {
+    var enemy = isEnemy();
+    primaryTabs.forEach(function (tab) {
+      var nav = tab.getAttribute("data-nav");
+      var active = !enemy && (
+        (nav === "home" && state.route === "home") ||
+        (nav === "development" && state.route === "development") ||
+        (nav === "affairs" && isAffairsRoute(state.route))
+      );
+      tab.disabled = enemy;
+      tab.classList.toggle("active", active);
+      if (active) {
+        tab.setAttribute("aria-current", "page");
+      } else {
+        tab.removeAttribute("aria-current");
+      }
+    });
+
+    var affairsVisible = !enemy && isAffairsRoute(state.route);
+    secondaryNav.hidden = !affairsVisible;
+    secondaryTabs.forEach(function (tab) {
+      var target = tab.getAttribute("data-affairs");
+      var active = affairsVisible && state.route === target;
+      tab.disabled = enemy;
+      tab.classList.toggle("active", active);
+      if (active) {
+        tab.setAttribute("aria-current", "page");
+      } else {
+        tab.removeAttribute("aria-current");
+      }
+    });
+
+    topScopeBtn.disabled = enemy;
+    backButton.disabled = enemy || state.history.length === 0;
+
+    var route = ROUTES[state.route] || ROUTES.home;
+    urlText.textContent = route.url;
+    var contextText = route.context;
+    if (!enemy && state.route === "home" && state.homeSubview) {
+      contextText = state.homeSubview === "faq" ? "HOME / FAQ" : "HOME / DUTY OFFICER";
+    }
+    if (enemy) {
+      contextText = "ACCESS CONTROL / BLOCKED";
+    }
+    urlContext.textContent = contextText;
+    historyIndicator.textContent = "HIST " + String(state.history.length).padStart(2, "0");
+    topRouteText.textContent = enemy ? "访问受限" : route.label;
+
+    var visibleRoute = currentVisibleRoute();
+    pageViews.forEach(function (page) {
+      page.hidden = page.getAttribute("data-page-view") !== visibleRoute;
+    });
+
+    if (!enemy && state.route === "home") {
+      $("#homeLanding").hidden = state.homeSubview !== null;
+      $("#homeFaqView").hidden = state.homeSubview !== "faq";
+      $("#homeOfficerView").hidden = state.homeSubview !== "officer";
+    }
+  }
+
+  function updateHome() {
+    var ally = state.relation === "ally";
+    $("#welcomeTitle").textContent = "欢迎，贵方代表";
+    $("#welcomeCopy").textContent = ally
+      ? "殖民办公室已接通。协作条件与支援入口已在当前终端同步；动态派系名与领导人头衔待补充。"
+      : "殖民办公室已接通。当前可按既有事务规则查阅合作信息与入口；动态派系名与领导人头衔待补充。";
+    $("#homeNoticePresent").hidden = state.notice !== "present";
+    $("#homeNoticeEmpty").hidden = state.notice === "present";
+  }
+
+  function aspectAvailability(index) {
+    if (state.base === "empty" || state.production === "none") {
+      return false;
+    }
+    if (state.production === "all") {
+      return true;
+    }
+    return index < 2;
+  }
+
+  function aspectReason(index) {
+    if (state.base === "empty") {
+      return "尚未纳入派系基地范围";
+    }
+    if (state.production === "none") {
+      return "未检测到满足检测集合的条目";
+    }
+    return aspectAvailability(index) ? "检测集合命中（原型演示）" : "检测集合未命中（原型演示）";
+  }
+
+  function updateDevelopment() {
+    var hasBase = state.base === "present";
+    topScopeText.textContent = hasBase ? "已登记" : "未纳入";
+    setMeter(topScopeMeter, hasBase ? "present" : "empty");
+    $("#devEmptyScope").hidden = hasBase;
+    $("#devScopeSummary").textContent = hasBase
+      ? "已登记派系基地范围；主区域不显示具体基地名、数量或逐基地明细。"
+      : "尚未纳入派系基地范围；五个生产方面全部为未具备，且不回退当前地图。";
+    setMeter($("#devScopeMeter"), hasBase ? "info" : "empty");
+
+    ASPECTS.forEach(function (aspect, index) {
+      var available = aspectAvailability(index);
+      var stateElement = $("#aspectState" + index);
+      var reasonElement = $("#aspectReason" + index);
+      var row = $('[data-aspect="' + index + '"]');
+      stateElement.textContent = available ? "具备" : "未具备";
+      stateElement.className = "aspect-state " + (available ? "available" : "unavailable");
+      reasonElement.textContent = aspectReason(index);
+      row.classList.toggle("selected", state.selectedAspect === index);
+      row.setAttribute("aria-expanded", state.selectedAspect === index ? "true" : "false");
+    });
+  }
+
+  function cpcbVisual() {
+    if (state.cpcb === "Qualified") {
+      return { text: "已取得", className: "status-green" };
+    }
+    if (state.cpcb === "NotMapped") {
+      return { text: "未映射", className: "status-muted" };
+    }
+    return { text: "未取得", className: "status-amber" };
+  }
+
+  function renderAspectDetail() {
+    var empty = $("#aspectDetailEmpty");
+    var content = $("#aspectDetailContent");
+    if (state.selectedAspect === null || !ASPECTS[state.selectedAspect]) {
+      empty.hidden = false;
+      content.hidden = true;
+      return;
+    }
+
+    var index = state.selectedAspect;
+    var available = aspectAvailability(index);
+    var proof = cpcbVisual();
+    empty.hidden = true;
+    content.hidden = false;
+
+    $("#detailAspectName").textContent = ASPECTS[index].name;
+    $("#detailAspectReason").textContent = aspectReason(index);
+    $("#detailAspectState").textContent = available ? "具备" : "未具备";
+    $("#detailAspectState").className = "aspect-state " + (available ? "available" : "unavailable");
+    $("#detailCpcbStatus").textContent = proof.text;
+    $("#detailCpcbStatus").className = proof.className;
+    $("#spaceProjectRegion").hidden = state.spaceProject === "notMapped";
+    $("#spaceProjectText").textContent = state.spaceProject === "mapped"
+      ? "〔已映射摘要结构占位；不展示总航天完成度或完整依赖图〕"
+      : "";
+  }
+  function serviceAvailability(serviceId) {
+    if (isEnemy()) {
+      return { available: false, status: "关系条件未满足", reason: "当前关系未达到服务请求条件；成本按实际显示。", tone: "state-warn" };
+    }
+    if (state.supportMode === "suspended") {
+      return { available: false, status: "合作事务暂停中", reason: "暂停原因与恢复条件：[待补充]", tone: "state-warn" };
+    }
+    if (state.supportMode === "conditions") {
+      return { available: false, status: "条件未满足", reason: "冷却 / 配额 / 许可 / 目标 / 温度：实际命中项待补充。", tone: "state-warn" };
+    }
+    if (state.supportMode === "relationship" || state.relation === "neutral") {
+      return { available: false, status: "关系条件未满足", reason: "当前关系未达到服务请求条件；成本按实际显示。", tone: "state-warn" };
+    }
+    if (state.royalty === "no" && (serviceId === "fireSupport" || serviceId === "workerTeam")) {
+      return { available: false, status: "DLC 不可用", reason: "Royalty 未启用；本原型采用正式不可用状态显示，不显示可点击请求。", tone: "state-muted" };
+    }
+    return { available: true, status: "可用", reason: "条件检查：由同一状态源提供；具体条件组合待补充。", tone: "state-available" };
+  }
+
+  function setCostElement(element, tagElement) {
+    if (!element) {
+      return;
+    }
+    var isBad = state.cost !== "normal";
+    element.classList.toggle("is-danger", isBad);
+    if (tagElement) {
+      tagElement.textContent = state.cost === "insufficient"
+        ? "· 状态：不足"
+        : state.cost === "penalty"
+          ? "· 状态：惩罚"
+          : "";
+      tagElement.classList.toggle("is-danger", isBad);
+    }
+  }
+
+  function updateSupportCards() {
+    $$(".support-card").forEach(function (card) {
+      var serviceId = card.getAttribute("data-service");
+      var info = serviceAvailability(serviceId);
+      var status = $("#status-" + serviceId);
+      var condition = $("#condition-" + serviceId);
+      var action = $('[data-service-request="' + serviceId + '"]');
+      var cost = $("#cost-" + serviceId);
+      var costTag = $("#costTag-" + serviceId);
+
+      status.textContent = info.status;
+      status.className = "status-chip service-status " + info.tone;
+      condition.innerHTML = '<span class="condition-mark">—</span>' + info.reason;
+      action.disabled = !info.available;
+      card.classList.toggle("accent-military", info.available);
+      card.classList.toggle("is-available", info.available);
+      card.classList.toggle("is-unavailable", !info.available);
+      setCostElement(cost, costTag);
+      if (serviceId === "fireSupport") {
+        cost.textContent = "按弹种/类型";
+        if (state.cost === "normal") {
+          costTag.textContent = "[待补充: 当前类型与准确数值]";
+        } else {
+          costTag.textContent += " [待补充: 当前类型与准确数值]";
+        }
+      }
+    });
+
+    var suspended = state.supportMode === "suspended" && !isEnemy();
+    $("#supportSuspensionBanner").hidden = !suspended;
+
+    var targetContext = $("#supportTargetContext");
+    if (state.target === "missing") {
+      targetContext.classList.add("is-warn");
+      targetContext.innerHTML = "<strong>当前目标：未指定</strong><br><span>依赖当前目标的服务不可请求；[待补充: 具体服务依赖关系与正式说明]</span>";
+    } else {
+      targetContext.classList.remove("is-warn");
+      targetContext.innerHTML = "<strong>当前目标：已提供</strong><br><span>目标条件由同一状态源检查；[待补充: 哪些服务依赖当前目标]</span>";
+    }
+  }
+
+  function updateChannels() {
+    var externalTab = $("#externalChannelTab");
+    externalTab.hidden = state.vef === "absent";
+    if (state.vef === "absent" && state.selectedChannel === "external") {
+      state.selectedChannel = "trade";
+    }
+    channelTabs.forEach(function (tab) {
+      var channel = tab.getAttribute("data-channel");
+      var active = channel === state.selectedChannel;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var label = CHANNEL_LABELS[state.selectedChannel] || "商贸";
+    if (state.selectedChannel === "external") {
+      $("#supportChannelNote").textContent = "渠道：外部。VEF 外部雇佣/合同为独立区域；VEF 未启用时隐藏该区域。";
+    } else {
+      $("#supportChannelNote").textContent = "渠道：" + label + "。服务卡先按服务维度完整展示；渠道与服务卡片的正式映射待补充。";
+    }
+  }
+
+  function updateVef() {
+    var absent = state.vef === "absent";
+    $("#vefRegion").hidden = absent;
+    if (!absent) {
+      var available = state.vef === "available";
+      $("#vefAvailable").hidden = !available;
+      $("#vefEmpty").hidden = available;
+    }
+  }
+
+  function updateBusinessState() {
+    var suspended = state.supportMode === "suspended" && !isEnemy();
+    var enemy = isEnemy();
+    [$("#qualSuspensionBanner"), $("#materielSuspensionBanner"), $("#taskSuspensionBanner"), $("#procurementSuspensionBanner")].forEach(function (banner) {
+      banner.hidden = !suspended;
+    });
+    $("#qualScopeBanner").hidden = state.base === "present";
+
+    $$(".biz-action").forEach(function (button) {
+      var keepDisabled = button.getAttribute("data-keep-disabled") === "true";
+      if (button.id === "qualApplyBtn") {
+        button.disabled = enemy || suspended || state.base === "empty";
+      } else {
+        button.disabled = enemy || suspended || keepDisabled;
+      }
+    });
+
+    setCostElement($("#qualCostValue"), $("#qualCostTag"));
+    setCostElement($("#materielQuotaValue"), null);
+    setCostElement($("#materielCostValue"), $("#materielCostTag"));
+  }
+
+  function updateProcurementCost() {
+    var label = $("#procurementCostLabel");
+    var value = $("#procurementCostValue");
+    var tag = $("#procurementCostTag");
+    var row = $("#procurementCostRow");
+    if (state.cost === "penalty") {
+      label.textContent = "违约惩罚";
+      value.textContent = "〔实际数值待成本源〕";
+      tag.textContent = "· 状态：惩罚";
+      row.classList.add("is-danger");
+    } else if (state.cost === "insufficient") {
+      label.textContent = "所需成本";
+      value.textContent = "〔不足示例〕";
+      tag.textContent = "· 状态：不足";
+      row.classList.add("is-danger");
+    } else {
+      label.textContent = "收益预览";
+      value.textContent = "〔收益计算占位〕";
+      tag.textContent = "";
+      row.classList.remove("is-danger");
+    }
+    setCostElement(value, tag);
+    $("#procurementPenaltyLine").textContent = state.cost === "penalty"
+      ? "〔实际数值待成本源；惩罚态可见〕"
+      : "〔实际数值待成本源〕";
+  }
+
+  function updateRecords() {
+    recordRows.forEach(function (row) {
+      var selected = row.getAttribute("data-record") === state.selectedRecord;
+      row.classList.toggle("selected", selected);
+      var badge = $(".record-state", row);
+      badge.textContent = selected ? "选中" : "记录";
+    });
+    $("#qualSelectedRecord").textContent = "档位 " + state.selectedRecord;
+    var proof = cpcbVisual();
+    var qualProof = $("#qualProofStatus");
+    qualProof.textContent = proof.text;
+    qualProof.className = proof.className;
+  }
+
+  function updateResultPanel() {
+    var box = $("#supportResultBox");
+    var messages = {
+      none: "暂无操作结果。",
+      success: "结果：成功。[待补充: 实际扣费/保留值与正式反馈文案]",
+      cancel: "结果：已取消。不扣资源。[待补充: 正式反馈文案]",
+      failure: "结果：失败。[待补充: 失败原因、是否扣除与正式反馈文案]",
+      incomplete: "结果：派发不完整。[待补充: 实际扣除状态与重试说明]"
+    };
+    var tone = { none: "", success: " tone-success", cancel: " tone-cancel", failure: " tone-danger", incomplete: " tone-warn" };
+    box.textContent = messages[state.result] || messages.none;
+    box.className = "result-box" + (tone[state.result] || "");
+  }
+
+  function updateMarquee() {
+    var text = isEnemy()
+      ? ""
+      : "DMS COLONIAL OFFICE // 事务频道在线 // 主页 · 殖民发展 · 合作事务 // " + ROUTES[state.route].label;
+    marqueeText.textContent = text;
+    marqueeTextDuplicate.textContent = text;
+  }
+
+  function syncDebugControls() {
+    debugControls.relation.value = state.relation;
+    debugControls.support.value = state.supportMode;
+    debugControls.base.value = state.base;
+    debugControls.production.value = state.production;
+    debugControls.vef.value = state.vef;
+    debugControls.notice.value = state.notice;
+    debugControls.target.value = state.target;
+    debugControls.cost.value = state.cost;
+    debugControls.royalty.value = state.royalty;
+    debugControls.cpcb.value = state.cpcb;
+    debugControls.spaceProject.value = state.spaceProject;
+    debugControls.result.value = state.result;
+    debugControls.locale.value = state.locale;
+  }
+
+  function updateDebugReadout() {
+    var localeText = state.locale === "zh" ? "ZH" : "EN→ZH-FALLBACK";
+    debugReadout.textContent =
+      "REL=" + state.relation.toUpperCase() +
+      " / SUPPORT=" + state.supportMode.toUpperCase() +
+      " / BASE=" + state.base.toUpperCase() +
+      " / PROD=" + state.production.toUpperCase() +
+      " / VEF=" + state.vef.toUpperCase() +
+      " / COST=" + state.cost.toUpperCase() +
+      " / COPY=" + localeText;
+  }
+
+  function render() {
+    updateNavigation();
+    updateHome();
+    updateDevelopment();
+    renderAspectDetail();
+    updateChannels();
+    updateSupportCards();
+    updateVef();
+    updateBusinessState();
+    updateProcurementCost();
+    updateRecords();
+    updateResultPanel();
+    updateMarquee();
+    syncDebugControls();
+    updateDebugReadout();
+  }
+
+  function showGlobalFeedback(message, tone) {
+    globalFeedbackText.textContent = message;
+    globalFeedback.className = "feedback-bar" + (tone ? " tone-" + tone : "");
+    globalFeedback.hidden = false;
+    if (feedbackTimer) {
+      window.clearTimeout(feedbackTimer);
+    }
+    feedbackTimer = window.setTimeout(function () {
+      globalFeedback.hidden = true;
+    }, 6500);
+  }
+
+  function openScopeModal() {
+    if (isEnemy()) {
+      return;
+    }
+    scopeMainMap.checked = state.base === "present";
+    scopeAnnexA.checked = false;
+    scopeAnnexB.checked = false;
+    scopeModal.hidden = false;
+    scopeMainMap.focus();
+  }
+
+  function closeScopeModal() {
+    scopeModal.hidden = true;
+    topScopeBtn.focus();
+  }
+
+  function saveScope() {
+    var anyChecked = $$('input[name="scopeMap"]:checked', scopeModal).length > 0;
+    state.base = anyChecked ? "present" : "empty";
+    scopeModal.hidden = true;
+    render();
+    showGlobalFeedback(
+      anyChecked
+        ? "基地范围已保存（原型状态）：发展页与 CPCB 空范围状态已刷新。"
+        : "基地范围为空（原型状态）：发展页五方面统一显示“尚未纳入派系基地范围”。",
+      "info"
+    );
+  }
+
+  function setResult(result) {
+    state.result = result;
+    debugControls.result.value = result;
+    updateResultPanel();
+  }
+  function handleAction(action, element) {
+    if (!action) {
+      return;
+    }
+    switch (action) {
+      case "go-development":
+        navigate("development");
+        break;
+      case "go-affairs":
+        openAffairs();
+        break;
+      case "home-faq":
+        openHomeSubview("faq");
+        break;
+      case "home-officer":
+        openHomeSubview("officer");
+        break;
+      case "back":
+        goBack();
+        break;
+      case "open-scope":
+        openScopeModal();
+        break;
+      case "close-scope":
+        closeScopeModal();
+        break;
+      case "save-scope":
+        saveScope();
+        break;
+      case "navigate-qualification":
+        navigate("qualification");
+        break;
+      case "service-request": {
+        var serviceId = element.getAttribute("data-service-request");
+        if (!element.disabled) {
+          setResult("success");
+          showGlobalFeedback("请求入口已触发：" + SERVICE_NAMES[serviceId] + "。具体扣费与正式反馈文案待补充。", "success");
+        }
+        break;
+      }
+      case "qual-apply":
+        showGlobalFeedback("申请评定入口已触发；五档条件、配额经济与结果文案待补充。", "info");
+        break;
+      case "materiel-minus":
+      case "materiel-plus":
+        showGlobalFeedback("批量步进仅保留结构占位；步长、数量下限与取整规则待补充。", "info");
+        break;
+      case "materiel-place":
+        showGlobalFeedback("空投选址入口已触发；取消/恢复、成本与业务反馈待补充。", "info");
+        break;
+      case "task-refresh":
+        showGlobalFeedback("委托板刷新入口已触发；委托数据与正式空状态文案待补充。", "info");
+        break;
+      case "procurement-sign":
+        showGlobalFeedback("签署草案入口已触发；签署条件与正式反馈待补充。", "info");
+        break;
+      case "procurement-verify":
+        showGlobalFeedback("精确核验入口已触发；封缄清单与核验规则待补充。", "info");
+        break;
+      case "procurement-settle":
+        showGlobalFeedback("结算入口已触发；预览与实际收益、扣费反馈待补充。", "info");
+        break;
+      case "vef-hire":
+        if (state.vef === "available") {
+          setResult("success");
+          showGlobalFeedback("VEF 新订雇佣入口已触发（原型占位）。", "success");
+        }
+        break;
+      case "vef-contract":
+        if (state.vef === "available") {
+          setResult("success");
+          showGlobalFeedback("VEF 合同管理入口已触发（原型占位）。", "success");
+        }
+        break;
+      case "comm-console":
+        showGlobalFeedback("切换原版通讯入口为结构占位；精确 Key 与返回行为待补充。", "info");
+        break;
+      case "devmode":
+        showGlobalFeedback("DevMode 开发者入口为结构占位；可见条件与 Key 待补充。", "info");
+        break;
+      default:
+        showGlobalFeedback("原型操作已触发；正式业务反馈待补充。", "info");
+        break;
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var primaryTab = event.target.closest("[data-nav]");
+    if (primaryTab && !primaryTab.disabled) {
+      var nav = primaryTab.getAttribute("data-nav");
+      if (nav === "home") {
+        navigate("home");
+      } else if (nav === "development") {
+        navigate("development");
+      } else if (nav === "affairs") {
+        openAffairs();
+      }
+      return;
+    }
+
+    var affairsTab = event.target.closest("[data-affairs]");
+    if (affairsTab && !affairsTab.disabled) {
+      navigate(affairsTab.getAttribute("data-affairs"));
+      return;
+    }
+
+    var aspectRow = event.target.closest(".aspect-row");
+    if (aspectRow) {
+      state.selectedAspect = Number(aspectRow.getAttribute("data-aspect"));
+      render();
+      return;
+    }
+
+    var recordRow = event.target.closest("[data-record]");
+    if (recordRow) {
+      state.selectedRecord = recordRow.getAttribute("data-record");
+      render();
+      return;
+    }
+
+    var channelTab = event.target.closest("[data-channel]");
+    if (channelTab && !channelTab.disabled) {
+      state.selectedChannel = channelTab.getAttribute("data-channel");
+      render();
+      return;
+    }
+
+    var actionElement = event.target.closest("[data-action]");
+    if (actionElement) {
+      if (actionElement.disabled) {
+        return;
+      }
+      handleAction(actionElement.getAttribute("data-action"), actionElement);
+    }
+  });
+
+  backButton.addEventListener("click", function () {
+    goBack();
+  });
+
+  debugControls.relation.addEventListener("change", function () {
+    state.relation = this.value;
+    state.supportMode = "auto";
+    if (isEnemy()) {
+      scopeModal.hidden = true;
+    }
+    render();
+  });
+
+  debugControls.support.addEventListener("change", function () {
+    state.supportMode = this.value;
+    if (this.value === "relationship") {
+      state.relation = "neutral";
+    } else if (this.value === "conditions" || this.value === "suspended") {
+      state.relation = "ally";
+    }
+    render();
+  });
+
+  debugControls.base.addEventListener("change", function () {
+    state.base = this.value;
+    render();
+  });
+
+  debugControls.production.addEventListener("change", function () {
+    state.production = this.value;
+    render();
+  });
+
+  debugControls.vef.addEventListener("change", function () {
+    state.vef = this.value;
+    render();
+  });
+
+  debugControls.notice.addEventListener("change", function () {
+    state.notice = this.value;
+    render();
+  });
+
+  debugControls.target.addEventListener("change", function () {
+    state.target = this.value;
+    render();
+  });
+
+  debugControls.cost.addEventListener("change", function () {
+    state.cost = this.value;
+    render();
+  });
+
+  debugControls.royalty.addEventListener("change", function () {
+    state.royalty = this.value;
+    render();
+  });
+
+  debugControls.cpcb.addEventListener("change", function () {
+    state.cpcb = this.value;
+    render();
+  });
+
+  debugControls.spaceProject.addEventListener("change", function () {
+    state.spaceProject = this.value;
+    render();
+  });
+
+  debugControls.result.addEventListener("change", function () {
+    state.result = this.value;
+    render();
+  });
+
+  debugControls.locale.addEventListener("change", function () {
+    state.locale = this.value;
+    render();
+    showGlobalFeedback(
+      state.locale === "zh"
+        ? "文案模式：中文优先。"
+        : "文案模式：英文缺失时使用中文回退；原型不展示原始 Key 或空白。",
+      "info"
+    );
+  });
+
+  $("#debugReopen").addEventListener("click", resetToLanding);
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !scopeModal.hidden) {
+      closeScopeModal();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

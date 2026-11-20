@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="zh-CN" data-reference-version="v6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="殖民办公室界面参考件（第六版）：16:9 字符终端设计参考，不是最终视觉验收依据。">
+<title>殖民办公室界面参考件（第六版·字符终端）</title>
+<style>
+:root {
+  --bg: #0D1018;
+  --panel: #151A22;
+  --ink: #E6ECF2;
+  --muted: #889196;
+  --rule: #2E343D;
+  --green: #6B8E5A;
+  --green-deep: #5A7A4A;
+  --green-bright: #8CAE76;
+  --copper: #D48C3C;
+  --copper-bright: #E4A060;
+  --amber: #F4A261;
+  --cyan: #3A8A7A;
+  --mono: "Cascadia Mono", "Consolas", "NSimSun", "MS Gothic", "Microsoft YaHei", monospace;
+  --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  padding: 16px 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #06090C;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+}
+button, select { font: inherit; }
+.reference-bar {
+  width: 1280px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  background: #11161C;
+  color: var(--muted);
+  font-size: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.reference-bar strong { color: var(--green-bright); font-size: 11px; font-weight: 600; }
+.reference-bar .tag { padding: 2px 6px; background: var(--green-deep); color: var(--bg); font-size: 9px; }
+.reference-bar .meta { color: var(--muted); }
+.reference-bar .right { margin-left: auto; color: var(--muted); font-size: 9px; }
+.controls {
+  width: 1280px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--rule);
+  background: #11161C;
+  color: var(--ink);
+  font-size: 10px;
+}
+.controls summary {
+  padding: 7px 10px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.controls summary::-webkit-details-marker { display: none; }
+.controls summary::after { content: "展开"; margin-left: auto; color: var(--muted); font-size: 9px; }
+.controls[open] summary::after { content: "收起"; }
+.controls summary strong { color: var(--green-bright); letter-spacing: 0.04em; }
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 10px;
+  border-top: 1px solid var(--rule);
+}
+.control label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; }
+.control select {
+  width: 100%;
+  height: 26px;
+  border: 0;
+  background: #0D1018;
+  color: var(--ink);
+  padding: 3px 5px;
+  font-size: 11px;
+}
+.control-toggle { display: flex; align-items: center; gap: 6px; padding-top: 15px; color: var(--muted); }
+.control-toggle input { accent-color: var(--green); }
+.screen-wrap { width: 1280px; height: 720px; max-width: calc(100vw - 32px); overflow: hidden; }
+.screen {
+  width: 1280px;
+  height: 720px;
+  display: grid;
+  grid-template-columns: repeat(160, 8px);
+  grid-template-rows: repeat(45, 16px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 16px;
+  font-variant-ligatures: none;
+  overflow: hidden;
+  cursor: default;
+}
+.ch { white-space: pre; overflow: hidden; height: 16px; line-height: 16px; }
+.c-ink { color: var(--ink); }
+.c-muted { color: var(--muted); }
+.c-green { color: var(--green); }
+.c-green-bright { color: var(--green-bright); }
+.c-green-deep { color: var(--green-deep); }
+.c-copper { color: var(--copper); }
+.c-copper-bright { color: var(--copper-bright); }
+.c-amber { color: var(--amber); }
+.c-cyan { color: var(--cyan); }
+.c-dim { color: #59605F; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="reference-bar">
+  <span class="tag">仅供参考</span>
+  <strong>殖民办公室界面参考件（第六版）</strong>
+  <span class="meta">16:9 字符终端 · 设计沟通稿 · 不是游戏内最终界面 · 不用于最终视觉验收</span>
+  <span class="right" id="screenMeta">1280×720 · 160×45 字符格</span>
+</div>
+<details class="controls" id="controls">
+  <summary><strong>参考状态控制</strong><span>仅用于设计评审，不属于正式界面</span></summary>
+  <div class="controls-grid" id="controlsGrid">
+    <div class="control"><label for="ctlPage">页面</label><select id="ctlPage" data-state-key="route"><option value="home" selected>主页</option><option value="development">殖民发展</option><option value="qualification">资格许可</option><option value="materiel">物资配给</option><option value="tasks">任务承接</option><option value="procurement">特许采办</option><option value="support">支援服务</option><option value="blocked">访问受限</option></select></div>
+    <div class="control"><label for="ctlRelation">合作范围</label><select id="ctlRelation" data-state-key="relation"><option value="neutral" selected>中立</option><option value="ally">盟友</option><option value="enemy">敌对</option></select></div>
+    <div class="control"><label for="ctlSupport">支援状态</label><select id="ctlSupport" data-state-key="supportMode"><option value="auto" selected>自动</option><option value="relationship">范围不足</option><option value="conditions">条件不足</option><option value="suspended">暂停</option></select></div>
+    <div class="control"><label for="ctlBase">基地范围</label><select id="ctlBase" data-state-key="base"><option value="present" selected>已登记</option><option value="empty">空</option></select></div>
+    <div class="control"><label for="ctlProduction">生产状态</label><select id="ctlProduction" data-state-key="production"><option value="partial" selected>部分具备</option><option value="none">无设施</option><option value="all">全部具备</option></select></div>
+    <div class="control"><label for="ctlVef">外部服务</label><select id="ctlVef" data-state-key="vef"><option value="available" selected>可用</option><option value="absent">未启用</option><option value="empty">无可用条目</option></select></div>
+    <div class="control"><label for="ctlNotice">公告</label><select id="ctlNotice" data-state-key="notice"><option value="present" selected>有</option><option value="empty">无</option></select></div>
+    <div class="control"><label for="ctlTarget">操作目标条件</label><select id="ctlTarget" data-state-key="target"><option value="present" selected>已提供</option><option value="missing">未指定</option></select></div>
+    <div class="control"><label for="ctlCost">成本状态</label><select id="ctlCost" data-state-key="cost"><option value="normal" selected>正常</option><option value="insufficient">不足</option><option value="penalty">惩罚</option></select></div>
+    <div class="control"><label for="ctlRoyalty">皇权内容</label><select id="ctlRoyalty" data-state-key="royalty"><option value="yes" selected>启用</option><option value="no">缺失</option></select></div>
+    <div class="control"><label for="ctlCpcb">能力证明</label><select id="ctlCpcb" data-state-key="cpcb"><option value="NotQualified" selected>未取得</option><option value="Qualified">已取得</option><option value="NotMapped">未映射</option></select></div>
+    <div class="control"><label for="ctlSpace">太空项目</label><select id="ctlSpace" data-state-key="spaceProject"><option value="notMapped" selected>未映射</option><option value="mapped">已映射摘要</option></select></div>
+    <div class="control"><label for="ctlResult">结果反馈</label><select id="ctlResult" data-state-key="result"><option value="none" selected>无</option><option value="success">成功</option><option value="cancel">取消</option><option value="failure">失败</option><option value="incomplete">派发不完整</option></select></div>
+    <div class="control"><label for="ctlLocale">文案模式</label><select id="ctlLocale" data-state-key="locale"><option value="zh" selected>中文优先</option><option value="enfallback">英文回退</option></select></div>
+    <div class="control"><label for="ctlMateriel">物资草稿</label><select id="ctlMateriel" data-state-key="materielDraft"><option value="empty" selected>空</option><option value="ready">已就绪</option></select></div>
+    <div class="control"><label for="ctlProcDraft">采办草案</label><select id="ctlProcDraft" data-state-key="procurementDraft"><option value="empty" selected>空</option><option value="ready">已就绪</option></select></div>
+    <div class="control"><label for="ctlProcContainer">采办货柜</label><select id="ctlProcContainer" data-state-key="procurementContainer"><option value="empty" selected>空</option><option value="ready">已就绪</option></select></div>
+    <div class="control"><label for="ctlTasks">任务板</label><select id="ctlTasks" data-state-key="tasksMode"><option value="listed" selected>有记录</option><option value="empty">空</option></select></div>
+    <div class="control control-toggle"><input type="checkbox" id="ctlScope"><label for="ctlScope">打开基地范围弹窗</label></div>
+  </div>
+</details>
+<div class="screen-wrap" id="screenWrap">
+  <div class="screen" id="screen" role="img" aria-label="殖民办公室字符终端参考界面"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var 列数 = 160, 行数 = 45;
+  var 屏 = document.getElementById("screen");
+  var 状态 = {
+    route: "home",
+    relation: "neutral",
+    supportMode: "auto",
+    base: "present",
+    production: "partial",
+    vef: "available",
+    notice: "present",
+    target: "present",
+    cost: "normal",
+    royalty: "yes",
+    cpcb: "NotQualified",
+    spaceProject: "notMapped",
+    result: "none",
+    locale: "zh",
+    materielDraft: "empty",
+    procurementDraft: "empty",
+    procurementContainer: "empty",
+    tasksMode: "listed",
+    selectedRecord: "01",
+    selectedAspect: null,
+    selectedChannel: "trade",
+    selectedTask: "01",
+    homeSubview: null,
+    scopeOpen: false,
+    scopeSel: [true, false, false]
+  };
+  var 格, 点击区;
+  var 页名 = {
+    home: "主页",
+    development: "殖民发展",
+    qualification: "资格许可",
+    materiel: "物资配给",
+    tasks: "任务承接",
+    procurement: "特许采办",
+    support: "支援服务",
+    blocked: "访问受限"
+  };
+  var 事务页 = ["qualification", "materiel", "tasks", "procurement", "support"];
+
+  function 重置() {
+    格 = [];
+    for (var y = 0; y < 行数; y++) {
+      格.push(new Array(列数).fill(null));
+    }
+    点击区 = [];
+  }
+
+  function 字宽(ch) {
+    var c = ch.codePointAt(0);
+    if (c >= 0x1100 && (
+      c <= 0x115f || c === 0x2329 || c === 0x232a ||
+      (c >= 0x2e80 && c <= 0xa4cf) ||
+      (c >= 0xac00 && c <= 0xd7a3) ||
+      (c >= 0xf900 && c <= 0xfaff) ||
+      (c >= 0xfe10 && c <= 0xfe19) ||
+      (c >= 0xfe30 && c <= 0xfe6f) ||
+      (c >= 0xff00 && c <= 0xff60) ||
+      (c >= 0xffe0 && c <= 0xffe6) ||
+      (c >= 0x20000 && c <= 0x3fffd)
+    )) return 2;
+    return 1;
+  }
+
+  function 串宽(s) {
+    var n = 0;
+    for (var ch of s) n += 字宽(ch);
+    return n;
+  }
+
+  function 写入(x, y, ch, 样式) {
+    if (y < 0 || y >= 行数 || x < 0 || x >= 列数) return;
+    格[y][x] = { ch: ch, style: 样式 || "c-ink" };
+    if (字宽(ch) === 2 && x + 1 < 列数) {
+      格[y][x + 1] = { ch: "", style: 样式 || "c-ink" };
+    }
+  }
+
+  function 文本(x, y, s, 样式) {
+    var cx = x;
+    for (var ch of String(s)) {
+      if (ch === "\n") { y += 1; cx = x; continue; }
+      写入(cx, y, ch, 样式);
+      cx += 字宽(ch);
+    }
+    return cx;
+  }
+
+  function 重复(x, y, n, ch, 样式) {
+    for (var i = 0; i < n; i++) 写入(x + i, y, ch, 样式);
+  }
+
+  function 横线(x, y, n, 样式) {
+    重复(x, y, n, "─", 样式 || "c-green-deep");
+  }
+
+  function 竖线(x, y, n, 样式) {
+    for (var i = 0; i < n; i++) 写入(x, y + i, "│", 样式 || "c-green");
+  }
+
+  function 框(x, y, w, h, 标题, 样式) {
+    样式 = 样式 || "c-green";
+    写入(x, y, "┌", 样式); 写入(x + w - 1, y, "┐", 样式);
+    写入(x, y + h - 1, "└", 样式); 写入(x + w - 1, y + h - 1, "┘", 样式);
+    横线(x + 1, y, w - 2, 样式);
+    横线(x + 1, y + h - 1, w - 2, 样式);
+    竖线(x, y + 1, h - 2, 样式);
+    竖线(x + w - 1, y + 1, h - 2, 样式);
+    if (标题) 文本(x + 2, y, "[ " + 标题 + " ]", 样式);
+  }
+
+  function 内框(x, y, w, h, 标题, 样式) {
+    框(x, y, w, h, 标题, 样式 || "c-green");
+  }
+
+  function 补齐(s, w, 对齐) {
+    s = String(s);
+    var out = "", used = 0;
+    for (var ch of s) {
+      var cw = 字宽(ch);
+      if (used + cw > w) break;
+      out += ch; used += cw;
+    }
+    var pad = Math.max(0, w - used);
+    return 对齐 === "右" ? " ".repeat(pad) + out : out + " ".repeat(pad);
+  }
+
+  function 表格(x, y, 宽, 表头, 行, 行样式) {
+    var top = "┌", mid = "├", bot = "└";
+    for (var i = 0; i < 宽.length; i++) {
+      top += "─".repeat(宽[i]) + (i === 宽.length - 1 ? "┐" : "┬");
+      mid += "─".repeat(宽[i]) + (i === 宽.length - 1 ? "┤" : "┼");
+      bot += "─".repeat(宽[i]) + (i === 宽.length - 1 ? "┘" : "┴");
+    }
+    文本(x, y, top, "c-green");
+    var cx = x + 1;
+    for (var c = 0; c < 表头.length; c++) {
+      文本(cx, y + 1, " " + 补齐(表头[c], 宽[c] - 2, "左") + " ", "c-green-bright");
+      cx += 宽[c] + 1;
+    }
+    文本(x, y + 2, mid, "c-green");
+    for (var r = 0; r < 行.length; r++) {
+      var yy = y + 3 + r;
+      var st = 行样式 && 行样式[r] ? 行样式[r] : "c-ink";
+      cx = x + 1;
+      for (var c2 = 0; c2 < 行[r].length; c2++) {
+        文本(cx, yy, " " + 补齐(行[r][c2], 宽[c2] - 2, c2 === 0 ? "左" : "左") + " ", st);
+        cx += 宽[c2] + 1;
+      }
+      文本(x, yy, "│", st);
+      cx = x + 1;
+      for (var c3 = 0; c3 < 宽.length - 1; c3++) {
+        cx += 宽[c3] + 1;
+        文本(cx - 1, yy, "│", st);
+      }
+      文本(x + 1 + 宽.reduce(function (a, b) { return a + b + 1; }, 0) - 1, yy, "│", st);
+    }
+    文本(x, y + 3 + 行.length, bot, "c-green");
+    return y + 3 + 行.length;
+  }
+
+  function 按钮(x, y, 文字, 动作, 样式, 可用) {
+    样式 = 样式 || "c-green-bright";
+    if (可用 === false) 样式 = "c-dim";
+    var s = "[ " + 文字 + " ]";
+    文本(x, y, s, 样式);
+    if (可用 !== false) 点击区.push({ x: x, y: y, w: 串宽(s), h: 1, action: 动作 });
+  }
+
+  function 状态文字(x, y, 文, 色调) {
+    文本(x, y, "[" + 文 + "]", 色调 || "c-green-bright");
+  }
+
+  function 进度(x, y, 宽, 百分比, 文字) {
+    文字 = 文字 || "进度";
+    var 内 = Math.max(4, 宽 - 8);
+    var 实 = Math.max(0, Math.min(内, Math.round(内 * Math.max(0, Math.min(100, 百分比)) / 100)));
+    文本(x, y, "[" + "█".repeat(实) + "░".repeat(内 - 实) + "]", "c-green");
+    文本(x + 宽 + 2, y, 文字 + " " + Math.round(百分比) + "%", "c-green-bright");
+  }
+
+  function 命中(x, y, w, h, 动作) {
+    点击区.push({ x: x, y: y, w: w, h: h, action: 动作 });
+  }
+
+  function 绘制外框() {
+    // 顶部与底部字符框
+    写入(0, 0, "╔", "c-green"); 写入(159, 0, "╗", "c-green");
+    重复(1, 0, 158, "═", "c-green");
+    写入(0, 44, "╚", "c-green"); 写入(159, 44, "╝", "c-green");
+    重复(1, 44, 158, "═", "c-green");
+    for (var y = 1; y <= 43; y++) {
+      写入(0, y, "║", "c-green");
+      写入(159, y, "║", "c-green");
+    }
+    for (var sy of [6, 8, 42]) {
+      写入(0, sy, "╠", "c-green");
+      写入(159, sy, "╣", "c-green");
+      重复(1, sy, 158, "═", "c-green");
+    }
+
+    // 标题牌
+    框(2, 1, 78, 4, "殖民办公室", "c-green");
+    文本(5, 2, "远征事务终端 · 殖民舰队官方联络", "c-green-bright");
+    文本(5, 3, "合作方：贵方代表", "c-ink");
+    文本(31, 3, "频道：在线", "c-green-bright");
+    文本(51, 3, "文案：中文", "c-muted");
+
+    // 事务状态
+    框(82, 1, 76, 4, "事务状态", "c-green");
+    文本(85, 2, "基地范围：" + (状态.base === "present" ? "已登记" : "空"), "c-ink");
+    文本(111, 2, "生产方面：" + (状态.production === "all" ? "全部具备" : 状态.production === "none" ? "无设施" : "部分具备"), "c-ink");
+    文本(85, 3, "公告：" + (状态.notice === "present" ? "有 01 条" : "无"), "c-ink");
+    文本(111, 3, "返回记录：00", "c-muted");
+
+    // 主导航
+    文本(2, 7, "[ 主页 ]", 状态.route === "home" ? "c-green-bright" : "c-muted");
+    命中(2, 7, 8, 1, "nav:home");
+    文本(13, 7, "[ 殖民发展 ]", 状态.route === "development" ? "c-green-bright" : "c-muted");
+    命中(13, 7, 12, 1, "nav:development");
+    文本(28, 7, "[ 合作事务 ]", 事务页.indexOf(状态.route) >= 0 ? "c-green-bright" : "c-muted");
+    命中(28, 7, 12, 1, "nav:affairs");
+    if (事务页.indexOf(状态.route) >= 0) {
+      文本(44, 7, "│", "c-green-deep");
+      var xs = 47;
+      var subs = [["qualification", "资格许可"], ["materiel", "物资配给"], ["tasks", "任务承接"], ["procurement", "特许采办"], ["support", "支援服务"]];
+      subs.forEach(function (s) {
+        var label = "[ " + s[1] + " ]";
+        文本(xs, 7, label, 状态.route === s[0] ? "c-green-bright" : "c-muted");
+        命中(xs, 7, 串宽(label), 1, "sub:" + s[0]);
+        xs += 串宽(label) + 3;
+      });
+    }
+    文本(139, 7, "字符终端 / 第 6 版", "c-dim");
+
+    // 左侧状态栏
+    框(2, 9, 16, 33, "终端导航", "c-green");
+    文本(4, 11, "页面：" + 页名[状态.route], "c-green-bright");
+    文本(4, 13, "路径：", "c-muted");
+    var pathLines = {
+      home: ["主页", "接待"],
+      development: ["殖民发展", "生产能力"],
+      qualification: ["合作事务", "资格许可"],
+      materiel: ["合作事务", "物资配给"],
+      tasks: ["合作事务", "任务承接"],
+      procurement: ["合作事务", "特许采办"],
+      support: ["合作事务", "支援服务"],
+      blocked: ["访问控制", "访问受限"]
+    }[状态.route] || ["主页"];
+    pathLines.forEach(function (s, i) { 文本(4, 14 + i, s, "c-ink"); });
+    文本(4, 18, "图例：", "c-muted");
+    文本(4, 19, "■ 具备", "c-green-bright");
+    文本(4, 20, "□ 未具备", "c-muted");
+    文本(4, 21, "● 当前", "c-copper");
+    文本(4, 22, "○ 未选", "c-muted");
+    文本(4, 24, "信号：", "c-muted");
+    文本(4, 25, "[██████░░]", "c-green");
+    文本(4, 26, "频道在线", "c-green-bright");
+    文本(4, 28, "参考内容", "c-dim");
+    文本(4, 29, "不作验收", "c-dim");
+    文本(4, 31, "操作提示", "c-muted");
+    文本(4, 32, "点击方框", "c-ink");
+    文本(4, 33, "文字执行", "c-ink");
+
+    // 主内容框与右栏框
+   框(19, 9, 108, 33, 页名[状态.route], "c-green");
+    框(128, 9, 31, 33, "当前状态", "c-green");
+
+    // 底部状态行
+    文本(2, 43, "结果：" + 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+    文本(96, 43, "频道：在线", "c-green");
+    文本(120, 43, "参考件：字符终端", "c-dim");
+  }
+
+  function 结果文字() {
+    return {
+      none: "当前页面暂无操作结果。",
+      success: "操作成功，结果保留在当前页面。",
+      cancel: "操作已取消，本次未扣除资源。",
+      failure: "操作失败，请查看失败阶段。",
+      incomplete: "派发不完整，请检查扣除状态。"
+    }[状态.result] || "当前页面暂无操作结果。";
+  }
+
+  function 右栏(行组, 标题) {
+    文本(130, 11, "状态 / " + 标题, "c-green-bright");
+    行组.forEach(function (s, i) { 文本(130, 13 + i, s, i === 0 ? "c-ink" : "c-muted"); });
+  }
+
+  function 渲染() {
+    重置();
+    绘制外框();
+    绘制页面();
+    if (状态.scopeOpen) 绘制范围弹窗();
+    var frag = document.createDocumentFragment();
+    for (var y = 0; y < 行数; y++) {
+      for (var x = 0; x < 列数; x++) {
+        var cell = 格[y][x];
+        if (!cell || !cell.ch) continue;
+        var span = document.createElement("span");
+        span.className = "ch " + cell.style;
+        span.textContent = cell.ch;
+        span.style.gridColumn = (x + 1) + " / span " + (字宽(cell.ch) === 2 ? 2 : 1);
+        span.style.gridRow = String(y + 1);
+        frag.appendChild(span);
+      }
+    }
+    屏.replaceChildren(frag);
+  }
+  function 绘制主页() {
+    if (状态.homeSubview) {
+      var 标题 = 状态.homeSubview === "faq" ? "常见问题" : "值班官";
+      框(21, 10, 104, 30, 标题, "c-green");
+      if (状态.homeSubview === "faq") {
+        文本(23, 12, "主页 / 常见问题", "c-green-bright");
+        文本(23, 14, "如何开始合作事务？", "c-ink");
+        文本(25, 15, "从主页进入合作事务，按资格、物资、任务与采办的顺序办理。", "c-muted");
+        文本(23, 17, "基地范围如何影响生产能力？", "c-ink");
+        文本(25, 18, "任一已纳入基地满足条件，即视为该方面具备；范围为空不回退当前地图。", "c-muted");
+        文本(23, 20, "为什么支援服务有时不可用？", "c-ink");
+        文本(25, 21, "按合作范围与具体条件判定；不可用状态显示原因与本次操作成本。", "c-muted");
+        文本(23, 23, "公告和跑马灯来自哪里？", "c-ink");
+        文本(25, 24, "来自现有新闻池和正式回退文本，不新建第二套新闻系统。", "c-muted");
+      } else {
+        文本(23, 12, "主页 / 值班官", "c-green-bright");
+        文本(23, 14, "「殖民办公室已保持频道开放。", "c-ink");
+        文本(23, 15, "所有事务以当前合作范围、可用条件及实际成本为准；", "c-ink");
+        文本(23, 16, "请按页面给出的下一步操作。」", "c-ink");
+        文本(23, 19, "本区域不承担系统目标状态，不显示关系数值。", "c-muted");
+      }
+      按钮(23, 35, "返回主页", "home:back");
+      右栏(["当前子页：" + 标题, "合作方：贵方代表", "频道：在线", "文案：中文", "提示：点击方框文字"], 标题);
+      return;
+    }
+    框(21, 10, 62, 8, "欢迎", "c-green");
+    文本(23, 12, "欢迎，贵方代表", "c-green-bright");
+    文本(23, 13, "殖民办公室已接通。当前可按既有事务规则查阅合作信息、", "c-ink");
+    文本(23, 14, "生产能力与入口。", "c-ink");
+    文本(23, 16, "合作范围：" + (状态.relation === "ally" ? "长期协作" : "标准联络"), "c-muted");
+
+    框(85, 10, 40, 8, "事务状态", "c-green");
+    文本(87, 12, "合作方：贵方代表", "c-ink");
+    文本(87, 13, "基地范围：" + (状态.base === "present" ? "已登记" : "未登记"), "c-ink");
+    文本(87, 14, "公告：" + (状态.notice === "present" ? "有 01 条" : "无可用公告"), "c-ink");
+    文本(87, 15, "频道：在线", "c-green-bright");
+
+    框(21, 19, 62, 12, "结盟权益", "c-green");
+    表格(22, 21, [6, 18, 32], ["编号", "权益", "说明"], [
+      ["01", "资格与发展", "能力记录、生产方面与长期建设"],
+      ["02", "物资与采办", "配额、目录与特许采办"],
+      ["03", "任务与协作", "委托记录与舰队协作"],
+      ["04", "舰队支援", "军事、商贸、后勤与外部服务"]
+    ]);
+    框(85, 19, 40, 12, "官方公告", "c-green");
+    if (状态.notice === "present") {
+      文本(87, 21, "舰队行政公告 / 现行", "c-green-bright");
+      文本(87, 23, "殖民办公室合作通告", "c-ink");
+      文本(87, 25, "公告正文将从现有新闻池与当前关系池中", "c-muted");
+      文本(87, 26, "选择一条，此处展示版式与信息层级。", "c-muted");
+    } else {
+      文本(87, 21, "当前没有可用公告。", "c-muted");
+      文本(87, 23, "新闻池恢复后会在此显示。", "c-muted");
+    }
+
+    框(21, 32, 62, 9, "主要入口", "c-green");
+    按钮(23, 34, "进入殖民发展", "nav:development");
+    按钮(23, 36, "进入合作事务", "nav:affairs");
+    按钮(23, 38, "查看常见问题", "home:faq");
+    框(85, 32, 40, 9, "辅助入口", "c-green");
+    按钮(87, 34, "值班官", "home:officer");
+    按钮(87, 36, "切换原版通讯", "action:comm");
+    按钮(87, 38, "开发者入口", "action:dev");
+    右栏(["合作方：贵方代表", "基地范围：" + (状态.base === "present" ? "已登记" : "空"), "公告：" + (状态.notice === "present" ? "有 01 条" : "无"), "频道：在线", "提示：点击方框文字"], "主页");
+    按钮(130, 22, "管理基地范围", "scope:open");
+  }
+
+  function 绘制发展() {
+    框(21, 10, 104, 8, "派系基地范围", "c-green");
+    文本(23, 12, "基地范围：" + (状态.base === "present" ? "已登记" : "空"), "c-green-bright");
+    文本(23, 13, "发展页只读能力证明状态；不显示具体基地名称。", "c-muted");
+    按钮(98, 12, "管理基地范围", "scope:open");
+
+    框(21, 19, 104, 12, "生产方面", "c-green");
+    var 方面 = ["原材料获取", "基本制造业", "医药制造", "精密制造业", "军火制造"];
+    var 具备 = 方面.map(function (_, i) {
+      if (状态.base === "empty" || 状态.production === "none") return false;
+      if (状态.production === "all") return true;
+      return i === 0 || i === 1;
+    });
+    var 行 = 方面.map(function (n, i) {
+      return [String(i + 1).padStart(2, "0"), n, 具备[i] ? "■ 具备" : "□ 未具备", 具备[i] ? "当前基地范围已满足" : 状态.base === "empty" ? "尚未纳入基地范围" : "当前基地范围未满足"];
+    });
+    表格(22, 21, [6, 20, 14, 58], ["编号", "方面", "状态", "原因"], 行, 行.map(function (_, i) { return 状态.selectedAspect === i ? "c-copper-bright" : "c-ink"; }));
+    方面.forEach(function (_, i) { 命中(22, 24 + i, 104, 1, "dev:aspect:" + i); });
+
+    框(21, 32, 104, 9, "方面详情", "c-green");
+    if (状态.selectedAspect === null) {
+      文本(23, 34, "选择上方任一生产方面，查看能力证明与太空项目摘要。", "c-muted");
+    } else {
+      var i = 状态.selectedAspect;
+      文本(23, 34, "方面：" + 方面[i] + "    状态：" + (具备[i] ? "具备" : "未具备"), "c-ink");
+      文本(23, 35, "原因：" + 行[i][3], "c-muted");
+      文本(23, 36, "能力证明：" + (状态.cpcb === "Qualified" ? "已取得" : 状态.cpcb === "NotMapped" ? "暂无对应资格" : "未取得"), "c-muted");
+      文本(23, 37, "太空项目：" + (状态.spaceProject === "mapped" ? "已映射摘要" : "未映射，不显示"), "c-muted");
+      按钮(98, 34, "查看资格评定", "nav:qualification");
+    }
+    右栏(["基地范围：" + (状态.base === "present" ? "已登记" : "空"), "生产方面：5 类", "能力证明：" + (状态.cpcb === "Qualified" ? "已取得" : "未取得"), "太空项目：" + (状态.spaceProject === "mapped" ? "已映射" : "未映射"), "提示：点击方面行"], "殖民发展");
+    按钮(130, 22, "管理基地范围", "scope:open");
+  }
+
+  function 绘制资格() {
+    框(21, 10, 62, 20, "评定记录", "c-green");
+    表格(22, 12, [6, 16, 10, 22], ["编号", "记录", "状态", "操作"], [
+      ["01", "评定记录 01", 状态.selectedRecord === "01" ? "当前" : "记录", "[ 查看 ]"],
+      ["02", "评定记录 02", 状态.selectedRecord === "02" ? "当前" : "记录", "[ 查看 ]"],
+      ["03", "评定记录 03", 状态.selectedRecord === "03" ? "当前" : "记录", "[ 查看 ]"],
+      ["04", "评定记录 04", 状态.selectedRecord === "04" ? "当前" : "记录", "[ 查看 ]"],
+      ["05", "评定记录 05", 状态.selectedRecord === "05" ? "当前" : "记录", "[ 查看 ]"]
+    ], [状态.selectedRecord === "01" ? "c-copper-bright" : "c-ink", 状态.selectedRecord === "02" ? "c-copper-bright" : "c-ink", 状态.selectedRecord === "03" ? "c-copper-bright" : "c-ink", 状态.selectedRecord === "04" ? "c-copper-bright" : "c-ink", 状态.selectedRecord === "05" ? "c-copper-bright" : "c-ink"]);
+    ["01", "02", "03", "04", "05"].forEach(function (r, i) { 命中(22, 15 + i, 62, 1, "qual:record:" + r); });
+    文本(23, 23, "记录与档位名称按实际能力证明数据源接入。", "c-muted");
+
+    框(85, 10, 40, 20, "记录详情", "c-green");
+    文本(87, 12, "当前记录：" + 状态.selectedRecord, "c-green-bright");
+    文本(87, 14, "能力证明：" + (状态.cpcb === "Qualified" ? "已取得" : 状态.cpcb === "NotMapped" ? "暂无对应资格" : "未取得"), "c-ink");
+    文本(87, 16, "基地范围：" + (状态.base === "present" ? "已登记" : "未登记"), "c-muted");
+    文本(87, 17, "服务状态：" + (状态.supportMode === "suspended" ? "暂停" : "可用"), "c-muted");
+    文本(87, 19, "配额点数：按实际结算", "c-muted");
+    var 可申请 = !(状态.base === "empty" || 状态.supportMode === "suspended" || 状态.relation === "enemy");
+    按钮(87, 22, "申请评定", "qual:apply", "c-copper-bright", 可申请);
+    if (!可申请) 文本(87, 24, "条件不足，暂不可申请。", "c-amber");
+
+    框(21, 31, 104, 10, "结果反馈", "c-green");
+    文本(23, 33, 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+    文本(23, 35, "不显示关系文字标签或关系数值。", "c-muted");
+    右栏(["当前记录：" + 状态.selectedRecord, "能力证明：" + (状态.cpcb === "Qualified" ? "已取得" : "未取得"), "合作范围：" + (状态.relation === "ally" ? "长期协作" : "标准联络"), "结果：" + 结果文字(), "提示：点击记录行"], "资格许可");
+  }
+
+  function 绘制物资() {
+    框(21, 10, 62, 16, "物资目录", "c-green");
+    表格(22, 12, [6, 18, 12, 20], ["编号", "条目", "配额占用", "操作"], [
+      ["01", "物资条目 01", "按实际目录", "[ 加入 ]"],
+      ["02", "物资条目 02", "按实际目录", "[ 加入 ]"],
+      ["03", "物资条目 03", "按实际目录", "[ 加入 ]"]
+    ]);
+    按钮(23, 20, "加入草稿", "mat:add");
+    文本(23, 22, "配额点数、目录资格和批量步进按实际数据源。", "c-muted");
+
+    框(21, 27, 104, 14, "配给草稿与结果", "c-green");
+    if (状态.materielDraft === "ready") {
+      文本(23, 29, "草稿状态：已就绪", "c-green-bright");
+      文本(23, 30, "已选目录条目：01 项", "c-ink");
+      文本(23, 31, "配额占用：按实际目录结算", "c-muted");
+    } else {
+      文本(23, 29, "草稿为空。选择目录条目后可生成配给草稿。", "c-muted");
+    }
+    文本(23, 34, 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+    按钮(23, 36, "取消选址并恢复草稿", "mat:cancel", "c-muted", 状态.materielDraft === "ready" || 状态.result !== "none");
+
+    框(85, 10, 40, 16, "空投与结算", "c-green");
+    文本(87, 12, "配额点数：按实际目录", "c-ink");
+    文本(87, 13, "选址状态：" + (状态.materielDraft === "ready" ? "可进入选址" : "未开始"), "c-muted");
+    var 可投放 = 状态.materielDraft === "ready" && 状态.relation !== "enemy" && 状态.supportMode !== "suspended";
+    按钮(87, 16, "选择空投坐标", "mat:place", "c-copper-bright", 可投放);
+    if (!可投放) 文本(87, 18, "需先形成可用草稿。", "c-amber");
+    按钮(87, 21, "管理基地范围", "scope:open");
+    右栏(["物资草稿：" + (状态.materielDraft === "ready" ? "已就绪" : "空"), "配额状态：" + (状态.cost === "insufficient" ? "不足" : "正常"), "结果：" + 结果文字(), "提示：点击方框文字"], "物资配给");
+  }
+
+  function 绘制任务() {
+    框(21, 10, 62, 20, "委托板", "c-green");
+    if (状态.tasksMode === "empty") {
+      文本(23, 12, "当前没有可显示的委托。", "c-muted");
+      文本(23, 13, "刷新后将重新读取现有委托数据。", "c-muted");
+    } else {
+      表格(22, 12, [6, 22, 12, 16], ["编号", "委托", "状态", "操作"], [
+        ["01", "委托记录 01", 状态.selectedTask === "01" ? "当前" : "可选", "[ 选择 ]"],
+        ["02", "委托记录 02", 状态.selectedTask === "02" ? "当前" : "可选", "[ 选择 ]"]
+      ], [状态.selectedTask === "01" ? "c-copper-bright" : "c-ink", 状态.selectedTask === "02" ? "c-copper-bright" : "c-ink"]);
+      ["01", "02"].forEach(function (t, i) { 命中(22, 15 + i, 62, 1, "task:select:" + t); });
+      文本(23, 21, "办公室内不承接或提交任务；完成后回到原版任务页。", "c-muted");
+    }
+    框(21, 31, 104, 10, "结果反馈", "c-green");
+    文本(23, 33, 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+
+    框(85, 10, 40, 20, "发布", "c-green");
+    文本(87, 12, "所选委托：" + (状态.tasksMode === "listed" ? "委托记录 " + 状态.selectedTask : "未选择"), "c-ink");
+    文本(87, 14, "目标位置：原版任务页", "c-muted");
+    var 可发布 = 状态.tasksMode === "listed" && 状态.relation !== "enemy" && 状态.supportMode !== "suspended";
+    按钮(87, 17, "发布到原版任务页", "task:publish", "c-copper-bright", 可发布);
+    按钮(87, 19, "刷新委托板", "task:refresh");
+    右栏(["任务板：" + (状态.tasksMode === "listed" ? "有记录" : "空"), "所选委托：" + (状态.tasksMode === "listed" ? "委托记录 " + 状态.selectedTask : "未选择"), "结果：" + 结果文字(), "提示：点击记录行"], "任务承接");
+  }
+
+  function 绘制采办() {
+    框(21, 10, 62, 20, "采办链路", "c-green");
+    var 草案 = 状态.procurementDraft === "ready";
+    var 货柜 = 草案 && 状态.procurementContainer === "ready";
+    var 阶段 = [
+      ["01", "草案", 草案 ? "已生成" : "待生成"],
+      ["02", "签署", 草案 ? "已签署" : "未开始"],
+      ["03", "货柜与封缄清单", 货柜 ? "已生成" : "未生成"],
+      ["04", "精确核验", 货柜 ? "待核验" : "未开始"],
+      ["05", "结算", 货柜 ? "可结算" : "未开始"]
+    ];
+    文本(23, 12, "┌────┬──────────────────┬──────────┐", "c-green");
+    for (var i = 0; i < 阶段.length; i++) {
+      文本(23, 13 + i, "│ " + 阶段[i][0] + " │ " + 补齐(阶段[i][1], 18) + "│ " + 补齐(阶段[i][2], 8) + "│", 草案 && i < 2 ? "c-green-bright" : 货柜 && i >= 2 ? "c-green-bright" : "c-muted");
+    }
+    文本(23, 18, "└────┴──────────────────┴──────────┘", "c-green");
+    文本(23, 21, "违约惩罚：按实际合约源", "c-muted");
+    文本(23, 22, "暂停恢复条件：按当前服务状态", "c-muted");
+
+    框(21, 31, 104, 10, "结果反馈", "c-green");
+    文本(23, 33, 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+
+    框(85, 10, 40, 20, "当前操作", "c-green");
+    文本(87, 12, "收益与成本：按实际结算源", "c-ink");
+    文本(87, 13, "成本状态：" + (状态.cost === "penalty" ? "惩罚" : 状态.cost === "insufficient" ? "不足" : "正常"), "c-muted");
+    按钮(87, 16, "签署草案", "proc:sign", "c-copper-bright", 状态.relation !== "enemy" && 状态.supportMode !== "suspended");
+    按钮(87, 18, "精确核验", "proc:verify", "c-copper-bright", 货柜);
+    按钮(87, 20, "结算合约", "proc:settle", "c-copper-bright", 货柜);
+    右栏(["采办草案：" + (草案 ? "已就绪" : "空"), "采办货柜：" + (货柜 ? "已就绪" : "空"), "成本：" + (状态.cost === "normal" ? "正常" : "需注意"), "结果：" + 结果文字(), "提示：点击方框文字"], "特许采办");
+  }
+
+  function 绘制支援() {
+    var 通道 = [["trade", "商贸"], ["military", "军事"], ["logistics", "后勤"], ["external", "外部服务"]];
+    var 通道文字 = 通道.map(function (c) {
+      return (状态.selectedChannel === c[0] ? "■ " : "○ ") + c[1];
+    }).join("   ");
+    框(21, 10, 104, 6, "支援渠道", "c-green");
+    文本(23, 12, 通道文字, "c-green-bright");
+    通道.forEach(function (c, i) { 命中(23 + i * 18, 12, 16, 1, "support:channel:" + c[0]); });
+    文本(23, 13, "服务可用性按合作范围、条件与操作目标判定。", "c-muted");
+
+    框(21, 17, 104, 12, "支援服务", "c-green");
+    var 服务 = [
+      ["军事增援", "军事", "舰队关系影响 −25", "militaryAid"],
+      ["火力支援", "军事", "配额点数 / 弹种", "fireSupport"],
+      ["商贸商队", "商贸", "舰队关系影响 −15", "caravan"],
+      ["舰队工人队", "后勤", "配额点数 1024", "workerTeam"]
+    ];
+    var 当前服务 = 服务.filter(function (s) { return s[1] === ({ trade: "商贸", military: "军事", logistics: "后勤", external: "外部服务" }[状态.selectedChannel] || "商贸"); });
+    var 行 = 当前服务.map(function (s) {
+      var 可用 = 可用支援(s[3]);
+      return [s[0], 可用[0], s[2]];
+    });
+    if (行.length === 0) {
+      文本(23, 19, "当前渠道没有可显示的支援服务。", "c-muted");
+    } else {
+      表格(22, 19, [6, 26, 14, 30], ["序号", "服务", "状态", "说明"], 行.map(function (r, i) { return [String(i + 1).padStart(2, "0"), r[0], r[1], r[2]]; }));
+      当前服务.forEach(function (s, i) { 命中(22, 22 + i, 104, 1, "support:request:" + s[3]); });
+    }
+
+    框(21, 30, 104, 11, "外部服务与结果", "c-green");
+    if (状态.selectedChannel === "external") {
+      文本(23, 32, "外部服务：" + (状态.vef === "available" ? "可用" : 状态.vef === "empty" ? "无可用条目" : "未启用"), "c-green-bright");
+      文本(23, 33, "按外部服务自身规则处理，不并入支援服务。", "c-muted");
+      按钮(23, 35, "新订雇佣", "support:vef:hire", "c-copper-bright", 状态.vef === "available");
+      按钮(44, 35, "合同管理", "support:vef:contract", "c-copper-bright", 状态.vef === "available");
+    } else {
+      文本(23, 32, "目标条件：" + (状态.target === "present" ? "已提供" : "未指定"), "c-muted");
+      文本(23, 33, 结果文字(), 状态.result === "failure" ? "c-amber" : "c-green-bright");
+    }
+    右栏(["合作范围：" + (状态.relation === "ally" ? "长期协作" : "标准联络"), "支援状态：" + (状态.supportMode === "suspended" ? "暂停" : 状态.supportMode === "conditions" ? "条件不足" : "自动"), "外部服务：" + (状态.vef === "available" ? "可用" : "未启用"), "目标条件：" + (状态.target === "present" ? "已提供" : "未指定"), "提示：点击通道"], "支援服务");
+  }
+
+  function 可用支援(id) {
+    if (状态.relation === "enemy") return ["不可用", "当前访问受限"];
+    if (状态.supportMode === "suspended") return ["暂停", "合作事务暂停中"];
+    if (状态.supportMode === "conditions") return ["条件不足", "条件未满足"];
+    if (状态.supportMode === "relationship") return ["范围不足", "当前合作范围暂不包含"];
+    if (状态.relation !== "ally") return ["范围不足", "当前合作范围暂不包含"];
+    if (状态.royalty === "no" && (id === "fireSupport" || id === "workerTeam")) return ["未启用", "皇权内容缺失"];
+    if (状态.target === "missing" && (id === "militaryAid" || id === "fireSupport")) return ["目标未定", "操作目标条件未提供"];
+    return ["可请求", "按当前条件可请求"];
+  }
+
+  function 绘制封锁() {
+    框(21, 10, 104, 26, "访问控制", "c-green");
+    文本(23, 13, "████████████████████████████████████████", "c-amber");
+    文本(23, 15, "当前无法进入殖民地业务区域。", "c-amber");
+    文本(23, 17, "合作条件未满足。主导航与业务入口已停用。", "c-ink");
+    文本(23, 18, "此页面只保留退出路径和恢复条件说明。", "c-muted");
+    文本(23, 21, "服务可用性：不可用", "c-muted");
+    文本(23, 22, "业务入口：已停用", "c-muted");
+    文本(23, 23, "恢复条件：等待合作条件恢复", "c-muted");
+    按钮(23, 28, "返回通讯台（模拟关闭）", "blocked:exit", "c-copper-bright");
+    框(21, 31, 104, 10, "说明", "c-green");
+    文本(23, 33, "关系条件恢复后重新打开办公室可解除封锁。", "c-muted");
+    文本(23, 34, "正式实现中该按钮将关闭办公室窗口。", "c-muted");
+    右栏(["访问状态：受限", "业务入口：停用", "恢复：等待条件", "参考件：字符终端"], "访问受限");
+  }
+
+  function 绘制页面() {
+    if (状态.route === "home") 绘制主页();
+    else if (状态.route === "development") 绘制发展();
+    else if (状态.route === "qualification") 绘制资格();
+    else if (状态.route === "materiel") 绘制物资();
+    else if (状态.route === "tasks") 绘制任务();
+    else if (状态.route === "procurement") 绘制采办();
+    else if (状态.route === "support") 绘制支援();
+    else 绘制封锁();
+  }
+
+  function 绘制范围弹窗() {
+    for (var y = 14; y <= 33; y++) for (var x = 38; x <= 121; x++) 格[y][x] = null;
+    框(38, 14, 84, 20, "派系基地范围", "c-green");
+    文本(41, 16, "勾选当前纳入派系范围的基地。", "c-muted");
+    var 名称 = ["主基地", "附加基地甲", "附加基地乙"];
+    名称.forEach(function (n, i) {
+      文本(41, 19 + i * 2, (状态.scopeSel[i] ? "■" : "□") + " " + n, 状态.scopeSel[i] ? "c-green-bright" : "c-ink");
+      命中(41, 19 + i * 2, 30, 1, "scope:toggle:" + i);
+    });
+    文本(41, 27, "范围为空时不回退当前地图。", "c-muted");
+    按钮(84, 30, "取消", "scope:cancel");
+    按钮(98, 30, "保存范围", "scope:save", "c-copper-bright");
+  }
+  function 打开范围弹窗() {
+    状态.scopeOpen = true;
+    状态.scopeSel = [状态.base === "present", false, false];
+    渲染();
+  }
+
+  function 处理动作(action) {
+    if (!action) return;
+    if (action.indexOf("nav:") === 0) {
+      var r = action.slice(4);
+      状态.route = r === "affairs" ? "qualification" : r;
+      状态.homeSubview = null;
+      渲染();
+      return;
+    }
+    if (action.indexOf("sub:") === 0) {
+      状态.route = action.slice(4);
+      状态.homeSubview = null;
+      渲染();
+      return;
+    }
+    if (action === "home:faq" || action === "home:officer") {
+      状态.homeSubview = action === "home:faq" ? "faq" : "officer";
+      渲染();
+      return;
+    }
+    if (action === "home:back") {
+      状态.homeSubview = null;
+      渲染();
+      return;
+    }
+    if (action === "scope:open") { 打开范围弹窗(); return; }
+    if (action === "scope:cancel") { 状态.scopeOpen = false; 渲染(); return; }
+    if (action === "scope:save") {
+      状态.base = 状态.scopeSel.some(Boolean) ? "present" : "empty";
+      状态.scopeOpen = false;
+      渲染();
+      return;
+    }
+    if (action.indexOf("scope:toggle:") === 0) {
+      var si = Number(action.slice(13));
+      状态.scopeSel[si] = !状态.scopeSel[si];
+      渲染();
+      return;
+    }
+    if (action.indexOf("dev:aspect:") === 0) {
+      状态.selectedAspect = Number(action.slice(11));
+      渲染();
+      return;
+    }
+    if (action.indexOf("qual:record:") === 0) {
+      状态.selectedRecord = action.slice(13);
+      渲染();
+      return;
+    }
+    if (action === "qual:apply") {
+      if (状态.base !== "empty" && 状态.supportMode !== "suspended" && 状态.relation !== "enemy") {
+        状态.result = "success";
+      } else {
+        状态.result = "failure";
+      }
+      渲染();
+      return;
+    }
+    if (action === "mat:add") {
+      状态.materielDraft = "ready";
+      状态.result = "none";
+      渲染();
+      return;
+    }
+    if (action === "mat:place") {
+      if (状态.materielDraft === "ready") 状态.result = "success";
+      渲染();
+      return;
+    }
+    if (action === "mat:cancel") {
+      状态.materielDraft = "empty";
+      状态.result = "cancel";
+      渲染();
+      return;
+    }
+    if (action.indexOf("task:select:") === 0) {
+      状态.selectedTask = action.slice(12);
+      渲染();
+      return;
+    }
+    if (action === "task:publish") {
+      if (状态.tasksMode === "listed" && 状态.relation !== "enemy") 状态.result = "success";
+      else 状态.result = "failure";
+      渲染();
+      return;
+    }
+    if (action === "task:refresh") {
+      状态.tasksMode = "listed";
+      状态.result = "none";
+      渲染();
+      return;
+    }
+    if (action === "proc:sign") {
+      状态.procurementDraft = "ready";
+      状态.result = "success";
+      渲染();
+      return;
+    }
+    if (action === "proc:verify" || action === "proc:settle") {
+      状态.result = "success";
+      渲染();
+      return;
+    }
+    if (action.indexOf("support:channel:") === 0) {
+      状态.selectedChannel = action.slice(16);
+      渲染();
+      return;
+    }
+    if (action.indexOf("support:request:") === 0) {
+      状态.result = "success";
+      渲染();
+      return;
+    }
+    if (action === "support:vef:hire" || action === "support:vef:contract") {
+      状态.result = "success";
+      渲染();
+      return;
+    }
+    if (action === "blocked:exit") {
+      状态.result = "cancel";
+      渲染();
+      return;
+    }
+    if (action === "action:comm" || action === "action:dev") {
+      状态.result = "success";
+      渲染();
+    }
+  }
+
+  function 同步控件() {
+    document.querySelectorAll("[data-state-key]").forEach(function (el) {
+      var key = el.getAttribute("data-state-key");
+      if (状态[key] !== undefined) el.value = 状态[key];
+    });
+    document.getElementById("ctlScope").checked = 状态.scopeOpen;
+  }
+
+  function 绑定控件() {
+    document.querySelectorAll("[data-state-key]").forEach(function (el) {
+      el.addEventListener("change", function () {
+        var key = el.getAttribute("data-state-key");
+        状态[key] = el.value;
+        if (key === "tasksMode" && 状态.tasksMode === "empty") 状态.selectedTask = "01";
+        渲染();
+        同步控件();
+      });
+    });
+    document.getElementById("ctlScope").addEventListener("change", function () {
+      if (this.checked) 打开范围弹窗(); else { 状态.scopeOpen = false; 渲染(); }
+    });
+  }
+
+  function 点击处理(event) {
+    var rect = 屏.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var cx = Math.floor((event.clientX - rect.left) / (rect.width / 列数));
+    var cy = Math.floor((event.clientY - rect.top) / (rect.height / 行数));
+    for (var i = 点击区.length - 1; i >= 0; i--) {
+      var h = 点击区[i];
+      if (cx >= h.x && cx < h.x + h.w && cy >= h.y && cy < h.y + h.h) {
+        if (状态.scopeOpen && h.action.indexOf("scope:") !== 0) return;
+        处理动作(h.action);
+        同步控件();
+        return;
+      }
+    }
+  }
+
+  屏.addEventListener("click", 点击处理);
+
+  function 读取查询() {
+    var q = new URLSearchParams(window.location.search);
+    ["route", "relation", "supportMode", "base", "production", "vef", "notice", "target", "cost", "royalty", "cpcb", "spaceProject", "result", "locale", "materielDraft", "procurementDraft", "procurementContainer", "tasksMode"].forEach(function (k) {
+      if (q.has(k)) 状态[k] = q.get(k);
+    });
+    if (q.has("page")) 状态.route = q.get("page");
+    if (q.has("aspect")) 状态.selectedAspect = Number(q.get("aspect"));
+    if (q.has("channel")) 状态.selectedChannel = q.get("channel");
+    if (q.has("record")) 状态.selectedRecord = q.get("record");
+    if (q.has("task")) 状态.selectedTask = q.get("task");
+    if (状态.route === "blocked") 状态.relation = "enemy";
+  }
+
+  读取查询();
+  绑定控件();
+  渲染();
+  同步控件();
+})();
+</script>
+</body>
+</html>
