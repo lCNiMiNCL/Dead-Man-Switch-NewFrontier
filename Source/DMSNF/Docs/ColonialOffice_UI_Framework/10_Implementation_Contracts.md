@@ -18,7 +18,7 @@
 | 顶层页面 | 页面 ID | 说明 |
 |---|---|---|
 | 主页 | `Home` | 官方接待、权益概览、公告、FAQ、值班官、跑马灯 |
-| 殖民发展 | `Development` | 五类生产方面与全派系能力状态 |
+| 产业概况 | `Development` | 五类生产方面与全派系能力状态 |
 | 合作事务 | `Affairs` | 五个业务页的容器 |
 
 「合作事务」内部固定五个子页：
@@ -31,7 +31,7 @@
 | 特许采办 | `Procurement` | `cf://colony-office/affairs/procurement/` |
 | 支援服务 | `Support` | `cf://colony-office/affairs/support/` |
 
-首页和殖民发展路径：
+首页和产业概况路径：
 
 - `cf://colony-office/home/`
 - `cf://colony-office/development/`
@@ -41,7 +41,7 @@
 固定使用：
 
 - `主页`
-- `殖民发展`
+- `产业概况`
 - `合作事务`
 
 合作事务页内部使用二级导航：
@@ -71,7 +71,7 @@ ColonialOfficeNavigationState
 
 - 打开办公室：`PrimarySection = Home`，`HomeSubview = Landing`；
 - 进入合作事务：`AffairsPage = Qualification`；
-- 进入殖民发展：`DevelopmentAspect = null`，显示方面列表；
+- 进入产业概况：`DevelopmentAspect = null`，显示方面列表；
 - 关闭窗口：清空历史栈并重置到 Home/Landing。
 
 `HomeSubview.Faq` 表示 FAQ 覆盖层的打开状态，不表示独立业务页面。FAQ 仍以覆盖层呈现；关闭覆盖层后恢复打开者，历史帧只负责恢复该状态。
@@ -97,7 +97,7 @@ ColonialOfficeNavigationState
 
 ### 2.1 共享范围
 
-CPCB 与殖民发展页共用同一套基地范围：
+CPCB 与产业概况页共用同一套基地范围：
 
 - `PrimaryAuditMapUniqueId`；
 - `AnnexMapUniqueIds`；
@@ -422,12 +422,12 @@ DevelopmentState
 
 | 来源 | 目标 | 必需携带状态 |
 |---|---|---|
-| 主页 | 殖民发展 | `HomeSubview` 留作返回 |
+| 主页 | 产业概况 | `HomeSubview` 留作返回 |
 | 主页 | 合作事务 | `AffairsPage` 默认 `Qualification` |
-| 殖民发展 | 资格许可 | `SelectedAspect` 留作返回 |
-| 殖民发展 | 支援页/物资页 | `SelectedAspect` 留作返回 |
+| 产业概况 | 资格许可 | `SelectedAspect` 留作返回 |
+| 产业概况 | 支援页/物资页 | `SelectedAspect` 留作返回 |
 | 合作事务 | 主页 | 保留当前 `AffairsPage` 供后退 |
-| 合作事务 | 殖民发展 | 不带 `SelectedAspect` |
+| 合作事务 | 产业概况 | 不带 `SelectedAspect` |
 
 关闭窗口清空全部状态。
 

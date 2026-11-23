@@ -133,7 +133,7 @@
 | 页面 | 文案重点 | 禁止内容 |
 |---|---|---|
 | 主页 | 官方接待、公告、权益概览、FAQ、值班官 | 关系标签、当前好感度、具体成本、发展方面 |
-| 殖民发展页 | 五类方面、能力状态、基地范围、路线摘要 | 欢迎语、权益清单、具体业务成本、关系标签 |
+| 产业概况页 | 五类方面、能力状态、基地范围、路线摘要 | 欢迎语、权益清单、具体业务成本、关系标签 |
 | 业务页 | 条件、成本、冷却、失败反馈 | 官方叙事、发展总览、方面能力总览 |
 
 ## 8. 中文优先与英文回退
@@ -205,14 +205,14 @@
 | Key | 中文初稿 |
 |---|---|
 | `DMSNF_ColonialOffice_Nav_Home` | 主页 |
-| `DMSNF_ColonialOffice_Nav_Development` | 殖民发展 |
+| `DMSNF_ColonialOffice_Nav_Development` | 产业概况 |
 | `DMSNF_ColonialOffice_Nav_Affairs` | 合作事务 |
 | `DMSNF_ColonialOffice_Nav_QualificationLicense` | 资格许可 |
 | `DMSNF_ColonialOffice_Nav_MaterialAllocation` | 物资配给 |
 | `DMSNF_ColonialOffice_Nav_TaskUndertaking` | 任务承接 |
 | `DMSNF_ColonialOffice_Nav_PeriodicProcurement` | 特许采办 |
 | `DMSNF_ColonialOffice_Nav_FleetSupport` | 支援服务 |
-| `DMSNF_ColonialOffice_Development_Title` | 殖民发展 |
+| `DMSNF_ColonialOffice_Development_Title` | 产业概况 |
 | `DMSNF_ColonialOffice_Home_Title` | 殖民办公室 |
 
 ### 12.2 主页欢迎语
@@ -254,7 +254,7 @@
 |---|---|
 | `DMSNF_ColonialOffice_Home_Notice_Title` | 官方公告 |
 | `DMSNF_ColonialOffice_Home_Notice_Fallback` | 暂无新的官方公告。 |
-| `DMSNF_ColonialOffice_Home_DevelopmentCta` | 查看殖民发展 |
+| `DMSNF_ColonialOffice_Home_DevelopmentCta` | 查看产业概况 |
 | `DMSNF_ColonialOffice_Home_AffairsCta` | 办理合作事务 |
 
 主页公告来源：
@@ -263,7 +263,7 @@
 - 只选择当前关系分类的一条；
 - 没有合适条目时使用 `Home_Notice_Fallback`。
 
-### 12.5 殖民发展页
+### 12.5 产业概况页
 
 | Key | 中文初稿 |
 |---|---|
@@ -287,7 +287,7 @@
 | Key | 中文初稿 |
 |---|---|
 | `DMSNF_ColonialOffice_Scope_Title` | 派系基地范围 |
-| `DMSNF_ColonialOffice_Scope_Description` | 选择纳入派系能力评定的基地。CPCB 评定与殖民发展共用此范围。 |
+| `DMSNF_ColonialOffice_Scope_Description` | 选择纳入派系能力评定的基地。CPCB 评定与产业概况共用此范围。 |
 | `DMSNF_ColonialOffice_Scope_Empty` | 尚未纳入任何基地。 |
 | `DMSNF_ColonialOffice_Scope_Primary` | 主要基地 |
 | `DMSNF_ColonialOffice_Scope_Annex` | 附加基地 |
