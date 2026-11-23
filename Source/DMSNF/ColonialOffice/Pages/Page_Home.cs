@@ -176,7 +176,7 @@ namespace DMSNF.ColonialOffice
 			bool transitioning = p > 0.001f && p < 0.999f;
 			if (!transitioning && !onDuty && p < 0.5f)
 			{
-				DrawLandingScrollable(inRect, host);
+				DrawPortal(inRect, host);
 				return;
 			}
 
@@ -196,7 +196,7 @@ namespace DMSNF.ColonialOffice
 				GUI.enabled = false;
 			}
 
-			DrawLandingScrollable(new Rect(0f, 0f, w, h), host);
+			DrawPortal(new Rect(0f, 0f, w, h), host);
 			if (p > 0.001f && p < 0.999f)
 			{
 				GUI.enabled = prevLandGui;
@@ -452,6 +452,193 @@ namespace DMSNF.ColonialOffice
 				DrawLandingFooterRow(new Rect(0f, y, contentW, LandingFooterExtraH - 2f), host);
 
 				Widgets.EndScrollView();
+			}
+		}
+
+		// ══ 门户门面（Plan_N_Final）══
+		/// <summary>主视觉落位 1016×543（Home_MainImage_Brief_v4 §1 的落位 rect，1:1.871）。</summary>
+		private const float PortalHeroW = 1016f;
+		private const float PortalHeroH = 543f;
+		/// <summary>右栏三入口顶端偏移（Plan 实测 148 / 348 / 548，面板相对 28 / 228 / 428）。</summary>
+		private static readonly float[] PortalRailTops = { 28f, 228f, 428f };
+		private const float PortalRailItemH = 36f;
+		/// <summary>右栏刻度距面板右缘 36（1212），文字右缘距面板右缘 42（1206）。</summary>
+		private const float PortalRailInset = 36f;
+		private const float PortalRailTextInset = 42f;
+		private const float PortalTextInset = 16f;
+		private const float AboutOverlayW = 544f;
+		private const float AboutOverlayH = 470f;
+		private static Texture2D? homeVisualCache;
+
+		private static void EnsureHomeVisual()
+		{
+			if (homeVisualCache == null)
+			{
+				homeVisualCache = ColonialOfficeUIUtility.TryLoadHomeMainVisual();
+			}
+		}
+
+		/// <summary>
+		/// 门面 = 主视觉（全站唯一图像，I-24②）+ 主视觉内左侧压字 + 右栏三入口。
+		/// 主视觉不做四边羽化，用 1px <see cref="ColonialOfficeUIUtility.SpecDivider"/> 收口（正对 ΔL* 12–16 的意象职责）。
+		/// </summary>
+		private void DrawPortal(Rect inRect, Dialog_DMSColonialOffice host)
+		{
+			Rect hero = new Rect(inRect.x, inRect.y, PortalHeroW, PortalHeroH);
+			EnsureHomeVisual();
+			if (homeVisualCache != null)
+			{
+				GUI.DrawTexture(hero, homeVisualCache, ScaleMode.StretchToFill);
+			}
+			else
+			{
+				// 贴图缺失时的降级：保持面板底，不画占位字（I-23）。
+				ColonialOfficeUIUtility.DrawBoxSolid(hero, ColonialOfficeUIUtility.SpecBarBg);
+			}
+
+			using (var guiColor = ColonialOfficeUIUtility.PreserveGuiColor())
+			{
+				// 收口只画左/下两边：上边由页眉下缘分割线承担，右边由外壳的通高竖线（x=1048）承担，
+				// 三处各画一次，避免相邻 1px 叠成 2px。
+				ColonialOfficeUIUtility.SetGuiColor(ColonialOfficeUIUtility.SpecMarker);
+				Widgets.DrawLineVertical(hero.x, hero.y, hero.height - 1f);
+				Widgets.DrawLineHorizontal(hero.x, hero.yMax - 1f, hero.width);
+				ColonialOfficeUIUtility.SetGuiColor(Color.white);
+			}
+
+			ColonialOfficeUIUtility.DrawColoredLabel(
+				new Rect(hero.x + PortalTextInset, hero.y + 62f, hero.width - 2f * PortalTextInset, 40f),
+				"DMSNF_ColonialOffice_Home_ShowcaseTitle".Translate(),
+				ColonialOfficeUIUtility.SpecTextTitle, GameFont.Medium, TextAnchor.UpperLeft);
+			ColonialOfficeUIUtility.DrawColoredLabel(
+				new Rect(hero.x + PortalTextInset, hero.y + 100f, hero.width - 2f * PortalTextInset, 24f),
+				"DMSNF_ColonialOffice_Home_ShowcaseWelcome".Translate(),
+				ColonialOfficeUIUtility.SpecTextBody, GameFont.Small, TextAnchor.UpperLeft);
+
+			DrawPortalRail(inRect, host);
+			if (aboutExpandVisual > 0.001f)
+			{
+				DrawAboutOverlay(inRect, host);
+			}
+		}
+
+		/// <summary>右栏三入口：26px 右对齐于 x=1230，4px×36 刻度在 x=1236（Plan 实测）。</summary>
+		private void DrawPortalRail(Rect inRect, Dialog_DMSColonialOffice host)
+		{
+			for (int i = 0; i < PortalRailTops.Length; i++)
+			{
+				string key = i switch
+				{
+					0 => "DMSNF_ColonialOffice_Home_ConsultTitle",
+					1 => "DMSNF_ColonialOffice_Home_RailDuty",
+					_ => "DMSNF_ColonialOffice_Home_RailLearnMore"
+				};
+				float top = inRect.y + PortalRailTops[i];
+				bool blocked = host.FaqOverlayBlocksHomeChrome || aboutExpandVisual > 0.5f;
+				bool hover = !blocked && Mouse.IsOver(new Rect(inRect.x + PortalHeroW, top, inRect.width - PortalHeroW, PortalRailItemH));
+				float hoverT = ColonialOfficeUIUtility.GetEaseTowardTarget("homeRail_" + i, hover, 0.12f);
+				ColonialOfficeUIUtility.DrawBoxSolid(
+					new Rect(inRect.xMax - PortalRailInset, top, 4f, PortalRailItemH),
+					Color.Lerp(ColonialOfficeUIUtility.SpecMarker, ColonialOfficeUIUtility.SpecWarmCopper, hoverT));
+				ColonialOfficeUIUtility.DrawColoredLabel(
+					new Rect(inRect.x + PortalHeroW, top, inRect.width - PortalHeroW - PortalRailTextInset, 44f),
+					key.Translate(),
+					Color.Lerp(ColonialOfficeUIUtility.SpecTextBody, ColonialOfficeUIUtility.SpecTextTitle, hoverT),
+					GameFont.Medium, TextAnchor.MiddleRight);
+				if (blocked || !Widgets.ButtonInvisible(new Rect(inRect.x + PortalHeroW, top, inRect.width - PortalHeroW, PortalRailItemH), false))
+				{
+					continue;
+				}
+
+				switch (i)
+				{
+					case 0:
+						host.OpenFaqFromCard(0);
+						break;
+					case 1:
+						host.BeginDutyOfficerView();
+						break;
+					default:
+						aboutExpandedTarget = !aboutExpandedTarget;
+						if (!aboutExpandedTarget)
+						{
+							aboutPageIndex = 0;
+						}
+
+						break;
+				}
+			}
+		}
+
+		/// <summary>「了解更多」= 关于我们两页档案，覆盖层形态（主页不再内联展开）。</summary>
+		private void DrawAboutOverlay(Rect area, Dialog_DMSColonialOffice host)
+		{
+			float alpha = Mathf.Clamp01(aboutExpandVisual);
+			Color mask = ColonialOfficeUIUtility.ColWindowBg;
+			mask.a = 0.82f * alpha;
+			ColonialOfficeUIUtility.DrawBoxSolid(area, mask);
+			Rect panel = new Rect(
+				area.x + (area.width - AboutOverlayW) * 0.5f,
+				area.y + (area.height - AboutOverlayH) * 0.5f,
+				AboutOverlayW, AboutOverlayH);
+			if (!Mouse.IsOver(panel) && Widgets.ButtonInvisible(area, false))
+			{
+				aboutExpandedTarget = false;
+			}
+
+			ColonialOfficeUIUtility.DrawBoxSolid(panel, ColonialOfficeUIUtility.SpecPanelBg);
+			using (var guiColor = ColonialOfficeUIUtility.PreserveGuiColor())
+			{
+				ColonialOfficeUIUtility.SetGuiColor(ColonialOfficeUIUtility.SpecDivider);
+				Widgets.DrawBox(panel, 1, null);
+				ColonialOfficeUIUtility.SetGuiColor(Color.white);
+			}
+
+			GameFont pf = Text.Font;
+			float ty = 40f;
+			try
+			{
+				Text.Font = GameFont.Medium;
+				AboutFontKey titleFont = new AboutFontKey(Text.CurFontStyle);
+				Text.Font = GameFont.Small;
+				AboutFontKey bodyFont = new AboutFontKey(Text.CurFontStyle);
+				const float bodyTextX = 48f;
+				const float bodyTextW = 448f;
+				AboutPageLayout layout = GetAboutPageLayout(aboutPageIndex, bodyTextW, titleFont, bodyFont);
+				GUI.BeginGroup(panel);
+				try
+				{
+					DrawAboutArchiveLayout(bodyTextX, ref ty, layout, ColonialOfficeUIUtility.SpecTextTitle, ColonialOfficeUIUtility.SpecTextBody);
+					float turnCy = AboutOverlayH * 0.5f - 16f;
+					if (ColonialOfficeUIUtility.DrawAboutPageTurnButton(new Rect(8f, turnCy, 32f, 32f), false, aboutPageIndex > 0, "homeAboutPrev"))
+					{
+						GoAboutPage(aboutPageIndex - 1);
+					}
+
+					if (ColonialOfficeUIUtility.DrawAboutPageTurnButton(new Rect(AboutOverlayW - 40f, turnCy, 32f, 32f), true, aboutPageIndex < 1, "homeAboutNext"))
+					{
+						GoAboutPage(aboutPageIndex + 1);
+					}
+				}
+				finally
+				{
+					GUI.EndGroup();
+				}
+
+				Rect closeHit = new Rect(panel.xMax - 72f, panel.y + 10f, 56f, 24f);
+				if (ColonialOfficeUIUtility.DrawTextLink(closeHit, "DMSNF_ColonialOffice_UrlBar_Close".Translate(), ColonialOfficeUIUtility.SpecWarmCopper, ColonialOfficeUIUtility.SpecWarmCopperHover, GameFont.Small))
+				{
+					aboutExpandedTarget = false;
+				}
+
+				ColonialOfficeUIUtility.DrawColoredLabel(
+					new Rect(panel.x, panel.yMax - 32f, panel.width, 24f),
+					(aboutPageIndex + 1) + " / 2",
+					ColonialOfficeUIUtility.SpecTextMutedBlue, GameFont.Tiny, TextAnchor.MiddleCenter);
+			}
+			finally
+			{
+				Text.Font = pf;
 			}
 		}
 

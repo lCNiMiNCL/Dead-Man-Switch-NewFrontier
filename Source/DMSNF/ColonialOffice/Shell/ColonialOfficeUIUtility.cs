@@ -6,51 +6,59 @@ namespace DMSNF.ColonialOffice
 {
 	internal static class ColonialOfficeUIUtility
 	{
-		/// <summary>暖调暗色 v2.1：窗底微调（相对 v2 #0B0E14）。</summary>
-		internal static readonly Color ColWindowBg = HexRgb("#0D1018");
+		/// <summary>画布（最底层，V1.6 冷中性蓝黑）。</summary>
+		internal static readonly Color ColWindowBg = HexRgb("#060708");
 
-		internal static readonly Color ColHeaderBg = HexRgb("#1C222C");
+		internal static readonly Color ColHeaderBg = HexRgb("#111215");
 		internal static readonly Color ColSidebarBg = new Color(0.07f, 0.09f, 0.12f, 0.92f);
-		internal static readonly Color ColAccentSilver = HexRgb("#E6ECF2");
-		internal static readonly Color ColAccentBlue = HexRgb("#889196");
-		internal static readonly Color ColTextBody = HexRgb("#E6ECF2");
+		internal static readonly Color ColAccentSilver = HexRgb("#EEF1F5");
+		internal static readonly Color ColAccentBlue = HexRgb("#878E98");
+		internal static readonly Color ColTextBody = HexRgb("#C3C8CF");
 		internal static readonly Color ColTextMuted = HexRgb("#889196");
 		internal static readonly Color ColBorder = new Color(1f, 1f, 1f, 0.08f);
 
-		internal static readonly Color SpecBarBg = HexRgb("#1C222C");
+		// ══ 色板 V1.6「冷中性蓝黑场」（基线卡 §1.3.1）══
+		// 所有中性面取同一族冷中性（H≈220、S≤14%），军绿只作唯一强调；
+		// 面差按 ΔL* 判（I-34），不得用 WCAG 比值判面差。
+		internal static readonly Color SpecBarBg = HexRgb("#111215");
 
-		/// <summary>暖调暗色 v2.1：分割线（相对 v2 #2A3340）。</summary>
-		internal static readonly Color SpecDivider = HexRgb("#2E343D");
+		/// <summary>1px 结构线（I-06 竖线 / 分界）。</summary>
+		internal static readonly Color SpecDivider = HexRgb("#2E323A");
 
-		internal static readonly Color SpecPanelBg = HexRgb("#151A22");
-		/// <summary>选中卡片、展开区等提亮底（美术顾问 #1A1F28）。</summary>
-		internal static readonly Color SpecPanelBgHighlight = HexRgb("#1A1F28");
-		internal static readonly Color SpecPanelBgHover = HexRgb("#1A2029");
-		internal static readonly Color SpecAccentMilitary = HexRgb("#6B8E5A");
+		internal static readonly Color SpecPanelBg = HexRgb("#191C21");
+		/// <summary>抬升面：选中块、卡片、浮层（ΔL* ≥12）。</summary>
+		internal static readonly Color SpecPanelBgHighlight = HexRgb("#33373F");
+		/// <summary>悬停底（交互态，不计入 I-34 的「面」）。</summary>
+		internal static readonly Color SpecPanelBgHover = HexRgb("#202328");
+		/// <summary>4px 竖条标记（导航分隔、右栏刻度）。Plan_N_Final 实测 #3C424C，登记为独立 token。</summary>
+		internal static readonly Color SpecMarker = HexRgb("#3C424C");
+		internal static readonly Color SpecAccentMilitary = HexRgb("#85B26F");
 		internal static readonly Color SpecMilitaryButton = HexRgb("#5A7A4A");
-		internal static readonly Color SpecMilitaryButtonHover = HexRgb("#6B8E5A");
+		/// <summary>I-16：hover 不抬亮填充，只加 1px <see cref="SpecMilitaryText"/> 描边。</summary>
+		internal static readonly Color SpecMilitaryButtonHover = HexRgb("#5A7A4A");
 		internal static readonly Color SpecWarmCopper = HexRgb("#D48C3C");
 		internal static readonly Color SpecWarmCopperHover = HexRgb("#E4A060");
 		internal static readonly Color SpecColdCyan = HexRgb("#3A8A7A");
 		internal static readonly Color SpecColdCyanHover = HexRgb("#4A9A8A");
 		internal static readonly Color SpecColdCyanDisabled = new Color(58f / 255f, 138f / 255f, 122f / 255f, 0.35f);
-		internal static readonly Color SpecTextTitle = HexRgb("#E6ECF2");
+		internal static readonly Color SpecTextTitle = HexRgb("#EEF1F5");
 
-		/// <summary>暖调暗色 v2.1：次级文字（相对 v2 #8899AA）。</summary>
-		internal static readonly Color SpecTextMutedBlue = HexRgb("#889196");
+		/// <summary>次级文字 / 元信息（不压 raise：ΔL* 不足）。</summary>
+		internal static readonly Color SpecTextMutedBlue = HexRgb("#878E98");
 
-		internal static readonly Color SpecNearBlack = HexRgb("#0B0E14");
-		internal static readonly Color SpecDisabledBg = HexRgb("#4A5568");
+		internal static readonly Color SpecTextBody = HexRgb("#C3C8CF");
+		internal static readonly Color SpecNearBlack = HexRgb("#010101");
+		internal static readonly Color SpecDisabledBg = HexRgb("#2A2D34");
 
-		/// <summary>暖调暗色 v2.1：跑马灯字色（相对 v2 #4A5568）。</summary>
-		internal static readonly Color SpecMarqueeText = HexRgb("#4E5868");
+		/// <summary>跑马灯字色（底栏已按 I-03 V2 移除，保留 token 供后续复用）。</summary>
+		internal static readonly Color SpecMarqueeText = HexRgb("#4A4E56");
 
-		internal static readonly Color SpecWarmWhite = HexRgb("#FAF7F2");
-		internal static readonly Color SpecOptionHoverBg = HexRgb("#252C38");
-		internal static readonly Color SpecDanger = HexRgb("#E76F51");
-		internal static readonly Color SpecAmber = HexRgb("#F4A261");
-		internal static readonly Color SpecStatCardBg = HexRgb("#151A22");
-		internal static readonly Color SpecStatusGreen = HexRgb("#6B8E5A");
+		internal static readonly Color SpecWarmWhite = HexRgb("#FBF9F7");
+		internal static readonly Color SpecOptionHoverBg = HexRgb("#202328");
+		internal static readonly Color SpecDanger = HexRgb("#FF8F78");
+		internal static readonly Color SpecAmber = HexRgb("#D1B34B");
+		internal static readonly Color SpecStatCardBg = HexRgb("#191C21");
+		internal static readonly Color SpecStatusGreen = HexRgb("#85B26F");
 		internal static readonly Color SpecShareCyan = HexRgb("#D48C3C");
 		internal static readonly Color SpecPortraitPanelBg = new Color(28f / 255f, 34f / 255f, 44f / 255f, 0.92f);
 
@@ -182,6 +190,12 @@ namespace DMSNF.ColonialOffice
 		internal static Texture2D TryLoadLinPortrait()
 		{
 			return ContentFinder<Texture2D>.Get("UI/Lin", false);
+		}
+
+		/// <summary>首页主视觉（I-24 第②类，全站唯一图像）。落位 1016×543，1× 贴图。缺失时首页降级为纯面板。</summary>
+		internal static Texture2D TryLoadHomeMainVisual()
+		{
+			return ContentFinder<Texture2D>.Get("UI/ColonialOffice/HomeMainVisual_v4", false);
 		}
 
 		internal static Texture2D TryLoadConsultCardIcon(int cardIndex)

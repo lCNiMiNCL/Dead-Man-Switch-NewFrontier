@@ -147,11 +147,11 @@
   <!-- [A | Fleet | RenegadesOnly | {0}=other faction] -->
   <DMSNF_ColonialOffice_Marquee_NEWS_A_04>The Colonial Fleet security division confirms that {0}'s illicit technology proliferation has posed a substantial threat to regional stability; the Fleet will take further measures.</DMSNF_ColonialOffice_Marquee_NEWS_A_04>
 
-  <DMSNF_ColonialOffice_UrlBar_Back>&lt; Back</DMSNF_ColonialOffice_UrlBar_Back>
+  <DMSNF_ColonialOffice_UrlBar_Back>Back</DMSNF_ColonialOffice_UrlBar_Back>
 
   <DMSNF_ColonialOffice_UrlBar_BackTip>Go back to the previous view (tabs and home landing/duty officer)</DMSNF_ColonialOffice_UrlBar_BackTip>
 
-  <DMSNF_ColonialOffice_UrlBar_Home>⌂ Home</DMSNF_ColonialOffice_UrlBar_Home>
+  <DMSNF_ColonialOffice_UrlBar_Home>Back to home</DMSNF_ColonialOffice_UrlBar_Home>
 
   <DMSNF_ColonialOffice_UrlBar_HomeTip>Go home and clear browsing history</DMSNF_ColonialOffice_UrlBar_HomeTip>
 
@@ -163,6 +163,8 @@
 
   <!-- ══ Main navigation tabs ══ -->
   <DMSNF_ColonialOffice_Nav_Home>Home</DMSNF_ColonialOffice_Nav_Home>
+  <DMSNF_ColonialOffice_Nav_Industry>Industry Overview</DMSNF_ColonialOffice_Nav_Industry>
+  <DMSNF_ColonialOffice_Nav_Affairs>Cooperation</DMSNF_ColonialOffice_Nav_Affairs>
 
   <DMSNF_ColonialOffice_Nav_QualificationLicense>Qualifications</DMSNF_ColonialOffice_Nav_QualificationLicense>
 
@@ -697,6 +699,13 @@
   <DMSNF_ColonialOffice_VefNotLoaded>Vanilla Factions Expanded - Core is not enabled: hire and contract actions are unavailable.</DMSNF_ColonialOffice_VefNotLoaded>
 
   <DMSNF_ColonialOffice_Home_LearnMore>[+ Learn more]</DMSNF_ColonialOffice_Home_LearnMore>
+  <DMSNF_ColonialOffice_Home_RailDuty>Contact Operator</DMSNF_ColonialOffice_Home_RailDuty>
+  <DMSNF_ColonialOffice_Home_RailLearnMore>Learn more</DMSNF_ColonialOffice_Home_RailLearnMore>
+
+  <!-- == Industry Overview (skeleton; content pending) == -->
+  <DMSNF_ColonialOffice_Industry_EmptyTitle>Industry archives not yet connected</DMSNF_ColonialOffice_Industry_EmptyTitle>
+  <DMSNF_ColonialOffice_Industry_EmptyBody>No data is available in this section yet.</DMSNF_ColonialOffice_Industry_EmptyBody>
+  <DMSNF_ColonialOffice_Industry_ScopeLink>Base scope</DMSNF_ColonialOffice_Industry_ScopeLink>
 
   <DMSNF_ColonialOffice_Home_ShowcaseTitle>Armed Colonial Fleet</DMSNF_ColonialOffice_Home_ShowcaseTitle>
 

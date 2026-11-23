@@ -147,22 +147,24 @@
 
   <DMSNF_ColonialOffice_Marquee_Idle>区域动态静默中，门户频道待机。</DMSNF_ColonialOffice_Marquee_Idle>
 
-  <DMSNF_ColonialOffice_UrlBar_Back>◂ 上一页</DMSNF_ColonialOffice_UrlBar_Back>
+  <DMSNF_ColonialOffice_UrlBar_Back>上一页</DMSNF_ColonialOffice_UrlBar_Back>
 
   <DMSNF_ColonialOffice_UrlBar_BackTip>返回上一视图（含业务 Tab 与主页门面/值班官）</DMSNF_ColonialOffice_UrlBar_BackTip>
 
-  <DMSNF_ColonialOffice_UrlBar_Home>⌂ 主页</DMSNF_ColonialOffice_UrlBar_Home>
+  <DMSNF_ColonialOffice_UrlBar_Home>返回主页</DMSNF_ColonialOffice_UrlBar_Home>
 
   <DMSNF_ColonialOffice_UrlBar_HomeTip>回到主页并清空浏览历史</DMSNF_ColonialOffice_UrlBar_HomeTip>
 
   <DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>已在主页门面</DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>
 
-  <DMSNF_ColonialOffice_UrlBar_Close>✕ 关闭</DMSNF_ColonialOffice_UrlBar_Close>
+  <DMSNF_ColonialOffice_UrlBar_Close>关闭</DMSNF_ColonialOffice_UrlBar_Close>
 
   <DMSNF_ColonialOffice_UrlBar_CloseTip>关闭殖民办公室</DMSNF_ColonialOffice_UrlBar_CloseTip>
 
   <!-- ══ 主导航 Tab ══ -->
   <DMSNF_ColonialOffice_Nav_Home>主页</DMSNF_ColonialOffice_Nav_Home>
+  <DMSNF_ColonialOffice_Nav_Industry>产业概况</DMSNF_ColonialOffice_Nav_Industry>
+  <DMSNF_ColonialOffice_Nav_Affairs>合作事务</DMSNF_ColonialOffice_Nav_Affairs>
 
   <DMSNF_ColonialOffice_Nav_QualificationLicense>资质许可</DMSNF_ColonialOffice_Nav_QualificationLicense>
 
@@ -721,6 +723,13 @@
   <DMSNF_ColonialOffice_VefNotLoaded>未启用 Vanilla Factions Expanded - Core：雇佣与合同功能不可用。</DMSNF_ColonialOffice_VefNotLoaded>
 
   <DMSNF_ColonialOffice_Home_LearnMore>[+ 了解更多]</DMSNF_ColonialOffice_Home_LearnMore>
+  <DMSNF_ColonialOffice_Home_RailDuty>联系接线员</DMSNF_ColonialOffice_Home_RailDuty>
+  <DMSNF_ColonialOffice_Home_RailLearnMore>了解更多</DMSNF_ColonialOffice_Home_RailLearnMore>
+
+  <!-- ══ 产业概况（本期骨架，内容待实装）══ -->
+  <DMSNF_ColonialOffice_Industry_EmptyTitle>产业档案尚未接入</DMSNF_ColonialOffice_Industry_EmptyTitle>
+  <DMSNF_ColonialOffice_Industry_EmptyBody>本分区暂无可用数据。</DMSNF_ColonialOffice_Industry_EmptyBody>
+  <DMSNF_ColonialOffice_Industry_ScopeLink>基地范围</DMSNF_ColonialOffice_Industry_ScopeLink>
 
   <DMSNF_ColonialOffice_Home_ShowcaseTitle>武装殖民舰队</DMSNF_ColonialOffice_Home_ShowcaseTitle>
 

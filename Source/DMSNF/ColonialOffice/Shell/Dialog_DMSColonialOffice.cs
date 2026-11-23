@@ -13,13 +13,11 @@ namespace DMSNF.ColonialOffice
 	{
 		private const float SafePadH = 32f;
 		private const float SafePadV = 24f;
-		private const float UrlBarHeight = 26f;
-		private const float HeaderHeight = 96f;
-		private const float NavHeight = 40f;
-		private const float FooterHeight = 24f;
+		private const float UrlBarHeight = 20f;
+		private const float HeaderHeight = 68f;
+		/// <summary>主面板高 = 首页主视觉落位高（I-04 V2：32,120,1216×543；底栏已移除）。</summary>
+		private const float MainPanelHeight = 543f;
 		private const float SectionGap = 8f;
-		private const float MainNavPadX = 8f;
-		private const float MainNavGap = 8f;
 		private const float MarqueeScrollPixelsPerSecond = 20f;
 		private const float MarqueeScrollPixelsPerSecondHover = 60f;
 		private const int MarqueeTileCount = 3;
@@ -38,7 +36,6 @@ namespace DMSNF.ColonialOffice
 
 		internal ColonialOfficeSection CurrentSection => currentSection;
 		private TimeSpeed preOpenSpeed = TimeSpeed.Normal;
-		private readonly Texture2D headerIcon;
 		private float marqueeOffset;
 		private float marqueeTextWidth = -1f;
 		private string marqueeBuiltText = null!;
@@ -66,22 +63,10 @@ namespace DMSNF.ColonialOffice
 		private readonly List<Map> playerHomeMapsCache = new List<Map>();
 		private int currentColonyIndex;
 		private int lastPlayerSettlementMapsFingerprint = int.MinValue;
-		private int navMeasureCacheKey = int.MinValue;
-		private GameFont cachedNavTabFont = GameFont.Small;
 		private int urlBarBtnCacheLangKey = int.MinValue;
 		private float cachedUrlBarBackW;
 		private float cachedUrlBarHomeW;
 		private float cachedUrlBarCloseW;
-		private int headerLayoutCacheKey = int.MinValue;
-		private float cachedHeaderTitleH;
-		private float cachedHeaderContactH;
-		private float cachedHeaderStatusH;
-		private float cachedHeaderRightBlockW;
-		private float cachedHeaderPrefixW;
-		private float cachedHeaderNameW;
-		private float cachedHeaderSwitchW;
-		private float cachedHeaderManageW;
-		private readonly ColonialOfficeTextTruncationCache settlementNameCache = new ColonialOfficeTextTruncationCache();
 
 		internal Pawn Negotiator { get; }
 		internal Faction ContactFaction { get; }
@@ -110,9 +95,9 @@ namespace DMSNF.ColonialOffice
 			doWindowBackground = false;
 			drawShadow = true;
 			closeOnClickedOutside = false;
-			headerIcon = ColonialOfficeUIUtility.TryLoadColonialOfficeHeaderIcon();
 			pages[ColonialOfficeSection.Home] = new Page_Home();
 			homePage = (Page_Home)pages[ColonialOfficeSection.Home];
+			pages[ColonialOfficeSection.Development] = new Page_IndustryOverview();
 			pages[ColonialOfficeSection.QualificationLicense] = new Page_QualificationNotice();
 			pages[ColonialOfficeSection.MaterialAllocation] = new Page_MaterialAllocation();
 			pages[ColonialOfficeSection.TaskUndertaking] = new Page_TaskUndertaking();
@@ -167,7 +152,6 @@ namespace DMSNF.ColonialOffice
 		{
 			ColonialOfficeColonyScopeUtility.RefreshPlayerSettlementMaps(playerHomeMapsCache);
 			lastPlayerSettlementMapsFingerprint = ColonialOfficeColonyScopeUtility.ComputePlayerSettlementMapsFingerprint();
-			headerLayoutCacheKey = int.MinValue;
 			if (playerHomeMapsCache.Count == 0)
 			{
 				currentColonyIndex = 0;
@@ -200,7 +184,6 @@ namespace DMSNF.ColonialOffice
 				{
 					currentColonyIndex = idx;
 					ColonialOfficeColonyScopeUtility.SyncPrimaryFromSettlementIndex(playerHomeMapsCache, idx);
-					headerLayoutCacheKey = int.MinValue;
 				}));
 			}
 
@@ -213,9 +196,7 @@ namespace DMSNF.ColonialOffice
 			urlBarHistory.Clear();
 			sectionSwitchAnimActive = false;
 			lastPlayerSettlementMapsFingerprint = int.MinValue;
-			navMeasureCacheKey = int.MinValue;
 			urlBarBtnCacheLangKey = int.MinValue;
-			headerLayoutCacheKey = int.MinValue;
 			RefreshPlayerHomeMapsCache();
 			GameComponent_DMSNFColonialOfficeProcurementSplit.TryGet()?.RecordOfficeNegotiator(Negotiator);
 			RebuildMarqueeText();
@@ -355,37 +336,28 @@ namespace DMSNF.ColonialOffice
 			dutyChatLines.Add(new DutyChatLine(DutyChatSpeaker.Staff, msgKey));
 		}
 
-		public override void DoWindowContents(Rect inRect)
+				public override void DoWindowContents(Rect inRect)
 		{
 			Widgets.DrawBoxSolid(inRect, ColonialOfficeUIUtility.ColWindowBg);
 			Rect safe = new Rect(inRect.x + SafePadH, inRect.y + SafePadV, inRect.width - 2f * SafePadH, inRect.height - 2f * SafePadV);
-			ColonialOfficeUIUtility.DrawCornerLBrackets(safe, ColonialOfficeUIUtility.SpecDivider);
-			float mainH = safe.height - UrlBarHeight - HeaderHeight - NavHeight - FooterHeight - 4f * SectionGap;
-			if (mainH < 120f)
-			{
-				mainH = 120f;
-			}
-
 			if (currentSection == ColonialOfficeSection.Home)
 			{
 				UpdateHomeSlideProgress();
 			}
 
-			float y = safe.y;
 			bool portalBlocked = ColonialOfficeRelationUtility.IsPortalAccessBlocked();
-			DrawUrlBar(new Rect(safe.x, y, safe.width, UrlBarHeight), portalBlocked);
-			y += UrlBarHeight + SectionGap;
 			bool prevGuiEnabled = GUI.enabled;
 			if (FaqOverlayBlocksHomeChrome)
 			{
 				GUI.enabled = false;
 			}
 
+			// I-03 V2（Plan_N_Final）：URL 24–44 → 8 → 页眉 52–120 → 主面板 120–663；无底栏。
+			DrawUrlBar(new Rect(safe.x, safe.y, safe.width, UrlBarHeight), portalBlocked);
+			float y = safe.y + UrlBarHeight + SectionGap;
 			DrawHeader(new Rect(safe.x, y, safe.width, HeaderHeight), portalBlocked);
-			y += HeaderHeight + SectionGap;
-			DrawMainNavRow(new Rect(safe.x, y, safe.width, NavHeight), portalBlocked);
-			y += NavHeight + SectionGap;
-			Rect body = new Rect(safe.x, y, safe.width, mainH);
+			y += HeaderHeight;
+			Rect body = new Rect(safe.x, y, safe.width, MainPanelHeight);
 			if (portalBlocked)
 			{
 				blockedPage.Draw(body, this);
@@ -395,7 +367,10 @@ namespace DMSNF.ColonialOffice
 				DrawMainContent(body);
 			}
 
-			DrawFooterMarquee(new Rect(safe.x, safe.yMax - FooterHeight, safe.width, FooterHeight), portalBlocked);
+			// I-35：主视觉右缘 / 右栏左边界，自页眉顶（52）贯穿至面板底（663）
+			GUI.color = ColonialOfficeUIUtility.SpecMarker;
+			Widgets.DrawLineVertical(safe.x + HomeHeroW, safe.y + UrlBarHeight + SectionGap, HeaderHeight + MainPanelHeight - 1f);
+			GUI.color = Color.white;
 			GUI.enabled = prevGuiEnabled;
 			bool faqWantsDraw = !portalBlocked && (faqModalOpen || faqClosing) && currentSection == ColonialOfficeSection.Home;
 			if (faqWantsDraw)
@@ -413,7 +388,6 @@ namespace DMSNF.ColonialOffice
 				}
 			}
 		}
-
 		private static Rect ComputeFaqChromeOverlayRect(Rect safe)
 		{
 			float y = safe.y + UrlBarHeight + SectionGap;
@@ -526,6 +500,8 @@ namespace DMSNF.ColonialOffice
 			{
 				case ColonialOfficeSection.Home:
 					return "home/";
+				case ColonialOfficeSection.Development:
+					return "development/";
 				case ColonialOfficeSection.QualificationLicense:
 					return "qualifications/";
 				case ColonialOfficeSection.MaterialAllocation:
@@ -622,97 +598,6 @@ namespace DMSNF.ColonialOffice
 			cachedUrlBarCloseW = Text.CalcSize("DMSNF_ColonialOffice_UrlBar_Close".Translate()).x + 16f;
 			Text.Font = pf;
 			urlBarBtnCacheLangKey = langKey;
-		}
-
-		private void EnsureHeaderLayoutCached(Rect rect, string titleStr, string contactLine, string statusLine, float titleAvailW)
-		{
-			string colonyLbl = CurrentColonySettlementLabel;
-			bool multi = PlayerHomeSettlementCount >= 2;
-			unchecked
-			{
-				int key = rect.width.GetHashCode();
-				key = key * 31 + CurrentUiLanguageKey();
-				key = key * 31 + (titleStr?.GetHashCode() ?? 0);
-				key = key * 31 + (contactLine?.GetHashCode() ?? 0);
-				key = key * 31 + (statusLine?.GetHashCode() ?? 0);
-				key = key * 31 + (colonyLbl?.GetHashCode() ?? 0);
-				key = key * 31 + (multi ? 1 : 0);
-				if (key == headerLayoutCacheKey)
-				{
-					return;
-				}
-
-				GameFont pf = Text.Font;
-				Text.Font = GameFont.Medium;
-				cachedHeaderTitleH = Text.CalcHeight(titleStr, titleAvailW);
-				Text.Font = GameFont.Small;
-				cachedHeaderContactH = Text.CalcHeight(contactLine, rect.width);
-				Text.Font = GameFont.Tiny;
-				cachedHeaderStatusH = Text.CalcHeight(statusLine, rect.width);
-
-				const float headerPrimaryInfoGap = 16f;
-				const float headerRightEdgePad = 8f;
-				string primaryPrefix = "DMSNF_ColonialOffice_AuditBase_PrimaryLabel".Translate() + "：";
-				Text.Font = GameFont.Small;
-				cachedHeaderPrefixW = Text.CalcSize(primaryPrefix).x;
-				cachedHeaderNameW = Text.CalcSize(colonyLbl).x;
-				float row1W = cachedHeaderPrefixW + cachedHeaderNameW;
-				if (multi)
-				{
-					Text.Font = GameFont.Tiny;
-					cachedHeaderSwitchW = Text.CalcSize("DMSNF_ColonialOffice_AuditBase_SwitchPrimary".Translate()).x;
-					row1W += headerPrimaryInfoGap + cachedHeaderSwitchW;
-				}
-				else
-				{
-					cachedHeaderSwitchW = 0f;
-				}
-
-				Text.Font = GameFont.Tiny;
-				cachedHeaderManageW = Text.CalcSize("DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader".Translate()).x;
-				float clampW = rect.width * 0.38f;
-				cachedHeaderRightBlockW = Mathf.Min(Mathf.Max(row1W, cachedHeaderManageW) + headerRightEdgePad, clampW);
-				Text.Font = pf;
-				headerLayoutCacheKey = key;
-			}
-		}
-
-		private void EnsureMainNavMetricsCached(float innerW, float tabW)
-		{
-			unchecked
-			{
-				int key = innerW.GetHashCode();
-				key = key * 31 + CurrentUiLanguageKey();
-				if (key == navMeasureCacheKey)
-				{
-					return;
-				}
-
-				GameFont prevFont = Text.Font;
-				Text.Font = GameFont.Small;
-				float maxW = 0f;
-				foreach (string navKey in MainNavLabelKeys)
-				{
-					maxW = Mathf.Max(maxW, Text.CalcSize(navKey.Translate()).x);
-				}
-
-				float minCell = maxW + 14f;
-				if (minCell > tabW + 0.01f)
-				{
-					Text.Font = GameFont.Tiny;
-					maxW = 0f;
-					foreach (string navKey in MainNavLabelKeys)
-					{
-						maxW = Mathf.Max(maxW, Text.CalcSize(navKey.Translate()).x);
-					}
-
-					minCell = maxW + 12f;
-				}
-
-				Text.Font = prevFont;
-				cachedNavTabFont = minCell > tabW * 0.92f ? GameFont.Tiny : GameFont.Small;
-				navMeasureCacheKey = key;
-			}
 		}
 
 		private void DrawUrlBar(Rect rect, bool portalBlocked)
@@ -813,194 +698,166 @@ namespace DMSNF.ColonialOffice
 			Text.Font = pf;
 		}
 
+		private const float NavLeftInset = 16f;
+		private const float NavMarkerW = 4f;
+		private const float NavMarkerH = 36f;
+		/// <summary>竖条 y = 页眉顶 + 16 → 68–104，中心 86 = 26px 文字行盒中心。</summary>
+		private const float NavMarkerTop = 16f;
+		private const float NavMarkerGap = 12f;
+		/// <summary>文字↔分隔、分隔↔文字等距（原 32/12 不等距，视觉上分隔条贴着后一项）。</summary>
+		private const float NavGap = 24f;
+		/// <summary>合作事务二级导航行高（handoff §2.1：二级导航行 40）。</summary>
+		private const float AffairsNavHeight = 40f;
+		/// <summary>首页主视觉宽（I-35：32→1048），即右栏左边界。</summary>
+		private const float HomeHeroW = 1016f;
+
+		/// <summary>一级导航（IA §2.3）：主页 / 产业概况 / 合作事务；合作事务落点为默认二级页（§4.3）。</summary>
+		private static readonly (ColonialOfficeSection Sec, string Key)[] TopNavItems =
+		{
+			(ColonialOfficeSection.Home, "DMSNF_ColonialOffice_Nav_Home"),
+			(ColonialOfficeSection.Development, "DMSNF_ColonialOffice_Nav_Industry"),
+			(ColonialOfficeSection.QualificationLicense, "DMSNF_ColonialOffice_Nav_Affairs")
+		};
+
+		private static readonly (ColonialOfficeSection Sec, string Key)[] AffairsNavItems =
+		{
+			(ColonialOfficeSection.QualificationLicense, "DMSNF_ColonialOffice_Nav_QualificationLicense"),
+			(ColonialOfficeSection.MaterialAllocation, "DMSNF_ColonialOffice_Nav_MaterialAllocation"),
+			(ColonialOfficeSection.TaskUndertaking, "DMSNF_ColonialOffice_Nav_TaskUndertaking"),
+			(ColonialOfficeSection.PeriodicProcurement, "DMSNF_ColonialOffice_Nav_PeriodicProcurement"),
+			(ColonialOfficeSection.FleetSupport, "DMSNF_ColonialOffice_Nav_FleetSupport")
+		};
+
+		private static bool IsAffairsSection(ColonialOfficeSection sec) =>
+			sec == ColonialOfficeSection.QualificationLicense
+			|| sec == ColonialOfficeSection.MaterialAllocation
+			|| sec == ColonialOfficeSection.TaskUndertaking
+			|| sec == ColonialOfficeSection.PeriodicProcurement
+			|| sec == ColonialOfficeSection.FleetSupport;
+
+		private bool IsTopNavSelected(ColonialOfficeSection navSec) =>
+			navSec == ColonialOfficeSection.QualificationLicense ? IsAffairsSection(currentSection) : currentSection == navSec;
+
+		/// <summary>页眉即导航（Plan_N_Final：身份条与主导航合并为 52–120 的 68px 带）。</summary>
 		private void DrawHeader(Rect rect, bool portalBlocked)
 		{
-			EnsurePlayerHomeMapsCacheFresh();
-
-			Widgets.DrawBoxSolid(rect, ColonialOfficeUIUtility.SpecBarBg);
-			GUI.color = ColonialOfficeUIUtility.SpecDivider;
+			Widgets.DrawBoxSolid(rect, ColonialOfficeUIUtility.SpecPanelBg);
+			// 页眉与主面板的分界：SpecMarker（较 SpecDivider 亮一档，压得住主视觉上缘）
+			GUI.color = ColonialOfficeUIUtility.SpecMarker;
 			Widgets.DrawLineHorizontal(rect.x, rect.yMax - 1f, rect.width);
 			GUI.color = Color.white;
-
-			const float iconSize = 48f;
-			const float iconToTitleGap = 10f;
-			const float gapLine1To2 = 6f;
-			const float gapLine2To3 = 4f;
-			const float headerRightEdgePad = 8f;
-			const float headerLine2RightMargin = 12f;
-
-			string titleStr = "DMSNF_ColonialOffice_WindowTitle".Translate();
-			string fac = ContactFaction?.Name ?? "—";
-			string contactLine = "DMSNF_ColonialOffice_Header_ContactLine".Translate(fac);
-			string statusLine = "DMSNF_ColonialOffice_Header_StatusLine".Translate();
-
-			float iconLead = headerIcon != null ? iconSize + iconToTitleGap : 0f;
-			float titleAvailW = Mathf.Max(40f, rect.width - iconLead);
-			EnsureHeaderLayoutCached(rect, titleStr, contactLine, statusLine, titleAvailW);
-			float titleH = cachedHeaderTitleH;
-			float contactH = cachedHeaderContactH;
-			float statusH = cachedHeaderStatusH;
-
-			float row1H = headerIcon != null ? Mathf.Max(iconSize, titleH) : titleH;
-			float row2RightH = MeasureHeaderSettlementRightHeight();
-			float leftStackBelowTitleH = contactH + gapLine2To3 + statusH;
-			float totalContentH = row1H + gapLine1To2 + Mathf.Max(leftStackBelowTitleH, row2RightH);
-			float y0 = rect.y + Mathf.Max(0f, (rect.height - totalContentH) * 0.5f);
-
-			if (headerIcon != null)
-			{
-				float iy = y0 + (row1H - iconSize) * 0.5f;
-				GUI.DrawTexture(new Rect(rect.x, iy, iconSize, iconSize), headerIcon, ScaleMode.ScaleToFit);
-			}
-
-			float titleX = rect.x + iconLead;
-			Rect titleR = new Rect(titleX, y0, rect.xMax - titleX, row1H);
-			Rect titleShadow = new Rect(titleR.x + 1f, titleR.y + 1f, titleR.width, titleR.height);
-			Color shadowCol = new Color(ColonialOfficeUIUtility.SpecWarmCopper.r, ColonialOfficeUIUtility.SpecWarmCopper.g, ColonialOfficeUIUtility.SpecWarmCopper.b, 0.35f);
-			ColonialOfficeUIUtility.DrawColoredLabel(titleShadow, titleStr, shadowCol, GameFont.Medium, TextAnchor.MiddleLeft);
-			ColonialOfficeUIUtility.DrawColoredLabel(titleR, titleStr, ColonialOfficeUIUtility.SpecTextTitle, GameFont.Medium, TextAnchor.MiddleLeft);
-
-			float y2 = y0 + row1H + gapLine1To2;
-			float rightBlockW = cachedHeaderRightBlockW;
-			float line2MainW = Mathf.Max(80f, rect.width - rightBlockW - headerLine2RightMargin - rect.x);
-			Rect line2Left = new Rect(rect.x, y2, line2MainW, contactH);
-			ColonialOfficeUIUtility.DrawColoredLabel(line2Left, contactLine, ColonialOfficeUIUtility.SpecTextMutedBlue, GameFont.Small, TextAnchor.MiddleLeft);
-			DrawHeaderSettlementRight(new Rect(rect.xMax - rightBlockW - headerRightEdgePad, y2, rightBlockW, row2RightH), portalBlocked);
-
-			float y3 = y2 + contactH + gapLine2To3;
-			Rect line3 = new Rect(rect.x, y3, rect.width, statusH);
-			ColonialOfficeUIUtility.DrawColoredLabel(line3, statusLine, ColonialOfficeUIUtility.SpecDisabledBg, GameFont.Tiny, TextAnchor.MiddleLeft);
-		}
-
-		private static float HeaderSettlementRightSubRowGap => 2f;
-
-		private float MeasureHeaderSettlementRightHeight()
-		{
 			GameFont pf = Text.Font;
-			Text.Font = GameFont.Small;
-			float row1H = Text.LineHeight;
-			Text.Font = GameFont.Tiny;
-			float row2H = Text.LineHeight;
-			Text.Font = pf;
-			return row1H + HeaderSettlementRightSubRowGap + row2H;
-		}
-
-		private float MeasureHeaderSettlementRightWidth()
-		{
-			return cachedHeaderRightBlockW;
-		}
-
-		private void DrawHeaderSettlementRight(Rect rect, bool portalBlocked)
-		{
-			const float headerPrimaryInfoGap = 16f;
-			string colonyLbl = CurrentColonySettlementLabel;
-			bool multi = PlayerHomeSettlementCount >= 2;
-			GameFont pf = Text.Font;
-			Text.Font = GameFont.Small;
-			float row1H = Text.LineHeight;
-			string primaryPrefix = "DMSNF_ColonialOffice_AuditBase_PrimaryLabel".Translate() + "：";
-			float prefixW = cachedHeaderPrefixW;
-			string switchLabel = "DMSNF_ColonialOffice_AuditBase_SwitchPrimary".Translate();
-			float switchW = multi ? cachedHeaderSwitchW : 0f;
-			float switchExtra = multi ? headerPrimaryInfoGap + switchW : 0f;
-			// 名字可用宽度以区块左缘为基准：区块宽 − 前缀 − 右侧“变更申报”预留。
-			// 测量字体必须与最终绘制字体一致（Small）；此前误用 x0 二次扣减（化简后恒等于 nameW - 32）
-			// 且以 Tiny 字体测量，导致截断恒触发、绘制矩形过窄被换行裁剪，殖民地名字无法显示。
-			float availableNameW = Mathf.Max(40f, rect.width - prefixW - switchExtra);
-			ColonialOfficeTextTruncationCache.Result name = settlementNameCache.Get(colonyLbl, availableNameW);
-			string displayNameLbl = name.Label;
-			float displayNameW = name.Width;
-			bool truncated = name.Truncated;
-
-			// 按截断后的实际内容宽度右对齐锚定，保证 x0 不越过区块左缘。
-			float row1BlockW = prefixW + displayNameW + switchExtra;
-			float x0 = rect.xMax - row1BlockW;
-			float row1Y = rect.y;
-			Rect infoHit = new Rect(x0, row1Y, prefixW + displayNameW, row1H);
-			TooltipHandler.TipRegion(infoHit, truncated ? colonyLbl : "DMSNF_ColonialOffice_Header_AuditBaseSummary_Tip".Translate());
-			ColonialOfficeUIUtility.DrawColoredLabel(new Rect(x0, row1Y, prefixW, row1H), primaryPrefix, ColonialOfficeUIUtility.SpecTextMutedBlue, GameFont.Small, TextAnchor.MiddleRight);
-			ColonialOfficeUIUtility.DrawColoredLabel(new Rect(x0 + prefixW, row1Y, displayNameW, row1H), displayNameLbl, ColonialOfficeUIUtility.SpecTextTitle, GameFont.Small, TextAnchor.MiddleRight);
-			if (multi && !portalBlocked)
+			try
 			{
-				Rect switchR = new Rect(x0 + prefixW + displayNameW + headerPrimaryInfoGap, row1Y, switchW, row1H);
-				Text.Font = GameFont.Tiny;
-				TooltipHandler.TipRegion(switchR, "DMSNF_ColonialOffice_AuditBase_SwitchPrimary_Tip".Translate());
-				if (ColonialOfficeUIUtility.DrawTextLink(switchR, switchLabel, ColonialOfficeUIUtility.SpecWarmCopper, ColonialOfficeUIUtility.SpecWarmCopperHover, GameFont.Tiny))
+				Text.Font = GameFont.Medium;
+				float markerY = rect.y + NavMarkerTop;
+				float x = rect.x + NavLeftInset;
+				for (int i = 0; i < TopNavItems.Length; i++)
 				{
-					OpenColonySwitcherFloatMenu();
-				}
-			}
-
-			Text.Font = GameFont.Tiny;
-			float row2Y = rect.y + row1H + HeaderSettlementRightSubRowGap;
-			float row2H = Text.LineHeight;
-			string manageLabel = "DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader".Translate();
-			float manageW = cachedHeaderManageW;
-			float manageX = rect.xMax - manageW;
-			Rect manageR = new Rect(manageX, row2Y, manageW, row2H);
-			TooltipHandler.TipRegion(manageR, "DMSNF_ColonialOffice_AuditBase_ManageAnnex_Tip".Translate());
-			if (!portalBlocked && ColonialOfficeUIUtility.DrawTextLink(manageR, manageLabel, ColonialOfficeUIUtility.SpecWarmCopper, ColonialOfficeUIUtility.SpecWarmCopperHover, GameFont.Tiny))
-			{
-				OpenColonyScopeManagementDialog();
-			}
-
-			Text.Font = pf;
-		}
-
-		private void DrawMainNavRow(Rect rect, bool portalBlocked)
-		{
-			Widgets.DrawBoxSolid(rect, ColonialOfficeUIUtility.SpecBarBg);
-			GUI.color = ColonialOfficeUIUtility.SpecDivider;
-			Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width);
-			Widgets.DrawLineHorizontal(rect.x, rect.yMax - 1f, rect.width);
-			GUI.color = Color.white;
-			float innerW = rect.width - 2f * MainNavPadX - 5f * MainNavGap;
-			float tabW = innerW / 6f;
-			EnsureMainNavMetricsCached(innerW, tabW);
-			GameFont tabFont = cachedNavTabFont;
-			float x = rect.x + MainNavPadX;
-			float tabH = rect.height - 8f;
-			float yTab = rect.y + 4f;
-			for (int i = 0; i < MainNavLabelKeys.Length; i++)
-			{
-				ColonialOfficeSection sec = (ColonialOfficeSection)i;
-				Rect r = new Rect(x, yTab, tabW, tabH);
-				bool selected = currentSection == sec;
-				string label = MainNavLabelKeys[i].Translate();
-				if (portalBlocked)
-				{
-					ColonialOfficeUIUtility.DrawColoredLabel(r, label, ColonialOfficeUIUtility.SpecDisabledBg, tabFont, TextAnchor.MiddleCenter);
-				}
-				else if (ColonialOfficeUIUtility.DrawMainNavTab(r, label, selected, "nav_" + sec, 0, null!, tabFont))
-				{
-					if (sec != currentSection)
+					ColonialOfficeSection sec = TopNavItems[i].Sec;
+					string label = TopNavItems[i].Key.Translate();
+					float labelW = Text.CalcSize(label).x;
+					bool selected = IsTopNavSelected(sec);
+					Rect hit = new Rect(x, rect.y, NavMarkerW + NavMarkerGap + labelW, rect.height);
+					bool hover = !portalBlocked && Mouse.IsOver(hit);
+					if (selected)
 					{
-						TryPushHistoryBeforeTransition(UrlBarHistoryFrame.FrameAfterNavigateTo(sec, homeSubViewTarget));
-						sectionSwitchAnimStartRealtime = Time.realtimeSinceStartup;
-						sectionSwitchAnimActive = true;
-						currentSection = sec;
-						faqModalOpen = false;
-						faqClosing = false;
+						ColonialOfficeUIUtility.DrawBoxSolid(new Rect(x, markerY, NavMarkerW, NavMarkerH), ColonialOfficeUIUtility.SpecWarmCopper);
+					}
+
+					Color col;
+					if (portalBlocked)
+					{
+						col = ColonialOfficeUIUtility.SpecDisabledBg;
+					}
+					else if (selected)
+					{
+						col = ColonialOfficeUIUtility.SpecTextTitle;
+					}
+					else
+					{
+						float hoverT = ColonialOfficeUIUtility.GetEaseTowardTarget("topNavHover_" + sec, hover, 0.12f);
+						col = Color.Lerp(ColonialOfficeUIUtility.SpecTextBody, ColonialOfficeUIUtility.SpecTextTitle, hoverT);
+					}
+
+					ColonialOfficeUIUtility.DrawColoredLabel(new Rect(x + NavMarkerW + NavMarkerGap, rect.y, labelW + 8f, rect.height), label, col, GameFont.Medium, TextAnchor.MiddleLeft);
+					if (!portalBlocked && Widgets.ButtonInvisible(hit, false))
+					{
+						NavigateToSection(sec);
+					}
+					x += NavMarkerW + NavMarkerGap + labelW;
+					if (i < TopNavItems.Length - 1)
+					{
+						x += NavGap;
+						ColonialOfficeUIUtility.DrawBoxSolid(new Rect(x, markerY, NavMarkerW, NavMarkerH), ColonialOfficeUIUtility.SpecMarker);
+						x += NavMarkerW + NavGap;
 					}
 				}
-
-				x += tabW + MainNavGap;
+			}
+			finally
+			{
+				Text.Font = pf;
 			}
 		}
 
-		private static readonly string[] MainNavLabelKeys =
+		/// <summary>合作事务二级导航行：40px 带，14px 条目，选中项 4px 暖铜标记 + 1px 收口线。</summary>
+		private void DrawAffairsSubNav(Rect rect, bool portalBlocked)
 		{
-			"DMSNF_ColonialOffice_Nav_Home",
-			"DMSNF_ColonialOffice_Nav_QualificationLicense",
-			"DMSNF_ColonialOffice_Nav_MaterialAllocation",
-			"DMSNF_ColonialOffice_Nav_TaskUndertaking",
-			"DMSNF_ColonialOffice_Nav_PeriodicProcurement",
-			"DMSNF_ColonialOffice_Nav_FleetSupport"
-		};
+			GUI.color = ColonialOfficeUIUtility.SpecDivider;
+			Widgets.DrawLineHorizontal(rect.x, rect.yMax - 1f, rect.width);
+			GUI.color = Color.white;
+			GameFont pf = Text.Font;
+			try
+			{
+				Text.Font = GameFont.Small;
+				float x = rect.x + NavLeftInset;
+				for (int i = 0; i < AffairsNavItems.Length; i++)
+				{
+					ColonialOfficeSection sec = AffairsNavItems[i].Sec;
+					string label = AffairsNavItems[i].Key.Translate();
+					float labelW = Text.CalcSize(label).x;
+					bool selected = currentSection == sec;
+					float itemW = 4f + 8f + labelW + 24f;
+					Rect hit = new Rect(x, rect.y, itemW, rect.height);
+					bool hover = !portalBlocked && Mouse.IsOver(hit);
+					if (selected)
+					{
+						ColonialOfficeUIUtility.DrawBoxSolid(new Rect(x, rect.y + 8f, 4f, rect.height - 16f), ColonialOfficeUIUtility.SpecWarmCopper);
+					}
+
+					Color col;
+					if (portalBlocked)
+					{
+						col = ColonialOfficeUIUtility.SpecDisabledBg;
+					}
+					else if (selected)
+					{
+						col = ColonialOfficeUIUtility.SpecTextTitle;
+					}
+					else
+					{
+						float hoverT = ColonialOfficeUIUtility.GetEaseTowardTarget("affairsNavHover_" + sec, hover, 0.12f);
+						col = Color.Lerp(ColonialOfficeUIUtility.SpecTextMutedBlue, ColonialOfficeUIUtility.SpecTextBody, hoverT);
+					}
+
+					ColonialOfficeUIUtility.DrawColoredLabel(new Rect(x + 12f, rect.y, labelW + 8f, rect.height), label, col, GameFont.Small, TextAnchor.MiddleLeft);
+					if (!portalBlocked && Widgets.ButtonInvisible(hit, false))
+					{
+						NavigateToSection(sec);
+					}
+
+					x += itemW;
+				}
+			}
+			finally
+			{
+				Text.Font = pf;
+			}
+		}
 
 		private void DrawMainContent(Rect rect)
 		{
-			Widgets.DrawBoxSolid(rect, ColonialOfficeUIUtility.ColWindowBg);
+			Widgets.DrawBoxSolid(rect, ColonialOfficeUIUtility.SpecPanelBg);
 			float alpha = 1f;
 			float yNudge = 0f;
 			if (sectionSwitchAnimActive)
@@ -1024,6 +881,12 @@ namespace DMSNF.ColonialOffice
 				try
 				{
 					Rect local = new Rect(0f, 0f, rect.width, rect.height);
+					if (IsAffairsSection(currentSection))
+					{
+						DrawAffairsSubNav(new Rect(0f, 0f, rect.width, AffairsNavHeight), portalBlocked: false);
+						local = new Rect(0f, AffairsNavHeight + SectionGap, rect.width, rect.height - AffairsNavHeight - SectionGap);
+					}
+
 					if (pages.TryGetValue(currentSection, out IColonialOfficePage? page))
 					{
 						page.Draw(local, this);
@@ -1039,7 +902,6 @@ namespace DMSNF.ColonialOffice
 				GUI.EndGroup();
 			}
 		}
-
 		private void RebuildMarqueeText()
 		{
 			marqueeBuiltText = ColonialOfficeMarqueeText.BuildMarquee(this);
