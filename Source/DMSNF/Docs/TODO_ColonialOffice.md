@@ -1,6 +1,7 @@
 # TODO - ColonialOffice
 
-> 最后更新：2026-11-18
+> 最后更新：2026-11-23
+> **状态：⏸ 暂停（2026-11-23 起）。恢复前先读 [ColonialOffice_Pause_2026-11-23.md](./ColonialOffice_Pause_2026-11-23.md) 的「恢复条件」。暂停期间本文所有未完成项不排期。**
 > 当前分支：`feat/colonial-office-ui-rework`（实际分支名；未使用 `docs/colonial-office-ui-framework`）
 > 代码基线：`origin/main` @ `df6efc7`
 > 文档基线：`b9af346`（`docs(colonial-office): add visual baseline to UI rework TODO`）
