@@ -25,7 +25,7 @@
 
 ### 新增：火箭试车台与空天计划闭环
 
-- 新增 `ThingDef DMSNF_EngineTestStand`（火箭试车台，5×5）：150 钢 + 2 零部件、2500 工作量、施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口，贴图 `EngineTestStand.png`（512×512，drawSize 6.8 / drawOffset z 0.595，5×5 南锚）。
+- 新增 `ThingDef DMSNF_EngineTestStand`（火箭试车台，4×3）：150 钢 + 2 零部件、2500 工作量、施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口，贴图 `EngineTestStand.png`（512×512，drawSize 6.024 / drawOffset (0.024,0,1.241)，4×3 南锚，底座 340px = 4 格宽）。
 - 新增 `CompProperties_AerospaceFacility` / `Comp_AerospaceFacility`：发射台（`kind=LaunchPad`）与试车台（`kind=TestStand`）共用；试车台只承接 `source=TestStand` 的发动机试车，发射台只展示 `source=External` 的飞行任务。
 - 新增 `JobDef` / `WorkGiverDef DMSNF_AerospaceOperation`：挂 Research 工作类型，研究员自动到试车台推进工作量；进度存在设施 comp 上，吃饭/睡觉打断、换人、存读档后都能继续。
 - 新增「空天计划」窗口：设施数据/记录/燃料、发动机试车开始与取消、发射台 PFL 活动状态、试验记录清单；开始前二次确认，取消不退燃料。

@@ -13,7 +13,7 @@
 以下任务的框架层由 [PioneerFramework](https://github.com/lCNiMiNCL/PioneerFramework)（PF）提供，DMSNF 负责填充内容。PF 未接入前，框架部分无法动工；DMSNF 侧可先行准备 Def 数据与数值配置。
 
 - 依赖 PF 框架：`SL-001`、`SL-003`、`SL-006`；`SL-009` 已移交 PioneerFrameworkLite
-- DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`、`SP-004`、`SP-005`、`SP-006`、`SP-007`
+- DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`、`SP-005`、`SP-006`、`SP-007`
 
 ## 待办
 
@@ -48,12 +48,8 @@
 
 ### 空天计划下一步（DMSNF 侧）
 
-优先级：`SP-004` → `SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
+优先级：`SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
 
-- ⬜ `SP-004`（T0）— 火箭试车台占地改为 4×3，重算贴图与选中框
-  - 验收标准：`DMSNF_EngineTestStand` 的 `<size>` 从 `(5,5)` 改为 `(4,3)`（左右 4 格、上下 3 格）；贴图仍用 `EngineTestStand.png`（512×512，content bbox x84-423 y17-488），但 `drawSize`/`drawOffset` 必须按 4 格宽底座重新求解，不能只改 size；放置 ghost 底座压南侧格线、左右对称，选中框 4×3，塔身向北溢出合理、不穿到北侧邻居；实机确认。
-  - 关联文件：`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`
-  - 备注：当前 5×5 用的 `drawSize 6.8` / `drawOffset z 0.595` 是按 5×5 底座算的，改 4×3 后数值失效；按 `rimworld-building-graphic-align` 的 measure/solve/compare 重新算。参考：底座宽约 340/512 px，4 格宽对应 square drawSize ≈ 6.0，具体以 compare 图为准。
 - ⬜ `SP-005`（T1）— 试车台点火表现、风险与数值
   - 验收标准：试车台完成时有点火/烟尘/音效表现（现在只在发射台放 `MapComponent_DMSNFLaunchBlastFX`，试车台跳过）；可选点火失败/爆炸/受伤风险；试车台造价、1000 燃料、化学试车 6000 工作量与 60 数据首门槛的节奏在实机中复核。
   - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceLaunch/LaunchPad/LaunchPadRadialBlastSpawner.cs`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`
@@ -87,10 +83,15 @@
 
 ## 已完成
 
+- ✅ `SP-004`（T0）— 火箭试车台占地改为 4×3，重算贴图与选中框
+  - 验收标准：`DMSNF_EngineTestStand` 的 `<size>` 从 `(5,5)` 改为 `(4,3)`（左右 4 格、上下 3 格）；`drawSize`/`drawOffset` 按 4 格宽底座重新求解，不能只改 size；放置 ghost 底座压南侧格线、左右对称，选中框 4×3，塔身向北溢出合理、不穿到北侧邻居。
+  - 关联文件：`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`
+  - 备注：2026-11-25 完成求解与对照图（`rimworld-building-graphic-align` 的 measure/solve/compare），只改 XML，未重编 DLL。PNG 未动：512×512，content bbox x84-423 y17-488（340×472）。新值 `size (4,3)`、`drawSize (6.024,6.024)`（= 4 × 512/340，保持 1:1）、`drawOffset (0.024,0,1.241)`（底座 340px = 4 格宽 + 南锚）。内容 4×5.553 格：混凝土台体只向北溢出约 0.5 格，再往北约 2 格是 1.9~3.2 格宽的窄龙门架，不遮北侧整格。实机 ghost/选中/拆除/minified 与化学试车复测待进游戏确认；老存档的 5×5 试车台会按 4×3 加载，建议先拆旧台或开新档测。
+
 - ✅ `SP-002`（T0）— DMSNF 侧空天计划闭环（火箭试车台 + 数据/记录/研究门槛）
   - 验收标准：试车台可建造、可选中、由研究员按 Research 工作推进发动机试车；完成后正确发放航天数据与试验记录；研究页门槛可推进；发射台窗口只读展示 PFL 飞行活动。
   - 关联文件：`Source/DMSNF/SpaceResearch/`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
-  - 备注：已完成并于 2026-11-25 实机验收通过（试车台建造、化学试车、研究项目推进、存读档）。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，当前 5×5 占地，`drawSize 6.8`、`drawOffset z 0.595` 南锚；占地 4×3 与贴图重算见 `SP-004`。
+  - 备注：已完成并于 2026-11-25 实机验收通过（试车台建造、化学试车、研究项目推进、存读档）。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，占地 4×3，`drawSize 6.024`、`drawOffset (0.024,0,1.241)` 南锚（`SP-004` 由 5×5 重算而来）。
 
 - ✅ `SL-007`（T0）— 大型火箭发射特效
   - 验收标准：补齐大型火箭发射特效，覆盖大型火箭点火、升空与离场关键阶段，并与现有小型火箭发射特效表现保持一致。

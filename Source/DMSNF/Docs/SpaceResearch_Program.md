@@ -9,7 +9,7 @@
 | 火箭试车台 | `DMSNF_EngineTestStand` | 发动机静态点火 | `source=TestStand`（化学/电推进/热核试车） |
 | 小型/大型发射台 | `DMSNF_LaunchpadS/L` | 飞行任务展示与 PFL 事件记录 | 无（`source=External` 只读展示） |
 
-- 试车台：5×5，150 钢 + 2 零部件，2500 工作量，施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口。
+- 试车台：4×3（`size (4,3)`；`drawSize 6.024`、`drawOffset z 1.241`，底座 340px = 4 格宽 + 南锚），150 钢 + 2 零部件，2500 工作量，施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口。
 - 两座发射台与试车台共用 `CompProperties_AerospaceFacility` / `Comp_AerospaceFacility`，用 `kind` 区分：
   - `kind=TestStand`：窗口只列发动机试车，可以开始；
   - `kind=LaunchPad`：窗口只列飞行任务，显示“等待 PFL 发射事件”，没有开始按钮。

@@ -3,7 +3,8 @@
 
   <!--
     火箭试车台：发动机静态点火设施。
-    贴图 512x512，content bbox x84-423 y17-488；5x5 占地，底座南锚（drawSize 6.8 / drawOffset z 0.595）。
+    贴图 512x512，content bbox x84-423 y17-488（340x472）；4x3 占地，底座 340px = 4 格宽、南锚。
+    drawSize 6.024 = 4 x 512/340（保持贴图 1:1）/ drawOffset z 1.241：底座压南侧格线、左右对称，塔身向北溢出。
     只承接 EngineTestComplete 类活动；飞行任务由发射台展示、由 PFL/原版事件记录。
   -->
   <ThingDef ParentName="BuildingBase">
@@ -14,10 +15,11 @@
     <graphicData>
       <texPath>Things/Building/SpaceLaunchTechnology/EngineTestStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(6.8,6.8)</drawSize>
-      <drawOffset>(0.027,0,0.595)</drawOffset>
+      <!-- tex 512x512（1:1，不写长方形）；content bbox x84-423 y17-488；4x3 占地按底座 4 格宽 + 南锚求解，改占地需重算 -->
+      <drawSize>(6.024,6.024)</drawSize>
+      <drawOffset>(0.024,0,1.241)</drawOffset>
     </graphicData>
-    <size>(5,5)</size>
+    <size>(4,3)</size>
     <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
