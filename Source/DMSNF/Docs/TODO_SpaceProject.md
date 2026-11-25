@@ -13,7 +13,7 @@
 以下任务的框架层由 [PioneerFramework](https://github.com/lCNiMiNCL/PioneerFramework)（PF）提供，DMSNF 负责填充内容。PF 未接入前，框架部分无法动工；DMSNF 侧可先行准备 Def 数据与数值配置。
 
 - 依赖 PF 框架：`SL-001`、`SL-003`、`SL-006`；`SL-009` 已移交 PioneerFrameworkLite
-- DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`
+- DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`、`SP-004`、`SP-005`、`SP-006`、`SP-007`
 
 ## 待办
 
@@ -46,12 +46,33 @@
   - DMSNF 内容：空间站布局、装配配方
   - 备注：暂缓。恢复条件：PF 接入 + `SL-001`~`SL-003` 都进入稳定状态后再排。
 
+### 空天计划下一步（DMSNF 侧）
+
+优先级：`SP-004` → `SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
+
+- ⬜ `SP-004`（T0）— 火箭试车台占地改为 4×3，重算贴图与选中框
+  - 验收标准：`DMSNF_EngineTestStand` 的 `<size>` 从 `(5,5)` 改为 `(4,3)`（左右 4 格、上下 3 格）；贴图仍用 `EngineTestStand.png`（512×512，content bbox x84-423 y17-488），但 `drawSize`/`drawOffset` 必须按 4 格宽底座重新求解，不能只改 size；放置 ghost 底座压南侧格线、左右对称，选中框 4×3，塔身向北溢出合理、不穿到北侧邻居；实机确认。
+  - 关联文件：`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`
+  - 备注：当前 5×5 用的 `drawSize 6.8` / `drawOffset z 0.595` 是按 5×5 底座算的，改 4×3 后数值失效；按 `rimworld-building-graphic-align` 的 measure/solve/compare 重新算。参考：底座宽约 340/512 px，4 格宽对应 square drawSize ≈ 6.0，具体以 compare 图为准。
+- ⬜ `SP-005`（T1）— 试车台点火表现、风险与数值
+  - 验收标准：试车台完成时有点火/烟尘/音效表现（现在只在发射台放 `MapComponent_DMSNFLaunchBlastFX`，试车台跳过）；可选点火失败/爆炸/受伤风险；试车台造价、1000 燃料、化学试车 6000 工作量与 60 数据首门槛的节奏在实机中复核。
+  - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceLaunch/LaunchPad/LaunchPadRadialBlastSpawner.cs`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`
+  - 备注：SP-002 已实机验收通过，但只有完成信/消息；表现与风险是下一步的“手感”工作。
+- ⬜ `SP-006`（T1）— 空天研究项目实际解锁物
+  - 验收标准：13 个 `DMSNF_ASP_*` 中，除 `RocketPropulsion` 解锁试车台外，其余项目至少有一个实际解锁物（建筑/物品/能力/配方），或明确标注为“仅门槛”并在研究页描述里说明。
+  - 关联文件：`1.7/Defs/Research/DMSNF_SpaceResearchProjects.xml`，`1.7/Defs/` 对应建筑/物品/配方
+  - 备注：当前 10 个后期门槛还被 PFL 阻塞（`SP-003`），解锁物可以并行准备，但实机验证要等 PFL 或 DevMode 补记录。
+- ⬜ `SP-007`（T2）— 空天计划收尾（配置防回归、英文、文档）
+  - 验收标准：`validate_config.py` 增加“空天计划项目不得写 `SimpleResearchBench`”防回归；既有发射台/火箭缺失的英文 DefInjected 补齐；`SpaceResearch_Program.md` 的计数/DLL/验收记录与实机结果同步。
+  - 关联文件：`tools/validate_config.py`，`1.7/Languages/English/DefInjected/`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
+  - 备注：低优先级；`SimpleResearchBench` 问题已在 `dbf43b7` 修复，防回归避免复发。
+
 ### 依赖 PFL 飞行事件
 
 - ⬜ `SP-003`（T0）— PFL 飞行事件接入
   - 验收标准：PFL 在发射/入轨/再入/交会/组装/深空成功路径调用 `AerospaceProgramUtility.Notify*`，DMSNF 侧 10 个被阻塞门槛按顺序可完成；探空火箭、重型火箭、轨道地图/空间站内容由 PFL 提供。
   - 关联文件：`Source/DMSNF/SpaceResearch/AerospaceProgramUtility.cs`，`Source/DMSNF/SpaceResearch/AerospaceActivityDef.cs`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
-  - 备注：DMSNF 侧 API、活动数据与校验已就绪；`Notify*` 会拒绝前置研究未完成的提前上报。当前 `validate_config.py` 报告 1/11 门槛可由试车台独立完成，其余 10 个等待 PFL/原版飞行事件。
+  - 备注：DMSNF 侧 API、活动数据与校验已就绪；`Notify*` 会拒绝前置研究未完成的提前上报。SP-002 已实机验收通过；当前 `validate_config.py` 报告 1/11 门槛可由试车台独立完成，其余 10 个等待 PFL/原版飞行事件。PFL 接入前不建议用抽象任务假造这些记录。
 
 ### DMSNF 独立
 
@@ -69,7 +90,7 @@
 - ✅ `SP-002`（T0）— DMSNF 侧空天计划闭环（火箭试车台 + 数据/记录/研究门槛）
   - 验收标准：试车台可建造、可选中、由研究员按 Research 工作推进发动机试车；完成后正确发放航天数据与试验记录；研究页门槛可推进；发射台窗口只读展示 PFL 飞行活动。
   - 关联文件：`Source/DMSNF/SpaceResearch/`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
-  - 备注：已完成。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，5×5 占地，`drawSize 6.8`、`drawOffset z 0.595` 南锚。
+  - 备注：已完成并于 2026-11-25 实机验收通过（试车台建造、化学试车、研究项目推进、存读档）。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，当前 5×5 占地，`drawSize 6.8`、`drawOffset z 0.595` 南锚；占地 4×3 与贴图重算见 `SP-004`。
 
 - ✅ `SL-007`（T0）— 大型火箭发射特效
   - 验收标准：补齐大型火箭发射特效，覆盖大型火箭点火、升空与离场关键阶段，并与现有小型火箭发射特效表现保持一致。
