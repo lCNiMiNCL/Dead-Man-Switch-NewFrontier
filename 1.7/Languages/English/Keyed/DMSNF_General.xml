@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSNF_FoldSolar_Unfold>Expand solar array</DMSNF_FoldSolar_Unfold>
   <DMSNF_FoldSolar_Fold>Fold solar array</DMSNF_FoldSolar_Fold>
@@ -241,4 +241,43 @@
   <DMSNF_AerospaceTestRecordsMissing>Missing test records:</DMSNF_AerospaceTestRecordsMissing>
   <DMSNF_AerospaceResearchLocked>Research requirements not met</DMSNF_AerospaceResearchLocked>
   <DMSNF_AerospaceRequirementsUnmet>Research requirements not met: {0}</DMSNF_AerospaceRequirementsUnmet>
+  <DMSNF_AerospaceProgram_Title>Aerospace Program · {0}</DMSNF_AerospaceProgram_Title>
+  <DMSNF_AerospaceProgram_Hint>Engine tests are run by researchers at a test stand; flight activities are recorded automatically by PFL/vanilla flight events. A researcher's Research work advances test progress.</DMSNF_AerospaceProgram_Hint>
+  <DMSNF_AerospaceProgram_Data>Aerospace data: {0}</DMSNF_AerospaceProgram_Data>
+  <DMSNF_AerospaceProgram_Records>Test records: {0} / {1}</DMSNF_AerospaceProgram_Records>
+  <DMSNF_AerospaceProgram_Fuel>Chemfuel: {0} / {1}</DMSNF_AerospaceProgram_Fuel>
+  <DMSNF_AerospaceProgram_NoFuelTank>This facility has no chemfuel connection.</DMSNF_AerospaceProgram_NoFuelTank>
+  <DMSNF_AerospaceProgram_OperationsTestStand>Engine Tests</DMSNF_AerospaceProgram_OperationsTestStand>
+  <DMSNF_AerospaceProgram_OperationsLaunchPad>Flight Missions</DMSNF_AerospaceProgram_OperationsLaunchPad>
+  <DMSNF_AerospaceProgram_RecordsHeader>Test Records</DMSNF_AerospaceProgram_RecordsHeader>
+  <DMSNF_AerospaceProgram_Active>In progress: {0} ({1})</DMSNF_AerospaceProgram_Active>
+  <DMSNF_AerospaceProgram_ActiveShort>In progress</DMSNF_AerospaceProgram_ActiveShort>
+  <DMSNF_AerospaceProgram_Remaining>Work left: {0}</DMSNF_AerospaceProgram_Remaining>
+  <DMSNF_AerospaceProgram_Start>Start</DMSNF_AerospaceProgram_Start>
+  <DMSNF_AerospaceProgram_Cancel>Cancel</DMSNF_AerospaceProgram_Cancel>
+  <DMSNF_AerospaceProgram_Close>Close</DMSNF_AerospaceProgram_Close>
+  <DMSNF_AerospaceProgram_WaitingPfl>Waiting for a PFL launch event</DMSNF_AerospaceProgram_WaitingPfl>
+  <DMSNF_AerospaceProgram_Pfl>PFL</DMSNF_AerospaceProgram_Pfl>
+  <DMSNF_AerospaceProgram_Ready>Ready</DMSNF_AerospaceProgram_Ready>
+  <DMSNF_AerospaceProgram_Busy>Another test is already in progress</DMSNF_AerospaceProgram_Busy>
+  <DMSNF_AerospaceProgram_NeedResearch>Requires research: {0}</DMSNF_AerospaceProgram_NeedResearch>
+  <DMSNF_AerospaceProgram_NoFuel>Not enough chemfuel (need {0}, have {1})</DMSNF_AerospaceProgram_NoFuel>
+  <DMSNF_AerospaceProgram_NotStartable>This activity cannot be started here</DMSNF_AerospaceProgram_NotStartable>
+  <DMSNF_AerospaceProgram_Invalid>Invalid activity</DMSNF_AerospaceProgram_Invalid>
+  <DMSNF_AerospaceProgram_Cost>Fuel {0} · Work {1}</DMSNF_AerospaceProgram_Cost>
+  <DMSNF_AerospaceProgram_RewardFirst>First: +{0} data</DMSNF_AerospaceProgram_RewardFirst>
+  <DMSNF_AerospaceProgram_RewardRepeat>Repeat: +{0} data</DMSNF_AerospaceProgram_RewardRepeat>
+  <DMSNF_AerospaceProgram_RewardRecord>, plus a test record</DMSNF_AerospaceProgram_RewardRecord>
+  <DMSNF_AerospaceProgram_ConfirmStart>Start "{0}"? It costs {1} chemfuel and {2} of work. A researcher will advance it automatically.</DMSNF_AerospaceProgram_ConfirmStart>
+  <DMSNF_AerospaceProgram_ConfirmCancel>Cancel "{0}"? The spent chemfuel will not be refunded and the invested work will be lost.</DMSNF_AerospaceProgram_ConfirmCancel>
+  <DMSNF_AerospaceProgram_Started>Started "{0}"; a researcher will advance it automatically.</DMSNF_AerospaceProgram_Started>
+  <DMSNF_AerospaceProgram_Cancelled>Cancelled "{0}".</DMSNF_AerospaceProgram_Cancelled>
+  <DMSNF_AerospaceProgram_CompletedLetterLabel>Aerospace test complete: {0}</DMSNF_AerospaceProgram_CompletedLetterLabel>
+  <DMSNF_AerospaceProgram_CompletedLetterText>"{0}" is complete: +{1} aerospace data{2}.</DMSNF_AerospaceProgram_CompletedLetterText>
+  <DMSNF_AerospaceProgram_RecordSuffix>, and a test record was obtained</DMSNF_AerospaceProgram_RecordSuffix>
+  <DMSNF_AerospaceProgram_InspectData>Aerospace data: {0}</DMSNF_AerospaceProgram_InspectData>
+  <DMSNF_AerospaceProgram_InspectRecords>Test records: {0} / {1}</DMSNF_AerospaceProgram_InspectRecords>
+  <DMSNF_AerospaceProgram_InspectActive>In progress: {0} ({1})</DMSNF_AerospaceProgram_InspectActive>
+  <DMSNF_AerospaceProgram_Gizmo>Aerospace Program</DMSNF_AerospaceProgram_Gizmo>
+  <DMSNF_AerospaceProgram_GizmoDesc>Review aerospace data and test records, and schedule engine tests.</DMSNF_AerospaceProgram_GizmoDesc>
 </LanguageData>

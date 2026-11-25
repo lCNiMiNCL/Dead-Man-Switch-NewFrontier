@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace DMSNF.SpaceResearch
@@ -21,11 +22,26 @@ namespace DMSNF.SpaceResearch
     }
 
     /// <summary>
+    /// 活动由谁产生。
+    /// TestStand：DMSNF 试车台可以开始、需要研究员执行的工作。
+    /// External：真实发射/飞行事件，由 PFL（或原版穿梭机）在成功路径调用
+    /// <see cref="AerospaceProgramUtility"/> 记录，DMSNF 不提供“点按钮完成”的入口。
+    /// </summary>
+    public enum AerospaceActivitySource
+    {
+        External = 0,
+        TestStand = 1
+    }
+
+    /// <summary>
     /// 航天活动定义。专项试验会生成对应试验记录；常规活动和穿梭机飞行只提供数据。
     /// </summary>
     public class AerospaceActivityDef : Def
     {
         public AerospaceActivityTrigger trigger = AerospaceActivityTrigger.None;
+
+        /// <summary>活动来源；决定是否能在试车台上开始。</summary>
+        public AerospaceActivitySource source = AerospaceActivitySource.External;
 
         /// <summary>首次完成是否生成一条对应试验记录。</summary>
         public bool grantsTestRecord = true;
@@ -35,6 +51,15 @@ namespace DMSNF.SpaceResearch
 
         /// <summary>重复完成时的数据倍率。第 n 次重复奖励按 multiplier^n 递减。</summary>
         public float repeatDataMultiplier = 0.5f;
+
+        /// <summary>开始该活动所需的研究项目；为空表示无前置研究。</summary>
+        public ResearchProjectDef? researchPrerequisite;
+
+        /// <summary>在试车台开始该活动时消耗的化合燃料。</summary>
+        public int fuelCost = 0;
+
+        /// <summary>在试车台开始该活动所需的研究工作量（100% 研究速度下的 tick 数）。</summary>
+        public int workAmount = 0;
 
         public override IEnumerable<string> ConfigErrors()
         {
@@ -56,6 +81,31 @@ namespace DMSNF.SpaceResearch
             if (repeatDataMultiplier < 0f || repeatDataMultiplier >= 1f)
             {
                 yield return "repeatDataMultiplier must be in [0, 1)";
+            }
+
+            if (fuelCost < 0)
+            {
+                yield return "fuelCost must not be negative";
+            }
+
+            if (workAmount < 0)
+            {
+                yield return "workAmount must not be negative";
+            }
+
+            if (source == AerospaceActivitySource.TestStand && workAmount <= 0)
+            {
+                yield return "test-stand activity must define a positive workAmount";
+            }
+
+            if (source == AerospaceActivitySource.External && (fuelCost != 0 || workAmount != 0))
+            {
+                yield return "external activity must not define fuelCost or workAmount";
+            }
+
+            if (researchPrerequisite == null && source == AerospaceActivitySource.TestStand)
+            {
+                yield return "test-stand activity must define a researchPrerequisite";
             }
         }
     }

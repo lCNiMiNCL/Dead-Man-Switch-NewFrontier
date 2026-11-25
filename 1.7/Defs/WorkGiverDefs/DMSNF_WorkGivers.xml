@@ -60,5 +60,20 @@
       <li>Manipulation</li>
     </requiredCapacities>
   </WorkGiverDef>
+  <!-- 空天计划：把试车台上的发动机试车派给研究员 -->
+  <WorkGiverDef>
+    <defName>DMSNF_AerospaceOperation</defName>
+    <label>空天试验</label>
+    <giverClass>DMSNF.SpaceResearch.WorkGiver_AerospaceOperation</giverClass>
+    <workType>Research</workType>
+    <priorityInType>90</priorityInType>
+    <verb>进行空天试验</verb>
+    <gerund>正在进行空天试验</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <scanThings>true</scanThings>
+    <directOrderable>true</directOrderable>
+  </WorkGiverDef>
 
 </Defs>

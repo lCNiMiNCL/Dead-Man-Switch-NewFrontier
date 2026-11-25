@@ -5,7 +5,7 @@
     <defName>DMSNF_AerospaceProgramTab</defName>
     <label>空天计划</label>
     <generalTitle>新边疆 · 空天计划</generalTitle>
-    <generalDescription>从大气层试验飞行器到轨道基础设施，再到深空作业。\n\n本页收录新边疆计划的航天研究项目。</generalDescription>
+    <generalDescription>从大气层试验飞行器到轨道基础设施，再到深空作业。\n\n发动机试车在火箭试车台进行，由研究员执行；飞行任务由 PFL/原版飞行事件记录。</generalDescription>
     <visibleByDefault>true</visibleByDefault>
   </ResearchTabDef>
 

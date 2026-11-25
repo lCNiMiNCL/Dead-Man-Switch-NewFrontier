@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    火箭试车台：发动机静态点火设施。
+    贴图 512x512，content bbox x84-423 y17-488；5x5 占地，底座南锚（drawSize 6.8 / drawOffset z 0.595）。
+    只承接 EngineTestComplete 类活动；飞行任务由发射台展示、由 PFL/原版事件记录。
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_EngineTestStand</defName>
+    <label>火箭试车台</label>
+    <description>一座用于发动机静态点火的试车台：混凝土基座、钢制承力架与中央试车工位。研究员可在此完成化学、电推进与热核发动机试车。</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/EngineTestStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.8,6.8)</drawSize>
+      <drawOffset>(0.027,0,0.595)</drawOffset>
+    </graphicData>
+    <size>(5,5)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2205</uiOrder>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>1000</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <targetFuelLevelConfigurable>false</targetFuelLevelConfigurable>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+      </li>
+      <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceFacility">
+        <kind>TestStand</kind>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_ASP_RocketPropulsion</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <uiIconScale>1.0</uiIconScale>
+  </ThingDef>
+
+</Defs>

@@ -85,6 +85,33 @@ namespace DMSNF.SpaceResearch
             return amount;
         }
 
+        /// <summary>开发者菜单：直接加数据。</summary>
+        public void DebugAddData(float amount)
+        {
+            AddData(amount);
+        }
+
+        /// <summary>开发者菜单：给所有带记录的试验补上第一条记录。</summary>
+        public void DebugGrantAllRecords()
+        {
+            EnsureInitialized();
+            foreach (AerospaceActivityDef activity in DefDatabase<AerospaceActivityDef>.AllDefsListForReading)
+            {
+                if (activity.grantsTestRecord && GetCompletionCount(activity) == 0)
+                {
+                    completionCounts[activity] = 1;
+                }
+            }
+        }
+
+        /// <summary>开发者菜单：清空数据池与完成次数。</summary>
+        public void DebugReset()
+        {
+            aerospaceData = 0f;
+            EnsureInitialized();
+            completionCounts.Clear();
+        }
+
         /// <summary>
         /// 记录一次活动完成，并返回本次获得的航天数据。
         /// 首次完成使用 firstCompletionData；之后第 n 次重复使用 multiplier^n 递减。

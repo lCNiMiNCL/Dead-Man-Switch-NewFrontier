@@ -54,6 +54,9 @@
                 <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
                 <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
             </li>
+            <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceFacility">
+                <kind>LaunchPad</kind>
+            </li>
         </comps>
         <placeWorkers>
             <li>PlaceWorker_FuelingPort</li>
@@ -124,6 +127,9 @@
                 <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
                 <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
                 <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            </li>
+            <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceFacility">
+                <kind>LaunchPad</kind>
             </li>
         </comps>
         <placeWorkers>

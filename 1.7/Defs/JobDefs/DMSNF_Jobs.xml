@@ -50,5 +50,12 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
     <suspendable>false</suspendable>
   </JobDef>
+  <!-- 空天计划：研究员在试车台上推进发动机试车 -->
+  <JobDef>
+    <defName>DMSNF_AerospaceOperation</defName>
+    <driverClass>DMSNF.SpaceResearch.JobDriver_AerospaceOperation</driverClass>
+    <reportString>正在 TargetA 进行空天试验。</reportString>
+    <suspendable>true</suspendable>
+  </JobDef>
 
 </Defs>

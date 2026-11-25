@@ -2,18 +2,32 @@
 <LanguageData>
 
   <DMSNF_Activity_AtmosphericFlightTest.label>Atmospheric Flight Test</DMSNF_Activity_AtmosphericFlightTest.label>
+  <DMSNF_Activity_AtmosphericFlightTest.description>Send the atmospheric test vehicle up and bring it back to validate aerodynamics, structure, and recovery. Recorded by PFL flight events.</DMSNF_Activity_AtmosphericFlightTest.description>
   <DMSNF_Activity_ChemicalEngineTest.label>Chemical Engine Test</DMSNF_Activity_ChemicalEngineTest.label>
+  <DMSNF_Activity_ChemicalEngineTest.description>Static-fire a chemical engine at the test stand to measure thrust, combustion stability, and structural response.</DMSNF_Activity_ChemicalEngineTest.description>
   <DMSNF_Activity_SoundingRocketLaunch.label>Sounding Rocket Launch</DMSNF_Activity_SoundingRocketLaunch.label>
+  <DMSNF_Activity_SoundingRocketLaunch.description>Send a sounding rocket above the atmosphere and back to validate trajectory, separation, and recovery. Recorded by PFL launch events.</DMSNF_Activity_SoundingRocketLaunch.description>
   <DMSNF_Activity_OrbitalInsertionDeployment.label>Orbital Insertion and Deployment Test</DMSNF_Activity_OrbitalInsertionDeployment.label>
+  <DMSNF_Activity_OrbitalInsertionDeployment.description>Deliver a payload to orbit and deploy it, validating staging, insertion accuracy, and fairing jettison. Recorded by PFL orbital events.</DMSNF_Activity_OrbitalInsertionDeployment.description>
   <DMSNF_Activity_OrbitalPayloadCalibration.label>Orbital Payload Calibration Test</DMSNF_Activity_OrbitalPayloadCalibration.label>
+  <DMSNF_Activity_OrbitalPayloadCalibration.description>Calibrate pointing, thermal control, and data links for an on-orbit payload. Recorded by PFL on-orbit events.</DMSNF_Activity_OrbitalPayloadCalibration.description>
   <DMSNF_Activity_ReentryThermalProtectionTest.label>Atmospheric Reentry and Thermal Protection Test</DMSNF_Activity_ReentryThermalProtectionTest.label>
+  <DMSNF_Activity_ReentryThermalProtectionTest.description>Fly a reentry body through the atmosphere and recover it, validating the reentry corridor, ablative layer, and hot structure. Recorded by PFL reentry events.</DMSNF_Activity_ReentryThermalProtectionTest.description>
   <DMSNF_Activity_RendezvousDocking.label>Rendezvous and Docking Test</DMSNF_Activity_RendezvousDocking.label>
+  <DMSNF_Activity_RendezvousDocking.description>Bring two spacecraft together in orbit and dock, validating relative navigation and the docking mechanism. Recorded by PFL rendezvous events.</DMSNF_Activity_RendezvousDocking.description>
   <DMSNF_Activity_ElectricPropulsionTest.label>Electric Propulsion Test</DMSNF_Activity_ElectricPropulsionTest.label>
+  <DMSNF_Activity_ElectricPropulsionTest.description>Run an electric thruster for an extended burn at the test stand, measuring specific impulse, plume, and power coupling.</DMSNF_Activity_ElectricPropulsionTest.description>
   <DMSNF_Activity_HeavyLift.label>Heavy-Lift Launch</DMSNF_Activity_HeavyLift.label>
+  <DMSNF_Activity_HeavyLift.description>Lift a large cargo load to orbit with a heavy-lift vehicle, validating high-thrust stages, strap-on structure, and launch-site support. Recorded by PFL launch events.</DMSNF_Activity_HeavyLift.description>
   <DMSNF_Activity_OrbitalAssembly.label>Orbital Assembly Test</DMSNF_Activity_OrbitalAssembly.label>
+  <DMSNF_Activity_OrbitalAssembly.description>Assemble multiple modules into a large structure in orbit, validating fit-up, alignment, and structural connections. Recorded by PFL assembly events.</DMSNF_Activity_OrbitalAssembly.description>
   <DMSNF_Activity_NuclearThermalEngineTest.label>Nuclear Thermal Engine Test</DMSNF_Activity_NuclearThermalEngineTest.label>
+  <DMSNF_Activity_NuclearThermalEngineTest.description>Ignite a nuclear thermal engine at the test stand, measuring reactor power, nozzle temperature, and radiation shielding.</DMSNF_Activity_NuclearThermalEngineTest.description>
   <DMSNF_Activity_DeepSpaceMission.label>Deep Space Mission Test</DMSNF_Activity_DeepSpaceMission.label>
+  <DMSNF_Activity_DeepSpaceMission.description>Run a long-duration mission beyond the planetary sphere, validating navigation, life support, communications delay, and return windows. Recorded by PFL deep-space events.</DMSNF_Activity_DeepSpaceMission.description>
   <DMSNF_Activity_RoutineSpaceOperation.label>Routine Space Operation</DMSNF_Activity_RoutineSpaceOperation.label>
+  <DMSNF_Activity_RoutineSpaceOperation.description>Crew rotation, routine resupply, and small-satellite deployment. Recorded by PFL/vanilla flight events.</DMSNF_Activity_RoutineSpaceOperation.description>
   <DMSNF_Activity_ShuttleFlight.label>Shuttle Flight</DMSNF_Activity_ShuttleFlight.label>
+  <DMSNF_Activity_ShuttleFlight.description>Shuttle flights between the surface and orbit, accumulating routine flight data. Recorded by vanilla shuttle/PFL flight events.</DMSNF_Activity_ShuttleFlight.description>
 
 </LanguageData>

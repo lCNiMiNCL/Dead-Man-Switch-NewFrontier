@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -35,6 +35,7 @@
     <Compile Include="..\DMSNF\RailAutomation\RailCommand.cs" Link="Source\RailCommand.cs" />
     <Compile Include="..\DMSNF\RailAutomation\RailBaseStationMath.cs" Link="Source\RailBaseStationMath.cs" />
     <Compile Include="..\DMSNF\SpaceResearch\AerospaceProgramMath.cs" Link="Source\AerospaceProgramMath.cs" />
+    <Compile Include="..\DMSNF\SpaceResearch\AerospaceProgramRules.cs" Link="Source\AerospaceProgramRules.cs" />
   </ItemGroup>
 
 </Project>

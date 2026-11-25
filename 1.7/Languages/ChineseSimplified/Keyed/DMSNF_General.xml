@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSNF_FoldSolar_Unfold>展开太阳能帆板</DMSNF_FoldSolar_Unfold>
   <DMSNF_FoldSolar_Fold>收起太阳能帆板</DMSNF_FoldSolar_Fold>
@@ -241,4 +241,43 @@
   <DMSNF_AerospaceTestRecordsMissing>缺少试验记录：</DMSNF_AerospaceTestRecordsMissing>
   <DMSNF_AerospaceResearchLocked>研究条件未满足</DMSNF_AerospaceResearchLocked>
   <DMSNF_AerospaceRequirementsUnmet>研究条件未满足：{0}</DMSNF_AerospaceRequirementsUnmet>
+  <DMSNF_AerospaceProgram_Title>空天计划 · {0}</DMSNF_AerospaceProgram_Title>
+  <DMSNF_AerospaceProgram_Hint>发动机试车在试车台由研究员执行；飞行任务由 PFL/原版飞行事件自动记录。研究员的「研究」工作会推进试车进度。</DMSNF_AerospaceProgram_Hint>
+  <DMSNF_AerospaceProgram_Data>航天数据：{0}</DMSNF_AerospaceProgram_Data>
+  <DMSNF_AerospaceProgram_Records>试验记录：{0} / {1}</DMSNF_AerospaceProgram_Records>
+  <DMSNF_AerospaceProgram_Fuel>化合燃料：{0} / {1}</DMSNF_AerospaceProgram_Fuel>
+  <DMSNF_AerospaceProgram_NoFuelTank>该设施没有化合燃料接口。</DMSNF_AerospaceProgram_NoFuelTank>
+  <DMSNF_AerospaceProgram_OperationsTestStand>发动机试车</DMSNF_AerospaceProgram_OperationsTestStand>
+  <DMSNF_AerospaceProgram_OperationsLaunchPad>飞行任务</DMSNF_AerospaceProgram_OperationsLaunchPad>
+  <DMSNF_AerospaceProgram_RecordsHeader>试验记录</DMSNF_AerospaceProgram_RecordsHeader>
+  <DMSNF_AerospaceProgram_Active>进行中：{0}（{1}）</DMSNF_AerospaceProgram_Active>
+  <DMSNF_AerospaceProgram_ActiveShort>进行中</DMSNF_AerospaceProgram_ActiveShort>
+  <DMSNF_AerospaceProgram_Remaining>剩余工作量：{0}</DMSNF_AerospaceProgram_Remaining>
+  <DMSNF_AerospaceProgram_Start>开始</DMSNF_AerospaceProgram_Start>
+  <DMSNF_AerospaceProgram_Cancel>取消</DMSNF_AerospaceProgram_Cancel>
+  <DMSNF_AerospaceProgram_Close>关闭</DMSNF_AerospaceProgram_Close>
+  <DMSNF_AerospaceProgram_WaitingPfl>等待 PFL 发射事件</DMSNF_AerospaceProgram_WaitingPfl>
+  <DMSNF_AerospaceProgram_Pfl>PFL</DMSNF_AerospaceProgram_Pfl>
+  <DMSNF_AerospaceProgram_Ready>可开始</DMSNF_AerospaceProgram_Ready>
+  <DMSNF_AerospaceProgram_Busy>当前已有进行中的试验</DMSNF_AerospaceProgram_Busy>
+  <DMSNF_AerospaceProgram_NeedResearch>需要研究：{0}</DMSNF_AerospaceProgram_NeedResearch>
+  <DMSNF_AerospaceProgram_NoFuel>化合燃料不足（需要 {0}，当前 {1}）</DMSNF_AerospaceProgram_NoFuel>
+  <DMSNF_AerospaceProgram_NotStartable>该活动不能在此开始</DMSNF_AerospaceProgram_NotStartable>
+  <DMSNF_AerospaceProgram_Invalid>无效活动</DMSNF_AerospaceProgram_Invalid>
+  <DMSNF_AerospaceProgram_Cost>燃料 {0} · 工作量 {1}</DMSNF_AerospaceProgram_Cost>
+  <DMSNF_AerospaceProgram_RewardFirst>首次 +{0} 数据</DMSNF_AerospaceProgram_RewardFirst>
+  <DMSNF_AerospaceProgram_RewardRepeat>重复 +{0} 数据</DMSNF_AerospaceProgram_RewardRepeat>
+  <DMSNF_AerospaceProgram_RewardRecord>，并获得试验记录</DMSNF_AerospaceProgram_RewardRecord>
+  <DMSNF_AerospaceProgram_ConfirmStart>开始「{0}」？消耗 {1} 化合燃料，工作量 {2}。研究员会自动推进。</DMSNF_AerospaceProgram_ConfirmStart>
+  <DMSNF_AerospaceProgram_ConfirmCancel>取消「{0}」？已消耗的化合燃料不会退还，已投入的工作量也会丢失。</DMSNF_AerospaceProgram_ConfirmCancel>
+  <DMSNF_AerospaceProgram_Started>已开始「{0}」，研究员将自动推进。</DMSNF_AerospaceProgram_Started>
+  <DMSNF_AerospaceProgram_Cancelled>已取消「{0}」。</DMSNF_AerospaceProgram_Cancelled>
+  <DMSNF_AerospaceProgram_CompletedLetterLabel>空天试验完成：{0}</DMSNF_AerospaceProgram_CompletedLetterLabel>
+  <DMSNF_AerospaceProgram_CompletedLetterText>「{0}」完成，获得 {1} 航天数据{2}。</DMSNF_AerospaceProgram_CompletedLetterText>
+  <DMSNF_AerospaceProgram_RecordSuffix>，并取得试验记录</DMSNF_AerospaceProgram_RecordSuffix>
+  <DMSNF_AerospaceProgram_InspectData>航天数据：{0}</DMSNF_AerospaceProgram_InspectData>
+  <DMSNF_AerospaceProgram_InspectRecords>试验记录：{0} / {1}</DMSNF_AerospaceProgram_InspectRecords>
+  <DMSNF_AerospaceProgram_InspectActive>进行中：{0}（{1}）</DMSNF_AerospaceProgram_InspectActive>
+  <DMSNF_AerospaceProgram_Gizmo>空天计划</DMSNF_AerospaceProgram_Gizmo>
+  <DMSNF_AerospaceProgram_GizmoDesc>查看航天数据与试验记录，安排发动机试车。</DMSNF_AerospaceProgram_GizmoDesc>
 </LanguageData>

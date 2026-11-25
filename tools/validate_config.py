@@ -447,6 +447,156 @@ def validate_procurement_bundles() -> None:
     )
 
 
+def validate_aerospace_program() -> None:
+    """Check the aerospace activity -> research gate graph.
+
+    Hard failures: missing activities, data-only activities used as records,
+    missing research prerequisites, prerequisite cycles that would deadlock,
+    and data requirements that are unreachable even if every external event fires.
+
+    Informational: which gated projects a DMSNF test stand alone can finish.
+    Everything else is blocked on PFL/vanilla flight events.
+    """
+    research_dir = ROOT / "1.7" / "Defs" / "Research"
+    if not research_dir.exists():
+        print("SKIP: 1.7/Defs/Research not found")
+        return
+
+    activities = {}
+    projects = {}
+    for xml_path in sorted(research_dir.glob("*.xml")):
+        tree = ET.parse(xml_path)
+        for node in tree.getroot():
+            if node.tag.endswith("AerospaceActivityDef"):
+                def_name = (node.findtext("defName") or "").strip()
+                if not def_name:
+                    continue
+                activities[def_name] = {
+                    "source": (node.findtext("source") or "External").strip(),
+                    "research": (node.findtext("researchPrerequisite") or "").strip(),
+                    "grants_record": (node.findtext("grantsTestRecord") or "true").strip().lower() == "true",
+                    "data": float((node.findtext("firstCompletionData") or "0").strip() or 0),
+                }
+            elif node.tag == "ResearchProjectDef":
+                def_name = (node.findtext("defName") or "").strip()
+                if not def_name:
+                    continue
+                prereqs = {(li.text or "").strip() for li in node.findall("prerequisites/li")}
+                requirement = None
+                for li in node.findall("modExtensions/li"):
+                    if not (li.get("Class") or "").endswith("ModExtension_AerospaceResearchRequirement"):
+                        continue
+                    requirement = {
+                        "data": float((li.findtext("aerospaceDataRequired") or "0").strip() or 0),
+                        "records": [(x.text or "").strip() for x in li.findall("requiredTestRecords/li")],
+                    }
+                projects[def_name] = {"prereqs": prereqs, "requirement": requirement}
+
+    if not activities:
+        fail("no AerospaceActivityDef found under 1.7/Defs/Research")
+
+    for name, activity in activities.items():
+        if activity["source"] not in ("External", "TestStand"):
+            fail(
+                f"activity {name} has invalid source '{activity['source']}' "
+                f"(expected External or TestStand)"
+            )
+        if activity["research"] and activity["research"] not in projects:
+            fail(
+                f"activity {name} references missing ResearchProjectDef "
+                f"'{activity['research']}'"
+            )
+
+    def ancestors(name):
+        seen = set()
+        stack = list(projects.get(name, {}).get("prereqs", []))
+        while stack:
+            prereq = stack.pop()
+            if prereq in seen:
+                continue
+            seen.add(prereq)
+            stack.extend(projects.get(prereq, {}).get("prereqs", []))
+        return seen
+
+    gated = {name for name, project in projects.items() if project["requirement"]}
+    for name in sorted(gated):
+        requirement = projects[name]["requirement"]
+        anc = ancestors(name)
+        for record_name in requirement["records"]:
+            activity = activities.get(record_name)
+            if activity is None:
+                fail(f"research {name} requires missing activity '{record_name}'")
+            if not activity["grants_record"]:
+                fail(f"research {name} requires data-only activity '{record_name}'")
+            if not activity["research"]:
+                fail(f"activity '{record_name}' has no researchPrerequisite")
+            if activity["research"] not in anc:
+                fail(
+                    f"research {name} requires '{record_name}', but its prerequisite "
+                    f"'{activity['research']}' is not an ancestor of {name} "
+                    f"(the gate would deadlock)"
+                )
+        available_all = sum(
+            activity["data"] for activity in activities.values()
+            if not activity["research"] or activity["research"] in anc
+        )
+        if available_all + 0.001 < requirement["data"]:
+            fail(
+                f"research {name} requires {requirement['data']:.0f} data, but only "
+                f"{available_all:.0f} is available before it even if every external "
+                f"event fires"
+            )
+
+    # Fixed point: which gates can a DMSNF test stand finish without PFL/vanilla events?
+    reachable = {name for name in projects if name not in gated}
+    changed = True
+    while changed:
+        changed = False
+        for name in sorted(gated - reachable):
+            requirement = projects[name]["requirement"]
+            if any(
+                prereq in gated and prereq not in reachable
+                for prereq in projects[name]["prereqs"]
+            ):
+                continue
+            available_dmsnf = sum(
+                activity["data"] for activity in activities.values()
+                if activity["source"] == "TestStand"
+                and (not activity["research"] or activity["research"] in reachable)
+            )
+            if available_dmsnf + 0.001 < requirement["data"]:
+                continue
+            records_ok = True
+            for record_name in requirement["records"]:
+                activity = activities[record_name]
+                if activity["source"] != "TestStand":
+                    records_ok = False
+                    break
+                if activity["research"] and activity["research"] not in reachable:
+                    records_ok = False
+                    break
+            if not records_ok:
+                continue
+            reachable.add(name)
+            changed = True
+
+    dmsnf_closed = sorted(gated & reachable)
+    external_blocked = sorted(gated - reachable)
+    print(
+        f"OK: {len(activities)} aerospace activities / {len(projects)} research projects "
+        f"({len(gated)} gated); full-graph data/record reachability OK"
+    )
+    print(
+        f"INFO: DMSNF test stands alone can finish {len(dmsnf_closed)}/{len(gated)} "
+        f"gated projects: {', '.join(dmsnf_closed) if dmsnf_closed else 'none'}"
+    )
+    if external_blocked:
+        print(
+            "INFO: gated projects blocked on PFL/vanilla flight events: "
+            + ", ".join(external_blocked)
+        )
+
+
 def main() -> None:
     validate_xml_well_formed()
     def_names = collect_def_names()
@@ -456,6 +606,7 @@ def main() -> None:
     validate_used_translation_keys(key_sets)
     validate_definjected(def_names)
     validate_xml_enum_values()
+    validate_aerospace_program()
     validate_procurement_bundles()
     validate_version_consistency()
     validate_load_folders()

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSNF_AerospaceOperation.label>Aerospace testing</DMSNF_AerospaceOperation.label>
+  <DMSNF_AerospaceOperation.verb>run aerospace tests</DMSNF_AerospaceOperation.verb>
+  <DMSNF_AerospaceOperation.gerund>running aerospace tests</DMSNF_AerospaceOperation.gerund>
+
+</LanguageData>
