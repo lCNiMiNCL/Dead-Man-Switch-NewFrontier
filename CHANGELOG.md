@@ -33,6 +33,11 @@
 - 航天活动新增 `source`（TestStand/External）、`researchPrerequisite`、`fuelCost`、`workAmount`；飞行活动标记为 External，由 PFL/原版事件调用 `AerospaceProgramUtility.Notify*` 记录，`Notify*` 会拒绝前置研究未完成的提前上报。
 - `tools/validate_config.py` 新增航天研究图/数据可达性校验。当前结论：DMSNF 试车台可独立完成 `DMSNF_ASP_SuborbitalSounding` 1 个门槛；其余 10 个门槛被 PFL/原版飞行事件阻塞（详见 [SpaceResearch_Program.md](Source/DMSNF/Docs/SpaceResearch_Program.md)）。
 
+### 修复：空天研究台门槛
+
+- 早期空天研究（`DMSNF_ASP_AtmosphericTestFlight`、`DMSNF_ASP_RocketPropulsion`、`DMSNF_ASP_SuborbitalSounding`）移除 `requiredResearchBuilding=SimpleResearchBench`。原版该字段是**精确匹配**，写基础台会让只有高级研究台（或模组研究台）的玩家无法开始；移除后任意 `Building_ResearchBench` 都可研究，符合原版早期研究的写法。
+- 其余 10 个后期空天研究保留 `HiTechResearchBench`，继续要求高级研究台。
+
 ### 清理：更纯净的边疆（第一批，2026-11 清理批次）
 
 - 删除毕兹（BZ）整条化武链：`HediffDef DMSNF_BZ_Poisoning`、毒气 `ThingDef DMSNF_BZ`、弹丸 `DMSNF_AnestheticGasShell`、`DamageDef DMSNF_BZ`，以及 `Biological.cs` 中的 `CompBiological` / `CompBiologicalWeaponization`。唯一发射器早已注释搁置，这条链已无任何入口。

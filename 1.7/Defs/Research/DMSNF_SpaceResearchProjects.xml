@@ -8,7 +8,6 @@
     <baseCost>800</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
-    <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
     <prerequisites>
       <li>Electricity</li>
       <li>Batteries</li>
@@ -25,7 +24,6 @@
     <baseCost>600</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
-    <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
     <prerequisites>
       <li>Electricity</li>
       <li>Machining</li>
@@ -41,7 +39,6 @@
     <baseCost>1200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
-    <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
     <prerequisites>
       <li>DMSNF_ASP_RocketPropulsion</li>
       <li>Batteries</li>
