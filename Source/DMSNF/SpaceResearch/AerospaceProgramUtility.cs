@@ -91,6 +91,16 @@ namespace DMSNF.SpaceResearch
                 return 0f;
             }
 
+            if (activity.researchPrerequisite != null && !activity.researchPrerequisite.IsFinished)
+            {
+                Log.WarningOnce(
+                    "[DMSNF] Aerospace activity '" + activity.defName
+                    + "' was reported before research '" + activity.researchPrerequisite.defName
+                    + "' finished; ignored.",
+                    (activity.defName + "research").GetHashCode());
+                return 0f;
+            }
+
             return CompleteActivity(activity);
         }
     }
