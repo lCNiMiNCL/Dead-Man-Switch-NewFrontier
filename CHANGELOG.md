@@ -23,6 +23,16 @@
 - 纯 XML 改动：未动贴图、未动 `size`、未改 C#、未重建 DLL。`python tools/validate_config.py` 全绿（本分支 10 项检查；两处 `texPath` 已人工核对，指向现存贴图）。
 - 验证：实机第一轮 ghost / 选中框截图与推导一致（钻井底座偏右约 5px、护盾北溢 0.94 格、横向 0.26 格），本轮数值据此回调；第二轮实机仍待确认。
 
+### 新增：火箭试车台与空天计划闭环
+
+- 新增 `ThingDef DMSNF_EngineTestStand`（火箭试车台，5×5）：150 钢 + 2 零部件、2500 工作量、施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口，贴图 `EngineTestStand.png`（512×512，drawSize 6.8 / drawOffset z 0.595，5×5 南锚）。
+- 新增 `CompProperties_AerospaceFacility` / `Comp_AerospaceFacility`：发射台（`kind=LaunchPad`）与试车台（`kind=TestStand`）共用；试车台只承接 `source=TestStand` 的发动机试车，发射台只展示 `source=External` 的飞行任务。
+- 新增 `JobDef` / `WorkGiverDef DMSNF_AerospaceOperation`：挂 Research 工作类型，研究员自动到试车台推进工作量；进度存在设施 comp 上，吃饭/睡觉打断、换人、存读档后都能继续。
+- 新增「空天计划」窗口：设施数据/记录/燃料、发动机试车开始与取消、发射台 PFL 活动状态、试验记录清单；开始前二次确认，取消不退燃料。
+- 新增 DevMode 入口：航天数据 +1000、授予全部试验记录、清空状态；设施上另有“立即完成/加满燃料”开发 gizmo。
+- 航天活动新增 `source`（TestStand/External）、`researchPrerequisite`、`fuelCost`、`workAmount`；飞行活动标记为 External，由 PFL/原版事件调用 `AerospaceProgramUtility.Notify*` 记录，`Notify*` 会拒绝前置研究未完成的提前上报。
+- `tools/validate_config.py` 新增航天研究图/数据可达性校验。当前结论：DMSNF 试车台可独立完成 `DMSNF_ASP_SuborbitalSounding` 1 个门槛；其余 10 个门槛被 PFL/原版飞行事件阻塞（详见 [SpaceResearch_Program.md](Source/DMSNF/Docs/SpaceResearch_Program.md)）。
+
 ### 清理：更纯净的边疆（第一批，2026-11 清理批次）
 
 - 删除毕兹（BZ）整条化武链：`HediffDef DMSNF_BZ_Poisoning`、毒气 `ThingDef DMSNF_BZ`、弹丸 `DMSNF_AnestheticGasShell`、`DamageDef DMSNF_BZ`，以及 `Biological.cs` 中的 `CompBiological` / `CompBiologicalWeaponization`。唯一发射器早已注释搁置，这条链已无任何入口。
