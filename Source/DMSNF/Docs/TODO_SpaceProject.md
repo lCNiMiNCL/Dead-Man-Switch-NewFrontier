@@ -86,7 +86,7 @@
 - ✅ `SP-004`（T0）— 火箭试车台占地改为 4×3，重算贴图与选中框
   - 验收标准：`DMSNF_EngineTestStand` 的 `<size>` 从 `(5,5)` 改为 `(4,3)`（左右 4 格、上下 3 格）；`drawSize`/`drawOffset` 按 4 格宽底座重新求解，不能只改 size；放置 ghost 底座压南侧格线、左右对称，选中框 4×3，塔身向北溢出合理、不穿到北侧邻居。
   - 关联文件：`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`
-  - 备注：2026-11-25 完成求解与对照图（`rimworld-building-graphic-align` 的 measure/solve/compare），只改 XML，未重编 DLL。PNG 未动：512×512，content bbox x84-423 y17-488（340×472）。新值 `size (4,3)`、`drawSize (6.024,6.024)`（= 4 × 512/340，保持 1:1）、`drawOffset (0.024,0,1.241)`（底座 340px = 4 格宽 + 南锚）。内容 4×5.553 格：混凝土台体只向北溢出约 0.5 格，再往北约 2 格是 1.9~3.2 格宽的窄龙门架，不遮北侧整格。实机 ghost/选中/拆除/minified 与化学试车复测待进游戏确认；老存档的 5×5 试车台会按 4×3 加载，建议先拆旧台或开新档测。
+  - 备注：2026-11-25 完成求解与对照图（`rimworld-building-graphic-align` 的 measure/solve/compare），只改 XML，未重编 DLL。PNG 未动：512×512，content bbox x84-423 y17-488（340×472）。新值 `size (4,3)`、`drawSize (6.024,6.024)`（= 4 × 512/340，保持 1:1）、`drawOffset (0.024,0,1.241)`（底座 340px = 4 格宽 + 南锚）。内容 4×5.553 格：混凝土台体只向北溢出约 0.5 格，再往北约 2 格是 1.9~3.2 格宽的窄龙门架，不遮北侧整格。2026-11-26 实机验收通过（放置 ghost、选中框、建造/拆除/minified、化学试车链路）；老存档的 5×5 试车台会按 4×3 加载，旧存档建议先拆旧台再测。
 
 - ✅ `SP-002`（T0）— DMSNF 侧空天计划闭环（火箭试车台 + 数据/记录/研究门槛）
   - 验收标准：试车台可建造、可选中、由研究员按 Research 工作推进发动机试车；完成后正确发放航天数据与试验记录；研究页门槛可推进；发射台窗口只读展示 PFL 飞行活动。
