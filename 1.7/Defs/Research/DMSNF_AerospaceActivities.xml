@@ -6,6 +6,13 @@
     source=TestStand：在 DMSNF 试车台开始，由研究员执行，消耗化合燃料与工作量。
     source=External：真实发射/飞行事件，由 PFL（或原版穿梭机）调用 AerospaceProgramUtility 记录。
     外部活动不配置 fuelCost/workAmount，DMSNF 不提供“点按钮完成”的入口。
+    试车台专属的环境影响字段（仅 source=TestStand 可写，External 写了会被 ConfigErrors 报错）：
+      testStandSmokeIntensity：浓烟强度，1.0 ≈ 每 tick 0.5 团（点火瞬间 ×4、最后 10% 收到 30%）。
+      testStandSmokeColor：烟团着色（区分化学/电推进/热核）。
+      testStandHeatPerSecond：每秒注入附近房间的热量（对照：原版 heater 21、蒸汽间歇泉 120）。
+      testStandHeatRadius：热浪与灼伤半径（格）。
+      testStandBurnDamagePerSecond：半径中心的每秒燃烧伤害，按距离线性衰减到 0。
+    注意：原版没有「室外局部气温」，露天只会灼伤生物与冒烟；只有贴着有屋顶的房间才会真的升温。
   -->
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -32,6 +39,12 @@
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
     <fuelCost>100</fuelCost>
     <workAmount>6000</workAmount>
+    <!-- 化学发动机：浓白烟 + 中等热浪 -->
+    <testStandSmokeIntensity>1</testStandSmokeIntensity>
+    <testStandSmokeColor>(0.88,0.9,0.92)</testStandSmokeColor>
+    <testStandHeatPerSecond>45</testStandHeatPerSecond>
+    <testStandHeatRadius>5.5</testStandHeatRadius>
+    <testStandBurnDamagePerSecond>1.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -106,6 +119,12 @@
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
     <fuelCost>400</fuelCost>
     <workAmount>24000</workAmount>
+    <!-- 电推进：烟少、偏冷色，热浪更持久 -->
+    <testStandSmokeIntensity>0.25</testStandSmokeIntensity>
+    <testStandSmokeColor>(0.78,0.86,1)</testStandSmokeColor>
+    <testStandHeatPerSecond>80</testStandHeatPerSecond>
+    <testStandHeatRadius>6</testStandHeatRadius>
+    <testStandBurnDamagePerSecond>1.8</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -144,6 +163,12 @@
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
     <fuelCost>800</fuelCost>
     <workAmount>48000</workAmount>
+    <!-- 热核：最热、辐射色烟 -->
+    <testStandSmokeIntensity>0.55</testStandSmokeIntensity>
+    <testStandSmokeColor>(0.98,0.92,0.78)</testStandSmokeColor>
+    <testStandHeatPerSecond>160</testStandHeatPerSecond>
+    <testStandHeatRadius>7.5</testStandHeatRadius>
+    <testStandBurnDamagePerSecond>3.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>

@@ -4,6 +4,7 @@ using DMSNF.SpaceLaunch.LaunchPad;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace DMSNF.SpaceResearch
 {
@@ -17,6 +18,12 @@ namespace DMSNF.SpaceResearch
         private float workLeft;
         private float totalWork;
 
+        /// <summary>烟团累积器（不足 1 团时留到下一 tick）；纯表现，不存盘。</summary>
+        private float smokeAccumulator;
+
+        /// <summary>试车轰鸣的循环音（原版 sustainer）；不存盘，读档后按需重建。</summary>
+        private Sustainer? loopSound;
+
         public CompProperties_AerospaceFacility FacilityProps =>
             (CompProperties_AerospaceFacility)props;
 
@@ -29,6 +36,88 @@ namespace DMSNF.SpaceResearch
         public float TotalWork => totalWork;
 
         public float Progress01 => AerospaceProgramRules.GetProgress01(workLeft, totalWork);
+
+        /// <summary>
+        /// 试车进行中每 tick 冒烟、每 60 tick 注热与灼伤，并维持循环轰鸣音。
+        /// 只用 comp tick 驱动，不依赖研究员是否在场，方便后续把工作方式改成远程/无人。
+        /// </summary>
+        public override void CompTick()
+        {
+            base.CompTick();
+
+            if (activeActivity == null || FacilityProps.kind != AerospaceFacilityKind.TestStand)
+            {
+                StopLoopSound();
+                return;
+            }
+
+            if (parent == null || !parent.Spawned || parent.Map == null)
+            {
+                StopLoopSound();
+                return;
+            }
+
+            AerospaceActivityDef activity = activeActivity;
+            Map map = parent.Map;
+            float progress = Progress01;
+
+            if (activity.testStandSmokeIntensity > 0f)
+            {
+                smokeAccumulator += EngineTestHazardMath.SmokeRateAt(
+                    progress,
+                    activity.testStandSmokeIntensity * EngineTestHazardFx.SmokePuffsPerTickAtFullIntensity);
+                int puffs = (int)smokeAccumulator;
+                if (puffs > 0)
+                {
+                    smokeAccumulator -= puffs;
+                    EngineTestHazardFx.ThrowRunningSmoke(map, parent, activity, progress, puffs);
+                }
+            }
+
+            if (activity.testStandHeatRadius > 0f && parent.IsHashIntervalTick(EngineTestHazardFx.HeatIntervalTicks))
+            {
+                EngineTestHazardFx.ApplyHeatHazard(map, parent, activity);
+            }
+
+            MaintainLoopSound();
+        }
+
+        private void MaintainLoopSound()
+        {
+            if (loopSound != null && !loopSound.Ended)
+            {
+                loopSound.Maintain();
+                return;
+            }
+
+            loopSound = SoundDefOf.Gravship_RetroThruster_Loop.TrySpawnSustainer(
+                SoundInfo.InMap(new TargetInfo(parent.Position, parent.Map)));
+            loopSound?.Maintain();
+        }
+
+        private void StopLoopSound()
+        {
+            if (loopSound == null)
+            {
+                return;
+            }
+
+            loopSound.End();
+            loopSound = null;
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            base.PostDeSpawn(map, mode);
+            StopLoopSound();
+        }
+
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            StopLoopSound();
+        }
+
 
         public override void PostExposeData()
         {
@@ -116,6 +205,14 @@ namespace DMSNF.SpaceResearch
             activeActivity = activity;
             totalWork = Mathf.Max(1f, activity.workAmount);
             workLeft = totalWork;
+            smokeAccumulator = 0f;
+
+            if (FacilityProps.kind == AerospaceFacilityKind.TestStand && parent.Spawned && parent.Map != null)
+            {
+                // 点火：闪光 / 热光 / 火 / 浓烟 / 一次注热 / 音效 / 轻震屏。
+                EngineTestHazardFx.SpawnIgnitionBurst(parent.Map, parent, activity);
+            }
+
             Messages.Message(
                 "DMSNF_AerospaceProgram_Started".Translate(activity.LabelCap),
                 new LookTargets(parent),
@@ -174,13 +271,21 @@ namespace DMSNF.SpaceResearch
                     historical: false);
             }
 
-            if (FacilityProps.kind == AerospaceFacilityKind.LaunchPad
-                && parent is Building building
-                && parent.Spawned
-                && parent.Map != null)
+            StopLoopSound();
+            smokeAccumulator = 0f;
+
+            if (parent.Spawned && parent.Map != null)
             {
-                // 发射台有燃料口，可复用发射烟尘；试车台没有燃料口，跳过该特效。
-                parent.Map.GetComponent<MapComponent_DMSNFLaunchBlastFX>()?.ScheduleBlast(building);
+                if (FacilityProps.kind == AerospaceFacilityKind.LaunchPad && parent is Building building)
+                {
+                    // 发射台有燃料口，可复用发射烟尘。
+                    parent.Map.GetComponent<MapComponent_DMSNFLaunchBlastFX>()?.ScheduleBlast(building);
+                }
+                else if (FacilityProps.kind == AerospaceFacilityKind.TestStand)
+                {
+                    // 试车结束：补一口更浓的烟 + 火箭点燃音。
+                    EngineTestHazardFx.SpawnCompletionBurst(parent.Map, parent, activity);
+                }
             }
         }
 
@@ -195,6 +300,8 @@ namespace DMSNF.SpaceResearch
             activeActivity = null;
             workLeft = 0f;
             totalWork = 0f;
+            StopLoopSound();
+            smokeAccumulator = 0f;
             Messages.Message(
                 "DMSNF_AerospaceProgram_Cancelled".Translate(label),
                 new LookTargets(parent),

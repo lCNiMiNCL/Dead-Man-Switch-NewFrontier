@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace DMSNF.SpaceResearch
@@ -61,6 +62,21 @@ namespace DMSNF.SpaceResearch
         /// <summary>在试车台开始该活动所需的研究工作量（100% 研究速度下的 tick 数）。</summary>
         public int workAmount = 0;
 
+        /// <summary>试车进行中每秒注入附近房间的热量；0 表示不注热（原版 heater 21，蒸汽间歇泉 120）。</summary>
+        public float testStandHeatPerSecond = 0f;
+
+        /// <summary>热浪与灼伤半径（格）；0 表示不做环境影响。</summary>
+        public float testStandHeatRadius = 0f;
+
+        /// <summary>半径中心的每秒燃烧伤害，按距离线性衰减到 0；0 表示不灼伤生物。</summary>
+        public float testStandBurnDamagePerSecond = 0f;
+
+        /// <summary>试车浓烟强度（1.0 ≈ 每 tick 0.5 团）；0 表示不冒烟。</summary>
+        public float testStandSmokeIntensity = 0f;
+
+        /// <summary>试车烟雾的着色（原版 Smoke 贴图按此着色，用来区分化学/电推进/热核）。</summary>
+        public Color testStandSmokeColor = new Color(0.86f, 0.88f, 0.9f);
+
         public override IEnumerable<string> ConfigErrors()
         {
             foreach (string error in base.ConfigErrors())
@@ -101,6 +117,35 @@ namespace DMSNF.SpaceResearch
             if (source == AerospaceActivitySource.External && (fuelCost != 0 || workAmount != 0))
             {
                 yield return "external activity must not define fuelCost or workAmount";
+            }
+
+            if (testStandHeatPerSecond < 0f)
+            {
+                yield return "testStandHeatPerSecond must not be negative";
+            }
+
+            if (testStandHeatRadius < 0f)
+            {
+                yield return "testStandHeatRadius must not be negative";
+            }
+
+            if (testStandBurnDamagePerSecond < 0f)
+            {
+                yield return "testStandBurnDamagePerSecond must not be negative";
+            }
+
+            if (testStandSmokeIntensity < 0f)
+            {
+                yield return "testStandSmokeIntensity must not be negative";
+            }
+
+            if (source == AerospaceActivitySource.External
+                && (testStandHeatPerSecond != 0f
+                    || testStandHeatRadius != 0f
+                    || testStandBurnDamagePerSecond != 0f
+                    || testStandSmokeIntensity != 0f))
+            {
+                yield return "external activity must not define testStand hazard fields";
             }
 
             if (researchPrerequisite == null && source == AerospaceActivitySource.TestStand)
