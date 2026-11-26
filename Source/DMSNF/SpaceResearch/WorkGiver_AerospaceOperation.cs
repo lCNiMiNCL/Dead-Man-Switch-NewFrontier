@@ -12,7 +12,7 @@ namespace DMSNF.SpaceResearch
     /// </summary>
     public sealed class WorkGiver_AerospaceOperation : WorkGiver_Scanner
     {
-        public override PathEndMode PathEndMode => PathEndMode.Touch;
+        public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
@@ -69,7 +69,7 @@ namespace DMSNF.SpaceResearch
 
             if (!pawn.CanReserveAndReach(
                     t,
-                    PathEndMode.Touch,
+                    PathEndMode.InteractionCell,
                     pawn.NormalMaxDanger(),
                     1,
                     -1,

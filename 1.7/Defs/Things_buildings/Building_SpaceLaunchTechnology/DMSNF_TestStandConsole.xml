@@ -3,10 +3,11 @@
 
   <!--
     试车控制台：试车台的远程操作端，研究员站在这里推进试车，不必走到试车台旁边（会被灼伤）。
-    占地 1x3、可旋转。贴图沿用原 DMSNF_Control_Terminal 那套（复制成新文件名并按 1x3 的朝向对调）：
-      _north / _south = 窄图（1 宽 3 深），_east = 宽图（3 宽 1 深），_west 由 Graphic_Multi 自动镜像。
-    drawSize 4.226 = 1 x 2048/510 的 fit-height 解，内容正好 3 格深。
-    与试车台 1:1 连线；任一侧被拆/被毁都会清空对侧，正在试车则判定失败（燃料不退、不发数据）。
+    占地 3x1、可旋转，贴图直接用 DMSNF_Control_Terminal 那套原生 3 格宽的图：
+      _south 正面（3 台显示器）、_north 背面（背板+线缆）、_east 侧面（1 宽 3 深，_west 自动镜像）。
+    drawSize 4.551 = 3 x 1024/676（south 图 content 676px），保持贴图 1:1；
+    因为 drawOffset 不随旋转，四个朝向各写一份 drawOffset{N/E/S/W}，让每个面的前沿都压在自己那侧的格线上。
+    互动点：hasInteractionCell + interactionCellOffset，研究员站在桌前（朝向旋转后仍在正面）。
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_TestStandConsole</defName>
@@ -14,12 +15,17 @@
     <description>火箭试车台的远程操作台。研究员在这里监控试车数据、推进试验进度；点火后的高温与浓烟全在试车台那边，人不必靠近。</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/SpaceLaunchTechnology/DMSNF_TestStandConsole</texPath>
+      <texPath>Things/Building/SpaceLaunchTechnology/DMSNF_Control_Terminal</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(4.226,4.226)</drawSize>
-      <drawOffset>(0.07,0,0)</drawOffset>
+      <drawSize>(4.551,4.551)</drawSize>
+      <!-- drawOffset 不随旋转（GraphicData.DrawOffsetForRot 返回的是世界坐标向量），所以每个朝向单独给 -->
+      <drawOffset>(0,0,0)</drawOffset>
+      <drawOffsetSouth>(0,0,0.282)</drawOffsetSouth>
+      <drawOffsetNorth>(0,0,-0.416)</drawOffsetNorth>
+      <drawOffsetEast>(0.077,0,0.146)</drawOffsetEast>
+      <drawOffsetWest>(-0.077,0,0.146)</drawOffsetWest>
     </graphicData>
-    <size>(1,3)</size>
+    <size>(3,1)</size>
     <rotatable>true</rotatable>
     <defaultPlacingRot>South</defaultPlacingRot>
     <altitudeLayer>Building</altitudeLayer>
@@ -45,6 +51,11 @@
         <autoLinkRadius>15</autoLinkRadius>
       </li>
     </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
     <researchPrerequisites>
       <li>DMSNF_ASP_RocketPropulsion</li>
     </researchPrerequisites>

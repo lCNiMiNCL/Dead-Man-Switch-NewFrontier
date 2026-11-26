@@ -33,7 +33,7 @@ namespace DMSNF.SpaceResearch
                     || !facility.CanStart(facility.ActiveActivity);
             });
 
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
 
             Toil work = ToilMaker.MakeToil("DMSNF_AerospaceOperation");
             work.defaultCompleteMode = ToilCompleteMode.Never;

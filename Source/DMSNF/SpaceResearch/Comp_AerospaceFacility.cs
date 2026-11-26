@@ -27,6 +27,29 @@ namespace DMSNF.SpaceResearch
         /// <summary>连线中的试车控制台（仅试车台使用）；与控制台侧双向保存。</summary>
         private Thing? linkedConsoleThing;
 
+        /// <summary>最近一次有人在控制台上推进的 tick（不存盘）。</summary>
+        private int lastWorkTick = int.MinValue / 2;
+
+        /// <summary>本次试车是否已经放过点火爆发；首次有人开始工作时才触发。</summary>
+        private bool ignitionBurstFired;
+
+        /// <summary>工作宽限：人离开后特效再撑 1.5 秒，避免 Job 重选目标时闪断。</summary>
+        private const int WorkGraceTicks = 90;
+
+        /// <summary>是否真的有研究员正在控制台上推进（烟、热、轰鸣都绑这个，而不是 IsRunning）。</summary>
+        public bool IsBeingWorked
+        {
+            get
+            {
+                if (activeActivity == null || Find.TickManager == null)
+                {
+                    return false;
+                }
+
+                return Find.TickManager.TicksGame - lastWorkTick <= WorkGraceTicks;
+            }
+        }
+
         public CompProperties_AerospaceFacility FacilityProps =>
             (CompProperties_AerospaceFacility)props;
 
@@ -74,6 +97,8 @@ namespace DMSNF.SpaceResearch
             totalWork = 0f;
             StopLoopSound();
             smokeAccumulator = 0f;
+            lastWorkTick = int.MinValue / 2;
+            ignitionBurstFired = false;
             Messages.Message(
                 failReasonKey.Translate(label),
                 new LookTargets(parent),
@@ -83,8 +108,8 @@ namespace DMSNF.SpaceResearch
 
 
         /// <summary>
-        /// 试车进行中每 tick 冒烟、每 60 tick 注热与灼伤，并维持循环轰鸣音。
-        /// 只用 comp tick 驱动，不依赖研究员是否在场，方便后续把工作方式改成远程/无人。
+        /// 只有研究员真的在控制台上推进时（IsBeingWorked）才冒烟、注热、播轰鸣；
+        /// 人走了就停，回来接着来。进度本来就只有有人在时才涨，特效跟同一个开关。
         /// </summary>
         public override void CompTick()
         {
@@ -97,6 +122,12 @@ namespace DMSNF.SpaceResearch
             }
 
             if (parent == null || !parent.Spawned || parent.Map == null)
+            {
+                StopLoopSound();
+                return;
+            }
+
+            if (!IsBeingWorked)
             {
                 StopLoopSound();
                 return;
@@ -271,12 +302,8 @@ namespace DMSNF.SpaceResearch
             totalWork = Mathf.Max(1f, activity.workAmount);
             workLeft = totalWork;
             smokeAccumulator = 0f;
-
-            if (FacilityProps.kind == AerospaceFacilityKind.TestStand && parent.Spawned && parent.Map != null)
-            {
-                // 点火：闪光 / 热光 / 火 / 浓烟 / 一次注热 / 音效 / 轻震屏。
-                EngineTestHazardFx.SpawnIgnitionBurst(parent.Map, parent, activity);
-            }
+            lastWorkTick = int.MinValue / 2;
+            ignitionBurstFired = false;
 
             Messages.Message(
                 "DMSNF_AerospaceProgram_Started".Translate(activity.LabelCap),
@@ -293,6 +320,17 @@ namespace DMSNF.SpaceResearch
                 return;
             }
 
+            // 有人真的在控制台上干活了：记时刻，并补一次点火爆发（试车台侧）。
+            lastWorkTick = Find.TickManager.TicksGame;
+            if (!ignitionBurstFired
+                && FacilityProps.kind == AerospaceFacilityKind.TestStand
+                && parent.Spawned
+                && parent.Map != null)
+            {
+                ignitionBurstFired = true;
+                EngineTestHazardFx.SpawnIgnitionBurst(parent.Map, parent, activeActivity);
+            }
+
             workLeft = AerospaceProgramRules.ApplyWork(workLeft, amount);
         }
 
@@ -307,6 +345,8 @@ namespace DMSNF.SpaceResearch
             activeActivity = null;
             workLeft = 0f;
             totalWork = 0f;
+            lastWorkTick = int.MinValue / 2;
+            ignitionBurstFired = false;
 
             float awarded = AerospaceProgramUtility.CompleteActivity(activity);
             int count = AerospaceProgramUtility.GetCompletionCount(activity);
@@ -367,6 +407,8 @@ namespace DMSNF.SpaceResearch
             totalWork = 0f;
             StopLoopSound();
             smokeAccumulator = 0f;
+            lastWorkTick = int.MinValue / 2;
+            ignitionBurstFired = false;
             Messages.Message(
                 "DMSNF_AerospaceProgram_Cancelled".Translate(label),
                 new LookTargets(parent),
