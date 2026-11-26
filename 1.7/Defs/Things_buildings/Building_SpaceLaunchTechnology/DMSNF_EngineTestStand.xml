@@ -28,6 +28,10 @@
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
     <fillPercent>0.5</fillPercent>
+    <!-- 故意为之：镂空钢架 —— 挡住走路，但可以被射穿/看穿（fillPercent 0.5 只算半掩护）。
+         不写这行，原版 ThingDef.ConfigErrors 会报
+         "impassable, player-buildable building that can be shot/seen over." -->
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2205</uiOrder>
