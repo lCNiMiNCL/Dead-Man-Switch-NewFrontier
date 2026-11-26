@@ -6,8 +6,9 @@ using Verse.AI;
 namespace DMSNF.SpaceResearch
 {
     /// <summary>
-    /// 把试车台上进行中的发动机试车派给研究员。发射台没有可开始的活动，
-    /// 因此不会产生工作；飞行事件由 PFL/原版在成功路径调用 AerospaceProgramUtility 记录。
+    /// 把正在试车的试车台派给研究员——但工作地点是**控制台**，不是试车台。
+    /// 试车台周围会被高温和烟雾覆盖，人站台边会烧伤；研究员在控制台远程推进。
+    /// 发射台没有可开始的活动，因此不会产生工作。
     /// </summary>
     public sealed class WorkGiver_AerospaceOperation : WorkGiver_Scanner
     {
@@ -23,8 +24,14 @@ namespace DMSNF.SpaceResearch
 
             foreach (Building building in map.listerBuildings.allBuildingsColonist)
             {
-                Comp_AerospaceFacility? comp = building.TryGetComp<Comp_AerospaceFacility>();
-                if (comp != null && comp.IsRunning)
+                Comp_AerospaceConsole? console = building.TryGetComp<Comp_AerospaceConsole>();
+                if (console == null)
+                {
+                    continue;
+                }
+
+                Comp_AerospaceFacility? stand = console.LinkedStand;
+                if (stand != null && stand.IsRunning)
                 {
                     yield return building;
                 }
@@ -33,13 +40,19 @@ namespace DMSNF.SpaceResearch
 
         public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
-            Comp_AerospaceFacility? comp = t.TryGetComp<Comp_AerospaceFacility>();
-            if (comp == null || !comp.IsRunning || comp.ActiveActivity == null)
+            Comp_AerospaceConsole? console = t.TryGetComp<Comp_AerospaceConsole>();
+            if (console == null)
             {
                 return null;
             }
 
-            if (!comp.CanStart(comp.ActiveActivity))
+            Comp_AerospaceFacility? stand = console.LinkedStand;
+            if (stand == null || !stand.IsRunning || stand.ActiveActivity == null)
+            {
+                return null;
+            }
+
+            if (!stand.CanStart(stand.ActiveActivity))
             {
                 return null;
             }

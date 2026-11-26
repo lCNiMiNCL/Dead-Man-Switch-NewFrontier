@@ -6,13 +6,15 @@ using Verse.AI;
 namespace DMSNF.SpaceResearch
 {
     /// <summary>
-    /// 研究员在试车台上推进空天试验。工作量存在 Comp 上，因此小人吃饭/睡觉打断后
-    /// 换人或回来都能继续，不会丢失进度。
+    /// 研究员在**控制台**前推进被连线试车台的试车。工作量仍存在试车台的 comp 上，
+    /// 因此换人/吃饭/睡觉打断后都能继续，进度不会因为换操作员而丢失。
     /// </summary>
     public sealed class JobDriver_AerospaceOperation : JobDriver
     {
-        private Comp_AerospaceFacility? Facility =>
-            job.targetA.Thing?.TryGetComp<Comp_AerospaceFacility>();
+        private Comp_AerospaceConsole? Console =>
+            job.targetA.Thing?.TryGetComp<Comp_AerospaceConsole>();
+
+        private Comp_AerospaceFacility? Facility => Console?.LinkedStand;
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {

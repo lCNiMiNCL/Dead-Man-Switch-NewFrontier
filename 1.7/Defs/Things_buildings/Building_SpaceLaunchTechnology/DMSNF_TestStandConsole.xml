@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    试车控制台：试车台的远程操作端，研究员站在这里推进试车，不必走到试车台旁边（会被灼伤）。
+    占地 1x3、可旋转。贴图沿用原 DMSNF_Control_Terminal 那套（复制成新文件名并按 1x3 的朝向对调）：
+      _north / _south = 窄图（1 宽 3 深），_east = 宽图（3 宽 1 深），_west 由 Graphic_Multi 自动镜像。
+    drawSize 4.226 = 1 x 2048/510 的 fit-height 解，内容正好 3 格深。
+    与试车台 1:1 连线；任一侧被拆/被毁都会清空对侧，正在试车则判定失败（燃料不退、不发数据）。
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_TestStandConsole</defName>
+    <label>试车控制台</label>
+    <description>火箭试车台的远程操作台。研究员在这里监控试车数据、推进试验进度；点火后的高温与浓烟全在试车台那边，人不必靠近。</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/DMSNF_TestStandConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4.226,4.226)</drawSize>
+      <drawOffset>(0.07,0,0)</drawOffset>
+    </graphicData>
+    <size>(1,3)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2206</uiOrder>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <comps>
+      <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceConsole">
+        <autoLinkRadius>15</autoLinkRadius>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>DMSNF_ASP_RocketPropulsion</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+  </ThingDef>
+
+</Defs>

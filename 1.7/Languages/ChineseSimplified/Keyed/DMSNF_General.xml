@@ -242,7 +242,7 @@
   <DMSNF_AerospaceResearchLocked>研究条件未满足</DMSNF_AerospaceResearchLocked>
   <DMSNF_AerospaceRequirementsUnmet>研究条件未满足：{0}</DMSNF_AerospaceRequirementsUnmet>
   <DMSNF_AerospaceProgram_Title>空天计划 · {0}</DMSNF_AerospaceProgram_Title>
-  <DMSNF_AerospaceProgram_Hint>发动机试车在试车台由研究员执行；飞行任务由 PFL/原版飞行事件自动记录。研究员的「研究」工作会推进试车进度。</DMSNF_AerospaceProgram_Hint>
+  <DMSNF_AerospaceProgram_Hint>发动机试车由研究员在试车控制台远程推进（人不必站在试车台旁）；飞行任务由 PFL/原版飞行事件自动记录。研究员的「研究」工作会推进试车进度。</DMSNF_AerospaceProgram_Hint>
   <DMSNF_AerospaceProgram_Data>航天数据：{0}</DMSNF_AerospaceProgram_Data>
   <DMSNF_AerospaceProgram_Records>试验记录：{0} / {1}</DMSNF_AerospaceProgram_Records>
   <DMSNF_AerospaceProgram_Fuel>化合燃料：{0} / {1}</DMSNF_AerospaceProgram_Fuel>
@@ -280,4 +280,26 @@
   <DMSNF_AerospaceProgram_InspectActive>进行中：{0}（{1}）</DMSNF_AerospaceProgram_InspectActive>
   <DMSNF_AerospaceProgram_Gizmo>空天计划</DMSNF_AerospaceProgram_Gizmo>
   <DMSNF_AerospaceProgram_GizmoDesc>查看航天数据与试验记录，安排发动机试车。</DMSNF_AerospaceProgram_GizmoDesc>
+  <DMSNF_AerospaceProgram_TestFailedConsole>「{0}」试车失败：控制台被拆除或摧毁，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedConsole>
+  <DMSNF_AerospaceProgram_TestFailedStand>「{0}」试车失败：试车台被拆除或摧毁，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedStand>
+  <DMSNF_AerospaceProgram_TestFailedUnlink>「{0}」试车失败：控制台断开连接，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedUnlink>
+  <DMSNF_AerospaceProgram_InspectNoConsole>未连接试车控制台。</DMSNF_AerospaceProgram_InspectNoConsole>
+  <DMSNF_AerospaceProgram_InspectConsole>控制台：{0}</DMSNF_AerospaceProgram_InspectConsole>
+  <DMSNF_AerospaceConsole_Gizmo>空天计划</DMSNF_AerospaceConsole_Gizmo>
+  <DMSNF_AerospaceConsole_GizmoDesc>选择发动机试车、查看进度与燃料。</DMSNF_AerospaceConsole_GizmoDesc>
+  <DMSNF_AerospaceConsole_LinkGizmo>连接试车台</DMSNF_AerospaceConsole_LinkGizmo>
+  <DMSNF_AerospaceConsole_LinkGizmoDesc>点选一座尚未连线的火箭试车台。</DMSNF_AerospaceConsole_LinkGizmoDesc>
+  <DMSNF_AerospaceConsole_UnlinkGizmo>断开连接</DMSNF_AerospaceConsole_UnlinkGizmo>
+  <DMSNF_AerospaceConsole_UnlinkGizmoDesc>断开与当前试车台的连接。若正在试车，本次试车判定失败、燃料不退。</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
+  <DMSNF_AerospaceConsole_AutoLinkGizmo>自动寻找试车台</DMSNF_AerospaceConsole_AutoLinkGizmo>
+  <DMSNF_AerospaceConsole_AutoLinkGizmoDesc>在 {0} 格内寻找最近的空闲试车台并连接。</DMSNF_AerospaceConsole_AutoLinkGizmoDesc>
+  <DMSNF_AerospaceConsole_NotLinked>未连接试车台</DMSNF_AerospaceConsole_NotLinked>
+  <DMSNF_AerospaceConsole_InspectNoLink>未连接试车台。</DMSNF_AerospaceConsole_InspectNoLink>
+  <DMSNF_AerospaceConsole_InspectLinked>已连接：{0}（进度 {1}）</DMSNF_AerospaceConsole_InspectLinked>
+  <DMSNF_AerospaceConsole_Linked>已连接试车台：{0}</DMSNF_AerospaceConsole_Linked>
+  <DMSNF_AerospaceConsole_NoCandidate>附近没有可连接的试车台。</DMSNF_AerospaceConsole_NoCandidate>
+  <DMSNF_AerospaceConsole_NoTarget>无效的目标。</DMSNF_AerospaceConsole_NoTarget>
+  <DMSNF_AerospaceConsole_NotTestStand>目标不是火箭试车台。</DMSNF_AerospaceConsole_NotTestStand>
+  <DMSNF_AerospaceConsole_ConsoleBusy>本控制台已连接：{0}</DMSNF_AerospaceConsole_ConsoleBusy>
+  <DMSNF_AerospaceConsole_StandBusy>该试车台已被其它控制台连接（{0}）</DMSNF_AerospaceConsole_StandBusy>
 </LanguageData>

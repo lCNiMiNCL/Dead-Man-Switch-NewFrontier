@@ -24,6 +24,9 @@ namespace DMSNF.SpaceResearch
         /// <summary>试车轰鸣的循环音（原版 sustainer）；不存盘，读档后按需重建。</summary>
         private Sustainer? loopSound;
 
+        /// <summary>连线中的试车控制台（仅试车台使用）；与控制台侧双向保存。</summary>
+        private Thing? linkedConsoleThing;
+
         public CompProperties_AerospaceFacility FacilityProps =>
             (CompProperties_AerospaceFacility)props;
 
@@ -36,6 +39,48 @@ namespace DMSNF.SpaceResearch
         public float TotalWork => totalWork;
 
         public float Progress01 => AerospaceProgramRules.GetProgress01(workLeft, totalWork);
+
+        /// <summary>连线中的试车控制台；未连线或已销毁返回 null。</summary>
+        public Comp_AerospaceConsole? LinkedConsole
+        {
+            get
+            {
+                if (linkedConsoleThing == null || linkedConsoleThing.Destroyed)
+                {
+                    return null;
+                }
+
+                return linkedConsoleThing.TryGetComp<Comp_AerospaceConsole>();
+            }
+        }
+
+        /// <summary>由控制台侧写入/清空连线。</summary>
+        internal void SetConsoleLink(Thing? console)
+        {
+            linkedConsoleThing = console;
+        }
+
+        /// <summary>试车失败（控制台被拆/被毁、试车台被拆/被毁）：清零进度，燃料不退、不发数据。</summary>
+        public void FailTest(string failReasonKey)
+        {
+            if (activeActivity == null)
+            {
+                return;
+            }
+
+            string label = activeActivity.LabelCap;
+            activeActivity = null;
+            workLeft = 0f;
+            totalWork = 0f;
+            StopLoopSound();
+            smokeAccumulator = 0f;
+            Messages.Message(
+                failReasonKey.Translate(label),
+                new LookTargets(parent),
+                MessageTypeDefOf.NegativeEvent,
+                historical: false);
+        }
+
 
         /// <summary>
         /// 试车进行中每 tick 冒烟、每 60 tick 注热与灼伤，并维持循环轰鸣音。
@@ -110,12 +155,31 @@ namespace DMSNF.SpaceResearch
         {
             base.PostDeSpawn(map, mode);
             StopLoopSound();
+            HandleStandLost();
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
             base.PostDestroy(mode, previousMap);
             StopLoopSound();
+            HandleStandLost();
+        }
+
+        /// <summary>试车台被拆/被毁：正在试车则判失败，并清掉控制台侧的引用。</summary>
+        private void HandleStandLost()
+        {
+            if (activeActivity != null)
+            {
+                FailTest("DMSNF_AerospaceProgram_TestFailedStand");
+            }
+
+            Comp_AerospaceConsole? console = LinkedConsole;
+            if (console != null && console.LinkedStand == this)
+            {
+                console.ClearStandLink();
+            }
+
+            linkedConsoleThing = null;
         }
 
 
@@ -125,6 +189,7 @@ namespace DMSNF.SpaceResearch
             Scribe_Defs.Look(ref activeActivity, "dmsnfAerospaceActiveActivity");
             Scribe_Values.Look(ref workLeft, "dmsnfAerospaceWorkLeft", 0f);
             Scribe_Values.Look(ref totalWork, "dmsnfAerospaceTotalWork", 0f);
+            Scribe_References.Look(ref linkedConsoleThing, "dmsnfFacilityLinkedConsole");
 
             if (activeActivity == null)
             {
@@ -325,6 +390,14 @@ namespace DMSNF.SpaceResearch
                     Progress01.ToStringPercent()));
             }
 
+            if (FacilityProps.kind == AerospaceFacilityKind.TestStand)
+            {
+                Comp_AerospaceConsole? console = LinkedConsole;
+                builder.AppendLine(console == null
+                    ? "DMSNF_AerospaceProgram_InspectNoConsole".Translate().ToString()
+                    : "DMSNF_AerospaceProgram_InspectConsole".Translate(console.parent.Label).ToString());
+            }
+
             return builder.ToString().TrimEndNewlines();
         }
 
@@ -335,13 +408,17 @@ namespace DMSNF.SpaceResearch
                 yield break;
             }
 
-            yield return new Command_Action
+            // 试车台的「空天计划」入口移到控制台上（人不在台边操作），发射台保留只读窗口。
+            if (FacilityProps.kind == AerospaceFacilityKind.LaunchPad)
             {
-                defaultLabel = "DMSNF_AerospaceProgram_Gizmo".Translate(),
-                defaultDesc = "DMSNF_AerospaceProgram_GizmoDesc".Translate(),
-                icon = CompLaunchable.LaunchCommandTex,
-                action = () => Find.WindowStack.Add(new Dialog_AerospaceProgram(this))
-            };
+                yield return new Command_Action
+                {
+                    defaultLabel = "DMSNF_AerospaceProgram_Gizmo".Translate(),
+                    defaultDesc = "DMSNF_AerospaceProgram_GizmoDesc".Translate(),
+                    icon = CompLaunchable.LaunchCommandTex,
+                    action = () => Find.WindowStack.Add(new Dialog_AerospaceProgram(this))
+                };
+            }
 
             if (!DebugSettings.ShowDevGizmos)
             {

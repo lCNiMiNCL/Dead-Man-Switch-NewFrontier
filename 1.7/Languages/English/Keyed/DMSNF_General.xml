@@ -242,7 +242,7 @@
   <DMSNF_AerospaceResearchLocked>Research requirements not met</DMSNF_AerospaceResearchLocked>
   <DMSNF_AerospaceRequirementsUnmet>Research requirements not met: {0}</DMSNF_AerospaceRequirementsUnmet>
   <DMSNF_AerospaceProgram_Title>Aerospace Program · {0}</DMSNF_AerospaceProgram_Title>
-  <DMSNF_AerospaceProgram_Hint>Engine tests are run by researchers at a test stand; flight activities are recorded automatically by PFL/vanilla flight events. A researcher's Research work advances test progress.</DMSNF_AerospaceProgram_Hint>
+  <DMSNF_AerospaceProgram_Hint>Engine tests are run by researchers at a test stand console (nobody needs to stand next to the stand); flight activities are recorded automatically by PFL/vanilla flight events. A researcher's Research work advances test progress.</DMSNF_AerospaceProgram_Hint>
   <DMSNF_AerospaceProgram_Data>Aerospace data: {0}</DMSNF_AerospaceProgram_Data>
   <DMSNF_AerospaceProgram_Records>Test records: {0} / {1}</DMSNF_AerospaceProgram_Records>
   <DMSNF_AerospaceProgram_Fuel>Chemfuel: {0} / {1}</DMSNF_AerospaceProgram_Fuel>
@@ -280,4 +280,26 @@
   <DMSNF_AerospaceProgram_InspectActive>In progress: {0} ({1})</DMSNF_AerospaceProgram_InspectActive>
   <DMSNF_AerospaceProgram_Gizmo>Aerospace Program</DMSNF_AerospaceProgram_Gizmo>
   <DMSNF_AerospaceProgram_GizmoDesc>Review aerospace data and test records, and schedule engine tests.</DMSNF_AerospaceProgram_GizmoDesc>
+  <DMSNF_AerospaceProgram_TestFailedConsole>"{0}" failed: the console was removed or destroyed. The fuel is lost and no data was gained.</DMSNF_AerospaceProgram_TestFailedConsole>
+  <DMSNF_AerospaceProgram_TestFailedStand>"{0}" failed: the test stand was removed or destroyed. The fuel is lost and no data was gained.</DMSNF_AerospaceProgram_TestFailedStand>
+  <DMSNF_AerospaceProgram_TestFailedUnlink>"{0}" failed: the console was unlinked. The fuel is lost and no data was gained.</DMSNF_AerospaceProgram_TestFailedUnlink>
+  <DMSNF_AerospaceProgram_InspectNoConsole>No test stand console linked.</DMSNF_AerospaceProgram_InspectNoConsole>
+  <DMSNF_AerospaceProgram_InspectConsole>Console: {0}</DMSNF_AerospaceProgram_InspectConsole>
+  <DMSNF_AerospaceConsole_Gizmo>Aerospace Program</DMSNF_AerospaceConsole_Gizmo>
+  <DMSNF_AerospaceConsole_GizmoDesc>Pick an engine test, and review progress and fuel.</DMSNF_AerospaceConsole_GizmoDesc>
+  <DMSNF_AerospaceConsole_LinkGizmo>Link test stand</DMSNF_AerospaceConsole_LinkGizmo>
+  <DMSNF_AerospaceConsole_LinkGizmoDesc>Select a rocket engine test stand that is not linked yet.</DMSNF_AerospaceConsole_LinkGizmoDesc>
+  <DMSNF_AerospaceConsole_UnlinkGizmo>Unlink</DMSNF_AerospaceConsole_UnlinkGizmo>
+  <DMSNF_AerospaceConsole_UnlinkGizmoDesc>Unlink the current test stand. If a test is running, it fails and the fuel is not refunded.</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
+  <DMSNF_AerospaceConsole_AutoLinkGizmo>Find test stand</DMSNF_AerospaceConsole_AutoLinkGizmo>
+  <DMSNF_AerospaceConsole_AutoLinkGizmoDesc>Link the nearest idle test stand within {0} cells.</DMSNF_AerospaceConsole_AutoLinkGizmoDesc>
+  <DMSNF_AerospaceConsole_NotLinked>No test stand linked</DMSNF_AerospaceConsole_NotLinked>
+  <DMSNF_AerospaceConsole_InspectNoLink>No test stand linked.</DMSNF_AerospaceConsole_InspectNoLink>
+  <DMSNF_AerospaceConsole_InspectLinked>Linked: {0} ({1} complete)</DMSNF_AerospaceConsole_InspectLinked>
+  <DMSNF_AerospaceConsole_Linked>Linked to test stand: {0}</DMSNF_AerospaceConsole_Linked>
+  <DMSNF_AerospaceConsole_NoCandidate>No test stand available nearby.</DMSNF_AerospaceConsole_NoCandidate>
+  <DMSNF_AerospaceConsole_NoTarget>Invalid target.</DMSNF_AerospaceConsole_NoTarget>
+  <DMSNF_AerospaceConsole_NotTestStand>The target is not a rocket engine test stand.</DMSNF_AerospaceConsole_NotTestStand>
+  <DMSNF_AerospaceConsole_ConsoleBusy>This console is already linked to: {0}</DMSNF_AerospaceConsole_ConsoleBusy>
+  <DMSNF_AerospaceConsole_StandBusy>This test stand is already linked to another console ({0}).</DMSNF_AerospaceConsole_StandBusy>
 </LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSNF_TestStandConsole.label>Test Stand Console</DMSNF_TestStandConsole.label>
+  <DMSNF_TestStandConsole.description>Remote console for a rocket engine test stand. Researchers monitor the test and advance progress from here; the heat and smoke stay over at the stand, so nobody has to stand next to it.</DMSNF_TestStandConsole.description>
+
+</LanguageData>
