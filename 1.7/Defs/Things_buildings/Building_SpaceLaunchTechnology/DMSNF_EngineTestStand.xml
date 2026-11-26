@@ -3,26 +3,30 @@
 
   <!--
     火箭试车台：发动机静态点火设施。
-    贴图 512x512，content bbox x84-423 y17-488（340x472）；4x3 占地，底座 340px = 4 格宽、南锚。
-    drawSize 6.024 = 4 x 512/340（保持贴图 1:1）/ drawOffset z 1.241：底座压南侧格线、左右对称，塔身向北溢出。
+    贴图两张（512x512，content bbox 都是 x78-429 y31-475 = 352x445，轮廓一致）：
+      EngineTestStand.png      装了发动机（试车中显示）
+      EngineTestStand_Idle.png 空机座（闲置，没装发动机或没在试车）
+    Building_EngineTestStand 按试车状态切图，两图共用同一组 drawSize/drawOffset，切换不会错位。
+    4x4 占地；外框 352px = 4 格宽、南锚：drawSize 5.818 = 4 x 512/352（保持贴图 1:1），
+    内容 4.00 x 5.06 格，塔身向北溢出约 1.06 格（高塔正解，别把塔压进框里）。
     只承接 EngineTestComplete 类活动；飞行任务由发射台展示、由 PFL/原版事件记录。
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_EngineTestStand</defName>
     <label>火箭试车台</label>
     <description>一座用于发动机静态点火的试车台：混凝土基座、钢制承力架与中央试车工位。研究员可在此完成化学、电推进与热核发动机试车。</description>
-    <thingClass>Building</thingClass>
+    <thingClass>DMSNF.SpaceResearch.Building_EngineTestStand</thingClass>
     <graphicData>
       <texPath>Things/Building/SpaceLaunchTechnology/EngineTestStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <!-- tex 512x512（1:1，不写长方形）；content bbox x84-423 y17-488；4x3 占地按底座 4 格宽 + 南锚求解，改占地需重算 -->
-      <drawSize>(6.024,6.024)</drawSize>
-      <drawOffset>(0.024,0,1.241)</drawOffset>
+      <!-- tex 512x512（1:1，不写长方形）；4x4 占地按外框 4 格宽 + 南锚求解，改占地需重算 -->
+      <drawSize>(5.818,5.818)</drawSize>
+      <drawOffset>(0.023,0,0.5)</drawOffset>
     </graphicData>
-    <size>(4,3)</size>
+    <size>(4,4)</size>
     <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
+    <passability>Impassable</passability>
     <fillPercent>0.5</fillPercent>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Misc</designationCategory>

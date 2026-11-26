@@ -93,8 +93,8 @@ namespace DMSNF.SpaceResearch
 
             for (int i = 0; i < count; i++)
             {
-                Vector3 p = center + Gen.RandomHorizontalVector(0.45f);
-                float scale = Rand.Range(1.1f, 1.7f);
+                Vector3 p = center + Gen.RandomHorizontalVector(0.55f);
+                float scale = Rand.Range(1.4f, 2.1f);
                 ThrowSmokePuff(map, p, Rand.Range(0f, 360f), speed * Rand.Range(0.85f, 1.15f), scale, Rand.Range(-1.5f, 1.5f), tint);
             }
         }
