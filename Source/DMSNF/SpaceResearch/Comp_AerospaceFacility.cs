@@ -30,9 +30,6 @@ namespace DMSNF.SpaceResearch
         /// <summary>特效与环境影响的起始 tick（研究员第一次动手时记下）；-1 表示本次试车还没开工。</summary>
         private int fxStartTick = -1;
 
-        /// <summary>诊断用：CompTick 被调用的次数（不存盘，验收后随诊断行一起删）。</summary>
-        private int devTickCount;
-
         /// <summary>
         /// 特效与环境的持续窗口：从研究员第一次动手算 5000 tick（2 游戏小时）。
         /// 窗口内冒烟、注热、灼伤、循环轰鸣；窗口结束后全部关停，只剩研究员继续推进。
@@ -130,7 +127,6 @@ namespace DMSNF.SpaceResearch
         public override void CompTick()
         {
             base.CompTick();
-            devTickCount++;
 
             if (activeActivity == null || FacilityProps.kind != AerospaceFacilityKind.TestStand)
             {
@@ -449,13 +445,6 @@ namespace DMSNF.SpaceResearch
                 builder.AppendLine(console == null
                     ? "DMSNF_AerospaceProgram_InspectNoConsole".Translate().ToString()
                     : "DMSNF_AerospaceProgram_InspectConsole".Translate(console.parent.Label).ToString());
-            }
-
-            if (DebugSettings.ShowDevGizmos && activeActivity != null)
-            {
-                // 临时诊断：确认 CompTick 是否进了特效窗口（验收后删除）。
-                builder.AppendLine("DEV: fxStart=" + fxStartTick + " / left=" + FxWindowTicksLeft
-                    + " / compTicks=" + devTickCount);
             }
 
             return builder.ToString().TrimEndNewlines();
