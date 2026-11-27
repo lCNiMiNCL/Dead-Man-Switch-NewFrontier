@@ -3,6 +3,8 @@
 
   <!--
     专项试验：首次完成生成试验记录；重复完成只获得递减航天数据。
+    重复衰减 repeatDataMultiplier = 0.65：第 n 次拿 0.65^(n-1)，累计上限约 2.86 × 首通
+    （0.5 在第二次就把收益砍半，撑不住试车台 3~5 小时工时 + 200 燃料 + 整备件的重复成本）。
     source=TestStand：在 DMSNF 试车台开始，由研究员执行，消耗化合燃料与工作量。
     source=External：真实发射/飞行事件，由 PFL（或原版穿梭机）调用 AerospaceProgramUtility 记录。
     外部活动不配置 fuelCost/workAmount，DMSNF 不提供“点按钮完成”的入口。
@@ -35,7 +37,7 @@
     <researchPrerequisite>DMSNF_ASP_AtmosphericTestFlight</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>60</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -47,7 +49,7 @@
     <researchPrerequisite>DMSNF_ASP_RocketPropulsion</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>60</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
     <fuelCost>200</fuelCost>
     <workAmount>7500</workAmount>
     <!-- 整备：点火时从库存扣，固定值不随装药缩放（燃料才是跟装药走的推进剂） -->
@@ -72,7 +74,7 @@
     <researchPrerequisite>DMSNF_ASP_SuborbitalSounding</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>150</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -84,7 +86,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLaunch</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>100</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -96,7 +98,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLaunch</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>100</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -108,7 +110,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLaunch</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>180</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -120,7 +122,7 @@
     <researchPrerequisite>DMSNF_ASP_SatellitePlatform</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>120</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -132,7 +134,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalCommsNavigation</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>180</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
     <fuelCost>200</fuelCost>
     <workAmount>10000</workAmount>
     <steelCost>25</steelCost>
@@ -156,7 +158,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLogisticsHabitation</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>250</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -168,7 +170,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLogisticsHabitation</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>150</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -180,7 +182,7 @@
     <researchPrerequisite>DMSNF_ASP_HeavyLiftOrbitalAssembly</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>350</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
     <fuelCost>200</fuelCost>
     <workAmount>12500</workAmount>
     <steelCost>40</steelCost>
@@ -204,7 +206,7 @@
     <researchPrerequisite>DMSNF_ASP_NuclearThermalPropulsion</researchPrerequisite>
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>500</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <!-- 常规数据来源：不生成试验记录，全部由真实飞行事件记录。 -->
@@ -218,7 +220,7 @@
     <researchPrerequisite>DMSNF_ASP_OrbitalLaunch</researchPrerequisite>
     <grantsTestRecord>false</grantsTestRecord>
     <firstCompletionData>20</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -230,7 +232,7 @@
     <researchPrerequisite>DMSNF_ASP_SuborbitalSounding</researchPrerequisite>
     <grantsTestRecord>false</grantsTestRecord>
     <firstCompletionData>30</firstCompletionData>
-    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+    <repeatDataMultiplier>0.65</repeatDataMultiplier>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
 </Defs>
