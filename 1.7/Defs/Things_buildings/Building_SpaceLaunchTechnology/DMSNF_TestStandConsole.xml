@@ -21,7 +21,7 @@
       <!-- drawOffset 不随旋转（GraphicData.DrawOffsetForRot 返回的是世界坐标向量），所以每个朝向单独给 -->
       <drawOffset>(0,0,0)</drawOffset>
       <drawOffsetSouth>(0,0,0.282)</drawOffsetSouth>
-      <drawOffsetNorth>(0,0,-0.416)</drawOffsetNorth>
+      <drawOffsetNorth>(0,0,0.378)</drawOffsetNorth>
       <drawOffsetEast>(0.077,0,0.146)</drawOffsetEast>
       <drawOffsetWest>(-0.077,0,0.146)</drawOffsetWest>
     </graphicData>

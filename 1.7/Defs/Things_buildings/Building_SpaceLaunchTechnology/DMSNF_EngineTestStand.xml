@@ -24,6 +24,12 @@
       <drawOffset>(0.023,0,0.5)</drawOffset>
     </graphicData>
     <size>(4,4)</size>
+    <!-- BuildingBase 不设 tickerType，默认 Never；不写这行 CompTick() 永不执行，
+         持续冒烟/注热/循环轰鸣全挂在这（只剩下 DoWork/Complete 的两次一次性爆发）。 -->
+    <tickerType>Normal</tickerType>
+    <!-- BuildingBase 是 MapMeshOnly：贴图会被烘进 section 网格，换 Graphic 不会重绘，
+         空机座/发动机两张图会停在建造时那一张。RealtimeOnly 每帧读 Graphic，切换才即时生效。 -->
+    <drawerType>RealtimeOnly</drawerType>
     <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>

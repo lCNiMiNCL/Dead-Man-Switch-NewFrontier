@@ -22,12 +22,36 @@
 - 禁区护盾 `DMSNF_Shield_ExclusionZone`：2048² 方图但内容只占画布约 65% 宽、底部留白 27%，原 `(5.5, 5.5)` 且无 `drawOffset`，整机浮在 4×4 北半部、底边离南线约 0.75 格。按「大型建筑」处理为 `(6.4, 6.4)` 与 `(0, 0, -0.541)`：底座压南线，球顶向北溢出约 0.51 格、横向每边约 0.07 格，用出框表现高度；实机首版 `(7, 7)` 的 0.94/0.26 溢出偏大，据此回调。
 - 纯 XML 改动：未动贴图、未动 `size`、未改 C#、未重建 DLL。`python tools/validate_config.py` 全绿（本分支 10 项检查；两处 `texPath` 已人工核对，指向现存贴图）。
 - 验证：实机第一轮 ghost / 选中框截图与推导一致（钻井底座偏右约 5px、护盾北溢 0.94 格、横向 0.26 格），本轮数值据此回调；第二轮实机仍待确认。
+### 修复：试车台不 tick、贴图不切换
+
+- `DMSNF_EngineTestStand` 补 `<tickerType>Normal</tickerType>`：`BuildingBase` 不设该字段，默认 `TickerType.Never`，导致 `Comp_AerospaceFacility.CompTick()` 从未执行——持续冒烟、注热与循环轰鸣全部失效，只剩点火/完成两次一次性爆发。
+- `DMSNF_EngineTestStand` 补 `<drawerType>RealtimeOnly</drawerType>`：`BuildingBase` 默认 `MapMeshOnly`，建筑贴图被烘进 section 网格，试车开始/结束时没有 `MapMeshDirty`，空机座与发动机两张图不会切换；改为逐帧绘制后按 `Graphic` 即时切换。
+- 修复闲置贴图偏移：`Building_EngineTestStand` 构造闲置图时补传 `def.graphicData`。此前闲置图拿不到 `drawOffset (0.023,0,0.5)`，切换时整台建筑往下跳 0.5 格。
+- 控制台未进行试车时不再显示「进度 100%」，改显示「已连接：X（空闲）」；`Progress01` 在 `totalWork = 0` 时返回 1 是内部约定，不该给玩家看。
+
+### 调整：试车特效窗口、时长与危害
+
+- 特效与环境影响改为「研究员第一次动手后的前 5000 tick（2 游戏小时）」：窗口内浓烟、注热、灼伤、循环轰鸣；窗口结束后全部关停，研究员仍在控制台推进剩余工时。`fxStartTick` 写入存档，读档后窗口继续。
+- 试车总工时重设：化学 7500 tick（3h）、电推进 10000 tick（4h）、热核 12500 tick（5h）；首通数据与重复倍率不变。
+- 灼伤独立成 `testStandBurnRadius`（8 邻格含斜角），半径内满伤害并加视线判定，隔墙不再烧到人。
+- 注热新增 `testStandHeatTargetTemperature`（95 °C）：朝目标推进、到顶即停，9×9 密闭房间可在十几秒内升到 95 °C。
+- 烟雾从"台体中心单点冒烟"改为从喷口出发的三层尾焰（尾焰 / 扬尘 / 上升烟柱），细节见下节。
+- 控制台 north 面偏低的贴图偏移修正：`drawOffsetNorth` 的 z 从 `-0.416` 改为 `+0.378`，底边压回占地南沿。
+- 燃料维持三种试车各 200 化合燃料（工质占位：三种发动机实际工质不同，后续按工质拆分时一并改 `fuelCost` 与 `fuelFilter`）。
+
+### 调整：试车尾焰表现
+
+- 新增 `FleckDef DMSNF_EngineExhaust` / `DMSNF_EngineSmoke`（`1.7/Defs/Effects/DMSNF_Flecks.xml`），开启原版默认关闭的 `collide`：粒子撞到 `FillCategory.Full` 的建筑（墙、关着的门）会原地停住淡出，不再穿墙；层级 `MoteOverhead`，画在台体贴图之上。
+- 尾焰按"推进器喷射"重做：沿喷口轴线集中喷出，内层是高速窄锥的暖色射流，外层是稍慢的白色蒸汽，两层都朝屏幕下方走，不做径向扩散；粒子带 `collide`，撞墙停住。喷口位置按贴图实测取台体中心以南 0.75 格。
+- 密度与速度：基准约 60 团/秒；内层 8~11 格/秒、尺寸 1.2~1.9，外层 3.5~5 格/秒、尺寸 2.2~3.2；喷口火焰沿轴线每秒约 7 个。点火爆发同时加大（闪光 6、火光 12、定向蒸汽 30）。
+- 三个活动的烟色改为近白色（化学 0.93/0.95/0.97、电推进 0.9/0.94/1、热核 0.95/0.94/0.92）。
+- 删除试车完成时的爆炸表现（`SpawnCompletionBurst` 及其音效），完成只留信/消息。
 
 ### 新增：火箭试车台与空天计划闭环
 
-- 新增 `ThingDef DMSNF_EngineTestStand`（火箭试车台，4×3）：150 钢 + 2 零部件、2500 工作量、施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口，贴图 `EngineTestStand.png`（512×512，drawSize 6.024 / drawOffset (0.024,0,1.241)，4×3 南锚，底座 340px = 4 格宽）。
+- 新增 `ThingDef DMSNF_EngineTestStand`（火箭试车台，4×4）：150 钢 + 2 零部件、2500 工作量、施工 4，研究 `DMSNF_ASP_RocketPropulsion` 解锁；自带 1000 化合燃料接口；双贴图 `EngineTestStand.png` / `EngineTestStand_Idle.png`（512×512，drawSize 5.818 / drawOffset (0.023,0,0.5)，外框 352×445px = 4 格宽，塔身向北溢出约 1.06 格）。
 - 新增 `CompProperties_AerospaceFacility` / `Comp_AerospaceFacility`：发射台（`kind=LaunchPad`）与试车台（`kind=TestStand`）共用；试车台只承接 `source=TestStand` 的发动机试车，发射台只展示 `source=External` 的飞行任务。
-- 新增 `JobDef` / `WorkGiverDef DMSNF_AerospaceOperation`：挂 Research 工作类型，研究员自动到试车台推进工作量；进度存在设施 comp 上，吃饭/睡觉打断、换人、存读档后都能继续。
+- 新增 `JobDef` / `WorkGiverDef DMSNF_AerospaceOperation`：挂 Research 工作类型，研究员自动到**控制台**推进工作量；进度存在试车台 comp 上，吃饭/睡觉打断、换人、存读档后都能继续。
 - 新增「空天计划」窗口：设施数据/记录/燃料、发动机试车开始与取消、发射台 PFL 活动状态、试验记录清单；开始前二次确认，取消不退燃料。
 - 新增 DevMode 入口：航天数据 +1000、授予全部试验记录、清空状态；设施上另有“立即完成/加满燃料”开发 gizmo。
 - 航天活动新增 `source`（TestStand/External）、`researchPrerequisite`、`fuelCost`、`workAmount`；飞行活动标记为 External，由 PFL/原版事件调用 `AerospaceProgramUtility.Notify*` 记录，`Notify*` 会拒绝前置研究未完成的提前上报。

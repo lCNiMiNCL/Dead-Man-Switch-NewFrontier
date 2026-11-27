@@ -29,12 +29,16 @@ namespace DMSNF.SpaceResearch
 
                 if (idleGraphic == null)
                 {
-                    Vector2 drawSize = def.graphicData?.drawSize ?? Vector2.one;
+                    // 必须把 def 的 GraphicData 一起传进去：drawOffset 是从 GraphicData 取的，
+                    // 少了它闲置图按 (0,0,0) 画，和试车图差 0.5 格高度，切换时整台建筑会跳一下。
+                    GraphicData? data = def.graphicData;
                     idleGraphic = GraphicDatabase.Get<Graphic_Single>(
                         IdleTexPath,
-                        ShaderDatabase.Cutout,
-                        drawSize,
-                        Color.white);
+                        data?.shaderType?.Shader ?? ShaderDatabase.Cutout,
+                        data?.drawSize ?? Vector2.one,
+                        Color.white,
+                        Color.white,
+                        data);
                 }
 
                 return idleGraphic;

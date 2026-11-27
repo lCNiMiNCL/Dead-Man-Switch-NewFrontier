@@ -296,6 +296,7 @@
   <DMSNF_AerospaceConsole_NotLinked>未连接试车台</DMSNF_AerospaceConsole_NotLinked>
   <DMSNF_AerospaceConsole_InspectNoLink>未连接试车台。</DMSNF_AerospaceConsole_InspectNoLink>
   <DMSNF_AerospaceConsole_InspectLinked>已连接：{0}（进度 {1}）</DMSNF_AerospaceConsole_InspectLinked>
+  <DMSNF_AerospaceConsole_InspectLinkedIdle>已连接：{0}（空闲）</DMSNF_AerospaceConsole_InspectLinkedIdle>
   <DMSNF_AerospaceConsole_Linked>已连接试车台：{0}</DMSNF_AerospaceConsole_Linked>
   <DMSNF_AerospaceConsole_NoCandidate>附近没有可连接的试车台。</DMSNF_AerospaceConsole_NoCandidate>
   <DMSNF_AerospaceConsole_NoTarget>无效的目标。</DMSNF_AerospaceConsole_NoTarget>

@@ -296,6 +296,7 @@
   <DMSNF_AerospaceConsole_NotLinked>No test stand linked</DMSNF_AerospaceConsole_NotLinked>
   <DMSNF_AerospaceConsole_InspectNoLink>No test stand linked.</DMSNF_AerospaceConsole_InspectNoLink>
   <DMSNF_AerospaceConsole_InspectLinked>Linked: {0} ({1} complete)</DMSNF_AerospaceConsole_InspectLinked>
+  <DMSNF_AerospaceConsole_InspectLinkedIdle>Linked: {0} (idle)</DMSNF_AerospaceConsole_InspectLinkedIdle>
   <DMSNF_AerospaceConsole_Linked>Linked to test stand: {0}</DMSNF_AerospaceConsole_Linked>
   <DMSNF_AerospaceConsole_NoCandidate>No test stand available nearby.</DMSNF_AerospaceConsole_NoCandidate>
   <DMSNF_AerospaceConsole_NoTarget>Invalid target.</DMSNF_AerospaceConsole_NoTarget>

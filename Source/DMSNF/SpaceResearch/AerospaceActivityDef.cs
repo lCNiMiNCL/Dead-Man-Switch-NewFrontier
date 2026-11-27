@@ -71,7 +71,16 @@ namespace DMSNF.SpaceResearch
         /// <summary>半径中心的每秒燃烧伤害，按距离线性衰减到 0；0 表示不灼伤生物。</summary>
         public float testStandBurnDamagePerSecond = 0f;
 
-        /// <summary>试车浓烟强度（1.0 ≈ 每 tick 0.5 团）；0 表示不冒烟。</summary>
+        /// <summary>
+        /// 灼伤半径（格，按 8 邻格算）；0 表示不灼伤。与注热半径分开：
+        /// 注热可以穿墙灌进房间，灼伤只烧紧贴台体、且能直接看到的人。
+        /// </summary>
+        public float testStandBurnRadius = 0f;
+
+        /// <summary>注热的目标温度（°C）；0 表示不设上限。到顶后不再继续升温。</summary>
+        public float testStandHeatTargetTemperature = 0f;
+
+        /// <summary>试车浓烟强度（1.0 ≈ 每 tick 0.2 团）；0 表示不冒烟。</summary>
         public float testStandSmokeIntensity = 0f;
 
         /// <summary>试车烟雾的着色（原版 Smoke 贴图按此着色，用来区分化学/电推进/热核）。</summary>
@@ -134,6 +143,16 @@ namespace DMSNF.SpaceResearch
                 yield return "testStandBurnDamagePerSecond must not be negative";
             }
 
+            if (testStandBurnRadius < 0f)
+            {
+                yield return "testStandBurnRadius must not be negative";
+            }
+
+            if (testStandHeatTargetTemperature < 0f)
+            {
+                yield return "testStandHeatTargetTemperature must not be negative";
+            }
+
             if (testStandSmokeIntensity < 0f)
             {
                 yield return "testStandSmokeIntensity must not be negative";
@@ -143,6 +162,8 @@ namespace DMSNF.SpaceResearch
                 && (testStandHeatPerSecond != 0f
                     || testStandHeatRadius != 0f
                     || testStandBurnDamagePerSecond != 0f
+                    || testStandBurnRadius != 0f
+                    || testStandHeatTargetTemperature != 0f
                     || testStandSmokeIntensity != 0f))
             {
                 yield return "external activity must not define testStand hazard fields";

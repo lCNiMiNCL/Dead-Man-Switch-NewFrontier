@@ -65,6 +65,44 @@ namespace DMSNF.SpaceResearch
             return heatPerSecond * intervalTicks / 60f;
         }
 
+        /// <summary>
+        /// 点到矩形的最短距离是否落在 radius 内。按 8 邻格算：取 dx、dz 中较大的一个，
+        /// 所以半径 1 恰好覆盖紧贴台体的那一圈（含四个斜角）。
+        /// </summary>
+        public static bool WithinSquareRadius(float dx, float dz, float radius)
+        {
+            if (radius <= 0f)
+            {
+                return false;
+            }
+
+            return Math.Max(dx, dz) <= radius;
+        }
+
+        /// <summary>
+        /// 朝目标温度推进的单次温升：不超过「能量 / 格数」，也不越过目标。
+        /// 已经到顶或超过目标返回 0（试车台不会反过来给房间降温）。
+        /// </summary>
+        public static float HeatStepTowardTarget(
+            float energyPerInterval,
+            int cellCount,
+            float currentTemperature,
+            float targetTemperature)
+        {
+            if (energyPerInterval <= 0f || cellCount <= 0 || targetTemperature <= 0f)
+            {
+                return 0f;
+            }
+
+            float need = targetTemperature - currentTemperature;
+            if (need <= 0f)
+            {
+                return 0f;
+            }
+
+            return Math.Min(energyPerInterval / cellCount, need);
+        }
+
         /// <summary>点火浓烟段占试车总进度的比例。</summary>
         public const float IgnitionSmokeFraction = 0.02f;
 

@@ -60,4 +60,26 @@ public class EngineTestHazardMathTests
         Assert.Equal(0.15f, EngineTestHazardMath.SmokeRateAt(1.5f, 0.5f), 4);
         Assert.Equal(2f, EngineTestHazardMath.SmokeRateAt(-0.5f, 0.5f));
     }
+
+    [Fact]
+    public void SquareRadiusCoversTheEightNeighbourRing()
+    {
+        Assert.True(EngineTestHazardMath.WithinSquareRadius(0f, 0f, 1f));
+        Assert.True(EngineTestHazardMath.WithinSquareRadius(1f, 0f, 1f));
+        Assert.True(EngineTestHazardMath.WithinSquareRadius(1f, 1f, 1f));
+        Assert.False(EngineTestHazardMath.WithinSquareRadius(2f, 0f, 1f));
+        Assert.False(EngineTestHazardMath.WithinSquareRadius(1f, 1f, 0f));
+        Assert.True(EngineTestHazardMath.WithinSquareRadius(1.5f, 1.5f, 1.5f));
+    }
+
+    [Fact]
+    public void HeatStepNeverOvershootsTargetAndNeverCools()
+    {
+        Assert.Equal(2f, EngineTestHazardMath.HeatStepTowardTarget(100f, 50, 20f, 95f), 4);
+        Assert.Equal(0.5f, EngineTestHazardMath.HeatStepTowardTarget(100f, 50, 94.5f, 95f), 4);
+        Assert.Equal(0f, EngineTestHazardMath.HeatStepTowardTarget(100f, 50, 95f, 95f), 4);
+        Assert.Equal(0f, EngineTestHazardMath.HeatStepTowardTarget(100f, 50, 120f, 95f), 4);
+        Assert.Equal(0f, EngineTestHazardMath.HeatStepTowardTarget(100f, 0, 20f, 95f), 4);
+        Assert.Equal(0f, EngineTestHazardMath.HeatStepTowardTarget(100f, 50, 20f, 0f), 4);
+    }
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    试车台尾焰专用 Fleck。
+    原版 FleckDef 有一个 collide 字段（Verse/FleckDef.cs:97），FleckThrown.TimeInterval 里
+    已经有碰撞分支：细胞被 FillCategory.Full 的建筑（墙、关门）占据时调用 WallHit()，
+    速度、滞空时间、旋转全部归零，粒子原地淡出。原版没有任何 FleckDef 开启它，
+    所以默认的 Smoke 会穿墙；这里显式打开。
+    altitudeLayer 用 MoteOverhead，保证烟画在 4×4 台体贴图之上。
+    renderQueue 与贴图参数照抄原版 GravshipThrusterExhaust（Defs/Odyssey/Effects/Fleck_Visual.xml:162），
+    保持同样的"发动机尾焰"观感。
+  -->
+
+  <!-- 尾焰：短寿命、朝外喷，撞墙即停 -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>DMSNF_EngineExhaust</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+      <renderQueue>3181</renderQueue>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.0</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <growthRate>1.0</growthRate>
+    <collide>true</collide>
+  </FleckDef>
+
+  <!-- 外层白色蒸汽：寿命比尾焰长，但仍然沿喷射轴走，撞墙同样停住 -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>DMSNF_EngineSmoke</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <renderInstanced>true</renderInstanced>
+      <renderQueue>3180</renderQueue>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <growthRate>0.6</growthRate>
+    <collide>true</collide>
+  </FleckDef>
+
+</Defs>

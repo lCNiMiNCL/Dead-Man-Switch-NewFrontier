@@ -27,26 +27,43 @@ namespace DMSNF.SpaceResearch
         /// <summary>连线中的试车控制台（仅试车台使用）；与控制台侧双向保存。</summary>
         private Thing? linkedConsoleThing;
 
-        /// <summary>最近一次有人在控制台上推进的 tick（不存盘）。</summary>
-        private int lastWorkTick = int.MinValue / 2;
+        /// <summary>特效与环境影响的起始 tick（研究员第一次动手时记下）；-1 表示本次试车还没开工。</summary>
+        private int fxStartTick = -1;
 
-        /// <summary>本次试车是否已经放过点火爆发；首次有人开始工作时才触发。</summary>
-        private bool ignitionBurstFired;
+        /// <summary>诊断用：CompTick 被调用的次数（不存盘，验收后随诊断行一起删）。</summary>
+        private int devTickCount;
 
-        /// <summary>工作宽限：人离开后特效再撑 1.5 秒，避免 Job 重选目标时闪断。</summary>
-        private const int WorkGraceTicks = 90;
+        /// <summary>
+        /// 特效与环境的持续窗口：从研究员第一次动手算 5000 tick（2 游戏小时）。
+        /// 窗口内冒烟、注热、灼伤、循环轰鸣；窗口结束后全部关停，只剩研究员继续推进。
+        /// </summary>
+        private const int FxWindowTicks = 5000;
 
-        /// <summary>是否真的有研究员正在控制台上推进（烟、热、轰鸣都绑这个，而不是 IsRunning）。</summary>
-        public bool IsBeingWorked
+        /// <summary>是否处在特效窗口内（有人开始推进后的前 5000 tick）。</summary>
+        public bool FxWindowActive
         {
             get
             {
-                if (activeActivity == null || Find.TickManager == null)
+                if (activeActivity == null || fxStartTick < 0 || Find.TickManager == null)
                 {
                     return false;
                 }
 
-                return Find.TickManager.TicksGame - lastWorkTick <= WorkGraceTicks;
+                return Find.TickManager.TicksGame - fxStartTick < FxWindowTicks;
+            }
+        }
+
+        /// <summary>窗口剩余 tick；未开工返回 -1，用于检视与调试。</summary>
+        public int FxWindowTicksLeft
+        {
+            get
+            {
+                if (activeActivity == null || fxStartTick < 0 || Find.TickManager == null)
+                {
+                    return -1;
+                }
+
+                return Mathf.Max(0, FxWindowTicks - (Find.TickManager.TicksGame - fxStartTick));
             }
         }
 
@@ -97,8 +114,7 @@ namespace DMSNF.SpaceResearch
             totalWork = 0f;
             StopLoopSound();
             smokeAccumulator = 0f;
-            lastWorkTick = int.MinValue / 2;
-            ignitionBurstFired = false;
+            fxStartTick = -1;
             Messages.Message(
                 failReasonKey.Translate(label),
                 new LookTargets(parent),
@@ -108,12 +124,13 @@ namespace DMSNF.SpaceResearch
 
 
         /// <summary>
-        /// 只有研究员真的在控制台上推进时（IsBeingWorked）才冒烟、注热、播轰鸣；
-        /// 人走了就停，回来接着来。进度本来就只有有人在时才涨，特效跟同一个开关。
+        /// 特效只走"研究员第一次动手后的前 5000 tick"。窗口内冒烟、注热、灼伤、播轰鸣；
+        /// 窗口结束（或还没开工）就全部停掉，进度仍由 JobDriver 继续推进。
         /// </summary>
         public override void CompTick()
         {
             base.CompTick();
+            devTickCount++;
 
             if (activeActivity == null || FacilityProps.kind != AerospaceFacilityKind.TestStand)
             {
@@ -127,7 +144,7 @@ namespace DMSNF.SpaceResearch
                 return;
             }
 
-            if (!IsBeingWorked)
+            if (!FxWindowActive)
             {
                 StopLoopSound();
                 return;
@@ -146,7 +163,7 @@ namespace DMSNF.SpaceResearch
                 if (puffs > 0)
                 {
                     smokeAccumulator -= puffs;
-                    EngineTestHazardFx.ThrowRunningSmoke(map, parent, activity, progress, puffs);
+                    EngineTestHazardFx.ThrowRunningExhaust(map, parent, activity, progress, puffs);
                 }
             }
 
@@ -221,6 +238,7 @@ namespace DMSNF.SpaceResearch
             Scribe_Values.Look(ref workLeft, "dmsnfAerospaceWorkLeft", 0f);
             Scribe_Values.Look(ref totalWork, "dmsnfAerospaceTotalWork", 0f);
             Scribe_References.Look(ref linkedConsoleThing, "dmsnfFacilityLinkedConsole");
+            Scribe_Values.Look(ref fxStartTick, "dmsnfFxStartTick", -1);
 
             if (activeActivity == null)
             {
@@ -302,8 +320,7 @@ namespace DMSNF.SpaceResearch
             totalWork = Mathf.Max(1f, activity.workAmount);
             workLeft = totalWork;
             smokeAccumulator = 0f;
-            lastWorkTick = int.MinValue / 2;
-            ignitionBurstFired = false;
+            fxStartTick = -1;
 
             Messages.Message(
                 "DMSNF_AerospaceProgram_Started".Translate(activity.LabelCap),
@@ -320,15 +337,16 @@ namespace DMSNF.SpaceResearch
                 return;
             }
 
-            // 有人真的在控制台上干活了：记时刻，并补一次点火爆发（试车台侧）。
-            lastWorkTick = Find.TickManager.TicksGame;
-            if (!ignitionBurstFired
-                && FacilityProps.kind == AerospaceFacilityKind.TestStand
-                && parent.Spawned
-                && parent.Map != null)
+            // 研究员第一次动手：从这里开始算 5000 tick 的特效窗口，并放第一次点火爆发。
+            if (fxStartTick < 0)
             {
-                ignitionBurstFired = true;
-                EngineTestHazardFx.SpawnIgnitionBurst(parent.Map, parent, activeActivity);
+                fxStartTick = Find.TickManager.TicksGame;
+                if (FacilityProps.kind == AerospaceFacilityKind.TestStand
+                    && parent.Spawned
+                    && parent.Map != null)
+                {
+                    EngineTestHazardFx.SpawnIgnitionBurst(parent.Map, parent, activeActivity);
+                }
             }
 
             workLeft = AerospaceProgramRules.ApplyWork(workLeft, amount);
@@ -345,8 +363,7 @@ namespace DMSNF.SpaceResearch
             activeActivity = null;
             workLeft = 0f;
             totalWork = 0f;
-            lastWorkTick = int.MinValue / 2;
-            ignitionBurstFired = false;
+            fxStartTick = -1;
 
             float awarded = AerospaceProgramUtility.CompleteActivity(activity);
             int count = AerospaceProgramUtility.GetCompletionCount(activity);
@@ -386,11 +403,6 @@ namespace DMSNF.SpaceResearch
                     // 发射台有燃料口，可复用发射烟尘。
                     parent.Map.GetComponent<MapComponent_DMSNFLaunchBlastFX>()?.ScheduleBlast(building);
                 }
-                else if (FacilityProps.kind == AerospaceFacilityKind.TestStand)
-                {
-                    // 试车结束：补一口更浓的烟 + 火箭点燃音。
-                    EngineTestHazardFx.SpawnCompletionBurst(parent.Map, parent, activity);
-                }
             }
         }
 
@@ -407,8 +419,7 @@ namespace DMSNF.SpaceResearch
             totalWork = 0f;
             StopLoopSound();
             smokeAccumulator = 0f;
-            lastWorkTick = int.MinValue / 2;
-            ignitionBurstFired = false;
+            fxStartTick = -1;
             Messages.Message(
                 "DMSNF_AerospaceProgram_Cancelled".Translate(label),
                 new LookTargets(parent),
@@ -438,6 +449,13 @@ namespace DMSNF.SpaceResearch
                 builder.AppendLine(console == null
                     ? "DMSNF_AerospaceProgram_InspectNoConsole".Translate().ToString()
                     : "DMSNF_AerospaceProgram_InspectConsole".Translate(console.parent.Label).ToString());
+            }
+
+            if (DebugSettings.ShowDevGizmos && activeActivity != null)
+            {
+                // 临时诊断：确认 CompTick 是否进了特效窗口（验收后删除）。
+                builder.AppendLine("DEV: fxStart=" + fxStartTick + " / left=" + FxWindowTicksLeft
+                    + " / compTicks=" + devTickCount);
             }
 
             return builder.ToString().TrimEndNewlines();

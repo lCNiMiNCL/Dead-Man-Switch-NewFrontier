@@ -181,6 +181,13 @@ namespace DMSNF.SpaceResearch
                 return "DMSNF_AerospaceConsole_InspectNoLink".Translate().ToString();
             }
 
+            // 没有进行中的试车时不要显示"进度 100%"：Progress01 在 totalWork=0 时返回 1，
+            // 那是"没有剩余工作"的内部约定，不是给玩家看的进度。
+            if (!stand.IsRunning)
+            {
+                return "DMSNF_AerospaceConsole_InspectLinkedIdle".Translate(stand.parent.Label).ToString();
+            }
+
             return "DMSNF_AerospaceConsole_InspectLinked".Translate(
                 stand.parent.Label,
                 stand.Progress01.ToStringPercent()).ToString();

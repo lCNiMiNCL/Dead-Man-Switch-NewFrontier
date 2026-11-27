@@ -7,12 +7,21 @@
     source=External：真实发射/飞行事件，由 PFL（或原版穿梭机）调用 AerospaceProgramUtility 记录。
     外部活动不配置 fuelCost/workAmount，DMSNF 不提供“点按钮完成”的入口。
     试车台专属的环境影响字段（仅 source=TestStand 可写，External 写了会被 ConfigErrors 报错）：
-      testStandSmokeIntensity：浓烟强度，1.0 ≈ 每 tick 0.5 团（点火瞬间 ×4、最后 10% 收到 30%）。
-      testStandSmokeColor：烟团着色（区分化学/电推进/热核）。
+      testStandSmokeIntensity：蒸汽强度，1.0 ≈ 每 tick 0.8 团（点火瞬间 ×4、最后 10% 收到 30%）。
+      testStandSmokeColor：蒸汽着色。喷水降噪产生的是白色水蒸汽，所以三个活动都用近白色。
       testStandHeatPerSecond：每秒注入附近房间的热量（对照：原版 heater 21、蒸汽间歇泉 120）。
-      testStandHeatRadius：热浪与灼伤半径（格）。
-      testStandBurnDamagePerSecond：半径中心的每秒燃烧伤害，按距离线性衰减到 0。
-    注意：原版没有「室外局部气温」，露天只会灼伤生物与冒烟；只有贴着有屋顶的房间才会真的升温。
+      testStandHeatRadius：注热半径（格）；只用于找附近房间，不用于灼伤。
+      testStandHeatTargetTemperature：注热的目标温度（°C），到顶后不再升温；0 = 不设上限。
+      testStandBurnDamagePerSecond：每秒燃烧伤害（半径内满伤害，隔墙不生效）。
+      testStandBurnRadius：灼伤半径（格，按 8 邻格算）；通常 1，只烧紧贴台体的那一圈。
+    注意：原版没有「室外局部气温」，露天只会灼伤生物与冒烟；只有贴着「不采用室外温度」的房间
+          （不碰地图边缘、无顶的可通行格少于 25%，见 Room.UsesOutdoorTemperature）才会真的升温。
+    特效窗口：研究员第一次动手后的前 5000 tick（2 游戏小时）才冒烟、注热、灼伤、播轰鸣；
+          之后全部关停，只剩研究工作。所以总工时必须大于 5000 tick。
+    工时：workAmount 按「100% 研究速度的 tick」折算，1 游戏小时 = 2500 tick
+          （化学 7500 = 3h、电推进 10000 = 4h、热核 12500 = 5h；前 5000 tick 有特效）。
+    燃料：三种发动机实际工质不同，当前统一用化合燃料占位，fuelCost 一律 200；
+          以后按工质拆分时同时改 fuelCost 与 CompProperties_Refuelable.fuelFilter。
   -->
 
   <DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -37,13 +46,15 @@
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>60</firstCompletionData>
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
-    <fuelCost>100</fuelCost>
-    <workAmount>6000</workAmount>
-    <!-- 化学发动机：浓白烟 + 中等热浪 -->
+    <fuelCost>200</fuelCost>
+    <workAmount>7500</workAmount>
+    <!-- 化学发动机：浓烟 + 中等热浪；灼伤只烧紧贴台体的一圈 -->
     <testStandSmokeIntensity>1</testStandSmokeIntensity>
-    <testStandSmokeColor>(0.88,0.9,0.92)</testStandSmokeColor>
-    <testStandHeatPerSecond>45</testStandHeatPerSecond>
+    <testStandSmokeColor>(0.93,0.95,0.97)</testStandSmokeColor>
+    <testStandHeatPerSecond>200</testStandHeatPerSecond>
     <testStandHeatRadius>6.5</testStandHeatRadius>
+    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>1.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
@@ -117,13 +128,15 @@
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>180</firstCompletionData>
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
-    <fuelCost>400</fuelCost>
-    <workAmount>24000</workAmount>
+    <fuelCost>200</fuelCost>
+    <workAmount>10000</workAmount>
     <!-- 电推进：烟少、偏冷色，热浪更持久 -->
-    <testStandSmokeIntensity>0.25</testStandSmokeIntensity>
-    <testStandSmokeColor>(0.78,0.86,1)</testStandSmokeColor>
-    <testStandHeatPerSecond>80</testStandHeatPerSecond>
+    <testStandSmokeIntensity>0.65</testStandSmokeIntensity>
+    <testStandSmokeColor>(0.9,0.94,1)</testStandSmokeColor>
+    <testStandHeatPerSecond>260</testStandHeatPerSecond>
     <testStandHeatRadius>7</testStandHeatRadius>
+    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>1.8</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
@@ -161,13 +174,15 @@
     <grantsTestRecord>true</grantsTestRecord>
     <firstCompletionData>350</firstCompletionData>
     <repeatDataMultiplier>0.5</repeatDataMultiplier>
-    <fuelCost>800</fuelCost>
-    <workAmount>48000</workAmount>
+    <fuelCost>200</fuelCost>
+    <workAmount>12500</workAmount>
     <!-- 热核：最热、辐射色烟 -->
-    <testStandSmokeIntensity>0.55</testStandSmokeIntensity>
-    <testStandSmokeColor>(0.98,0.92,0.78)</testStandSmokeColor>
-    <testStandHeatPerSecond>160</testStandHeatPerSecond>
+    <testStandSmokeIntensity>0.8</testStandSmokeIntensity>
+    <testStandSmokeColor>(0.95,0.94,0.92)</testStandSmokeColor>
+    <testStandHeatPerSecond>320</testStandHeatPerSecond>
     <testStandHeatRadius>8.5</testStandHeatRadius>
+    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>3.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
 
