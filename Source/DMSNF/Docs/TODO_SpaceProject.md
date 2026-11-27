@@ -51,9 +51,9 @@
 优先级：`SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
 
 - ⬜ `SP-005`（T1）— 试车台点火表现、风险与数值
-  - 验收标准：试车台完成时有点火/烟尘/音效表现；可选点火失败/爆炸/受伤风险；试车台造价、200 燃料、三种试车工作量（1250 / 2500 / 2000）与 60/180/350 数据门槛的节奏在实机中复核。
-  - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceResearch/EngineTestHazardFx.cs`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`
-  - 备注：表现已实装（点火/完成爆发、持续浓烟、注热、灼伤、循环轰鸣；`EngineTestHazardMath` 有单测）。2026-11-27 修掉 `tickerType` / `drawerType` 缺失（此前 `CompTick()` 不跑、双贴图不切换）并对齐工时与燃料，等待实机复核；点火失败、爆炸等随机风险仍未做。
+  - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、95 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。
+  - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceResearch/EngineTestHazardFx.cs`，`1.7/Defs/Effects/DMSNF_Flecks.xml`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`
+  - 备注：表现部分 2026-11-27 已实机看过并通过（定向尾焰、白色蒸汽、撞墙停住、完成无爆炸），提交 `f759ce7` 已推送；同一轮修掉 `tickerType` / `drawerType` 缺失、闲置图偏移、控制台空闲文案与 north 面偏移。剩数值节奏复核，以及点火失败、爆炸等随机风险未做。
 - ⬜ `SP-006`（T1）— 空天研究项目实际解锁物
   - 验收标准：13 个 `DMSNF_ASP_*` 中，除 `RocketPropulsion` 解锁试车台外，其余项目至少有一个实际解锁物（建筑/物品/能力/配方），或明确标注为“仅门槛”并在研究页描述里说明。
   - 关联文件：`1.7/Defs/Research/DMSNF_SpaceResearchProjects.xml`，`1.7/Defs/` 对应建筑/物品/配方
@@ -91,7 +91,7 @@
 - ✅ `SP-002`（T0）— DMSNF 侧空天计划闭环（火箭试车台 + 数据/记录/研究门槛）
   - 验收标准：试车台可建造、可选中、由研究员按 Research 工作推进发动机试车；完成后正确发放航天数据与试验记录；研究页门槛可推进；发射台窗口只读展示 PFL 飞行活动。
   - 关联文件：`Source/DMSNF/SpaceResearch/`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`，`Textures/Things/Building/SpaceLaunchTechnology/EngineTestStand.png`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
-  - 备注：已完成并于 2026-11-25 实机验收通过（试车台建造、化学试车、研究项目推进、存读档）。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，占地 4×3，`drawSize 6.024`、`drawOffset (0.024,0,1.241)` 南锚（`SP-004` 由 5×5 重算而来）。
+  - 备注：已完成并于 2026-11-25 实机验收通过（试车台建造、化学试车、研究项目推进、存读档）。新树 `DMSNF_ASP_SuborbitalSounding` 可由化学试车 + 60 数据独立完成；电推进/热核试车及其余 10 个门槛等待 PFL 飞行事件（`SP-003`）。试车台贴图 512×512，验收时为 4×3（`drawSize 6.024`）；后续 `291f996` 改为 4×4（`drawSize 5.818`、`drawOffset (0.023,0,0.5)`），几何以当前 XML 为准。
 
 - ✅ `SL-007`（T0）— 大型火箭发射特效
   - 验收标准：补齐大型火箭发射特效，覆盖大型火箭点火、升空与离场关键阶段，并与现有小型火箭发射特效表现保持一致。
