@@ -76,4 +76,19 @@
     <directOrderable>true</directOrderable>
   </WorkGiverDef>
 
+  <!-- 空天计划：把化合燃料运到试车台，装进本次试车的装药 -->
+  <WorkGiverDef>
+    <defName>DMSNF_HaulFuelToTestStand</defName>
+    <label>装载试车工质</label>
+    <giverClass>DMSNF.SpaceResearch.WorkGiver_AerospaceRefuel</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>95</priorityInType>
+    <verb>装载试车工质</verb>
+    <gerund>正在装载试车工质</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <scanThings>true</scanThings>
+    <directOrderable>true</directOrderable>
+  </WorkGiverDef>
 </Defs>

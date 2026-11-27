@@ -6,7 +6,11 @@
        升空阶段的 Skyfaller；建筑上通过 dropPodLeaving / 离港逻辑引用 DMSNF_FlyShipLeaving_*。
        ====================================================================== -->
 
-  <!-- 抽象父类：离港轨迹、尾焰等 -->
+  <!-- 抽象父类：离港轨迹、尾焰等。
+       【只给火箭用】这条链继承 DropPodLeaving（thingClass=FlyShipLeaving），LeaveMap() 要 drop pod 的
+       groupID / destinationTile；别的离场物挂上来，离图瞬间会报
+       "Drop pod left the map, but its group ID is -1"。
+       发动机脱落走 DMSNF_EngineSkyfallers.xml 里的 DMSNF_EngineSeparationFlight（父类 SkyfallerBase）。 -->
   <ThingDef Name="DMSNF_RocketLeavingBase" ParentName="DropPodLeaving" Abstract="True">
     <skyfaller>
       <!-- 运动学：沿用原版 DropPodLeaving 的反向离图时间轴 -->

@@ -35,6 +35,13 @@ namespace DMSNF.SpaceResearch
             return GameComponent_DMSNFAerospaceProgram.CompSafe?.RegisterActivityCompletion(activity) ?? 0f;
         }
 
+        /// <summary>试车台用：装药倍率直接乘在本次数据上。</summary>
+        public static float CompleteActivity(AerospaceActivityDef activity, float rewardMultiplier)
+        {
+            return GameComponent_DMSNFAerospaceProgram.CompSafe?
+                .RegisterActivityCompletion(activity, rewardMultiplier) ?? 0f;
+        }
+
         public static float NotifyLaunchSuccess(AerospaceActivityDef activity)
         {
             return Notify(activity, AerospaceActivityTrigger.LaunchSuccess);

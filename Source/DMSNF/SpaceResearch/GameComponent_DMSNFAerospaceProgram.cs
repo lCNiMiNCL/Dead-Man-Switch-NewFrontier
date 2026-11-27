@@ -118,6 +118,14 @@ namespace DMSNF.SpaceResearch
         /// </summary>
         public float RegisterActivityCompletion(AerospaceActivityDef activity)
         {
+            return RegisterActivityCompletion(activity, 1f);
+        }
+
+        /// <summary>
+        /// 带装药倍率的完成登记：装药越高数据越多，倍率由试车台按本次装药给出。
+        /// </summary>
+        public float RegisterActivityCompletion(AerospaceActivityDef activity, float rewardMultiplier)
+        {
             if (activity == null)
             {
                 return 0f;
@@ -129,6 +137,11 @@ namespace DMSNF.SpaceResearch
                 activity.firstCompletionData,
                 activity.repeatDataMultiplier,
                 priorCount);
+
+            if (rewardMultiplier > 0f)
+            {
+                awarded *= rewardMultiplier;
+            }
 
             if (awarded > 0f)
             {

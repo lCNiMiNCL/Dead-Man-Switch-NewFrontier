@@ -72,12 +72,21 @@
   - 验收标准：补齐载荷生产入口，玩家能在工作台做出民用/军用基础载荷。
   - 关联文件：`1.7/Defs/Things_item/DMSNF_SpaceItem.xml`，`1.7/Defs/Things_item/DMSNF_Recipe.xml`
   - 备注：现在是“有载荷 defs、缺 recipe”。
+- ⬜ `SP-009`（T2）— 电推进 / 热核试车改用专属工质
+  - 验收标准：电推进试车与热核发动机试车不再共用化合燃料，各自使用新的工质物品（ThingDef + 生产配方 + 图标），`fuelCost` 与 `fuelDef` 按型号分开；化学试车仍用化合燃料。
+  - 关联文件：`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`，`1.7/Defs/Things_item/`（新工质），`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`Source/DMSNF/SpaceResearch/CompProperties_AerospaceFacility.cs`
+  - 备注：当前三种发动机统一用化合燃料占位（`fuelCost` 一律 200）。`fuelDef` 是**设施级单值**，一个试车台只能配一种工质；拆分时要把「工质取哪个 Def」从设施挪到活动级（或按 `stagedActivity` 查表），再补两种新工质与配方。
 - ⬜ `SP-001`（T2）— 源码目录改名 SpaceLaunch→SpaceProject
   - 验收标准：源码目录 `Source/DMSNF/SpaceLaunch/` → `SpaceProject/`；命名空间 `DMSNF.SpaceLaunch` → `DMSNF.SpaceProject`（含子命名空间 `DMSNF.SpaceLaunch.LaunchPad` → `DMSNF.SpaceProject.LaunchPad`）；XML 中 `thingClass` 同步修改；`csproj` 路径同步（通配符 `**\*.cs` 无需改）；所有 `using` 语句同步；编译通过且游戏内行为无回归。
   - 关联文件：`Source/DMSNF/SpaceLaunch/`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/`，`Source/DMSNF/DMSNF.csproj`
   - 备注：仅文档改名已完成（本分表已改名），源码改名作为独立任务执行。注意 `Building_DMSNFLaunchpadL`/`Building_DMSNFLaunchpadS` 类名含 "Launchpad"，是否一并改名待决断。
 
 ## 已完成
+
+- ✅ `SP-008`（T0）— 试车台分步准备、工质加注与三类事故
+  - 验收标准：窗口按状态切换（选类型 / 设工质 / 等待加注 / 待点火 / 试车中）；确认后由 Hauling 作业按「工质 → 钢铁 → 零部件」搬运真实物品，搬齐才能点火；操纵台 gizmo 下令开始；火灾 / 爆炸 / 脱落三类事故可触发，脱落分两段飞行、落地爆炸并留残骸与可跳转的信件。
+  - 关联文件：`Source/DMSNF/SpaceResearch/Dialog_EngineTestStand.cs`，`Comp_AerospaceFacility.cs`，`EngineTestAccidentMath.cs`，`EngineTestAccidentFx.cs`，`WorkGiver_AerospaceRefuel.cs`，`JobDriver_HaulFuelToTestStand.cs`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineWreck.xml`
+  - 备注：2026-11-27 分轮实机确认通过：分步窗口、工质加注、三类事故、脱落两段飞行（升空 2.5 s / 下落 6 s）、落地爆炸与「发动机坠落」信件。最后追加的整备耗材（钢铁 / 零部件走同一条搬运链、点火清零）待实机复核。老存档不兼容：台内原有化合燃料会消失。
 
 - ✅ `SP-005`（T1）— 试车台点火表现、风险与数值
   - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、120 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。

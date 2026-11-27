@@ -8,6 +8,8 @@ namespace DMSNF.SpaceResearch
     {
         public static JobDef DMSNF_AerospaceOperation = null!;
 
+        public static JobDef DMSNF_HaulFuelToTestStand = null!;
+
         static DMSNF_SpaceResearchDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(DMSNF_SpaceResearchDefOf));

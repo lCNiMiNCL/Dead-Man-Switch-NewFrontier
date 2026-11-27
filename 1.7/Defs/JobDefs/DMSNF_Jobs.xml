@@ -58,4 +58,12 @@
     <suspendable>true</suspendable>
   </JobDef>
 
+  <!-- 空天计划：把化合燃料运到试车台，装进本次试车的装药 -->
+  <JobDef>
+    <defName>DMSNF_HaulFuelToTestStand</defName>
+    <driverClass>DMSNF.SpaceResearch.JobDriver_HaulFuelToTestStand</driverClass>
+    <reportString>正在为 TargetA 装载工质。</reportString>
+    <suspendable>true</suspendable>
+  </JobDef>
+
 </Defs>

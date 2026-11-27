@@ -9,7 +9,7 @@ public class AerospaceProgramRulesTests
     {
         Assert.Equal(
             AerospaceStartBlock.None,
-            AerospaceProgramRules.GetStartBlock(true, true, false, true, 1000f, 100f));
+            AerospaceProgramRules.GetStartBlock(true, true, false, true, false, true));
     }
 
     [Fact]
@@ -17,7 +17,7 @@ public class AerospaceProgramRulesTests
     {
         Assert.Equal(
             AerospaceStartBlock.Invalid,
-            AerospaceProgramRules.GetStartBlock(false, true, false, true, 1000f, 100f));
+            AerospaceProgramRules.GetStartBlock(false, true, false, true, false, true));
     }
 
     [Fact]
@@ -25,7 +25,7 @@ public class AerospaceProgramRulesTests
     {
         Assert.Equal(
             AerospaceStartBlock.NotStartable,
-            AerospaceProgramRules.GetStartBlock(true, false, false, true, 1000f, 0f));
+            AerospaceProgramRules.GetStartBlock(true, false, false, true, false, true));
     }
 
     [Fact]
@@ -33,7 +33,7 @@ public class AerospaceProgramRulesTests
     {
         Assert.Equal(
             AerospaceStartBlock.Busy,
-            AerospaceProgramRules.GetStartBlock(true, true, true, true, 1000f, 100f));
+            AerospaceProgramRules.GetStartBlock(true, true, true, true, false, true));
     }
 
     [Fact]
@@ -41,23 +41,60 @@ public class AerospaceProgramRulesTests
     {
         Assert.Equal(
             AerospaceStartBlock.ResearchMissing,
-            AerospaceProgramRules.GetStartBlock(true, true, false, false, 1000f, 100f));
+            AerospaceProgramRules.GetStartBlock(true, true, false, false, false, true));
     }
 
     [Fact]
-    public void InsufficientFuelBlocksStart()
+    public void RoofBlocksStart()
     {
         Assert.Equal(
-            AerospaceStartBlock.FuelMissing,
-            AerospaceProgramRules.GetStartBlock(true, true, false, true, 99f, 100f));
+            AerospaceStartBlock.Roofed,
+            AerospaceProgramRules.GetStartBlock(true, true, false, true, true, true));
     }
 
     [Fact]
-    public void FuelToleranceAllowsNearlyEnoughFuel()
+    public void RoofIsCheckedBeforeLoading()
     {
         Assert.Equal(
-            AerospaceStartBlock.None,
-            AerospaceProgramRules.GetStartBlock(true, true, false, true, 99.999f, 100f));
+            AerospaceStartBlock.Roofed,
+            AerospaceProgramRules.GetStartBlock(true, true, false, true, true, false));
+    }
+
+    [Fact]
+    public void NotLoadedBlocksStart()
+    {
+        Assert.Equal(
+            AerospaceStartBlock.NotLoaded,
+            AerospaceProgramRules.GetStartBlock(true, true, false, true, false, false));
+    }
+
+    [Theory]
+    [InlineData(200, 0.5f, 100)]
+    [InlineData(200, 1f, 200)]
+    [InlineData(200, 1.65f, 330)]
+    [InlineData(200, 2f, 400)]
+    [InlineData(0, 2f, 0)]
+    public void RequiredFuelScalesWithCharge(int fuelCost, float charge, int expected)
+    {
+        Assert.Equal(expected, AerospaceProgramRules.RequiredFuel(fuelCost, charge));
+    }
+
+    [Theory]
+    [InlineData(0, 330, 75, 75)]
+    [InlineData(300, 330, 75, 30)]
+    [InlineData(100, 100, 75, 0)]
+    [InlineData(0, 330, 0, 330)]
+    public void TripAmountNeverExceedsMissing(int loaded, int required, int cap, int expected)
+    {
+        Assert.Equal(expected, AerospaceProgramRules.TripAmount(loaded, required, cap));
+    }
+
+    [Fact]
+    public void FullyLoadedNeedsAtLeastRequired()
+    {
+        Assert.True(AerospaceProgramRules.IsFullyLoaded(330, 330));
+        Assert.True(AerospaceProgramRules.IsFullyLoaded(331, 330));
+        Assert.False(AerospaceProgramRules.IsFullyLoaded(329, 330));
     }
 
     [Theory]

@@ -54,23 +54,14 @@
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
     <comps>
-      <li Class="CompProperties_Refuelable">
-        <fuelCapacity>1000</fuelCapacity>
-        <fuelFilter>
-          <thingDefs>
-            <li>Chemfuel</li>
-          </thingDefs>
-        </fuelFilter>
-        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
-        <autoRefuelPercent>1</autoRefuelPercent>
-        <targetFuelLevelConfigurable>false</targetFuelLevelConfigurable>
-        <showFuelGizmo>true</showFuelGizmo>
-        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
-        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
-        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
-      </li>
+      <!-- 工质不留在建筑里：由 WorkGiver 把化合燃料搬到台体上，装进本次试车的装药。 -->
       <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceFacility">
         <kind>TestStand</kind>
+        <fuelDef>Chemfuel</fuelDef>
+        <wreckDef>DMSNF_EngineWreck</wreckDef>
+        <haulTripCap>75</haulTripCap>
+        <loadTicksBase>20</loadTicksBase>
+        <loadTicksPerUnit>2</loadTicksPerUnit>
       </li>
     </comps>
     <placeWorkers>

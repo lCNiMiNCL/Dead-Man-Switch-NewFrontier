@@ -48,7 +48,6 @@
     </building>
     <comps>
       <li Class="DMSNF.SpaceResearch.CompProperties_AerospaceConsole">
-        <autoLinkRadius>15</autoLinkRadius>
       </li>
     </comps>
     <placeWorkers>

@@ -6,7 +6,7 @@ namespace DMSNF.SpaceResearch
 {
     /// <summary>
     /// 试车控制台：研究员在这里远程推进试车台上的发动机试车，人不必站到台边（会被灼伤）。
-    /// 控制台与试车台 1:1 连线，双向各存一个引用；任一侧被拆/被毁都会清空对侧引用，
+    /// 控制台与试车台 1:1 手动连线（不自动配对），双向各存一个引用；任一侧被拆/被毁都会清空对侧引用，
     /// 若此时正在试车，本次试车判定失败（燃料已消耗、不发数据）。
     /// </summary>
     public sealed class Comp_AerospaceConsole : ThingComp
@@ -33,17 +33,6 @@ namespace DMSNF.SpaceResearch
         {
             base.PostExposeData();
             Scribe_References.Look(ref linkedStandThing, "dmsnfConsoleLinkedStand");
-        }
-
-        public override void PostSpawnSetup(bool respawningAfterLoad)
-        {
-            base.PostSpawnSetup(respawningAfterLoad);
-            if (respawningAfterLoad)
-            {
-                return;
-            }
-
-            TryAutoLink(verbose: false);
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -124,55 +113,6 @@ namespace DMSNF.SpaceResearch
             return true;
         }
 
-        /// <summary>自动连线：半径内最近的、未被连线的试车台。</summary>
-        public bool TryAutoLink(bool verbose = true)
-        {
-            if (LinkedStand != null || !parent.Spawned || parent.Map == null)
-            {
-                return false;
-            }
-
-            Comp_AerospaceFacility? best = null;
-            float bestDistance = float.MaxValue;
-            foreach (Building building in parent.Map.listerBuildings.allBuildingsColonist)
-            {
-                Comp_AerospaceFacility? facility = building.TryGetComp<Comp_AerospaceFacility>();
-                if (facility == null || facility.FacilityProps.kind != AerospaceFacilityKind.TestStand)
-                {
-                    continue;
-                }
-
-                if (facility.LinkedConsole != null)
-                {
-                    continue;
-                }
-
-                float distance = (building.Position - parent.Position).LengthHorizontal;
-                if (distance > Props.autoLinkRadius || distance >= bestDistance)
-                {
-                    continue;
-                }
-
-                bestDistance = distance;
-                best = facility;
-            }
-
-            if (best == null)
-            {
-                if (verbose)
-                {
-                    Messages.Message(
-                        "DMSNF_AerospaceConsole_NoCandidate".Translate(),
-                        MessageTypeDefOf.RejectInput,
-                        false);
-                }
-
-                return false;
-            }
-
-            return TryLink(best);
-        }
-
         public override string CompInspectStringExtra()
         {
             Comp_AerospaceFacility? stand = LinkedStand;
@@ -211,7 +151,7 @@ namespace DMSNF.SpaceResearch
                 {
                     if (LinkedStand != null)
                     {
-                        Find.WindowStack.Add(new Dialog_AerospaceProgram(LinkedStand));
+                        Find.WindowStack.Add(new Dialog_EngineTestStand(LinkedStand));
                     }
                 }
             };
@@ -223,10 +163,51 @@ namespace DMSNF.SpaceResearch
 
             yield return open;
 
+            Command_Action start = new Command_Action
+            {
+                defaultLabel = "DMSNF_AerospaceConsole_StartTest".Translate(),
+                defaultDesc = "DMSNF_AerospaceConsole_StartTestDesc".Translate(),
+                icon = CompLaunchable.LaunchCommandTex,
+                action = () =>
+                {
+                    if (LinkedStand != null && !LinkedStand.TryStart(out string? reason)
+                        && !reason.NullOrEmpty())
+                    {
+                        Messages.Message(reason, MessageTypeDefOf.RejectInput, historical: false);
+                    }
+                }
+            };
+
+            if (stand == null)
+            {
+                start.Disable("DMSNF_AerospaceConsole_NotLinked".Translate());
+            }
+            else if (stand.IsRunning)
+            {
+                start.Disable("DMSNF_AerospaceProgram_Busy".Translate());
+            }
+            else if (!stand.IsStaged)
+            {
+                start.Disable("DMSNF_AerospaceProgram_NoStaged".Translate());
+            }
+            else if (stand.IsRoofed)
+            {
+                start.Disable("DMSNF_AerospaceProgram_Roofed".Translate());
+            }
+            else if (!stand.IsFullyLoaded)
+            {
+                start.Disable(stand.LoadedFuel < stand.RequiredFuel
+                    ? "DMSNF_AerospaceProgram_NotLoaded".Translate(stand.LoadedFuel, stand.RequiredFuel)
+                    : "DMSNF_AerospaceProgram_NotSupplied".Translate());
+            }
+
+            yield return start;
+
             yield return new Command_Action
             {
                 defaultLabel = "DMSNF_AerospaceConsole_LinkGizmo".Translate(),
                 defaultDesc = "DMSNF_AerospaceConsole_LinkGizmoDesc".Translate(),
+                icon = TexCommand.Install,
                 action = BeginTargeting
             };
 
@@ -236,16 +217,10 @@ namespace DMSNF.SpaceResearch
                 {
                     defaultLabel = "DMSNF_AerospaceConsole_UnlinkGizmo".Translate(),
                     defaultDesc = "DMSNF_AerospaceConsole_UnlinkGizmoDesc".Translate(),
+                    icon = TexCommand.ClearPrioritizedWork,
                     action = Unlink
                 };
             }
-
-            yield return new Command_Action
-            {
-                defaultLabel = "DMSNF_AerospaceConsole_AutoLinkGizmo".Translate(),
-                defaultDesc = "DMSNF_AerospaceConsole_AutoLinkGizmoDesc".Translate(Props.autoLinkRadius.ToString("0")),
-                action = () => TryAutoLink()
-            };
         }
 
         private void BeginTargeting()

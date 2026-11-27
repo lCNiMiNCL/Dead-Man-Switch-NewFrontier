@@ -291,8 +291,6 @@
   <DMSNF_AerospaceConsole_LinkGizmoDesc>点选一座尚未连线的火箭试车台。</DMSNF_AerospaceConsole_LinkGizmoDesc>
   <DMSNF_AerospaceConsole_UnlinkGizmo>断开连接</DMSNF_AerospaceConsole_UnlinkGizmo>
   <DMSNF_AerospaceConsole_UnlinkGizmoDesc>断开与当前试车台的连接。若正在试车，本次试车判定失败、燃料不退。</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
-  <DMSNF_AerospaceConsole_AutoLinkGizmo>自动寻找试车台</DMSNF_AerospaceConsole_AutoLinkGizmo>
-  <DMSNF_AerospaceConsole_AutoLinkGizmoDesc>在 {0} 格内寻找最近的空闲试车台并连接。</DMSNF_AerospaceConsole_AutoLinkGizmoDesc>
   <DMSNF_AerospaceConsole_NotLinked>未连接试车台</DMSNF_AerospaceConsole_NotLinked>
   <DMSNF_AerospaceConsole_InspectNoLink>未连接试车台。</DMSNF_AerospaceConsole_InspectNoLink>
   <DMSNF_AerospaceConsole_InspectLinked>已连接：{0}（进度 {1}）</DMSNF_AerospaceConsole_InspectLinked>
@@ -303,4 +301,51 @@
   <DMSNF_AerospaceConsole_NotTestStand>目标不是火箭试车台。</DMSNF_AerospaceConsole_NotTestStand>
   <DMSNF_AerospaceConsole_ConsoleBusy>本控制台已连接：{0}</DMSNF_AerospaceConsole_ConsoleBusy>
   <DMSNF_AerospaceConsole_StandBusy>该试车台已被其它控制台连接（{0}）</DMSNF_AerospaceConsole_StandBusy>
+  <!-- 试车台窗口（分步式） -->
+  <DMSNF_EngineTestStand_Title>火箭试车台</DMSNF_EngineTestStand_Title>
+  <DMSNF_EngineTestStand_HintChoose>选择要进行的试车。</DMSNF_EngineTestStand_HintChoose>
+  <DMSNF_EngineTestStand_HintCharge>拖动选择工质加入量。确认后派研究员加注。</DMSNF_EngineTestStand_HintCharge>
+  <DMSNF_EngineTestStand_HintLoading>加注任务已派发。研究员把化合燃料运到试车台。</DMSNF_EngineTestStand_HintLoading>
+  <DMSNF_EngineTestStand_HintReady>加注完成。在操纵台下令开始。</DMSNF_EngineTestStand_HintReady>
+  <DMSNF_EngineTestStand_HintRunning>研究员在操纵台推进试车。</DMSNF_EngineTestStand_HintRunning>
+  <DMSNF_EngineTestStand_Meta>{0}　工质 {1} 到 {2}</DMSNF_EngineTestStand_Meta>
+  <DMSNF_EngineTestStand_NotResearched>研究未完成</DMSNF_EngineTestStand_NotResearched>
+  <DMSNF_EngineTestStand_Fuel>工质</DMSNF_EngineTestStand_Fuel>
+  <DMSNF_EngineTestStand_Loaded>{0} / {1}</DMSNF_EngineTestStand_Loaded>
+  <DMSNF_EngineTestStand_Charge>{0}×</DMSNF_EngineTestStand_Charge>
+  <DMSNF_EngineTestStand_Fixture>整备</DMSNF_EngineTestStand_Fixture>
+  <DMSNF_EngineTestStand_FixtureItemLoad>{0} {1} / {2}</DMSNF_EngineTestStand_FixtureItemLoad>
+  <DMSNF_EngineTestStand_FixtureItemNeed>{0} ×{1}</DMSNF_EngineTestStand_FixtureItemNeed>
+  <DMSNF_EngineTestStand_InStock>库存化合燃料 {0}</DMSNF_EngineTestStand_InStock>
+  <DMSNF_EngineTestStand_Progress>进度</DMSNF_EngineTestStand_Progress>
+  <DMSNF_EngineTestStand_Remaining>剩余 {0}</DMSNF_EngineTestStand_Remaining>
+  <DMSNF_EngineTestStand_ExpectedData>预计航天数据获得</DMSNF_EngineTestStand_ExpectedData>
+  <DMSNF_EngineTestStand_Fire>火灾</DMSNF_EngineTestStand_Fire>
+  <DMSNF_EngineTestStand_Explosion>爆炸</DMSNF_EngineTestStand_Explosion>
+  <DMSNF_EngineTestStand_Separation>脱落</DMSNF_EngineTestStand_Separation>
+  <DMSNF_EngineTestStand_Ready>就绪</DMSNF_EngineTestStand_Ready>
+  <DMSNF_EngineTestStand_Back>返回</DMSNF_EngineTestStand_Back>
+  <DMSNF_EngineTestStand_Confirm>确认</DMSNF_EngineTestStand_Confirm>
+  <DMSNF_EngineTestStand_CancelPrepare>取消准备</DMSNF_EngineTestStand_CancelPrepare>
+  <DMSNF_EngineTestStand_CancelTest>取消试车</DMSNF_EngineTestStand_CancelTest>
+  <DMSNF_EngineTestStand_DataCap>上限 {0}</DMSNF_EngineTestStand_DataCap>
+  <!-- 操纵台开始与拒绝原因 -->
+  <DMSNF_AerospaceConsole_StartTest>开始试车</DMSNF_AerospaceConsole_StartTest>
+  <DMSNF_AerospaceConsole_StartTestDesc>在已加注的试车台上点火。</DMSNF_AerospaceConsole_StartTestDesc>
+  <DMSNF_AerospaceProgram_NoStaged>尚未选定试车</DMSNF_AerospaceProgram_NoStaged>
+  <DMSNF_AerospaceProgram_Roofed>台体上方有屋顶，无法点火</DMSNF_AerospaceProgram_Roofed>
+  <DMSNF_AerospaceProgram_NotLoaded>工质尚未加注完成（{0} / {1}）</DMSNF_AerospaceProgram_NotLoaded>
+  <DMSNF_AerospaceProgram_NotSupplied>整备件尚未搬齐</DMSNF_AerospaceProgram_NotSupplied>
+  <DMSNF_AerospaceProgram_InspectFixture>整备：{0} {1} / {2}，{3} {4} / {5}</DMSNF_AerospaceProgram_InspectFixture>
+  <DMSNF_AerospaceProgram_InspectLoading>装填中：{0}，工质 {1} / {2}</DMSNF_AerospaceProgram_InspectLoading>
+  <!-- 左上角消息与事故信件 -->
+  <DMSNF_Notice_FuelLoaded>试车台加注完成：{0}</DMSNF_Notice_FuelLoaded>
+  <DMSNF_Notice_StagingCancelled>已取消试车准备：{0}</DMSNF_Notice_StagingCancelled>
+  <DMSNF_Notice_AccidentLabel>试车事故：{0}</DMSNF_Notice_AccidentLabel>
+  <DMSNF_Notice_AccidentText>{0} 在试车中发生{1}。</DMSNF_Notice_AccidentText>
+  <DMSNF_Notice_AccidentFire>火灾</DMSNF_Notice_AccidentFire>
+  <DMSNF_Notice_AccidentExplosion>爆炸</DMSNF_Notice_AccidentExplosion>
+  <DMSNF_Notice_AccidentSeparation>脱落</DMSNF_Notice_AccidentSeparation>
+  <DMSNF_Notice_EngineCrashLabel>发动机坠落</DMSNF_Notice_EngineCrashLabel>
+  <DMSNF_Notice_EngineCrashText>试车台上脱落的发动机正从空中砸向地面。</DMSNF_Notice_EngineCrashText>
 </LanguageData>

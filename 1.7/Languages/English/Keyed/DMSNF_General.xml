@@ -291,8 +291,6 @@
   <DMSNF_AerospaceConsole_LinkGizmoDesc>Select a rocket engine test stand that is not linked yet.</DMSNF_AerospaceConsole_LinkGizmoDesc>
   <DMSNF_AerospaceConsole_UnlinkGizmo>Unlink</DMSNF_AerospaceConsole_UnlinkGizmo>
   <DMSNF_AerospaceConsole_UnlinkGizmoDesc>Unlink the current test stand. If a test is running, it fails and the fuel is not refunded.</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
-  <DMSNF_AerospaceConsole_AutoLinkGizmo>Find test stand</DMSNF_AerospaceConsole_AutoLinkGizmo>
-  <DMSNF_AerospaceConsole_AutoLinkGizmoDesc>Link the nearest idle test stand within {0} cells.</DMSNF_AerospaceConsole_AutoLinkGizmoDesc>
   <DMSNF_AerospaceConsole_NotLinked>No test stand linked</DMSNF_AerospaceConsole_NotLinked>
   <DMSNF_AerospaceConsole_InspectNoLink>No test stand linked.</DMSNF_AerospaceConsole_InspectNoLink>
   <DMSNF_AerospaceConsole_InspectLinked>Linked: {0} ({1} complete)</DMSNF_AerospaceConsole_InspectLinked>
@@ -303,4 +301,51 @@
   <DMSNF_AerospaceConsole_NotTestStand>The target is not a rocket engine test stand.</DMSNF_AerospaceConsole_NotTestStand>
   <DMSNF_AerospaceConsole_ConsoleBusy>This console is already linked to: {0}</DMSNF_AerospaceConsole_ConsoleBusy>
   <DMSNF_AerospaceConsole_StandBusy>This test stand is already linked to another console ({0}).</DMSNF_AerospaceConsole_StandBusy>
+  <!-- Test stand window (stepped) -->
+  <DMSNF_EngineTestStand_Title>Rocket test stand</DMSNF_EngineTestStand_Title>
+  <DMSNF_EngineTestStand_HintChoose>Choose the test to run.</DMSNF_EngineTestStand_HintChoose>
+  <DMSNF_EngineTestStand_HintCharge>Drag to set the propellant load. Confirming sends a colonist to load it.</DMSNF_EngineTestStand_HintCharge>
+  <DMSNF_EngineTestStand_HintLoading>A loading job has been issued. A colonist is hauling chemfuel to the stand.</DMSNF_EngineTestStand_HintLoading>
+  <DMSNF_EngineTestStand_HintReady>Loading complete. Order the start at the console.</DMSNF_EngineTestStand_HintReady>
+  <DMSNF_EngineTestStand_HintRunning>A researcher is running the test at the console.</DMSNF_EngineTestStand_HintRunning>
+  <DMSNF_EngineTestStand_Meta>{0}　propellant {1} to {2}</DMSNF_EngineTestStand_Meta>
+  <DMSNF_EngineTestStand_NotResearched>Research incomplete</DMSNF_EngineTestStand_NotResearched>
+  <DMSNF_EngineTestStand_Fuel>Propellant</DMSNF_EngineTestStand_Fuel>
+  <DMSNF_EngineTestStand_Loaded>{0} / {1}</DMSNF_EngineTestStand_Loaded>
+  <DMSNF_EngineTestStand_Charge>{0}×</DMSNF_EngineTestStand_Charge>
+  <DMSNF_EngineTestStand_Fixture>Fixtures</DMSNF_EngineTestStand_Fixture>
+  <DMSNF_EngineTestStand_FixtureItemLoad>{0} {1} / {2}</DMSNF_EngineTestStand_FixtureItemLoad>
+  <DMSNF_EngineTestStand_FixtureItemNeed>{0} ×{1}</DMSNF_EngineTestStand_FixtureItemNeed>
+  <DMSNF_EngineTestStand_InStock>Chemfuel in stock: {0}</DMSNF_EngineTestStand_InStock>
+  <DMSNF_EngineTestStand_Progress>Progress</DMSNF_EngineTestStand_Progress>
+  <DMSNF_EngineTestStand_Remaining>{0} left</DMSNF_EngineTestStand_Remaining>
+  <DMSNF_EngineTestStand_ExpectedData>Expected aerospace data</DMSNF_EngineTestStand_ExpectedData>
+  <DMSNF_EngineTestStand_Fire>Fire</DMSNF_EngineTestStand_Fire>
+  <DMSNF_EngineTestStand_Explosion>Explosion</DMSNF_EngineTestStand_Explosion>
+  <DMSNF_EngineTestStand_Separation>Separation</DMSNF_EngineTestStand_Separation>
+  <DMSNF_EngineTestStand_Ready>Ready</DMSNF_EngineTestStand_Ready>
+  <DMSNF_EngineTestStand_Back>Back</DMSNF_EngineTestStand_Back>
+  <DMSNF_EngineTestStand_Confirm>Confirm</DMSNF_EngineTestStand_Confirm>
+  <DMSNF_EngineTestStand_CancelPrepare>Cancel preparation</DMSNF_EngineTestStand_CancelPrepare>
+  <DMSNF_EngineTestStand_CancelTest>Cancel test</DMSNF_EngineTestStand_CancelTest>
+  <DMSNF_EngineTestStand_DataCap>Cap {0}</DMSNF_EngineTestStand_DataCap>
+  <!-- Console start and refusal reasons -->
+  <DMSNF_AerospaceConsole_StartTest>Start test</DMSNF_AerospaceConsole_StartTest>
+  <DMSNF_AerospaceConsole_StartTestDesc>Ignite the loaded test stand.</DMSNF_AerospaceConsole_StartTestDesc>
+  <DMSNF_AerospaceProgram_NoStaged>No test has been selected</DMSNF_AerospaceProgram_NoStaged>
+  <DMSNF_AerospaceProgram_Roofed>Roofed: cannot ignite</DMSNF_AerospaceProgram_Roofed>
+  <DMSNF_AerospaceProgram_NotLoaded>Propellant not loaded ({0} / {1})</DMSNF_AerospaceProgram_NotLoaded>
+  <DMSNF_AerospaceProgram_NotSupplied>Fixtures not delivered yet</DMSNF_AerospaceProgram_NotSupplied>
+  <DMSNF_AerospaceProgram_InspectFixture>Fixtures: {0} {1} / {2}, {3} {4} / {5}</DMSNF_AerospaceProgram_InspectFixture>
+  <DMSNF_AerospaceProgram_InspectLoading>Loading {0}: propellant {1} / {2}</DMSNF_AerospaceProgram_InspectLoading>
+  <!-- Messages and accident letters -->
+  <DMSNF_Notice_FuelLoaded>Test stand loaded: {0}</DMSNF_Notice_FuelLoaded>
+  <DMSNF_Notice_StagingCancelled>Test preparation cancelled: {0}</DMSNF_Notice_StagingCancelled>
+  <DMSNF_Notice_AccidentLabel>Test accident: {0}</DMSNF_Notice_AccidentLabel>
+  <DMSNF_Notice_AccidentText>{0} suffered {1} during the test.</DMSNF_Notice_AccidentText>
+  <DMSNF_Notice_AccidentFire>fire</DMSNF_Notice_AccidentFire>
+  <DMSNF_Notice_AccidentExplosion>an explosion</DMSNF_Notice_AccidentExplosion>
+  <DMSNF_Notice_AccidentSeparation>separation</DMSNF_Notice_AccidentSeparation>
+  <DMSNF_Notice_EngineCrashLabel>Engine falling</DMSNF_Notice_EngineCrashLabel>
+  <DMSNF_Notice_EngineCrashText>The engine that tore loose from the test stand is falling toward the ground.</DMSNF_Notice_EngineCrashText>
 </LanguageData>

@@ -59,6 +59,12 @@ namespace DMSNF.SpaceResearch
         /// <summary>在试车台开始该活动时消耗的化合燃料。</summary>
         public int fuelCost = 0;
 
+        /// <summary>在试车台点火时消耗的钢（整备用料）。固定值，不随装药缩放。</summary>
+        public int steelCost = 0;
+
+        /// <summary>在试车台点火时消耗的零部件（整备用料）。固定值，不随装药缩放。</summary>
+        public int componentCost = 0;
+
         /// <summary>在试车台开始该活动所需的研究工作量（100% 研究速度下的 tick 数）。</summary>
         public int workAmount = 0;
 
@@ -113,6 +119,16 @@ namespace DMSNF.SpaceResearch
                 yield return "fuelCost must not be negative";
             }
 
+            if (steelCost < 0)
+            {
+                yield return "steelCost must not be negative";
+            }
+
+            if (componentCost < 0)
+            {
+                yield return "componentCost must not be negative";
+            }
+
             if (workAmount < 0)
             {
                 yield return "workAmount must not be negative";
@@ -123,9 +139,10 @@ namespace DMSNF.SpaceResearch
                 yield return "test-stand activity must define a positive workAmount";
             }
 
-            if (source == AerospaceActivitySource.External && (fuelCost != 0 || workAmount != 0))
+            if (source == AerospaceActivitySource.External
+                && (fuelCost != 0 || workAmount != 0 || steelCost != 0 || componentCost != 0))
             {
-                yield return "external activity must not define fuelCost or workAmount";
+                yield return "external activity must not define fuelCost, workAmount, steelCost or componentCost";
             }
 
             if (testStandHeatPerSecond < 0f)
