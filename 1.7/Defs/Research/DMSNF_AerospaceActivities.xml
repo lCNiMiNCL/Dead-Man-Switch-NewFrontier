@@ -53,7 +53,7 @@
     <testStandSmokeColor>(0.93,0.95,0.97)</testStandSmokeColor>
     <testStandHeatPerSecond>200</testStandHeatPerSecond>
     <testStandHeatRadius>6.5</testStandHeatRadius>
-    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandHeatTargetTemperature>120</testStandHeatTargetTemperature>
     <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>1.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -135,7 +135,7 @@
     <testStandSmokeColor>(0.9,0.94,1)</testStandSmokeColor>
     <testStandHeatPerSecond>260</testStandHeatPerSecond>
     <testStandHeatRadius>7</testStandHeatRadius>
-    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandHeatTargetTemperature>120</testStandHeatTargetTemperature>
     <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>1.8</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>
@@ -181,7 +181,7 @@
     <testStandSmokeColor>(0.95,0.94,0.92)</testStandSmokeColor>
     <testStandHeatPerSecond>320</testStandHeatPerSecond>
     <testStandHeatRadius>8.5</testStandHeatRadius>
-    <testStandHeatTargetTemperature>95</testStandHeatTargetTemperature>
+    <testStandHeatTargetTemperature>120</testStandHeatTargetTemperature>
     <testStandBurnRadius>1</testStandBurnRadius>
     <testStandBurnDamagePerSecond>3.2</testStandBurnDamagePerSecond>
   </DMSNF.SpaceResearch.AerospaceActivityDef>

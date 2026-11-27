@@ -51,7 +51,7 @@
 优先级：`SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
 
 - ⬜ `SP-005`（T1）— 试车台点火表现、风险与数值
-  - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、95 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。
+  - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、120 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。
   - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceResearch/EngineTestHazardFx.cs`，`1.7/Defs/Effects/DMSNF_Flecks.xml`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`
   - 备注：表现部分 2026-11-27 已实机看过并通过（定向尾焰、白色蒸汽、撞墙停住、完成无爆炸），提交 `f759ce7` 已推送；同一轮修掉 `tickerType` / `drawerType` 缺失、闲置图偏移、控制台空闲文案与 north 面偏移。剩数值节奏复核，以及点火失败、爆炸等随机风险未做。
 - ⬜ `SP-006`（T1）— 空天研究项目实际解锁物

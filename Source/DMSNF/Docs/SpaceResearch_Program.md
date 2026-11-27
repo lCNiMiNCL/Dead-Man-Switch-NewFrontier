@@ -43,7 +43,7 @@
 - `External` 活动不配置燃料/工作量；它们由 PFL 或原版飞行事件调用 `AerospaceProgramUtility.Notify*` 记录。
 - `workAmount` 的单位是「100% 研究速度下的 tick」，1 游戏小时 = 2500 tick；窗口显示会自动换算成小时。
 - 特效与环境影响只在**研究员第一次动手后的前 5000 tick（2 游戏小时）**生效：浓烟、注热、灼伤、循环轰鸣都在这段时间里；之后全部关停，研究员仍在控制台推进剩余工时。所以三个试车的总工时都大于 5000 tick。
-- 灼伤只作用于紧贴台体的 8 邻格（`testStandBurnRadius = 1`），半径内满伤害并要求视线可见，隔墙不生效；注热按 `testStandHeatRadius` 找附近房间，到 `testStandHeatTargetTemperature`（95 °C）即停，不会把小房间烧到上千度。
+- 灼伤只作用于紧贴台体的 8 邻格（`testStandBurnRadius = 1`），半径内满伤害并要求视线可见，隔墙不生效；注热按 `testStandHeatRadius` 找附近房间，到 `testStandHeatTargetTemperature`（120 °C）即停，不会把小房间烧到上千度。
 - 燃料统一 200 是**工质占位**：化学、电推进、热核发动机实际工质不同，当前都用化合燃料；以后按工质拆分时同时改 `fuelCost` 与 `CompProperties_Refuelable.fuelFilter`。
 
 ## 3. 研究门槛现状（11 个带航天要求的项目）
