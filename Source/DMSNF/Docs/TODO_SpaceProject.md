@@ -48,12 +48,8 @@
 
 ### 空天计划下一步（DMSNF 侧）
 
-优先级：`SP-005` → `SP-003` → `SP-006` / `SL-002` / `SL-001` / `SL-006`。
+优先级：`SP-003`（外部阻塞）→ `SP-006` / `SL-002` / `SL-001` / `SL-006`。
 
-- ⬜ `SP-005`（T1）— 试车台点火表现、风险与数值
-  - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、120 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。
-  - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceResearch/EngineTestHazardFx.cs`，`1.7/Defs/Effects/DMSNF_Flecks.xml`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`
-  - 备注：表现部分 2026-11-27 已实机看过并通过（定向尾焰、白色蒸汽、撞墙停住、完成无爆炸），提交 `f759ce7` 已推送；同一轮修掉 `tickerType` / `drawerType` 缺失、闲置图偏移、控制台空闲文案与 north 面偏移。剩数值节奏复核，以及点火失败、爆炸等随机风险未做。
 - ⬜ `SP-006`（T1）— 空天研究项目实际解锁物
   - 验收标准：13 个 `DMSNF_ASP_*` 中，除 `RocketPropulsion` 解锁试车台外，其余项目至少有一个实际解锁物（建筑/物品/能力/配方），或明确标注为“仅门槛”并在研究页描述里说明。
   - 关联文件：`1.7/Defs/Research/DMSNF_SpaceResearchProjects.xml`，`1.7/Defs/` 对应建筑/物品/配方
@@ -82,6 +78,11 @@
   - 备注：仅文档改名已完成（本分表已改名），源码改名作为独立任务执行。注意 `Building_DMSNFLaunchpadL`/`Building_DMSNFLaunchpadS` 类名含 "Launchpad"，是否一并改名待决断。
 
 ## 已完成
+
+- ✅ `SP-005`（T1）— 试车台点火表现、风险与数值
+  - 验收标准：视觉上喷口有火焰、尾焰沿轴线定向喷射并在墙前停住、完成时无爆炸；数值上复核三种试车工作量（7500 / 10000 / 12500）、各 200 燃料、120 °C 注热目标、8 邻格灼伤与 5000 tick 特效窗口在实机中的节奏；可选点火失败/爆炸/受伤风险。
+  - 关联文件：`Source/DMSNF/SpaceResearch/Comp_AerospaceFacility.cs`，`Source/DMSNF/SpaceResearch/EngineTestHazardFx.cs`，`1.7/Defs/Effects/DMSNF_Flecks.xml`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_EngineTestStand.xml`，`1.7/Defs/Research/DMSNF_AerospaceActivities.xml`
+  - 备注：表现部分 2026-11-27 实机看过并通过（定向尾焰、白色蒸汽、撞墙停住、完成无爆炸），提交 `f759ce7`；同一轮修掉 `tickerType` / `drawerType` 缺失、闲置图偏移、控制台空闲文案与 north 面偏移。数值同日复测：`e594d64` 把注热目标提到 120 °C 后，12×7 有屋顶的房间内试车能达到 120 °C，8 邻格灼伤伤害正常；工时、燃料与 5000 tick 窗口没有逐项量化记录。点火失败、爆炸等随机风险未做，留在缺口清单第 13 条。
 
 - ✅ `SP-004`（T0）— 火箭试车台占地改为 4×3，重算贴图与选中框
   - 验收标准：`DMSNF_EngineTestStand` 的 `<size>` 从 `(5,5)` 改为 `(4,3)`（左右 4 格、上下 3 格）；`drawSize`/`drawOffset` 按 4 格宽底座重新求解，不能只改 size；放置 ghost 底座压南侧格线、左右对称，选中框 4×3，塔身向北溢出合理、不穿到北侧邻居。
