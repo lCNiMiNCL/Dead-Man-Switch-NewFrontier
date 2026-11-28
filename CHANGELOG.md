@@ -22,6 +22,24 @@
 - 禁区护盾 `DMSNF_Shield_ExclusionZone`：2048² 方图但内容只占画布约 65% 宽、底部留白 27%，原 `(5.5, 5.5)` 且无 `drawOffset`，整机浮在 4×4 北半部、底边离南线约 0.75 格。按「大型建筑」处理为 `(6.4, 6.4)` 与 `(0, 0, -0.541)`：底座压南线，球顶向北溢出约 0.51 格、横向每边约 0.07 格，用出框表现高度；实机首版 `(7, 7)` 的 0.94/0.26 溢出偏大，据此回调。
 - 纯 XML 改动：未动贴图、未动 `size`、未改 C#、未重建 DLL。`python tools/validate_config.py` 全绿（本分支 10 项检查；两处 `texPath` 已人工核对，指向现存贴图）。
 - 验证：实机第一轮 ghost / 选中框截图与推导一致（钻井底座偏右约 5px、护盾北溢 0.94 格、横向 0.26 格），本轮数值据此回调；第二轮实机仍待确认。
+### 新增：载荷生产配方（`SL-002` 三条 T1 民用，待实机验证）
+
+- 新增 `1.7/Defs/Things_item/SpaceProject/DMSNF_SpacePayloadRecipes.xml`，三条 `RecipeDef` 在**机械加工台**（`TableMachining`，建造需 `Machining`）生产民用 T1 载荷：监视（60 钢 + 6 零部件 + 20 金属陶瓷，`workAmount` 45000，Crafting 8）、中继（50 + 5 + 10，40000，8）、太空站模块（400 + 30 + 200，180000，12）。
+- 研究门槛统一挂 `DMSNF_ASP_SuborbitalSounding`——当前唯一可由试车台独立完成的空天项目（化学试车 + 60 航天数据），保证 PFL 接入前这批配方就能实机验证。
+- 环境要求走 Fortified Feature Framework 的配方环境机制：每条挂 `Fortified.ModExt_EnvironmentalBill`，`OnlyInCleanliness=true`、`CleanlinessRequirement=0`。语义为「室内且无污渍」——房间洁净度是逐格平均（`RoomStatWorker_Cleanliness.GetScore`：普通地板 0、无菌砖 0.6/格、污渍为负），`InCleanRoom` 只在 `stat < 0` 时拦；露天工作台 `GetRoom` 返回 null，判定「环境未知」直接暂停。机制接线由 `Harmony_BillUtility.MakeNewBill_PostFix` 自动把 bill 换成 `Bill_Production_Environmental`，**无需写 C#**。
+- 纯 XML 改动，未动 `DMSNF.csproj`、未重建 DLL；`validate_config.py` 全绿（`Fortified.` 前缀不在 `validate_class_references` 的校验范围内，无需加白名单）。
+- 未做：其余 8 个载荷（4 个民用 T2、3 枚弹头、UOSF）；英文 DefInjected 留给 `SP-007`；**产物目前没有上箭出口**——见下条。
+
+### 调研：PFL 装载/载荷链路现状（只读，不改代码）
+
+- 对 PFL 本地克隆 `refactor/chain-b-only-20261121` @ `3579665` 做只读调研：**当前没有任何「把物品装上火箭/飞船」的链路**。
+  - 设计期 `RocketDesignSpec.payloads` 只写不读，唯一写入点 `LaunchService.CreateDebugDesign` 全库零调用方；`IPayloadCarrier` / `IPayloadDeployer` 只有接口声明、零实现零调用；`RocketPayloadSpec` 只有 `defName/installPosition/quantity` 三个字段。
+  - `ShipPartDef` 无任何载荷容量字段；`CargoComponentData.capacityKg` 汇入 `ShipStats.cargoCapacity` 后零消费者。
+  - `LaunchService.cs:215-224` 强制 `CabinType=None`、`Map=null`，地面火箭随后被 `Destroy`；`CompLaunchable_PF` 对 PFL 管理的火箭屏蔽原版发射 gizmo，原版装货 UI 也拿不到。
+  - `payload-bay` 载荷舱是真实接线的另一套：释放的是「一份 `RocketDesignSpec` 零件表组成的子飞船」，与 ThingDef 物品无关，且只能由开发模式 Debug 菜单触发。
+  - 官方 `1.7时代MD文档/DEVELOPMENT_GUIDE.md:1009-1021` 的 F4（DMS:NF 接入点）**全部 ⬜**，其中 `F4-7 载荷部署正式化 = 对接 11 款载荷入轨` 即对接点。
+- 结论与处置：DMSNF 侧不抢跑，`SL-002` 配方先作为产能储备；`SP-003` / `SP-015` / `SP-006` 的备注与 `SpaceResearch_Program.md` 缺口清单已同步这次调研结论。
+
 ### 界面：标题被裁切、试车台说明小字删除
 
 - **标题被裁**：两个窗口都把标题矩形写死成 24px 高，而 `GameFont.Medium` 的行高由 `Text.CalcHeight("W", 999)` 量出、大于 24；`Widgets.Label` 底层是 `GUI.Label`，会按矩形裁剪内容，中文字形比 `W` 更高，所以标题底边被切掉。现改为按实际标题测量：`Mathf.Max(Text.CalcHeight(title, width), Text.LineHeightOf(GameFont.Medium))`，量法与 `Dialog_DMSColonialOfficeDeveloper.cs:37` 一致。`Dialog_AerospaceProgram` 的数据行随之从 `+26f` 下移到标题高度之后，列表起点取 `Mathf.Max(inner.y + 48f, inner.y + titleHeight + 20f)`。

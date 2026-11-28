@@ -156,8 +156,8 @@ AerospaceProgramUtility.NotifyShuttleFlight(activity);
 3. **重型火箭缺失**：`NF-8` 已删除 CV-12/CV-8/CV-10；重型发射/轨道组装需要 PFL 内容。
 4. **入轨/再入/交会/深空内容缺失**：没有轨道地图、空间站、对接或深空任务系统；这些记录目前只能由 PFL 事件产生。
 5. **电推进/热核试车不可达**：试车台支持这两个活动，但其前置研究 `OrbitalCommsNavigation` / `HeavyLiftOrbitalAssembly` 被 PFL 阻塞；当前只有化学试车能实际玩到。
-6. **研究项目缺少实际解锁物**：13 个 `ASP_*` 项目里，只有 `RocketPropulsion` 解锁试车台；其余项目目前只作为彼此的前置/门槛，没有建筑、物品或能力奖励。
-7. **载荷 Recipe 缺失**（`SL-002`）：载荷物品有 Def，没有生产入口；在轨载荷标定/轨道组装缺少载荷来源。
+6. **研究项目缺少实际解锁物**：13 个 `ASP_*` 项目里只有 2 个有解锁物——`RocketPropulsion` 解锁试车台、`SuborbitalSounding` 解锁 3 条载荷配方（2026-11-28 落地）；其余项目仍只作为彼此的前置/门槛，没有建筑、物品或能力奖励。
+7. **载荷 Recipe 已有 3 条、仍缺上箭出口**（`SL-002`）：2026-11-28 落地监视 / 中继 / 站模块三条 T1 民用配方（`DMSNF_SpacePayloadRecipes.xml`，机械加工台 + 洁净环境，洁净阈值 0），其余 8 个载荷（4 个民用 T2、3 枚弹头、UOSF）未做；更关键的是产物**装不上火箭**——PFL 当前没有物品装载链路（`F4-7` 未做），在轨载荷标定/轨道组装仍缺载荷来源。
 8. **轨道终端/空间站缺失**（`SL-001`/`SL-006`）：控制终端仍是轨道自动化（Rail）的终端，不是空天计划终端。
 9. **发射台窗口目前是只读仪表盘**：在 PFL 接入前，发射台看不到可开始的活动，只能看记录状态。
 10. **没有自动化实机测试**：WorkGiver/JobDriver/窗口只能手动验收；纯逻辑规则已有 110 条单测。
@@ -179,7 +179,7 @@ powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1
 git -c core.whitespace=cr-at-eol diff --check
 ```
 
-当前基线：145 单测通过；105 XML / 261 defs / 1102 Keyed / 248 DefInjected；DLL `9F09BA3F…`（以 `check-committed-dll.ps1` 输出为准）。
+当前基线（2026-11-28 实测 `validate_config.py`）：106 XML / 265 defs / 1104 Keyed / 248 DefInjected；单测 145 条为最近一次 `verify-all.ps1` 结果（本次未重跑）；DLL `9F09BA3F…`（以 `check-committed-dll.ps1` 输出为准；本次只加 XML，未动 C#）。
 
 ## 10. 验收记录
 

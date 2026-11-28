@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <!--
+    载荷生产配方（SL-002 / SP-006 前置）
+    - 台子：TableMachining（机械加工台，建造需 Machining 研究）
+    - 门槛：DMSNF_ASP_SuborbitalSounding（当前唯一可由试车台独立完成的空天项目）
+    - 环境：Fortified.ModExt_EnvironmentalBill / OnlyInCleanliness，阈值 0
+      语义（EnvironmentUtility.InCleanRoom + RoomStatWorker_Cleanliness.GetScore）：
+      房间洁净度按逐格平均计算，普通地板 0、无菌砖每格 0.6、污渍为负。
+      阈值 0 等于「室内且没有污渍」；露天工作台取不到房间，判定为环境未知而失败。
+    - 英文 DefInjected 留给 SP-007 收尾
+  -->
+
+  <!-- 民用 T1：空间目标监视载荷（350 kg / 市价 712） -->
+  <RecipeDef>
+    <defName>DMSNF_Make_SpaceSurveillancePayload</defName>
+    <label>制造空间目标监视载荷</label>
+    <description>在洁净车间里装配轨道监视载荷：传感器组件、承力结构与接口支架。</description>
+    <jobString>装配监视载荷。</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ConstructMetal</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisites>
+      <li>DMSNF_ASP_SuborbitalSounding</li>
+    </researchPrerequisites>
+    <workAmount>45000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSNF_Ceramet</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>DMSNF_Ceramet</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <DMSNF_SpaceSurveillancePayload>1</DMSNF_SpaceSurveillancePayload>
+    </products>
+    <modExtensions>
+      <li Class="Fortified.ModExt_EnvironmentalBill">
+        <OnlyInCleanliness>true</OnlyInCleanliness>
+        <CleanlinessRequirement>0</CleanlinessRequirement>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <!-- 民用 T1：数据中继载荷（300 kg / 市价 340） -->
+  <RecipeDef>
+    <defName>DMSNF_Make_DataRelayPayload</defName>
+    <label>制造数据中继载荷</label>
+    <description>在洁净车间里装配数据中继载荷：收发信机、天线阵面与电源模块。</description>
+    <jobString>装配中继载荷。</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ConstructMetal</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisites>
+      <li>DMSNF_ASP_SuborbitalSounding</li>
+    </researchPrerequisites>
+    <workAmount>40000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSNF_Ceramet</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>DMSNF_Ceramet</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <DMSNF_DataRelayPayload>1</DMSNF_DataRelayPayload>
+    </products>
+    <modExtensions>
+      <li Class="Fortified.ModExt_EnvironmentalBill">
+        <OnlyInCleanliness>true</OnlyInCleanliness>
+        <CleanlinessRequirement>0</CleanlinessRequirement>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <!-- 民用 T1：太空站模块载荷（12000 kg / 市价 6000） -->
+  <RecipeDef>
+    <defName>DMSNF_Make_SpaceStationModulePayload</defName>
+    <label>制造太空站模块载荷</label>
+    <description>在洁净车间里总装太空站模块：加压舱段、对接环与内部支架。体积和重量都按整段在轨总装设计。</description>
+    <jobString>总装站模块。</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ConstructMetal</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>12</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisites>
+      <li>DMSNF_ASP_SuborbitalSounding</li>
+    </researchPrerequisites>
+    <workAmount>180000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>400</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSNF_Ceramet</li>
+          </thingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>DMSNF_Ceramet</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <DMSNF_SpaceStationModulePayload>1</DMSNF_SpaceStationModulePayload>
+    </products>
+    <modExtensions>
+      <li Class="Fortified.ModExt_EnvironmentalBill">
+        <OnlyInCleanliness>true</OnlyInCleanliness>
+        <CleanlinessRequirement>0</CleanlinessRequirement>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

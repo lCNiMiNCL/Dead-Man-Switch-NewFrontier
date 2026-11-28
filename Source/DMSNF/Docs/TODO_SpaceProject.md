@@ -48,12 +48,13 @@
 
 ### 空天计划下一步（DMSNF 侧）
 
-优先级：`SP-003`（外部阻塞）→ `SP-006` / `SL-002` / `SL-001` / `SL-006`。
+优先级：`SP-003`（外部阻塞，含载荷装载 `F4-7`）→ `SP-006` / `SL-001` / `SL-006`；`SL-002` 已落地 3 条 T1 民用配方，待实机验证。
 
 - ⬜ `SP-006`（T1）— 空天研究项目实际解锁物
   - 验收标准：13 个 `DMSNF_ASP_*` 中，除 `RocketPropulsion` 解锁试车台外，其余项目至少有一个实际解锁物（建筑/物品/能力/配方），或明确标注为“仅门槛”并在研究页描述里说明。
   - 关联文件：`1.7/Defs/Research/SpaceProject/DMSNF_SpaceResearchProjects.xml`，`1.7/Defs/` 对应建筑/物品/配方
   - 备注：当前 10 个后期门槛还被 PFL 阻塞（`SP-003`），解锁物可以并行准备，但实机验证要等 PFL 或 DevMode 补记录。
+    - **2026-11-28 进展**：`DMSNF_ASP_SuborbitalSounding` 已有实际解锁物——3 条载荷生产配方（`DMSNF_Make_SpaceSurveillancePayload` / `DMSNF_Make_DataRelayPayload` / `DMSNF_Make_SpaceStationModulePayload`，见 `SL-002`）。这是 13 个项目里第 2 个有解锁物的（第 1 个是 `RocketPropulsion` 解锁试车台）。
 - 🔵 `SP-007`（T2）— 空天计划收尾（配置防回归、英文、文档）
   - 验收标准：`validate_config.py` 增加“空天计划项目不得写 `SimpleResearchBench`”防回归；既有发射台/火箭缺失的英文 DefInjected 补齐；`SpaceResearch_Program.md` 的计数/DLL/验收记录与实机结果同步。
   - 关联文件：`tools/validate_config.py`，`1.7/Languages/English/DefInjected/`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
@@ -70,13 +71,18 @@
   - 验收标准：PFL 在发射/入轨/再入/交会/组装/深空成功路径调用 `AerospaceProgramUtility.Notify*`，DMSNF 侧 10 个被阻塞门槛按顺序可完成；探空火箭、重型火箭、轨道地图/空间站内容由 PFL 提供。
   - 关联文件：`Source/DMSNF/SpaceProject/Gameplay/Program/AerospaceProgramUtility.cs`，`Source/DMSNF/SpaceProject/Platform/Defs/AerospaceActivityDef.cs`，`Source/DMSNF/Docs/SpaceResearch_Program.md`
   - 备注：DMSNF 侧 API、活动数据与校验已就绪；`Notify*` 会拒绝前置研究未完成的提前上报。SP-002 已实机验收通过；当前 `validate_config.py` 报告 1/11 门槛可由试车台独立完成，其余 10 个等待 PFL/原版飞行事件。PFL 接入前不建议用抽象任务假造这些记录。
+    - **2026-11-28 调研（PFL `refactor/chain-b-only-20261121` @ `3579665`，只读）**：PFL 目前**没有任何物品装载链路**。`RocketDesignSpec.payloads` 只写不读（唯一写入点 `LaunchService.CreateDebugDesign` 零调用方）；`IPayloadCarrier` / `IPayloadDeployer` 只有接口声明、零实现零调用；`ShipPartDef` 无任何载荷容量字段；`LaunchService.cs:215-224` 强制 `CabinType=None`、`Map=null`。官方 `1.7时代MD文档/DEVELOPMENT_GUIDE.md:1009-1021` 的 F4 接入点**全部 ⬜**，其中 **F4-7「载荷部署正式化 = 对接 11 款载荷入轨」** 正是本项与 `SL-002` 的对接点。结论：DMSNF 侧不抢跑，等 PFL 落地后再接。
 
 ### DMSNF 独立
 
-- ⬜ `SL-002`（T0）— 载荷生产 Recipes
+- 🟡 `SL-002`（T0）— 载荷生产 Recipes
   - 验收标准：补齐载荷生产入口，玩家能在工作台做出民用/军用基础载荷。
-  - 关联文件：`1.7/Defs/Things_item/SpaceProject/DMSNF_SpaceItem.xml`，`1.7/Defs/Things_item/DMSNF_Recipe.xml`
-  - 备注：现在是“有载荷 defs、缺 recipe”。
+  - 关联文件：`1.7/Defs/Things_item/SpaceProject/DMSNF_SpacePayloadRecipes.xml`（2026-11-28 新增），`1.7/Defs/Things_item/SpaceProject/DMSNF_SpaceItem.xml`
+  - 备注：3 条 T1 民用配方已落地，**待实机验证**（2026-11-28）。
+    - 台子 `TableMachining`（机械加工台，建造需 `Machining`）；门槛统一 `DMSNF_ASP_SuborbitalSounding`（当前唯一可由试车台独立完成的 ASP 项目）；技能 8 / 8 / 12；工时 45000 / 40000 / 180000。
+    - 材料：监视 60 钢 + 6 零部件 + 20 金属陶瓷；中继 50 + 5 + 10；站模块 400 + 30 + 200。
+    - 环境：挂 `Fortified.ModExt_EnvironmentalBill`（`OnlyInCleanliness`，阈值 `0`）。语义 = 室内且无污渍；露天工作台取不到房间，判定环境未知而暂停。依据 `Fortified.EnvironmentUtility.InCleanRoom` + `RoomStatWorker_Cleanliness.GetScore`，`validate_config.py:661` 只校验 `DMSNF.`/`DMS.` 前缀，故 `Fortified.` 类名不需加白名单。
+    - 未做：4 个民用 T2、3 枚弹头、UOSF 共 8 个载荷；英文 DefInjected（留给 `SP-007`）；**产物暂无上箭出口**——PFL 装载链路未实现（见 `SP-003` 的 2026-11-28 调研），等 PFL `F4-7`。
 - ⬜ `SP-009`（T2）— 电推进 / 热核试车改用专属工质
   - 验收标准：电推进试车与热核发动机试车不再共用化合燃料，各自使用新的工质物品（ThingDef + 生产配方 + 图标），`fuelCost` 与 `fuelDef` 按型号分开；化学试车仍用化合燃料。
   - 关联文件：`1.7/Defs/Research/SpaceProject/DMSNF_AerospaceActivities.xml`，`1.7/Defs/Things_item/`（新工质），`1.7/Defs/Things_buildings/SpaceProject/EngineTesting/DMSNF_EngineTestStand.xml`，`Source/DMSNF/SpaceProject/Gameplay/EngineTesting/CompProperties_AerospaceFacility.cs`
@@ -89,6 +95,7 @@
   - 验收标准：DMSNF 各型号火箭实现 `PioneerFramework.Launch.IRocketStageHooks`（`StageSeparate` / `StageRecover` / `StageReturnHome`），由 PFL 在发射、推进、销毁节点回调。
   - 关联文件：`Source/PioneerFramework/Gameplay/Launch/IRocketStageHooks.cs`，`Source/DMSNF/SpaceProject/Gameplay/Launch/`
   - 备注：接口注释原文即「DMSNF 各型号火箭通过实现此接口接入 PFL 发射生命周期」。依赖 SP-003（PFL 飞行事件接入）一并落地。
+    - **2026-11-28 调研**：`IRocketStageHooks` 在 PFL 全库仅定义处一处（`Gameplay/Launch/IRocketStageHooks.cs:9`），零实现、零调用。另：DMSNF 当前 `Source/DMSNF/DMSNF.csproj` **不引用** `PioneerFramework.dll`（只引用 0Harmony / Assembly-CSharp / Fortified / UnityStubs / Waylith），实现该接口前需先给工程加 PFL 引用。
 
 ## 已完成
 
