@@ -749,6 +749,48 @@ def validate_space_research_bench() -> None:
     print(f"OK: {checked} space research projects avoid SimpleResearchBench")
 
 
+# 依赖程序集里、XML 按全限定名引用的类型。它们不在 Source/DMSNF，
+# validate_class_references 按前缀跳过（`validate_config.py:661` 只认 DMSNF. / DMS.），
+# 所以单独做存在性白名单：FFF 改名或手滑时在这里 FAIL，
+# 而不是进游戏后 RimWorld 静默丢弃 modExtension、环境限制悄悄失效。
+EXTERNAL_CLASS_WHITELIST = {
+    "Fortified.ModExt_EnvironmentalBill",      # 配方环境需求（载荷配方用）
+    "Fortified.ModExtension_AutoWorkTable",    # 自动工作台
+    "Fortified.ModExtension_RecipeInheritance",  # 配方继承
+    "Fortified.Structures.ScenPart_AddStartingStructure",
+}
+LOCAL_CLASS_PREFIXES = ("DMSNF.", "DMS.")
+
+
+def validate_external_class_references() -> None:
+    """XML 引用的外部程序集类型必须命中白名单。
+
+    边界：白名单是手写常量，FFF 新增可用类型时需同步登记；
+    这条闸门只防「已登记的类型被改名 / 被写错」，不判断类型是否真的存在。
+    """
+    unknown: list[str] = []
+    checked = 0
+    class_ref = CLASS_REF_PATTERNS[1][0]  # Class="…"
+
+    for xml_path in iter_project_xml():
+        text = xml_path.read_text(encoding="utf-8-sig")
+        for raw_value in class_ref.findall(text):
+            value = raw_value.split(",")[0].strip()
+            if "." not in value or value.startswith(LOCAL_CLASS_PREFIXES):
+                continue
+            checked += 1
+            if value not in EXTERNAL_CLASS_WHITELIST:
+                unknown.append(f"{xml_path.relative_to(ROOT).as_posix()} -> {value}")
+
+    if unknown:
+        fail(
+            "XML references unknown external types "
+            "(not in Source/DMSNF, not in EXTERNAL_CLASS_WHITELIST):\n  "
+            + "\n  ".join(sorted(set(unknown)))
+        )
+    print(f"OK: {checked} external class references matched whitelist")
+
+
 def main() -> None:
     validate_xml_well_formed()
     def_names = collect_def_names()
@@ -763,6 +805,7 @@ def main() -> None:
     validate_version_consistency()
     validate_load_folders()
     validate_class_references()
+    validate_external_class_references()
     validate_texpaths()
     validate_space_research_bench()
     print("All DMSNF config validation checks passed.")

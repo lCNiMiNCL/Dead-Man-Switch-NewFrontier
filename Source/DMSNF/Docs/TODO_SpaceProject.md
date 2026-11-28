@@ -81,8 +81,11 @@
   - 备注：3 条 T1 民用配方已落地，**待实机验证**（2026-11-28）。
     - 台子 `TableMachining`（机械加工台，建造需 `Machining`）；门槛统一 `DMSNF_ASP_SuborbitalSounding`（当前唯一可由试车台独立完成的 ASP 项目）；技能 8 / 8 / 12；工时 45000 / 40000 / 180000。
     - 材料：监视 60 钢 + 6 零部件 + 20 金属陶瓷；中继 50 + 5 + 10；站模块 400 + 30 + 200。
-    - 环境：挂 `Fortified.ModExt_EnvironmentalBill`（`OnlyInCleanliness`，阈值 `0`）。语义 = 室内且无污渍；露天工作台取不到房间，判定环境未知而暂停。依据 `Fortified.EnvironmentUtility.InCleanRoom` + `RoomStatWorker_Cleanliness.GetScore`，`validate_config.py:661` 只校验 `DMSNF.`/`DMS.` 前缀，故 `Fortified.` 类名不需加白名单。
+    - 环境：挂 `Fortified.ModExt_EnvironmentalBill`（`OnlyInCleanliness`，阈值 `0.1`）。语义 = 房间**平均洁净度 ≥ 0.1**，即必须铺洁净地面（无菌砖 0.6/格、普通铺装 0、土壤 −1）。户外与超大房间不参与房间统计（`Room.ProperRoom` 对 `TouchesMapEdge` 返回 false；`RegionCount > 60` 也跳过），`Room.GetStat` 回落 `roomlessScore = 0`，`0 < 0.1`，所以户外一律暂停。依据 `Fortified.EnvironmentUtility.InCleanRoom` + `RoomStatWorker_Cleanliness.GetScore`；`Fortified.*` 类名由 `validate_config.py` 的 `validate_external_class_references` 白名单盯着（覆盖 17 处引用）。
     - 未做：4 个民用 T2、3 枚弹头、UOSF 共 8 个载荷；英文 DefInjected（留给 `SP-007`）；**产物暂无上箭出口**——PFL 装载链路未实现（见 `SP-003` 的 2026-11-28 调研），等 PFL `F4-7`。
+    - 已知取舍（2026-11-28）：
+      - 保留 `unfinishedThingDef`：换来 `UnfinishedThing.BillOnTableForMe` 的收尾复查；代价是搬运半成品途中环境变差会卡住，且 bill 不会换成 `Bill_Production_Environmental`——该类的 `StatusString` 只在工作台挂了豁免设施时才输出，当前没有豁免设施，所以换类本身没有 UI 收益。
+      - `DMS_TableMachinePrinter` 的 `inheritRecipesFrom` 只有 `ElectricSmithy`（DMS 核心 `DMS_Production.xml:216-220`），不会继承这三条；将来若把 `TableMachining` 加进继承列表，需复验 `EnvironmentalBillGate.Suspend` 对 `Building_WorkTableAutonomous` 的 `Cancel()` 分支。
 - ⬜ `SP-009`（T2）— 电推进 / 热核试车改用专属工质
   - 验收标准：电推进试车与热核发动机试车不再共用化合燃料，各自使用新的工质物品（ThingDef + 生产配方 + 图标），`fuelCost` 与 `fuelDef` 按型号分开；化学试车仍用化合燃料。
   - 关联文件：`1.7/Defs/Research/SpaceProject/DMSNF_AerospaceActivities.xml`，`1.7/Defs/Things_item/`（新工质），`1.7/Defs/Things_buildings/SpaceProject/EngineTesting/DMSNF_EngineTestStand.xml`，`Source/DMSNF/SpaceProject/Gameplay/EngineTesting/CompProperties_AerospaceFacility.cs`

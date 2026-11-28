@@ -5,10 +5,12 @@
     载荷生产配方（SL-002 / SP-006 前置）
     - 台子：TableMachining（机械加工台，建造需 Machining 研究）
     - 门槛：DMSNF_ASP_SuborbitalSounding（当前唯一可由试车台独立完成的空天项目）
-    - 环境：Fortified.ModExt_EnvironmentalBill / OnlyInCleanliness，阈值 0
+    - 环境：Fortified.ModExt_EnvironmentalBill / OnlyInCleanliness，阈值 0.1
       语义（EnvironmentUtility.InCleanRoom + RoomStatWorker_Cleanliness.GetScore）：
-      房间洁净度按逐格平均计算，普通地板 0、无菌砖每格 0.6、污渍为负。
-      阈值 0 等于「室内且没有污渍」；露天工作台取不到房间，判定为环境未知而失败。
+      房间洁净度按逐格平均计算，普通铺装 0、无菌砖每格 0.6、土壤 -1、污渍为负。
+      阈值 0.1 = 房间平均洁净度 >= 0.1，即必须铺洁净地面；普通地板（0）不够。
+      户外与超大房间（TouchesMapEdge 或 RegionCount > 60）不参与房间统计，
+      Room.GetStat 回落 roomlessScore = 0；0 < 0.1，所以户外一律暂停。
     - 英文 DefInjected 留给 SP-007 收尾
   -->
 
@@ -16,7 +18,7 @@
   <RecipeDef>
     <defName>DMSNF_Make_SpaceSurveillancePayload</defName>
     <label>制造空间目标监视载荷</label>
-    <description>在洁净车间里装配轨道监视载荷：传感器组件、承力结构与接口支架。</description>
+    <description>在洁净车间里装配轨道监视载荷：传感器组件、承力结构与接口支架。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
     <jobString>装配监视载荷。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>
@@ -72,7 +74,7 @@
     <modExtensions>
       <li Class="Fortified.ModExt_EnvironmentalBill">
         <OnlyInCleanliness>true</OnlyInCleanliness>
-        <CleanlinessRequirement>0</CleanlinessRequirement>
+        <CleanlinessRequirement>0.1</CleanlinessRequirement>
       </li>
     </modExtensions>
   </RecipeDef>
@@ -81,7 +83,7 @@
   <RecipeDef>
     <defName>DMSNF_Make_DataRelayPayload</defName>
     <label>制造数据中继载荷</label>
-    <description>在洁净车间里装配数据中继载荷：收发信机、天线阵面与电源模块。</description>
+    <description>在洁净车间里装配数据中继载荷：收发信机、天线阵面与电源模块。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
     <jobString>装配中继载荷。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>
@@ -137,7 +139,7 @@
     <modExtensions>
       <li Class="Fortified.ModExt_EnvironmentalBill">
         <OnlyInCleanliness>true</OnlyInCleanliness>
-        <CleanlinessRequirement>0</CleanlinessRequirement>
+        <CleanlinessRequirement>0.1</CleanlinessRequirement>
       </li>
     </modExtensions>
   </RecipeDef>
@@ -146,7 +148,7 @@
   <RecipeDef>
     <defName>DMSNF_Make_SpaceStationModulePayload</defName>
     <label>制造太空站模块载荷</label>
-    <description>在洁净车间里总装太空站模块：加压舱段、对接环与内部支架。体积和重量都按整段在轨总装设计。</description>
+    <description>在洁净车间里总装太空站模块：加压舱段、对接环与内部支架，体积和重量都按整段在轨总装设计。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
     <jobString>总装站模块。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>
@@ -202,7 +204,7 @@
     <modExtensions>
       <li Class="Fortified.ModExt_EnvironmentalBill">
         <OnlyInCleanliness>true</OnlyInCleanliness>
-        <CleanlinessRequirement>0</CleanlinessRequirement>
+        <CleanlinessRequirement>0.1</CleanlinessRequirement>
       </li>
     </modExtensions>
   </RecipeDef>

@@ -26,8 +26,12 @@
 
 - 新增 `1.7/Defs/Things_item/SpaceProject/DMSNF_SpacePayloadRecipes.xml`，三条 `RecipeDef` 在**机械加工台**（`TableMachining`，建造需 `Machining`）生产民用 T1 载荷：监视（60 钢 + 6 零部件 + 20 金属陶瓷，`workAmount` 45000，Crafting 8）、中继（50 + 5 + 10，40000，8）、太空站模块（400 + 30 + 200，180000，12）。
 - 研究门槛统一挂 `DMSNF_ASP_SuborbitalSounding`——当前唯一可由试车台独立完成的空天项目（化学试车 + 60 航天数据），保证 PFL 接入前这批配方就能实机验证。
-- 环境要求走 Fortified Feature Framework 的配方环境机制：每条挂 `Fortified.ModExt_EnvironmentalBill`，`OnlyInCleanliness=true`、`CleanlinessRequirement=0`。语义为「室内且无污渍」——房间洁净度是逐格平均（`RoomStatWorker_Cleanliness.GetScore`：普通地板 0、无菌砖 0.6/格、污渍为负），`InCleanRoom` 只在 `stat < 0` 时拦；露天工作台 `GetRoom` 返回 null，判定「环境未知」直接暂停。机制接线由 `Harmony_BillUtility.MakeNewBill_PostFix` 自动把 bill 换成 `Bill_Production_Environmental`，**无需写 C#**。
-- 纯 XML 改动，未动 `DMSNF.csproj`、未重建 DLL；`validate_config.py` 全绿（`Fortified.` 前缀不在 `validate_class_references` 的校验范围内，无需加白名单）。
+- 环境要求走 Fortified Feature Framework 的配方环境机制：每条挂 `Fortified.ModExt_EnvironmentalBill`，`OnlyInCleanliness=true`、`CleanlinessRequirement=0.1`。语义为「房间平均洁净度 ≥ 0.1」——逐格平均（`RoomStatWorker_Cleanliness.GetScore`：普通铺装 0、无菌砖 0.6/格、土壤 −1、污渍为负），所以必须铺洁净地面。户外与超大房间不参与统计（`Room.ProperRoom` 对 `TouchesMapEdge` 返回 false，`RegionCount > 60` 同样跳过），`Room.GetStat` 回落 `roomlessScore=0`，`0 < 0.1` 故户外一律暂停。机制接线由 `Harmony_BillUtility.MakeNewBill_PostFix` 自动把 bill 换成 `Bill_Production_Environmental`，**无需写 C#**。
+- 修正：阈值最初写成 `0`，与「户外/超大房间 `roomlessScore=0`」相撞，导致户外工作台恒通过（实机复现：机械加工台在户外不停、围墙后因土壤/污渍使平均值为负而停）。改为 `0.1` 后户外 `0 < 0.1` 正确暂停；代价是室内也须铺洁净地面。
+- 纯 XML 改动，未动 `DMSNF.csproj`、未重建 DLL；`validate_config.py` 全绿。
+- 加固：`validate_config.py` 新增第四道闸门 `validate_external_class_references`——`Class=` 里凡不是 `DMSNF.` / `DMS.` 本地类型、又不在 4 条 `Fortified.*` 白名单内的引用一律 FAIL（当前命中 17 处）。做过故障注入：把 `ModExt_EnvironmentalBill` 改错一个字母后脚本 exit 1 并指出文件与类名，复原后全绿。此前 `Fortified.*` 完全在静态校验之外，FFF 改名或手滑会让环境限制**静默失效**。
+- 文案：三条配方描述补「须铺洁净地面（如无菌地砖）且无污渍 / 暂停后需在加工台手动恢复 / 金属陶瓷需烧结炉炼制」，把阈值 `0.1` 的判定口径、暂停不自动恢复的行为与材料来源写进游戏内文本。
+- 设计取舍：保留 `unfinishedThingDef`（半成品），换来「半成品搬回台子收尾时再判一次环境」；代价是搬运途中环境变差会卡住半成品，且 bill 不会换成 `Bill_Production_Environmental`——该类 `StatusString` 只在工作台挂了豁免设施时才输出，当前没有豁免设施，换类本身没有 UI 收益。
 - 未做：其余 8 个载荷（4 个民用 T2、3 枚弹头、UOSF）；英文 DefInjected 留给 `SP-007`；**产物目前没有上箭出口**——见下条。
 
 ### 调研：PFL 装载/载荷链路现状（只读，不改代码）
