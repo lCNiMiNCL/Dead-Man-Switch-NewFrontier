@@ -64,7 +64,7 @@
   <WorkGiverDef>
     <defName>DMSNF_AerospaceOperation</defName>
     <label>空天试验</label>
-    <giverClass>DMSNF.SpaceResearch.WorkGiver_AerospaceOperation</giverClass>
+    <giverClass>DMSNF.SpaceProject.EngineTesting.WorkGiver_AerospaceOperation</giverClass>
     <workType>Research</workType>
     <priorityInType>90</priorityInType>
     <verb>进行空天试验</verb>
@@ -80,7 +80,7 @@
   <WorkGiverDef>
     <defName>DMSNF_HaulFuelToTestStand</defName>
     <label>装载试车工质</label>
-    <giverClass>DMSNF.SpaceResearch.WorkGiver_AerospaceRefuel</giverClass>
+    <giverClass>DMSNF.SpaceProject.EngineTesting.WorkGiver_AerospaceRefuel</giverClass>
     <workType>Hauling</workType>
     <priorityInType>95</priorityInType>
     <verb>装载试车工质</verb>

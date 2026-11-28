@@ -52,7 +52,7 @@
 ## 当前重点
 
 - 🟡 数值与兼容验证：`Production` `PR-001`、`Biotech` `BC-001`、`Retrofit` `RT-001`/`RT-002`（T1）待玩家实测；🔵 `Retrofit` `RT-007`（T2）Patch 模板一致性巡检。详见各分表。
-- 🟡 `SpaceProject`：`SP-002`、`SP-004`、`SP-005` 已完成并实机验收（试车台 4×4 与贴图重算；11-27 表现与数值复核，注热 120 °C、8 邻格灼伤）；`SP-003`（PFL 飞行事件，T0）被外部阻塞；`SP-006`（研究解锁物）、`SL-002`（载荷 Recipes）、`SL-001`/`SL-006`（终端/空间站）与 `SP-001`（目录改名）可先准备。详见 [分表](Docs/TODO_SpaceProject.md)。
+- 🟡 `SpaceProject`：`SP-001`（按 PFL 分类重排源码/Def/贴图，待实机复核）、`SP-002`、`SP-004`、`SP-005` 已完成（后三项已实机验收：试车台 4×4 与贴图重算、11-27 表现与数值复核，注热 120 °C、8 邻格灼伤）；`SP-003`（PFL 飞行事件，T0）被外部阻塞；🔵 `SP-007`（配置防回归/英文/文档）进行中；`SP-006`（研究解锁物）、`SL-002`（载荷 Recipes）、`SL-001`/`SL-006`（终端/空间站）可先准备。详见 [分表](Docs/TODO_SpaceProject.md)。
 - `ColonialOffice`：`CO-005`、`CO-010`~`CO-018` 已完成并实机验证；后续仅保留数值调优与新增引导项。详见 [分表](Docs/TODO_ColonialOffice.md)。
 - 🔵 `WorldAndNarrative`：`WN-001`（T2）推进事件 / 交互 / 地标最小目标（见 [分表](Docs/TODO_WorldAndNarrative.md)）；未来方向含探索内容、新任务、叙事者。
 - 🟡 `RailAutomation`（新系统）— 轨道自动化：河姆渡（无 AI 轨道机械体）、两层指令网格、轨道/站点/道岔/充电节点/收料仓，以及与「自动化改装」的对接。功能已实现；道岔/收料仓/机体编号/基站窗口与地图内选中可视化已完成，玩家可见 gizmo 已用原版 `TexCommand` 图标兜底，检视面板已补站点基础状态与方向轨道朝向；专用图标与正式贴图仍待补（当前为占位贴图）。待实机验证与数值调优；当前状态与设计见 [RailAutomation.md](Docs/RailAutomation.md)。

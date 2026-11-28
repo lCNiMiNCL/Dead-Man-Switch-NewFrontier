@@ -1,6 +1,6 @@
-# 空天计划（SpaceResearch）机制与边界
+# 空天计划（SpaceProject · 研究门槛）机制与边界
 
-本文记录 `feat/space-project-research` 分支实装后的「数据—试验记录—研究门槛」闭环，以及仍然缺口的环节。数值与 Def 名以 `1.7/Defs/Research/DMSNF_AerospaceActivities.xml` 和 `DMSNF_SpaceResearchProjects.xml` 为准。
+本文记录 `feat/space-project-research` 分支实装后的「数据—试验记录—研究门槛」闭环，以及仍然缺口的环节。数值与 Def 名以 `1.7/Defs/Research/SpaceProject/DMSNF_AerospaceActivities.xml` 和 `DMSNF_SpaceResearchProjects.xml` 为准。
 
 ## 1. 设施与分工
 
@@ -17,7 +17,7 @@
   - `kind=TestStand`：窗口只列发动机试车，可以开始；
   - `kind=LaunchPad`：窗口只列飞行任务，显示“等待 PFL 发射事件”，没有开始按钮。
 - 工作链：`WorkGiver_AerospaceOperation`（Research 工作类型，priority 90）派研究员 → `JobDriver_AerospaceOperation` 走到**控制台**的互动格 → 按 `ResearchSpeed` 扣试车台 comp 上的 `workLeft` → 完成时 `Comp_AerospaceFacility.Complete()` 发数据/记录。研究员不在控制台时进度不涨；特效按"第一次动手后的 5000 tick"窗口走，与人是否在岗无关。
-- 尾焰表现：喷口位置按贴图实测取台体中心以南 0.75 格（喷管喇叭口下沿）。按真实试车的「喷水降噪」表现，喷口核心是暖色火焰，外层是白色水蒸汽；所有粒子沿喷口轴线集中喷出（高速窄锥，不做径向扩散）。粒子用自定义 Fleck `DMSNF_EngineExhaust` / `DMSNF_EngineSmoke`（`1.7/Defs/Effects/DMSNF_Flecks.xml`），开启原版默认关闭的 `collide`，撞到 `FillCategory.Full` 的建筑会停住淡出，不再穿墙；`Filled` 只认实心建筑，屋顶不挡烟。试车完成不再有爆炸表现。
+- 尾焰表现：喷口位置按贴图实测取台体中心以南 0.75 格（喷管喇叭口下沿）。按真实试车的「喷水降噪」表现，喷口核心是暖色火焰，外层是白色水蒸汽；所有粒子沿喷口轴线集中喷出（高速窄锥，不做径向扩散）。粒子用自定义 Fleck `DMSNF_EngineExhaust` / `DMSNF_EngineSmoke`（`1.7/Defs/Effects/SpaceProject/DMSNF_Flecks.xml`），开启原版默认关闭的 `collide`，撞到 `FillCategory.Full` 的建筑会停住淡出，不再穿墙；`Filled` 只认实心建筑，屋顶不挡烟。试车完成不再有爆炸表现。
 - 工作量存在设施 comp 上，小人吃饭/睡觉打断、换人、存读档后都能继续；没有研究员时任务等待，不会失败。
 
 ## 2. 活动表

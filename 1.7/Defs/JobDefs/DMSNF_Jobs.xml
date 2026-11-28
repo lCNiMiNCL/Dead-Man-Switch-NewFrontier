@@ -53,7 +53,7 @@
   <!-- 空天计划：研究员在试车台上推进发动机试车 -->
   <JobDef>
     <defName>DMSNF_AerospaceOperation</defName>
-    <driverClass>DMSNF.SpaceResearch.JobDriver_AerospaceOperation</driverClass>
+    <driverClass>DMSNF.SpaceProject.EngineTesting.JobDriver_AerospaceOperation</driverClass>
     <reportString>正在 TargetA 进行空天试验。</reportString>
     <suspendable>true</suspendable>
   </JobDef>
@@ -61,7 +61,7 @@
   <!-- 空天计划：把化合燃料运到试车台，装进本次试车的装药 -->
   <JobDef>
     <defName>DMSNF_HaulFuelToTestStand</defName>
-    <driverClass>DMSNF.SpaceResearch.JobDriver_HaulFuelToTestStand</driverClass>
+    <driverClass>DMSNF.SpaceProject.EngineTesting.JobDriver_HaulFuelToTestStand</driverClass>
     <reportString>正在为 TargetA 装载工质。</reportString>
     <suspendable>true</suspendable>
   </JobDef>

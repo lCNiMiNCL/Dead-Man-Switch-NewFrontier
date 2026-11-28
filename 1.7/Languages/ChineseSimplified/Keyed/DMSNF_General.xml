@@ -303,11 +303,6 @@
   <DMSNF_AerospaceConsole_StandBusy>该试车台已被其它控制台连接（{0}）</DMSNF_AerospaceConsole_StandBusy>
   <!-- 试车台窗口（分步式） -->
   <DMSNF_EngineTestStand_Title>火箭试车台</DMSNF_EngineTestStand_Title>
-  <DMSNF_EngineTestStand_HintChoose>选择要进行的试车。</DMSNF_EngineTestStand_HintChoose>
-  <DMSNF_EngineTestStand_HintCharge>拖动选择工质加入量。确认后派研究员加注。</DMSNF_EngineTestStand_HintCharge>
-  <DMSNF_EngineTestStand_HintLoading>加注任务已派发。研究员把化合燃料运到试车台。</DMSNF_EngineTestStand_HintLoading>
-  <DMSNF_EngineTestStand_HintReady>加注完成。在操纵台下令开始。</DMSNF_EngineTestStand_HintReady>
-  <DMSNF_EngineTestStand_HintRunning>研究员在操纵台推进试车。</DMSNF_EngineTestStand_HintRunning>
   <DMSNF_EngineTestStand_Meta>{0}　工质 {1} 到 {2}</DMSNF_EngineTestStand_Meta>
   <DMSNF_EngineTestStand_NotResearched>研究未完成</DMSNF_EngineTestStand_NotResearched>
   <DMSNF_EngineTestStand_Fuel>工质</DMSNF_EngineTestStand_Fuel>

@@ -2,7 +2,7 @@
 
 > 本文档是原版运输舱 / 穿梭机机制与 DMSNF 当前火箭发射实现的主文档；历史归档见 [`archive/`](./archive/)，其中 [`DMSNF_Rocket_Archived_Designs.md`](./archive/DMSNF_Rocket_Archived_Designs.md) 记录已停用的火箭实现方案。
 
-本文面向模组与 C# 扩展开发：前半概括原版 **运输舱建筑（`ThingDef`：`TransportPod`）** 从建造、装载、发射到落地的数据流与关键类型；**第 5 节** 说明 **穿梭机（Shuttle）** 与运输舱的共用与分叉；**第 12 节** 说明 **DMSNF** 在 `Source/DMSNF/SpaceLaunch` 中如何在同一套机制上实现自定义发射台、居中燃料口、**发射/离港视觉特效**（**12.9 节**），以及 **`DMSNF_RocketSkyfallers.xml`** 中的离港/入轨轨迹与贴图（**12.8 节**）。叙述以 **1.7 / 当前主线逻辑** 为准。
+本文面向模组与 C# 扩展开发：前半概括原版 **运输舱建筑（`ThingDef`：`TransportPod`）** 从建造、装载、发射到落地的数据流与关键类型；**第 5 节** 说明 **穿梭机（Shuttle）** 与运输舱的共用与分叉；**第 12 节** 说明 **DMSNF** 在 `Source/DMSNF/SpaceProject` 中如何在同一套机制上实现自定义发射台、居中燃料口、**发射/离港视觉特效**（**12.9 节**），以及 **`DMSNF_RocketSkyfallers.xml`** 中的离港/入轨轨迹与贴图（**12.8 节**）。叙述以 **1.7 / 当前主线逻辑** 为准。
 
 > **2026-11-20 变更（2026-11 清理批次 `NF-1` / `NF-4`）：回收与重建链已整体删除，本文相关小节转为历史参考。**
 >
@@ -16,10 +16,10 @@
 > `CompRocketAssembler` / `PF_Building_RocketAssembler`）与 `Gameplay/Launch` 下的
 > `RocketBoosterReturnUtility` / `RocketRecoveryDef` / `CompReturnedBooster`，两者同源，PFL 侧为后续版本。
 >
-> **仍然保留**：发射台本体（`Building_DMSNFLaunchpadS/L`）、居中燃料口补丁、
+> **仍然保留**：发射台本体（`Building_DMSNFLaunchPadS/L`）、居中燃料口补丁、
 > 发射/离港特效（`MapComponent_DMSNFLaunchBlastFX` 等）。因此当前状态是
 > **「火箭可由开发者模式生成并发射，但第一级不再回收，也没有重建入口，且本仓库不提供建造入口」**，属预期；待 PFL 接入后再由框架接管建造、回收与装配。
-> 下文引用上述已删类型或 keyed 文案的段落已加删除标注；若与代码不一致，以 `Source/DMSNF/SpaceLaunch/` 与 `1.7/Defs/` 为准。
+> 下文引用上述已删类型或 keyed 文案的段落已加删除标注；若与代码不一致，以 `Source/DMSNF/SpaceProject/Gameplay/Launch/` 与 `1.7/Defs/` 为准。
 
 > **2026-11-24 变更（`NF-8`）：火箭建造逻辑整体移交 PioneerFrameworkLite。**
 > DMSNF 删除 CV-3 / CV-1 的建造入口与建造数据，重型线（CV-12 / CV-8 / CV-10）连同贴图与 skyfaller 整线删除；
@@ -242,7 +242,7 @@ DMSNF 运载火箭仅使用 **`CompLaunchable_TransportPod` + CompTransporter`**
 
 - **Def**：`TransportPod`、`PodLauncher`、`DropPodLeaving`、`ActiveDropPod`、`TravellingTransporters`（`WorldObjectDef`）；穿梭机另含 **`Shuttle`**、`TravelingShuttle`、`Ship_Shuttle`（`TransportShipDef`）、Odyssey **`PassengerShuttle`** / **`Ship_PassengerShuttle`** 等
 - **C#**：`CompTransporter`、`CompLaunchable`、`CompLaunchable_TransportPod`、`CompProperties_Launchable`、`CompShuttle`、`CompProperties_Shuttle`、`TransportShip`、`TransportShipMaker`、`ShipJob_FlyAway`、`Building_PodLauncher`、`TravellingTransporters`、`FlyShipLeaving`、`ActiveTransporter`、`DropPodUtility.AsShuttle`
-- **DMSNF 发射特效（见 §12.9）**：`Building_DMSNFLaunchpadS`、`INotifyLaunchableLaunch`、`MapComponent_DMSNFLaunchBlastFX`、`CompRocketExhaustTrail`
+- **DMSNF 发射特效（见 §12.9）**：`Building_DMSNFLaunchPadS`、`INotifyLaunchableLaunch`、`MapComponent_DMSNFLaunchBlastFX`、`CompRocketExhaustTrail`
 
 ---
 
@@ -271,16 +271,16 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 3. ~~**`PlaceWorker_NeedsFuelingPort` 补丁**约束火箭/助推器只能放在 DMSNF 发射台**中心**，并区分小型/大型台与重型火箭；禁止把 DMSNF 火箭放在**原版**运输舱发射器上；~~ **（已删除）** 火箭建造入口整体移交 PioneerFrameworkLite，相关放置校验、幽灵绘制与 keyed 文案随 `NF-8` 删除；
 4. ~~**可回收第一级**（`*_Returned` 建筑）通过 **`JobDriver_RebuildRocket`** 在发射台中心消耗材料后**替换**为完整火箭 Thing。~~ **（已删除）** 回收舱与重建链已随 2026-11 清理批次 `NF-1` / `NF-4` 整链移除；回收与装配改由 PioneerFrameworkLite 的 `Gameplay/GroundAssembly`（`CompRocketAssembler` / `CompReturnedBooster`）承接。
 
-相关 Def 主要在 **`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/`**（`DMSNF_LauncherPad.xml`、`DMSNF_Rockets.xml`；`DMSNF_RocketReturned.xml` 已随 `NF-4` 删除）、**`1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml`**（离港/入轨 skyfaller、贴图与离港尾迹 Comp）；C# 在 **`Source/DMSNF/SpaceLaunch/LaunchPad/`**（发射台与 Harmony）及 **`Source/DMSNF/SpaceLaunch/`**（离港 **`ThingComp`** 尾迹）。
+相关 Def 主要在 **`1.7/Defs/Things_buildings/SpaceProject/`**（`DMSNF_LaunchPad.xml`、`DMSNF_Rockets.xml`；`DMSNF_RocketReturned.xml` 已随 `NF-4` 删除）、**`1.7/Defs/Things_buildings/SpaceProject/Launch/DMSNF_RocketSkyfallers.xml`**（离港/入轨 skyfaller、贴图与离港尾迹 Comp）；C# 在 **`Source/DMSNF/SpaceProject/Gameplay/LaunchComplex/`**（发射台与 Harmony）及 **`Source/DMSNF/SpaceProject/Gameplay/Launch/`**（离港 **`ThingComp`** 尾迹）。
 
 ---
 
-### 12.1 发射台 Def（`DMSNF_LauncherPad.xml`）
+### 12.1 发射台 Def（`DMSNF_LaunchPad.xml`）
 
 | defName | 说明 |
 |---------|------|
-| **`DMSNF_LaunchpadS`** | 小型发射台，`building.hasFuelingPort` + `CompProperties_Refuelable`（化合燃料，容量 1000）；**`thingClass`** 为 **`Building_DMSNFLaunchpadS`**（实现 **`INotifyLaunchableLaunch`**，用于发射瞬间台心径向特效，见 **12.9 节**） |
-| **`DMSNF_LaunchpadL`** | 大型发射台，同上，容量 3000；**`thingClass`** 为 **`Building_DMSNFLaunchpadL`**（同样实现 **`INotifyLaunchableLaunch`**，大型台台心点火 + 两侧导流槽柱状烟特效，见 **12.9 节**） |
+| **`DMSNF_LaunchpadS`** | 小型发射台，`building.hasFuelingPort` + `CompProperties_Refuelable`（化合燃料，容量 1000）；**`thingClass`** 为 **`Building_DMSNFLaunchPadS`**（实现 **`INotifyLaunchableLaunch`**，用于发射瞬间台心径向特效，见 **12.9 节**） |
+| **`DMSNF_LaunchpadL`** | 大型发射台，同上，容量 3000；**`thingClass`** 为 **`Building_DMSNFLaunchPadL`**（同样实现 **`INotifyLaunchableLaunch`**，大型台台心点火 + 两侧导流槽柱状烟特效，见 **12.9 节**） |
 
 二者均带 **`PlaceWorker_FuelingPort`**、**`PlaceWorker_NotUnderRoof`**。燃料仍通过 **`CompRefuelable`** 供给 **`CompLaunchable_TransportPod.Refuelable`**（见第 3.1 节）。
 
@@ -339,13 +339,13 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 | 路径 | 职责 |
 |------|------|
-| `SpaceLaunch/LaunchPad/CenteredFuelingPortUtil.cs` | 识别 DMSNF 发射台与取燃料口材质（建造/重型判定已随 `NF-8` 删除） |
-| `SpaceLaunch/LaunchPad/Patches/*.cs` | 上文各 Harmony 补丁（由 **`AutoFacilities/HarmonyPatches/AutoMiner.cs`** 统一 `PatchAll` 注册；含 **`MapInject_LaunchBlastFXPatch`**：`Map.FinalizeInit` 注入地图组件） |
-| `SpaceLaunch/LaunchPad/Building_DMSNFLaunchpadS.cs` | 小型台 **`INotifyLaunchableLaunch`**；**勿在回调中读 `launchable.Refuelable`**（见 §4） |
-| `SpaceLaunch/LaunchPad/MapComponent_DMSNFLaunchBlastFX.cs` | 发射台径向波次调度（仅在有待处理波时于 **`MapComponentTick`** 推进） |
-| `SpaceLaunch/LaunchPad/LaunchPadRadialBlastSpawner.cs` | 台心爆发（闪、热光、火、尘）；小型台 **两层全向地面烟**；大型台 **台心烟 + 两侧导流槽柱状烟**（`FleckDefOf.Smoke` 等） |
-| `SpaceLaunch/CompProperties_RocketExhaustTrail.cs`、`CompRocketExhaustTrail.cs` | 离港 Skyfaller 尾部间歇烟雾 **`ThingComp`** |
-| `1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml` | **`DMSNF_RocketLeavingBase`** / **`DMSNF_FlyShipLeaving_*`**、**`DMSNF_RocketIncomingBase`** / **`DMSNF_DropPodIncoming_*`**、**`DMSNF_ActivePod_*`** |
+| `SpaceProject/Gameplay/LaunchComplex/CenteredFuelingPortUtil.cs` | 识别 DMSNF 发射台与取燃料口材质（建造/重型判定已随 `NF-8` 删除） |
+| `SpaceProject/Gameplay/LaunchComplex/Patches/*.cs` | 上文各 Harmony 补丁（由 **`AutoFacilities/HarmonyPatches/AutoMiner.cs`** 统一 `PatchAll` 注册；含 **`MapInject_LaunchBlastFXPatch`**：`Map.FinalizeInit` 注入地图组件） |
+| `SpaceProject/Gameplay/LaunchComplex/Building_DMSNFLaunchPadS.cs` | 小型台 **`INotifyLaunchableLaunch`**；**勿在回调中读 `launchable.Refuelable`**（见 §4） |
+| `SpaceProject/Gameplay/LaunchComplex/MapComponent_DMSNFLaunchBlastFX.cs` | 发射台径向波次调度（仅在有待处理波时于 **`MapComponentTick`** 推进） |
+| `SpaceProject/Gameplay/LaunchComplex/LaunchPadRadialBlastSpawner.cs` | 台心爆发（闪、热光、火、尘）；小型台 **两层全向地面烟**；大型台 **台心烟 + 两侧导流槽柱状烟**（`FleckDefOf.Smoke` 等） |
+| `SpaceProject/Gameplay/Launch/CompProperties_RocketExhaustTrail.cs`、`CompRocketExhaustTrail.cs` | 离港 Skyfaller 尾部间歇烟雾 **`ThingComp`** |
+| `1.7/Defs/Things_buildings/SpaceProject/Launch/DMSNF_RocketSkyfallers.xml` | **`DMSNF_RocketLeavingBase`** / **`DMSNF_FlyShipLeaving_*`**、**`DMSNF_RocketIncomingBase`** / **`DMSNF_DropPodIncoming_*`**、**`DMSNF_ActivePod_*`** |
 
 ---
 
@@ -410,16 +410,16 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 > **与当前源码一致的行为摘要**：小型台为 **`MapComponent_DMSNFLaunchBlastFX`** 调度的 **台心爆发** + **约 90 tick** 内 **`SpawnLaunchpadSmallGroundSmokeTick`** 两层全向地面烟（**无**尾向扇形烟层）；大型台为台心爆发 + **约 180 tick** 内 **`SpawnLaunchpadLDiversionColumnSmokeTick`** 两侧导流槽柱状烟。下文 Chebyshev 环为历史设计记录，**当前 `LaunchPadRadialBlastSpawner` 中已无该实现**。
 
-- **触发**：**`DMSNF_LaunchpadS`** 使用 **`Building_DMSNFLaunchpadS`**，实现 **`INotifyLaunchableLaunch`**。原版 **`TryLaunch`** 在扣油、生成 **`FlyShipLeaving`**、**`Destroy`** 运输舱/火箭并 **`Spawn`** skyfaller 之后，若 **`refuelable.parent`** 为该建筑，则调用 **`Notify_LaunchableLaunched`**。
+- **触发**：**`DMSNF_LaunchpadS`** 使用 **`Building_DMSNFLaunchPadS`**，实现 **`INotifyLaunchableLaunch`**。原版 **`TryLaunch`** 在扣油、生成 **`FlyShipLeaving`**、**`Destroy`** 运输舱/火箭并 **`Spawn`** skyfaller 之后，若 **`refuelable.parent`** 为该建筑，则调用 **`Notify_LaunchableLaunched`**。
 - **调度**：**`MapComponent_DMSNFLaunchBlastFX`**（经 **`MapInject_LaunchBlastFXPatch`** 在 **`Map.FinalizeInit`** 注入每张地图）。**`ScheduleBlast`** 以 **`FuelingPortUtility.GetFuelingPortCell(launchpad)`** 为台心（与居中燃料口一致）。
 - **时间轴**：**t0** 台心爆发（闪光 + 热光 + 少量烟/厚尘）→ 每隔 **`LaunchPadRadialBlastSpawner.TicksBetweenRings`（8）** 播放 **Chebyshev 距离 1、2、3** 的正方形环；每环在环上格点中 **Shuffle 后最多 6 次** 主烟 + 概率薄尘，避免整环刷满。
 - **常量**：**`LaunchPadRadialBlastSpawner`** 内可调 **`MaxRingRadius`、`TicksBetweenRings`、`MaxFlecksPerRing`、`CenterSmokePuffs`** 等。
 
-**大型台 `DMSNF_LaunchpadL`** 使用 **`Building_DMSNFLaunchpadL`**，与小型台同样实现 **`INotifyLaunchableLaunch`**，经同一 **`MapComponent_DMSNFLaunchBlastFX`** 调度；持续烟为导流槽柱状烟而非小型台的全向地面烟分层。
+**大型台 `DMSNF_LaunchpadL`** 使用 **`Building_DMSNFLaunchPadL`**，与小型台同样实现 **`INotifyLaunchableLaunch`**，经同一 **`MapComponent_DMSNFLaunchBlastFX`** 调度；持续烟为导流槽柱状烟而非小型台的全向地面烟分层。
 
 #### 12.9.2 离港箭体：尾部间歇烟雾轨迹
 
-- **挂载**：**`DMSNF_RocketLeavingBase`** 的 **`comps`** 含 **`CompProperties_RocketExhaustTrail`** → **`CompRocketExhaustTrail`**（**`Source/DMSNF/SpaceLaunch/`**）。所有 **`DMSNF_FlyShipLeaving_*`** 继承该抽象 Def 即自动带尾迹。
+- **挂载**：**`DMSNF_RocketLeavingBase`** 的 **`comps`** 含 **`CompProperties_RocketExhaustTrail`** → **`CompRocketExhaustTrail`**（**`Source/DMSNF/SpaceProject/Gameplay/Launch/`**）。所有 **`DMSNF_FlyShipLeaving_*`** 继承该抽象 Def 即自动带尾迹。
 - **逻辑**：在 **`CompTick`** 中用 **`IsHashIntervalTick(intervalTicks)`**（默认 **5**）调用 **`FleckMaker.ThrowSmoke`**；落点在 **`DrawPos` 沿航向反方向、距离约 **`tailOffset`**（世界单位，约米）处，并带 **`jitter`**。航向角按与 **`Skyfaller`** 一致的 **`TimeInAnimation`（reversed）** 对 **`angleCurve`** 求值；因在 Tick 中 **`angle` 字段可能尚未经绘制路径刷新，会在采样前写回 **`skyfaller.angle`** 再读 **`DrawPos`**，与 **`DrawPos_Decelerate`** 一致。
 - **性能**：非每 tick 喷 fleck；可选低概率附加 **`ThrowDustPuff`** 增体积感。
 
@@ -443,9 +443,9 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 ### 13.2 涉及文件
 
-- `1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml`
-- `Source/DMSNF/SpaceLaunch/CompProperties_RocketExhaustTrail.cs`  
-- `Source/DMSNF/SpaceLaunch/CompRocketExhaustTrail.cs`  
+- `1.7/Defs/Things_buildings/SpaceProject/Launch/DMSNF_RocketSkyfallers.xml`
+- `Source/DMSNF/SpaceProject/Gameplay/Launch/CompProperties_RocketExhaustTrail.cs`  
+- `Source/DMSNF/SpaceProject/Gameplay/Launch/CompRocketExhaustTrail.cs`  
 - 归档参考：[`archive/DMSNF_Rocket_Archived_Designs.md`](./archive/DMSNF_Rocket_Archived_Designs.md)（A 章：左右喷烟历史方案）
 
 ### 13.3 当前机制（已实现）
@@ -525,20 +525,20 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 #### 14.2.1 整体（建筑 + 离港 Skyfaller）
 
 - `ZQ_Rocket`（CV-3）
-  - Building：`DMSNF_Building_CV3R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/ZQ_Rocket`
-  - Leaving：`DMSNF_FlyShipLeaving_CV3R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/ZQ_Rocket`
+  - Building：`DMSNF_Building_CV3R.graphicData.texPath = Things/Building/SpaceProject/LaunchComplex/ZQ_Rocket`
+  - Leaving：`DMSNF_FlyShipLeaving_CV3R.graphicData.texPath = Things/Building/SpaceProject/LaunchComplex/ZQ_Rocket`
 - `R7_Rocket`（CV-1）
-  - Building：`DMSNF_Building_CV1R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/R7_Rocket`
-  - Leaving：`DMSNF_FlyShipLeaving_CV1R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/R7_Rocket`
+  - Building：`DMSNF_Building_CV1R.graphicData.texPath = Things/Building/SpaceProject/LaunchComplex/R7_Rocket`
+  - Leaving：`DMSNF_FlyShipLeaving_CV1R.graphicData.texPath = Things/Building/SpaceProject/LaunchComplex/R7_Rocket`
 
 #### 14.2.2 返回舱（DropPodIncoming + ActivePod）
 
 - `ZQReturnCarbin`（CV-3）
-  - Incoming：`DMSNF_DropPodIncoming_CV3R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/ZQReturnCarbin`
-  - Active：`DMSNF_ActivePod_CV3R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/ZQReturnCarbin`
+  - Incoming：`DMSNF_DropPodIncoming_CV3R.graphicData.texPath = Things/Building/SpaceProject/Launch/ZQReturnCarbin`
+  - Active：`DMSNF_ActivePod_CV3R.graphicData.texPath = Things/Building/SpaceProject/Launch/ZQReturnCarbin`
 - `R7ReturnCarbin`（CV-1）
-  - Incoming：`DMSNF_DropPodIncoming_CV1R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/R7ReturnCarbin`
-  - Active：`DMSNF_ActivePod_CV1R.graphicData.texPath = Things/Building/SpaceLaunchTechnology/R7ReturnCarbin`
+  - Incoming：`DMSNF_DropPodIncoming_CV1R.graphicData.texPath = Things/Building/SpaceProject/Launch/R7ReturnCarbin`
+  - Active：`DMSNF_ActivePod_CV1R.graphicData.texPath = Things/Building/SpaceProject/Launch/R7ReturnCarbin`
 
 #### 14.2.3 第一级推进器（返场 Booster 链路，已删除）
 

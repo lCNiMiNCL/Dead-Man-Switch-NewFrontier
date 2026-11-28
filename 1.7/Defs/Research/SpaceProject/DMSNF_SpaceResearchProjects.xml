@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_AtmosphericTestFlight</defName>
+    <label>大气层试验飞行器</label>
+    <description>第一代可回收试验飞行器：把发动机、结构和控制律放进同一台机器里跑一遍，确认它能起飞、能回来。</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <prerequisites>
+      <li>Electricity</li>
+      <li>Batteries</li>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>0.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_RocketPropulsion</defName>
+    <label>火箭推进</label>
+    <description>化学火箭的燃烧室、喷管与推进剂体系。是所有后续运载方案的基础。</description>
+    <baseCost>600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <prerequisites>
+      <li>Electricity</li>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>0.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_SuborbitalSounding</defName>
+    <label>亚轨道探空技术</label>
+    <description>把载荷送到大气层外再落回，验证弹道、分离与回收流程。</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <prerequisites>
+      <li>DMSNF_ASP_RocketPropulsion</li>
+      <li>Batteries</li>
+    </prerequisites>
+    <researchViewX>1.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>60</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_ChemicalEngineTest</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_OrbitalLaunch</defName>
+    <label>轨道运载</label>
+    <description>真正入轨：级间分离、入轨精度与整流罩抛离。</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_SuborbitalSounding</li>
+      <li>MicroelectronicsBasics</li>
+      <li>TransportPod</li>
+      <li>OrbitalTech</li>
+    </prerequisites>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>150</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_SoundingRocketLaunch</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_ReentryThermalProtection</defName>
+    <label>大气再入与热防护</label>
+    <description>再入走廊、烧蚀层与热结构。没有它，入轨只是一张单程票。</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_AtmosphericTestFlight</li>
+      <li>DMSNF_ASP_OrbitalLaunch</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>0.2</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>180</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_AtmosphericFlightTest</li>
+          <li>DMSNF_Activity_OrbitalInsertionDeployment</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_SatellitePlatform</defName>
+    <label>卫星平台</label>
+    <description>标准化星体平台：姿控、供电、热控与载荷接口。</description>
+    <baseCost>2200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_OrbitalLaunch</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>1.4</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>100</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_OrbitalInsertionDeployment</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_OrbitalCommsNavigation</defName>
+    <label>通信导航</label>
+    <description>星间链路与导航星座，让地面知道自己在哪、卫星知道自己在哪。</description>
+    <baseCost>2200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_SatellitePlatform</li>
+    </prerequisites>
+    <researchViewX>4.0</researchViewX>
+    <researchViewY>0.9</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>80</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_OrbitalInsertionDeployment</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_OrbitalSensingScience</defName>
+    <label>感知科学</label>
+    <description>在轨观测平台与遥感数据处理。</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_SatellitePlatform</li>
+      <li>DMSNF_ASP_AtmosphericTestFlight</li>
+    </prerequisites>
+    <researchViewX>4.0</researchViewX>
+    <researchViewY>2.1</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>100</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_AtmosphericFlightTest</li>
+          <li>DMSNF_Activity_OrbitalPayloadCalibration</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_OrbitalLogisticsHabitation</defName>
+    <label>物流居住</label>
+    <description>长期在轨的人与货：补给、居住舱与轮换。</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_SatellitePlatform</li>
+      <li>DMSNF_ASP_OrbitalCommsNavigation</li>
+      <li>DMSNF_ASP_ReentryThermalProtection</li>
+    </prerequisites>
+    <researchViewX>5.0</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>120</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_RendezvousDocking</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_ElectricPropulsion</defName>
+    <label>电推进技术</label>
+    <description>高比冲电推进，慢但省，深空任务的必需品。</description>
+    <baseCost>2600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>DMSNF_ASP_OrbitalCommsNavigation</li>
+    </prerequisites>
+    <!-- TODO: O5 baseCost 待定；当前为占位值。 -->
+    <researchViewX>5.0</researchViewX>
+    <researchViewY>2.9</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>180</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_ElectricPropulsionTest</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_HeavyLiftOrbitalAssembly</defName>
+    <label>重型运载与轨道组装</label>
+    <description>把上百吨的东西送上轨道，并在轨道上把它拼起来。</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>DMSNF_ASP_OrbitalLogisticsHabitation</li>
+      <li>DMSNF_ASP_OrbitalSensingScience</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>6.0</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>250</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_HeavyLift</li>
+          <li>DMSNF_Activity_OrbitalAssembly</li>
+          <li>DMSNF_Activity_ReentryThermalProtectionTest</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_NuclearThermalPropulsion</defName>
+    <label>热核推进</label>
+    <description>把反应堆塞进发动机。效率极高，代价写在另一份文件里。</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>DMSNF_ASP_HeavyLiftOrbitalAssembly</li>
+    </prerequisites>
+    <researchViewX>7.0</researchViewX>
+    <researchViewY>2.3</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>350</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_NuclearThermalEngineTest</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>DMSNF_ASP_DeepSpaceOperations</defName>
+    <label>深空作业</label>
+    <description>离开行星圈之后的长期任务：导航、维生、通信延迟与返航窗口。</description>
+    <baseCost>8000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>DMSNF_AerospaceProgramTab</tab>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>DMSNF_ASP_HeavyLiftOrbitalAssembly</li>
+      <li>DMSNF_ASP_ElectricPropulsion</li>
+      <li>DMSNF_ASP_NuclearThermalPropulsion</li>
+    </prerequisites>
+    <researchViewX>8.0</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <modExtensions>
+      <li Class="DMSNF.SpaceProject.ModExtension_AerospaceResearchRequirement">
+        <aerospaceDataRequired>500</aerospaceDataRequired>
+        <requiredTestRecords>
+          <li>DMSNF_Activity_DeepSpaceMission</li>
+        </requiredTestRecords>
+      </li>
+    </modExtensions>
+
+  </ResearchProjectDef>
+
+</Defs>

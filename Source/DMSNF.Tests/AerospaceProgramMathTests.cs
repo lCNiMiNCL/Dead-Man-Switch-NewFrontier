@@ -1,4 +1,4 @@
-using DMSNF.SpaceResearch;
+using DMSNF.SpaceProject.Program;
 
 namespace DMSNF.Tests;
 

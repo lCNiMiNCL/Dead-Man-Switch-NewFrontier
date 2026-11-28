@@ -323,7 +323,8 @@ Retrofit 相关 XPath 补丁**按主题拆成多个文件**，且 **`1.7/Patches
 
 代码审查（`CR-S2`，见 [TODO_CodeReview.md](./archive/TODO_CodeReview.md)）发现子目录命名空间使用不一致。统一约定如下：
 
-- **新子目录**：一律使用 `DMSNF.<目录名>` 子命名空间（如 `DMSNF.SpaceLaunch.LaunchPad`、`DMSNF.ColonialOffice.Harmony`）。
+- **新子目录**：一律使用 `DMSNF.<目录名>` 子命名空间（如 `DMSNF.SpaceProject.LaunchComplex`、`DMSNF.ColonialOffice.Harmony`）。
 - **已平铺目录**：以下目录保持现状（namespace `DMSNF`），**不迁移**，避免牵动 20+ 处 XML 反射引用与全部 using 语句：`AutoFacilities`、`Biological`、`CompProperties`、`Items`、`Security`。
 - **Retrofit 独立命名空间**：`DMS.NF.Retrofit`（及 `DMS.NF.Retrofit.*` 子命名空间）继承自 DMS 母模组命名空间体系，被 Def 根节点、xpath 谓词、driverClass 深度依赖，**保持不动**。
+- **SpaceProject 例外（`SP-001`）**：`Source/DMSNF/SpaceProject/` 按 PioneerFrameworkLite（PFL）的分层约定组织，**架构层目录不参与命名空间**：目录是 `Gameplay/{Launch,LaunchComplex,EngineTesting,Program}`、`Platform/Defs`、`Presentation/Windows`、`Debug`，命名空间只取功能名 `DMSNF.SpaceProject.<功能>`；`Platform/Defs`、`Debug` 用根命名空间 `DMSNF.SpaceProject`。窗口按所属功能取命名空间（如 `Presentation/Windows/Dialog_EngineTestStand.cs` → `DMSNF.SpaceProject.EngineTesting`），参照 PFL `Presentation/Windows/Window_RocketAssemblerC.cs` 的 `namespace PioneerFramework.GroundAssembly`。此例外只覆盖 `SpaceProject`，其他模块仍按上面的通用规则。
 - **例外**：因 XML 反射引用（`Class="..."` / `thingClass` / `compClass`）按全限定名解析，任何已发布类的命名空间改动必须同步全部 XML 引用并做 Grep 回归。

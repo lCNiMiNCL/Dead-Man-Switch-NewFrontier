@@ -303,11 +303,6 @@
   <DMSNF_AerospaceConsole_StandBusy>This test stand is already linked to another console ({0}).</DMSNF_AerospaceConsole_StandBusy>
   <!-- Test stand window (stepped) -->
   <DMSNF_EngineTestStand_Title>Rocket test stand</DMSNF_EngineTestStand_Title>
-  <DMSNF_EngineTestStand_HintChoose>Choose the test to run.</DMSNF_EngineTestStand_HintChoose>
-  <DMSNF_EngineTestStand_HintCharge>Drag to set the propellant load. Confirming sends a colonist to load it.</DMSNF_EngineTestStand_HintCharge>
-  <DMSNF_EngineTestStand_HintLoading>A loading job has been issued. A colonist is hauling chemfuel to the stand.</DMSNF_EngineTestStand_HintLoading>
-  <DMSNF_EngineTestStand_HintReady>Loading complete. Order the start at the console.</DMSNF_EngineTestStand_HintReady>
-  <DMSNF_EngineTestStand_HintRunning>A researcher is running the test at the console.</DMSNF_EngineTestStand_HintRunning>
   <DMSNF_EngineTestStand_Meta>{0}　propellant {1} to {2}</DMSNF_EngineTestStand_Meta>
   <DMSNF_EngineTestStand_NotResearched>Research incomplete</DMSNF_EngineTestStand_NotResearched>
   <DMSNF_EngineTestStand_Fuel>Propellant</DMSNF_EngineTestStand_Fuel>

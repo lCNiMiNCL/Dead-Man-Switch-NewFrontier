@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    脱落事故的两段飞行：
+    1) DMSNF_EngineSeparationFlight —— 发动机自己竖直飞离。
+       父类只用原版抽象基类 SkyfallerBase（thingClass=Skyfaller、useHitPoints=false、
+       drawOffscreen=true、altitudeLayer=Skyfaller、drawerType=RealtimeOnly），
+       飞行参数全部本 Def 自持：reversed 反向时间轴 + 竖直 angleCurve 让贴图从台体
+       沿画面向上升出视野，ticksToDiscardInReverse=150 与 EngineTestAccidentFx.AscentTicks 对齐。
+       不要再挂 DMSNF_RocketLeavingBase：那条链继承 DropPodLeaving（thingClass=FlyShipLeaving），
+       LeaveMap() 要 drop pod 的 groupID/destinationTile，发动机会在离图瞬间报
+       "Drop pod left the map, but its group ID is -1"，而且火箭的 speedCurve/阴影尺寸会串味。
+    2) DMSNF_EngineWreckIncoming —— 普通下落的 skyfaller，砸穿可塌屋顶后把残骸吐在落点上。
+    贴图统一用 EngineFlight 与 EngineWreck。
+  -->
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>DMSNF_EngineSeparationFlight</defName>
+    <label>飞离的发动机</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceProject/EngineTesting/EngineFlight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <!-- 反向时间轴：ticksToImpact 从 0 往上加，加满 ticksToDiscardInReverse 就 Destroy 离图 -->
+      <reversed>true</reversed>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>
+        <min>0</min>
+        <max>0</max>
+      </ticksToImpactRange>
+      <!-- 离图总时长：150 tick ≈ 2.5 秒。改这里必须同步 EngineTestAccidentFx.AscentTicks -->
+      <ticksToDiscardInReverse>150~150</ticksToDiscardInReverse>
+      <!-- 全程竖直：angle 0 = 贴图不俯仰、沿屏幕正上方离图 -->
+      <angleCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(1, 0)</li>
+        </points>
+      </angleCurve>
+      <!-- 位移 dist = ticksToImpact² × 0.00721 × speed（SkyfallerDrawPosUtility.DrawPos_Decelerate）。
+           speed 0.22 → 1.85：150 tick 全程约 300 格（≈ 250 格地图的整个纵向）。
+           前 0.5 秒约 1.9 格（点火憋劲），t≈105 到 71 格、t≈150 到 300 格；
+           台体放在地图最南边时约 t≈144 飞出地图北沿，不会停在台体上方 1/4 处。 -->
+      <speedCurve>
+        <points>
+          <li>(0, 0.22)</li>
+          <li>(0.10, 0.25)</li>
+          <li>(0.25, 0.32)</li>
+          <li>(0.40, 0.44)</li>
+          <li>(0.55, 0.62)</li>
+          <li>(0.70, 0.90)</li>
+          <li>(0.85, 1.30)</li>
+          <li>(1, 1.85)</li>
+        </points>
+      </speedCurve>
+      <!-- 地面投影：留在台体处随高度放大，给升空一个参照 -->
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(2.6,2.6)</shadowSize>
+      <!-- 离图瞬间的起飞音（原版运输舱离场音；-10 让它在第一 tick 就触发） -->
+      <anticipationSound>DropPod_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+    </skyfaller>
+    <comps>
+      <!-- 尾焰/浓烟复用本模组的 RocketExhaustTrail，但参数按 2.6 格的小发动机收小：
+           喷口在贴图下沿（中心下方 1.3 格），锚点回退 1.0 + offsetY -0.5 ≈ 喷嘴略下方。 -->
+      <li Class="DMSNF.SpaceProject.Launch.CompProperties_RocketExhaustTrail">
+        <!-- 发动机本来就点着火，脱开即喷，没有点火延迟 -->
+        <delayTicks>0</delayTicks>
+        <offsetY>-0.5</offsetY>
+        <extendedOffsetY>-0.4</extendedOffsetY>
+        <centerToEngineBackset>1.0</centerToEngineBackset>
+        <extendedCenterToEngineBackset>0.75</extendedCenterToEngineBackset>
+        <trailExtendDelayTicks>30</trailExtendDelayTicks>
+        <plumeExtraSegments>3</plumeExtraSegments>
+        <extendedPlumeExtraSegments>4</extendedPlumeExtraSegments>
+        <plumeSegmentScale>0.45</plumeSegmentScale>
+        <minDensity>0.35</minDensity>
+        <flameWidthMultiplier>0.8</flameWidthMultiplier>
+        <!-- 高速收敛按新速度重新标定：comp 默认 0.18~0.30 会让刚起飞就进“高速小焰”档
+             （火苗变短、生成概率减半），这里推到 1.0~2.2，只有最后冲出地图那段才收 -->
+        <speedCompStart>1</speedCompStart>
+        <speedCompEnd>2.2</speedCompEnd>
+        <!-- 起手 3 tick 后出火，约 0.15 秒内由小火苗涨到满焰 -->
+        <initialLateralPhasePct>0.02</initialLateralPhasePct>
+        <secondStageFlameRampPct>0.1</secondStageFlameRampPct>
+        <secondStageFlameMinScaleMultiplier>0.45</secondStageFlameMinScaleMultiplier>
+        <secondStageFlameMinLengthMultiplier>0.4</secondStageFlameMinLengthMultiplier>
+        <exhaustFleck>DMS_Fleck_RocketFlame</exhaustFleck>
+        <exhaustCurve>
+          <points>
+            <li>(0, 5)</li>
+            <li>(0.25, 5)</li>
+            <li>(1, 3)</li>
+          </points>
+        </exhaustCurve>
+        <smokeFleck>Smoke</smokeFleck>
+        <smokeCurve>
+          <points>
+            <li>(0, 2.5)</li>
+            <li>(0.3, 4.5)</li>
+            <li>(0.7, 3.5)</li>
+            <li>(1, 1.5)</li>
+          </points>
+        </smokeCurve>
+        <exhaustBatches>1</exhaustBatches>
+        <onlyOnCurrentMap>true</onlyOnCurrentMap>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>DMSNF_EngineWreckIncoming</defName>
+    <label>坠落的发动机</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceProject/EngineTesting/EngineFlight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Accelerate</movementType>
+      <!-- 下落 360 tick = 6.0 秒（原 120=2 秒）。从事故算起：150 升空 + 60 间隔 + 360 下落 = 570 tick = 9.5 秒落地。
+           Accelerate 的起点在落点外 360^0.95×1.7 ≈ 456 格，所以前几秒它在图外；
+           阴影在 ticksToImpact>200（落地前 3.3 秒）之前 alpha=0，也是那时才淡入。 -->
+      <ticksToImpactRange>
+        <min>360</min>
+        <max>360</max>
+      </ticksToImpactRange>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(2.6,2.6)</shadowSize>
+      <hitRoof>true</hitRoof>
+      <!-- 下落段的持续呼啸：原版 DropPodIncoming 同款。DropPod_Fall 是 sustainer，
+           默认 anticipationSoundTicks=100，即落地前 100 tick（1.7 秒）开始响，Impact() 时随 skyfaller 一起停。 -->
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <!-- 落地那一下照原版 ShipChunkIncoming / MeteoriteIncoming 的路子来：Skyfaller.Impact() 里
+           先按 explosionDamage 炸一次（内舱里的残骸在忽略名单里，不会把自己炸掉），再吐残骸、
+           撒尘土（OccupiedRect.Area × motesPerCell 团）、撒碎屑、震屏、放落地音。
+           原版量级：ShipChunkIncoming 半径 2 / Bomb ×0.5；MeteoriteIncoming 半径 4 / Bomb ×1。
+           发动机是整台机械砸下来，取两者之间：半径 3、Bomb ×0.7（35 伤，无距离衰减）。
+           震屏 1：CameraShaker 的 DoShake 是加算并按 0.2 封顶，1 和 2 实机一样是顶格。 -->
+      <explosionRadius>3</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.7</explosionDamageFactor>
+      <cameraShake>1</cameraShake>
+      <motesPerCell>10</motesPerCell>
+      <!-- 钢渣只撒 0~2 块：ChunkSlagSteel 熔炉每块 15 钢，撒多了等于事故补贴（原 4~8 块 = 60~120 钢） -->
+      <metalShrapnelCountRange>
+        <min>0</min>
+        <max>2</max>
+      </metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>
+        <min>25</min>
+        <max>45</max>
+      </rubbleShrapnelCountRange>
+      <impactSound>DropPod_Impact</impactSound>
+    </skyfaller>
+  </ThingDef>
+
+</Defs>

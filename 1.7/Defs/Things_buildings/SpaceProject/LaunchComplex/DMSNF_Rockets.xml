@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+<!-- 重型火箭（CV-12 / CV-8 / CV-10）与火箭建造入口由 PioneerFrameworkLite 承接，本仓库已删除；本文件仅保留 CV-3 / CV-1 的发射数据。-->
+  <!-- CV-3"信使"级常规运载火箭 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV3R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV3R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV3R</dropPodFaller>
+    <label>CV-3"信使"级常规运载火箭</label>
+    <description>由奈良重工研制的运载火箭。它主要负责殖民地与高轨道设施之间的人员轮换、常规补给以及小型卫星的部署，是殖民办公室推广标准化物流体系的关键一环。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceProject/LaunchComplex/ZQ_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <uiOrder>2203</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>15000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV3R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV3R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+  <!-- CV-1"开拓者"级常规运载火箭（不可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV1R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV1R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV1R</dropPodFaller>
+    <label>CV-1"开拓者"级常规运载火箭</label>
+    <description>作为殖民舰队装备历史最悠久、技术最成熟的运载火箭，其原型是于地球时期设计的洲际弹道导弹。尽管运力有限且不可回收，但其极高的可靠性和对简陋发射场地的适应性，使其在无数个初生的殖民世界上空划出了第一道航迹。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceProject/LaunchComplex/R7_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <uiOrder>2204</uiOrder>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>2000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV1R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV1R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+</Defs>

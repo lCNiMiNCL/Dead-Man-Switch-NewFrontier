@@ -8,7 +8,7 @@ assignees: ''
 
 ## 相关模块
 
-AutoFacilities / Biological / ColonialOffice / Retrofit / SpaceLaunch / 其他
+AutoFacilities / Biological / ColonialOffice / Retrofit / SpaceProject / 其他
 
 ## 需求描述
 

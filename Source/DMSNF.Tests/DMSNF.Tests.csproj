@@ -34,10 +34,10 @@
     <Compile Include="..\DMSNF\ColonialOffice\Def\MaterielCategory.cs" Link="Source\MaterielCategory.cs" />
     <Compile Include="..\DMSNF\RailAutomation\RailCommand.cs" Link="Source\RailCommand.cs" />
     <Compile Include="..\DMSNF\RailAutomation\RailBaseStationMath.cs" Link="Source\RailBaseStationMath.cs" />
-    <Compile Include="..\DMSNF\SpaceResearch\AerospaceProgramMath.cs" Link="Source\AerospaceProgramMath.cs" />
-    <Compile Include="..\DMSNF\SpaceResearch\AerospaceProgramRules.cs" Link="Source\AerospaceProgramRules.cs" />
-    <Compile Include="..\DMSNF\SpaceResearch\EngineTestHazardMath.cs" Link="Source\EngineTestHazardMath.cs" />
-    <Compile Include="..\DMSNF\SpaceResearch\EngineTestAccidentMath.cs" Link="Source\EngineTestAccidentMath.cs" />
+    <Compile Include="..\DMSNF\SpaceProject\Gameplay\Program\AerospaceProgramMath.cs" Link="Source\AerospaceProgramMath.cs" />
+    <Compile Include="..\DMSNF\SpaceProject\Gameplay\EngineTesting\AerospaceProgramRules.cs" Link="Source\AerospaceProgramRules.cs" />
+    <Compile Include="..\DMSNF\SpaceProject\Gameplay\EngineTesting\EngineTestHazardMath.cs" Link="Source\EngineTestHazardMath.cs" />
+    <Compile Include="..\DMSNF\SpaceProject\Gameplay\EngineTesting\EngineTestAccidentMath.cs" Link="Source\EngineTestAccidentMath.cs" />
   </ItemGroup>
 
 </Project>

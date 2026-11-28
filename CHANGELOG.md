@@ -22,6 +22,29 @@
 - 禁区护盾 `DMSNF_Shield_ExclusionZone`：2048² 方图但内容只占画布约 65% 宽、底部留白 27%，原 `(5.5, 5.5)` 且无 `drawOffset`，整机浮在 4×4 北半部、底边离南线约 0.75 格。按「大型建筑」处理为 `(6.4, 6.4)` 与 `(0, 0, -0.541)`：底座压南线，球顶向北溢出约 0.51 格、横向每边约 0.07 格，用出框表现高度；实机首版 `(7, 7)` 的 0.94/0.26 溢出偏大，据此回调。
 - 纯 XML 改动：未动贴图、未动 `size`、未改 C#、未重建 DLL。`python tools/validate_config.py` 全绿（本分支 10 项检查；两处 `texPath` 已人工核对，指向现存贴图）。
 - 验证：实机第一轮 ghost / 选中框截图与推导一致（钻井底座偏右约 5px、护盾北溢 0.94 格、横向 0.26 格），本轮数值据此回调；第二轮实机仍待确认。
+### 界面：标题被裁切、试车台说明小字删除
+
+- **标题被裁**：两个窗口都把标题矩形写死成 24px 高，而 `GameFont.Medium` 的行高由 `Text.CalcHeight("W", 999)` 量出、大于 24；`Widgets.Label` 底层是 `GUI.Label`，会按矩形裁剪内容，中文字形比 `W` 更高，所以标题底边被切掉。现改为按实际标题测量：`Mathf.Max(Text.CalcHeight(title, width), Text.LineHeightOf(GameFont.Medium))`，量法与 `Dialog_DMSColonialOfficeDeveloper.cs:37` 一致。`Dialog_AerospaceProgram` 的数据行随之从 `+26f` 下移到标题高度之后，列表起点取 `Mathf.Max(inner.y + 48f, inner.y + titleHeight + 20f)`。
+- **说明小字删除**：试车台窗口五个状态（选类型 / 设工质 / 等待加注 / 待点火 / 试车中）原本各有一行说明文案，现整行删除：`DrawHeader` 只画标题，`HintFor` 方法与 5 个 Keyed 键（`DMSNF_EngineTestStand_HintChoose/HintCharge/HintLoading/HintReady/HintRunning`）中英两套一并移除。
+- 试车台窗口内容起点仍为 `inner.y + 48f`；发射台窗口第二行是**数据行**（航天数据 / 试验记录），保留，只是跟着标题下移。
+
+### 重构：`SpaceLaunch` + `SpaceResearch` → `SpaceProject`（`SP-001`）
+
+- 源码、Def、贴图三者统一按 PioneerFrameworkLite（PFL）的功能桶分类，桶名三处同名：`LaunchComplex`（发射台、火箭建筑、质量加速器、控制终端）、`Launch`（尾焰 / 着陆燃烧 / 切线 Comp、火箭离港 / 进场 skyfaller）、`EngineTesting`（试车台、试车控制台、发动机残骸、引擎分离 / 坠落 skyfaller、事故与危害）、`Program`（航天数据、活动记录、研究门槛）。共用美术（控制台皮肤）单独放 `Shared`。
+- 源码 43 个 `.cs` → `Source/DMSNF/SpaceProject/{Gameplay/{Launch,LaunchComplex,EngineTesting,Program},Platform/Defs,Presentation/Windows,Debug}`；命名空间 `DMSNF.SpaceLaunch.*` / `DMSNF.SpaceResearch` → `DMSNF.SpaceProject.*`。`SpaceProject` 按 PFL 规则「架构层目录不参与命名空间」，此例外不影响其他模块。
+- Def 14 个 XML → `1.7/Defs/Things_buildings/SpaceProject/{LaunchComplex,Launch,EngineTesting}`、`Research/SpaceProject`、`Things_item/SpaceProject`、`Effects/SpaceProject`。
+- 贴图 → `Textures/Things/Building/SpaceProject/{LaunchComplex,Launch,EngineTesting,Shared}`（18 张，删除无引用的 `ExperimentalEngine.png`）。
+- 类名 `Building_DMSNFLaunchpadS/L` → `Building_DMSNFLaunchPadS/L`，内部方法 `IsDMSNFLaunchpad` 同步改为 `IsDMSNFLaunchPad`（对齐 PFL 的 `LaunchPad` 拼写）；`DMSNF_SpaceResearchDefOf` → `DMSNF_SpaceProjectDefOf`；`DMSNF_LauncherPad.xml` → `DMSNF_LaunchPad.xml`。
+- **存档兼容**：`defName` 一个未改（`DMSNF_LaunchpadS/L`、`DMSNF_Building_CV3R/CV1R`、13 个研究项目、14 个活动全部保持原名），老存档可继续加载。
+- 同步：XML 类名引用 55 处、texPath 17 处、`Building_EngineTestStand.cs` 贴图常量 1 处、`DMSNF.Tests.csproj` 4 条 `Compile Include`；`tools/validate_config.py` 的 Research 扫描改 `rglob`（文件下沉 `Research/SpaceProject/` 后原 `glob` 会漏扫，导致 `AerospaceActivityDef` 检查误报）。
+
+### 工程：`validate_config.py` 新增三条静态闸门
+
+- **类名存在性**（`validate_class_references`）：XML 的 `thingClass` / `Class=` / `driverClass` / `giverClass` / Def 元素名共 403 条，必须解析到 `Source/DMSNF` 里真实存在的 `namespace.type`。`Class="Type, Assembly"` 的程序集后缀会剥掉再校验。
+- **贴图存在性**（`validate_texpaths`）：XML 的 `texPath` 与 C# 中 `"Things/…"` 字面量共 68 条，按 RimWorld 真实加载规则判定——`Graphic_Single` 查 `<path>.png`；`Graphic_Multi` 查方向图且缺方向会互镜像/回退（`Verse/Graphic_Multi.cs:71-140`）；`Graphic_Collection` 家族（`Graphic_StackCount` 等）按同名目录查（`Graphic_Collection.Init` 用 `ContentFinder.GetAllInFolder`）。原版与 DMS 核心模组的贴图走白名单放行。
+- **研究台防回归**（`validate_space_research_bench`）：`DMSNF_ASP_*` 不得写 `SimpleResearchBench`，扫描全部配置 XML（不限 `Defs/Research/`），覆盖 13 个项目。
+- 三条都做过故障注入：临时文件写坏类名 / 坏 texPath / `SimpleResearchBench`，脚本分别 exit 1；删除临时文件后全量恢复 `All DMSNF config validation checks passed`。
+
 ### 调整：重复试验的数据衰减放宽
 
 - `repeatDataMultiplier` 0.5 → **0.65**（14 个活动全部）：化学试车重复收益从 60 / 30 / 15 … 变成 60 / 39 / 25 …，累计上限从 2× 首通提到约 2.86× 首通。原值在第二次就把投入产出砍半，撑不住试车台「3 小时工时 + 200 燃料 + 20 钢铁 + 1 零部件」的重复成本。

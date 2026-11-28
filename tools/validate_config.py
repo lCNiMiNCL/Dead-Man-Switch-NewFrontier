@@ -5,6 +5,11 @@
 - Keyed localization key sets are consistent across languages
 - DefInjected tags are well-formed, reference existing DefNames, and have no duplicates
 - LoadFolders entries point to existing directories
+- XML class references (thingClass / Class= / driverClass / giverClass / Def element names)
+  resolve to real C# types under Source/DMSNF
+- every texPath (XML and C# string literals) resolves, honouring Graphic_Multi direction
+  fallbacks and Graphic_StackCount letter suffixes
+- space-program research projects never require SimpleResearchBench
 """
 import re
 import sys
@@ -464,7 +469,7 @@ def validate_aerospace_program() -> None:
 
     activities = {}
     projects = {}
-    for xml_path in sorted(research_dir.glob("*.xml")):
+    for xml_path in sorted(research_dir.rglob("*.xml")):
         tree = ET.parse(xml_path)
         for node in tree.getroot():
             if node.tag.endswith("AerospaceActivityDef"):
@@ -597,6 +602,153 @@ def validate_aerospace_program() -> None:
         )
 
 
+CLASS_REF_PATTERNS = [
+    (re.compile(r"<thingClass>\s*([^<\s]+)\s*</thingClass>"), "thingClass"),
+    (re.compile(r'Class="\s*([^"]+?)\s*"'), "Class="),
+    (re.compile(r"<driverClass>\s*([^<\s]+)\s*</driverClass>"), "driverClass"),
+    (re.compile(r"<giverClass>\s*([^<\s]+)\s*</giverClass>"), "giverClass"),
+    # Def 根节点直接写成全限定类名，例如 <DMSNF.SpaceProject.AerospaceActivityDef>
+    (re.compile(r"<([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)[\s>/]"), "Def element"),
+]
+
+# 贴图借用原版或前置模组的路径：原版贴图打包在 Unity 资源里，磁盘上找不到，
+# 只能按前缀/精确路径放行，避免把“原版贴图”误报成缺失。
+EXTERNAL_TEXPATH_PREFIXES = ("Things/Mote/", "Terrain/Surfaces/")
+EXTERNAL_TEXPATHS = {
+    "Things/Building/Furniture/ShelfSmall",  # 原版家具贴图（DMSNF_FeedContainer / DMSNF_RailTrack 借用）
+    "Things/Skyfaller/MobileCargoLifter",    # Dead-Man-Switch 核心模组
+}
+
+# Graphic_Multi 的方向后缀。贴图按方向拆文件时，只要有一个方向就能加载。
+TEXTURE_SUFFIXES = ("north", "east", "south", "west")
+
+
+def collect_source_types() -> set[str]:
+    """C# 源文件里声明的 namespace.type 全名集合。"""
+    known: set[str] = set()
+    for cs_path in sorted((ROOT / "Source" / "DMSNF").rglob("*.cs")):
+        text = strip_cs_comments(cs_path.read_text(encoding="utf-8-sig"))
+        match = re.search(r"(?m)^\s*namespace\s+([\w.]+)", text)
+        if not match:
+            continue
+        namespace = match.group(1)
+        for type_name in re.findall(r"(?:class|struct|enum|interface)\s+([A-Za-z_]\w*)", text):
+            known.add(f"{namespace}.{type_name}")
+    return known
+
+
+def validate_class_references() -> None:
+    """XML 里按全限定名引用的类，必须在 Source/DMSNF 里真实存在。
+
+    Def 的 thingClass / Class= / driverClass / giverClass 都按字符串解析，
+    改名时漏掉一处，编译期不会报，只有游戏加载才炸。
+
+    已知边界：类型表只来自 `Source/DMSNF`。若某条 XML 引用了依赖程序集里的类型
+    （DMS 核心、PFL 等），这里会误报，届时需要把该类型加进白名单。
+    """
+    known = collect_source_types()
+    if not known:
+        fail("no C# types found under Source/DMSNF")
+
+    missing: list[str] = []
+    checked = 0
+    for xml_path in iter_project_xml():
+        text = xml_path.read_text(encoding="utf-8-sig")
+        for pattern, kind in CLASS_REF_PATTERNS:
+            for raw_value in pattern.findall(text):
+                # Class="Namespace.Type, AssemblyName" 允许带程序集名，只校验类型部分
+                value = raw_value.split(",")[0].strip()
+                if "." not in value or not value.startswith(("DMSNF.", "DMS.")):
+                    continue
+                checked += 1
+                if value not in known:
+                    missing.append(f"{xml_path.relative_to(ROOT).as_posix()} ({kind}) -> {value}")
+
+    if missing:
+        fail("XML references unknown C# types:\n  " + "\n  ".join(sorted(set(missing))))
+    print(f"OK: {checked} XML class references resolve to C# types")
+
+
+def texture_exists(tex_path: str) -> bool:
+    """按 RimWorld 的加载规则判断 texPath 能否解析到贴图。
+
+    graphicClass 不同，磁盘上的落法也不同：
+    - Graphic_Single：`<path>.png`
+    - Graphic_Multi：`<path>_{north,east,south,west}.png`；缺 west 由 east 镜像、
+      缺 north 回退 south 等（`Verse/Graphic_Multi.cs:71-140`），所以有一个方向图就能加载
+    - Graphic_Collection 家族（Graphic_StackCount / Graphic_Appearances）：texPath 指向
+      **目录**，`Graphic_Collection.Init` 用 `ContentFinder.GetAllInFolder(req.path)` 收同名目录里的贴图
+      （例：`Things/Resource/Ceramet` → `Textures/Things/Resource/Ceramet/Ceramet_{a,b,c}.png`）
+    """
+    textures = ROOT / "Textures"
+    if (textures / f"{tex_path}.png").exists():
+        return True
+    if any((textures / f"{tex_path}_{suffix}.png").exists() for suffix in TEXTURE_SUFFIXES):
+        return True
+    folder = textures / tex_path
+    return folder.is_dir() and any(folder.glob("*.png"))
+
+
+def collect_texpaths() -> list[tuple[str, str]]:
+    """XML 的 <texPath> 与 C# 里以 "Things/" 开头的字符串字面量。"""
+    found: list[tuple[str, str]] = []
+    for xml_path in iter_project_xml():
+        text = xml_path.read_text(encoding="utf-8-sig")
+        for match in re.finditer(r"<texPath>\s*([^<\s]+)\s*</texPath>", text):
+            found.append((xml_path.relative_to(ROOT).as_posix(), match.group(1)))
+    for cs_path in sorted((ROOT / "Source" / "DMSNF").rglob("*.cs")):
+        text = strip_cs_comments(cs_path.read_text(encoding="utf-8-sig"))
+        for match in re.finditer(r'"(Things/[^"]+)"', text):
+            found.append((cs_path.relative_to(ROOT).as_posix(), match.group(1)))
+    return found
+
+
+def validate_texpaths() -> None:
+    """每条 texPath 都要能解析到贴图，避免“改目录漏改一处 → 进游戏白图”。"""
+    missing: list[str] = []
+    checked = 0
+    for where, tex_path in collect_texpaths():
+        if tex_path.startswith(EXTERNAL_TEXPATH_PREFIXES) or tex_path in EXTERNAL_TEXPATHS:
+            continue
+        checked += 1
+        if not texture_exists(tex_path):
+            missing.append(f"{where} -> {tex_path}")
+
+    if missing:
+        fail("texPath entries resolve to no texture:\n  " + "\n  ".join(sorted(set(missing))))
+    print(f"OK: {checked} texPath entries resolve to texture files")
+
+
+def validate_space_research_bench() -> None:
+    """空天计划的研究项目不得落在简易研究台上。
+
+    历史上 `DMSNF_ASP_*` 曾误写 `SimpleResearchBench`（`dbf43b7` 修掉）；这条防复发，
+    避免刚开局就能点后期航天项目。扫描范围是全部配置 XML，不限于 `Defs/Research/`，
+    防止项目写在别处时漏检。
+    """
+    wrong: list[str] = []
+    checked = 0
+
+    for xml_path in iter_project_xml():
+        tree = ET.parse(xml_path)
+        for node in tree.getroot():
+            if node.tag != "ResearchProjectDef":
+                continue
+            def_name = (node.findtext("defName") or "").strip()
+            if not def_name.startswith("DMSNF_ASP_"):
+                continue
+            checked += 1
+            bench = (node.findtext("requiredResearchBuilding") or "").strip()
+            if bench == "SimpleResearchBench":
+                wrong.append(f"{def_name} ({xml_path.relative_to(ROOT).as_posix()})")
+
+    if not checked:
+        fail("no DMSNF_ASP_* ResearchProjectDef found")
+    if wrong:
+        fail("space research projects must not require SimpleResearchBench: " + ", ".join(wrong))
+    print(f"OK: {checked} space research projects avoid SimpleResearchBench")
+
+
 def main() -> None:
     validate_xml_well_formed()
     def_names = collect_def_names()
@@ -610,6 +762,9 @@ def main() -> None:
     validate_procurement_bundles()
     validate_version_consistency()
     validate_load_folders()
+    validate_class_references()
+    validate_texpaths()
+    validate_space_research_bench()
     print("All DMSNF config validation checks passed.")
 
 
