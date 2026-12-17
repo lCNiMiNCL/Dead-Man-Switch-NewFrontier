@@ -2,7 +2,7 @@
 # 用于未注册自托管 runner 时的手动发布，见 Source/DMSNF/Docs/RELEASE.md。
 # 用法（仓库根目录）：
 #   powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag v0.4.0
-#   powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag v0.4.0 -OutputPath D:\out\DMSNF-v0.4.0.zip
+#   powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag v0.4.0 -OutputPath "$env:TEMP\DMSNF-v0.4.0.zip"
 param(
     [Parameter(Mandatory = $true)][string]$Tag,
     [string]$OutputPath
