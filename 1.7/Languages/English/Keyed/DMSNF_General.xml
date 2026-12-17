@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_FoldSolar_Unfold>Expand solar array</DMSNF_FoldSolar_Unfold>
+  <DMSNF_FoldSolar_Fold>Fold solar array</DMSNF_FoldSolar_Fold>
+  <DMSNF_FoldSolar_UnfoldDesc>Starts generating power when expanded.</DMSNF_FoldSolar_UnfoldDesc>
+  <DMSNF_FoldSolar_FoldDesc>Stops generating power when folded.</DMSNF_FoldSolar_FoldDesc>
+  <DMSNF_FoldSolar_NoWall>Cannot toggle: no attachable wall found in this orientation.</DMSNF_FoldSolar_NoWall>
+  <DMSNF_FoldSolar_CellBlocked>Cannot toggle: target footprint is blocked.</DMSNF_FoldSolar_CellBlocked>
+  <DMSNF_FoldSolar_RollbackFailed>Cannot toggle: target footprint is blocked, and rollback failed (check log).</DMSNF_FoldSolar_RollbackFailed>
+
+  <DMSNF_BioInspect_TargetAll>Target: all pawns (including mechanoids)</DMSNF_BioInspect_TargetAll>
+  <DMSNF_BioInspect_TargetOrganic>Target: organics only</DMSNF_BioInspect_TargetOrganic>
+  <DMSNF_BioInspect_Range>Range: {0} cells</DMSNF_BioInspect_Range>
+  <DMSNF_BioInspect_Severity>Intensity: {0}/s</DMSNF_BioInspect_Severity>
+  <DMSNF_BioInspect_Interval>Interval: {0} ticks ({1} s)</DMSNF_BioInspect_Interval>
+  <DMSNF_BioInspect_SameRoom>Restriction: same room</DMSNF_BioInspect_SameRoom>
+  <DMSNF_BioInspect_MaxSeverity>Max severity: {0}</DMSNF_BioInspect_MaxSeverity>
+  <DMSNF_BioInspect_SummaryAll>Affects all targets within {0} cells</DMSNF_BioInspect_SummaryAll>
+  <DMSNF_BioInspect_SummaryOrganic>Affects organics within {0} cells</DMSNF_BioInspect_SummaryOrganic>
+
+  <DMSNF_MagneticTape_NoResearchBench>There is no research bench available.</DMSNF_MagneticTape_NoResearchBench>
+  <DMSNF_MagneticTape_Used>Data extracted from the tape. "{0}" gained {1} research points, and {2} gained {3} intellectual experience.</DMSNF_MagneticTape_Used>
+  <DMSNF_MagneticTape_UsedFallback>Data extracted from the tape. With no applicable research project, {0} gained {1} intellectual experience.</DMSNF_MagneticTape_UsedFallback>
+
+  <DMSNF_FeedContainer_Bind>Bind workbench</DMSNF_FeedContainer_Bind>
+  <DMSNF_FeedContainer_BindDesc>Pick a workbench within {0} cells as the feed target. Once bound, that workbench treats this container's contents as its own ingredients.</DMSNF_FeedContainer_BindDesc>
+  <DMSNF_FeedContainer_Unbind>Unbind</DMSNF_FeedContainer_Unbind>
+  <DMSNF_FeedContainer_UnbindDesc>Remove the link to the bound workbench.</DMSNF_FeedContainer_UnbindDesc>
+  <DMSNF_FeedContainer_UnbindOne>Unbind {0}</DMSNF_FeedContainer_UnbindOne>
+  <DMSNF_FeedContainer_UnbindAll>Unbind all</DMSNF_FeedContainer_UnbindAll>
+  <DMSNF_FeedContainer_NoBench>No bindable workbench within {0} cells.</DMSNF_FeedContainer_NoBench>
+  <DMSNF_FeedContainer_None>none</DMSNF_FeedContainer_None>
+  <DMSNF_FeedContainer_Inspect>Bound workbench: {0}\nStored: {1}/{2}</DMSNF_FeedContainer_Inspect>
+
+  <DMSNF_RailWorker_Idle>Work tile: nothing to do ({0})</DMSNF_RailWorker_Idle>
+  <DMSNF_RailWorker_NoBench>no workbench nearby (a work tile only sees the four orthogonal cells - diagonals do not count)</DMSNF_RailWorker_NoBench>
+  <DMSNF_RailWorker_NoBills>the workbench has no bills</DMSNF_RailWorker_NoBills>
+  <DMSNF_RailWorker_NoDoable>no bill can run right now (suspended or conditions unmet)</DMSNF_RailWorker_NoDoable>
+  <DMSNF_RailWorker_MissingMaterials>missing ingredients, skill requirement unmet, or reserved by someone else</DMSNF_RailWorker_MissingMaterials>
+  <DMSNF_RailWorker_NoContainer>this workbench has no bound receiving container</DMSNF_RailWorker_NoContainer>
+  <DMSNF_RailWorker_NeedAutomation>this workbench does not have the automation retrofit installed</DMSNF_RailWorker_NeedAutomation>
+  <DMSNF_RailWorker_EmptyContainer>the receiving container is empty</DMSNF_RailWorker_EmptyContainer>
+  <DMSNF_RailWorker_BenchBusy>{0} is reserved by someone else</DMSNF_RailWorker_BenchBusy>
+  <DMSNF_RailWorker_FortifiedBusy>{0} is running its own bill right now; stepping aside this time</DMSNF_RailWorker_FortifiedBusy>
+  <DMSNF_RailWorker_BenchNotUsable>{0} is not usable for bills right now (waiting to be finished, unpowered, or suspended)</DMSNF_RailWorker_BenchNotUsable>
+  <DMSNF_RailWorker_DispatchFailed>the job on {0} ended as soon as it started; skipping it for a moment to avoid spinning in place</DMSNF_RailWorker_DispatchFailed>
+
+  <DMSNF_FeedFilter_Gizmo>Feed filter</DMSNF_FeedFilter_Gizmo>
+  <DMSNF_FeedFilter_GizmoDesc>Allow-list (item type + stock cap per type), any number of entries. Currently {0} entr(y/ies).</DMSNF_FeedFilter_GizmoDesc>
+  <DMSNF_FeedFilter_Title>Feed filter</DMSNF_FeedFilter_Title>
+  <DMSNF_FeedFilter_Hint>Empty list = no filter (accepts anything). The number on each row is the stock cap for that item in this container; the mech stops delivering that item once the cap is reached.</DMSNF_FeedFilter_Hint>
+  <DMSNF_FeedFilter_ColItem>Item</DMSNF_FeedFilter_ColItem>
+  <DMSNF_FeedFilter_ColStored>Stored</DMSNF_FeedFilter_ColStored>
+  <DMSNF_FeedFilter_ColCap>Cap</DMSNF_FeedFilter_ColCap>
+  <DMSNF_FeedFilter_Empty>No items added yet.</DMSNF_FeedFilter_Empty>
+  <DMSNF_FeedFilter_Add>Add item...</DMSNF_FeedFilter_Add>
+  <DMSNF_FeedFilter_Clear>Clear filter</DMSNF_FeedFilter_Clear>
+  <DMSNF_FeedFilter_Remove>Remove</DMSNF_FeedFilter_Remove>
+  <DMSNF_FeedFilter_Close>Close</DMSNF_FeedFilter_Close>
+  <DMSNF_FeedFilter_Stored>stored {0}</DMSNF_FeedFilter_Stored>
+  <DMSNF_FeedFilter_Unlimited>unlimited</DMSNF_FeedFilter_Unlimited>
+  <DMSNF_FeedFilter_NotInList>not listed</DMSNF_FeedFilter_NotInList>
+  <DMSNF_FeedFilter_NoCandidates>No items available to add.</DMSNF_FeedFilter_NoCandidates>
+  <DMSNF_FeedFilter_Priority>Unload priority</DMSNF_FeedFilter_Priority>
+  <DMSNF_FeedFilter_PriorityHint>Higher number means higher priority; ties use adjacent-cell order.</DMSNF_FeedFilter_PriorityHint>
+  <DMSNF_FeedContainer_PriorityInspect>Unload priority: {0}</DMSNF_FeedContainer_PriorityInspect>
+  <DMSNF_RailFreight_Rejected>no receiving container here will take it (type not on the allow-list, or its cap is reached)</DMSNF_RailFreight_Rejected>
+  <DMSNF_RailFreight_Holding>Carrying {0}: {1}</DMSNF_RailFreight_Holding>
+  <DMSNF_RailStation_LoadBuffer>Pickable items adjacent: {0}. Place a small shelf/stockpile next to the load station as a buffer.</DMSNF_RailStation_LoadBuffer>
+  <DMSNF_RailLoadFilter_Gizmo>Configure load filter</DMSNF_RailLoadFilter_Gizmo>
+  <DMSNF_RailLoadFilter_GizmoDesc>Off by default (takes anything); when on, only items on the allow-list are picked up.</DMSNF_RailLoadFilter_GizmoDesc>
+  <DMSNF_RailLoadFilter_Title>Load filter</DMSNF_RailLoadFilter_Title>
+  <DMSNF_RailLoadFilter_ToggleOn>Load filter: on</DMSNF_RailLoadFilter_ToggleOn>
+  <DMSNF_RailLoadFilter_ToggleOff>Load filter: off</DMSNF_RailLoadFilter_ToggleOff>
+  <DMSNF_RailLoadFilter_Hint>When off, the load station keeps its old behavior and takes anything. When on, only allow-listed items are picked up.</DMSNF_RailLoadFilter_Hint>
+  <DMSNF_RailLoadFilter_On>on ({0} defs)</DMSNF_RailLoadFilter_On>
+  <DMSNF_RailLoadFilter_Off>off</DMSNF_RailLoadFilter_Off>
+  <DMSNF_RailLoadFilter_Inspect>Load filter: {0}</DMSNF_RailLoadFilter_Inspect>
+  <DMSNF_RailStation_WorkInspect>Adjacent workbenches: {0}; with bills: {1}; with feed containers: {2}</DMSNF_RailStation_WorkInspect>
+  <DMSNF_RailStation_DirectionInspect>Direction: {0}</DMSNF_RailStation_DirectionInspect>
+  <DMSNF_RailStation_UnloadInspect>Adjacent feed containers: {0}</DMSNF_RailStation_UnloadInspect>
+
+  <!-- Switches: three-exit routing nodes -->
+  <DMSNF_RailSwitch_Gizmo>Configure switch</DMSNF_RailSwitch_Gizmo>
+  <DMSNF_RailSwitch_GizmoDesc>Set the condition parameter and the directions of the three exits. Condition: {0}.</DMSNF_RailSwitch_GizmoDesc>
+  <DMSNF_RailSwitch_Title>Switch configuration</DMSNF_RailSwitch_Title>
+  <DMSNF_RailSwitch_ConditionLabel>Condition: {0}</DMSNF_RailSwitch_ConditionLabel>
+  <DMSNF_RailSwitch_Cond_MechEnergy>mech energy</DMSNF_RailSwitch_Cond_MechEnergy>
+  <DMSNF_RailSwitch_Cond_CarriedItem>carried item list</DMSNF_RailSwitch_Cond_CarriedItem>
+  <DMSNF_RailSwitch_Cond_UnitId>unit id</DMSNF_RailSwitch_Cond_UnitId>
+  <DMSNF_RailSwitch_EnergyThreshold>Setpoint (energy)</DMSNF_RailSwitch_EnergyThreshold>
+  <DMSNF_RailSwitch_UnitIdThreshold>Setpoint (unit id)</DMSNF_RailSwitch_UnitIdThreshold>
+  <DMSNF_RailSwitch_EditFilter>Edit list ({0} item types)</DMSNF_RailSwitch_EditFilter>
+  <DMSNF_RailSwitch_FilterTitle>Switch item list</DMSNF_RailSwitch_FilterTitle>
+  <DMSNF_RailSwitch_FilterHint>An empty list matches nothing.</DMSNF_RailSwitch_FilterHint>
+  <DMSNF_RailSwitch_Exits>Exits</DMSNF_RailSwitch_Exits>
+  <DMSNF_RailSwitch_Preset>Presets...</DMSNF_RailSwitch_Preset>
+  <DMSNF_RailSwitch_AllStraight>All straight</DMSNF_RailSwitch_AllStraight>
+  <DMSNF_RailControl_Title>Rail Control Center</DMSNF_RailControl_Title>
+  <DMSNF_RailControl_Hint>Manage switches, feed containers and Hemudu unit ids in one place. Click an entry to open its window.</DMSNF_RailControl_Hint>
+  <DMSNF_RailControl_Branches>Switches</DMSNF_RailControl_Branches>
+  <DMSNF_RailControl_Containers>Feed containers</DMSNF_RailControl_Containers>
+  <DMSNF_RailControl_Mechs>Hemudu</DMSNF_RailControl_Mechs>
+  <DMSNF_RailControl_Refresh>Refresh</DMSNF_RailControl_Refresh>
+  <DMSNF_RailControl_None>None</DMSNF_RailControl_None>
+  <DMSNF_RailControl_Overlay>Rail direction overlay: {0}</DMSNF_RailControl_Overlay>
+  <DMSNF_RailControl_On>on</DMSNF_RailControl_On>
+  <DMSNF_RailControl_Off>off</DMSNF_RailControl_Off>
+  <DMSNF_RailControlTerminal_Gizmo>Rail control</DMSNF_RailControlTerminal_Gizmo>
+  <DMSNF_RailControlTerminal_GizmoDesc>Open the rail control center to manage switches, feed containers, and Hemudu unit ids.</DMSNF_RailControlTerminal_GizmoDesc>
+  <DMSNF_RailControlTerminal_NoPower>control terminal has no power</DMSNF_RailControlTerminal_NoPower>
+  <DMSNF_RailDiag_Title>Rail Diagnostics</DMSNF_RailDiag_Title>
+  <DMSNF_RailDiag_Hint>Scans the current map's rail commands and nearby station targets for common configuration issues. Click an entry to jump.</DMSNF_RailDiag_Hint>
+  <DMSNF_RailDiag_Refresh>Re-check</DMSNF_RailDiag_Refresh>
+  <DMSNF_RailDiag_NoIssues>No obvious issues</DMSNF_RailDiag_NoIssues>
+  <DMSNF_RailDiag_DeadEnd>Track points into an empty cell or dead end</DMSNF_RailDiag_DeadEnd>
+  <DMSNF_RailDiag_BranchEmptyExit>Switch exit {0} points to a cell without track</DMSNF_RailDiag_BranchEmptyExit>
+  <DMSNF_RailDiag_LoadNoItems>Load station has no adjacent pickable items or buffer</DMSNF_RailDiag_LoadNoItems>
+  <DMSNF_RailDiag_LoadFilterEmpty>Load filter is on but the allow-list is empty</DMSNF_RailDiag_LoadFilterEmpty>
+  <DMSNF_RailDiag_UnloadNoContainer>Unload station has no adjacent feed container</DMSNF_RailDiag_UnloadNoContainer>
+  <DMSNF_RailDiag_UnloadSamePriority>Multiple adjacent feed containers share the same unload priority; consider setting primary/backup priorities</DMSNF_RailDiag_UnloadSamePriority>
+  <DMSNF_RailDiag_WorkNoBench>Work tile has no adjacent workbench</DMSNF_RailDiag_WorkNoBench>
+  <DMSNF_RailDiag_WorkNoBill>Adjacent workbench has no bills</DMSNF_RailDiag_WorkNoBill>
+  <DMSNF_RailDiag_WorkNoContainer>Adjacent workbench is not bound to a feed container</DMSNF_RailDiag_WorkNoContainer>
+  <DMSNF_RailDiag_WorkNeedsAutomation>Adjacent workbench does not have the automation retrofit installed (rail drones will not advance its work)</DMSNF_RailDiag_WorkNeedsAutomation>
+  <DMSNF_RailDiag_WorkWaitingFinish>Adjacent semi-auto bench finished a stage and is waiting to be finished (load the next stage or eject)</DMSNF_RailDiag_WorkWaitingFinish>
+  <DMSNF_RailDiag_WorkNotUsable>Adjacent workbench cannot run bills right now (unpowered, broken down, or suspended)</DMSNF_RailDiag_WorkNotUsable>
+  <DMSNF_RailDiag_BaseStationNoRail>Base station docking cell has no rail</DMSNF_RailDiag_BaseStationNoRail>
+  <DMSNF_RailDiag_BaseStationBadCost>Base station manufacturing material configuration is invalid</DMSNF_RailDiag_BaseStationBadCost>
+  <DMSNF_RailDiag_BaseStationNoPower>Base station has no power</DMSNF_RailDiag_BaseStationNoPower>
+  <DMSNF_RailDiag_BaseStationFull>Base station capacity is full</DMSNF_RailDiag_BaseStationFull>
+  <DMSNF_RailDiag_BaseStationAutoReleaseOff>Base station auto release is off, but Hemudu are still stored</DMSNF_RailDiag_BaseStationAutoReleaseOff>
+  <DMSNF_RailSwitch_FallbackHint>An empty exit means there is no such branch: a mech routed there passes straight through in the direction it came from.</DMSNF_RailSwitch_FallbackHint>
+  <DMSNF_RailSwitch_Close>Close</DMSNF_RailSwitch_Close>
+  <DMSNF_RailSwitch_Inspect>Switch ({0}): {1} → {2}; {3} → {4}; {5} → {6}</DMSNF_RailSwitch_Inspect>
+  <DMSNF_RailSwitch_Out_Energy_Low>energy below setpoint</DMSNF_RailSwitch_Out_Energy_Low>
+  <DMSNF_RailSwitch_Out_Energy_Equal>energy exactly equal</DMSNF_RailSwitch_Out_Energy_Equal>
+  <DMSNF_RailSwitch_Out_Energy_High>energy above setpoint</DMSNF_RailSwitch_Out_Energy_High>
+  <DMSNF_RailSwitch_Out_ItemMatch>on the list</DMSNF_RailSwitch_Out_ItemMatch>
+  <DMSNF_RailSwitch_Out_ItemOther>not on the list</DMSNF_RailSwitch_Out_ItemOther>
+  <DMSNF_RailSwitch_Out_ItemEmpty>empty-handed</DMSNF_RailSwitch_Out_ItemEmpty>
+  <DMSNF_RailSwitch_Out_UnitId_Less>id lower</DMSNF_RailSwitch_Out_UnitId_Less>
+  <DMSNF_RailSwitch_Out_UnitId_Equal>id equal</DMSNF_RailSwitch_Out_UnitId_Equal>
+  <DMSNF_RailSwitch_Out_UnitId_Greater>id greater</DMSNF_RailSwitch_Out_UnitId_Greater>
+  <DMSNF_RailSwitch_Dir_North>N</DMSNF_RailSwitch_Dir_North>
+  <DMSNF_RailSwitch_Dir_East>E</DMSNF_RailSwitch_Dir_East>
+  <DMSNF_RailSwitch_Dir_South>S</DMSNF_RailSwitch_Dir_South>
+  <DMSNF_RailSwitch_Dir_West>W</DMSNF_RailSwitch_Dir_West>
+  <DMSNF_RailSwitch_Dir_None>empty</DMSNF_RailSwitch_Dir_None>
+
+  <!-- Unit id: the routing criterion of unit-id switches -->
+  <DMSNF_RailUnitId_Gizmo>Set unit id</DMSNF_RailUnitId_Gizmo>
+  <DMSNF_RailUnitId_GizmoDesc>Current id {0}. Unit-id switches use it as a routing criterion.</DMSNF_RailUnitId_GizmoDesc>
+  <DMSNF_RailUnitId_Title>Unit id</DMSNF_RailUnitId_Title>
+  <DMSNF_RailUnitId_Hint>An integer, positive or negative. Give mechs on the same line different ids to route them apart; defaults to 0.</DMSNF_RailUnitId_Hint>
+  <DMSNF_RailUnitId_Inspect>Unit id: {0}; home: {1}</DMSNF_RailUnitId_Inspect>
+  <DMSNF_RailUnitId_Value>Unit id</DMSNF_RailUnitId_Value>
+
+  <!-- Charge node: mechs stop here to top up -->
+  <DMSNF_RailChargeNode_Inspect>Charge node: mechs stop here to recharge ({0}/day)</DMSNF_RailChargeNode_Inspect>
+  <DMSNF_RailPowerCell_Charging>Recharging: {0}%</DMSNF_RailPowerCell_Charging>
+  <DMSNF_RailPowerCell_Full>Energy full</DMSNF_RailPowerCell_Full>
+  <!-- Dev menu: rail automation demo -->
+  <DMSNF_RailDemo_Spawned>Rail automation demo spawned (bench: {0}): the Hemudu will loop filtered loading, sorting, prioritized unloading and work, and also test base-station docking, charging, repair, release and manufacturing. Turn on "rail debug logging" in mod settings to follow each stop.</DMSNF_RailDemo_Spawned>
+  <DMSNF_RailDemo_OutOfBounds>Not enough room for the full demo here (needs an 11x5 clear area).</DMSNF_RailDemo_OutOfBounds>
+  <DMSNF_RailDemo_MissingDef>Required defs are missing; demo not spawned (see log).</DMSNF_RailDemo_MissingDef>
+  <DMSNF_RailDemo_Failed>Failed to spawn the rail automation demo.</DMSNF_RailDemo_Failed>
+  <DMSNF_RailControl_BaseStations>Base stations</DMSNF_RailControl_BaseStations>
+  <DMSNF_RailControl_LoadStations>Load stations</DMSNF_RailControl_LoadStations>
+  <DMSNF_RailControl_LoadStationRow>{0}  filter: {1}</DMSNF_RailControl_LoadStationRow>
+  <DMSNF_RailControl_ContainerRow>{0}  {1}/{2}  priority {3}  bound {4}</DMSNF_RailControl_ContainerRow>
+  <DMSNF_RailControl_BaseStationRow>{0}  capacity {1}/{2}  {3}  {4}</DMSNF_RailControl_BaseStationRow>
+  <DMSNF_RailControl_BaseStationWorking>manufacturing</DMSNF_RailControl_BaseStationWorking>
+  <DMSNF_RailControl_BaseStationIdle>idle</DMSNF_RailControl_BaseStationIdle>
+  <DMSNF_RailControl_MechRow>{0}  id {1}  home {2}  cargo {3}</DMSNF_RailControl_MechRow>
+  <!-- Hemudu base station -->
+  <DMSNF_RailBaseStation_None>none</DMSNF_RailBaseStation_None>
+  <DMSNF_RailBaseStation_Full>full</DMSNF_RailBaseStation_Full>
+  <DMSNF_RailBaseStation_ClearHome>Clear home station</DMSNF_RailBaseStation_ClearHome>
+  <DMSNF_RailBaseStation_NoStation>No base station available</DMSNF_RailBaseStation_NoStation>
+  <DMSNF_RailBaseStation_SetHomeGizmo>Set home station</DMSNF_RailBaseStation_SetHomeGizmo>
+  <DMSNF_RailBaseStation_SetHomeGizmoDesc>Choose a base station for this Hemudu. Home station only affects docking, storage, charging and repair; it never affects rail movement.</DMSNF_RailBaseStation_SetHomeGizmoDesc>
+  <DMSNF_RailBaseStation_Gizmo>Manage base station</DMSNF_RailBaseStation_Gizmo>
+  <DMSNF_RailBaseStation_GizmoDesc>Open the base station management window.</DMSNF_RailBaseStation_GizmoDesc>
+  <DMSNF_RailBaseStation_HaulMissingNone>No {0} available to load ({1} missing)</DMSNF_RailBaseStation_HaulMissingNone>
+  <DMSNF_RailBaseStation_HaulMissing>Load {0} ({1} missing)</DMSNF_RailBaseStation_HaulMissing>
+  <DMSNF_RailBaseStation_On>powered</DMSNF_RailBaseStation_On>
+  <DMSNF_RailBaseStation_Off>unpowered</DMSNF_RailBaseStation_Off>
+  <DMSNF_RailBaseStation_DockReady>docking cell has rail</DMSNF_RailBaseStation_DockReady>
+  <DMSNF_RailBaseStation_DockMissingRail>docking cell has no rail</DMSNF_RailBaseStation_DockMissingRail>
+  <DMSNF_RailBaseStation_Inspect>Base: capacity {0}/{1}; power: {2}; stored: {3}; {4}</DMSNF_RailBaseStation_Inspect>
+  <DMSNF_RailBaseStation_Manufacturing>Manufacturing: {0}/{1}</DMSNF_RailBaseStation_Manufacturing>
+  <DMSNF_RailBaseStation_AlreadyManufacturing>Already manufacturing</DMSNF_RailBaseStation_AlreadyManufacturing>
+  <DMSNF_RailBaseStation_CapacityFull>Capacity is full</DMSNF_RailBaseStation_CapacityFull>
+  <DMSNF_RailBaseStation_NeedMaterials>Not enough materials</DMSNF_RailBaseStation_NeedMaterials>
+  <DMSNF_RailBaseStation_ConfigNoCost>Manufacturing material configuration is invalid; this station cannot produce</DMSNF_RailBaseStation_ConfigNoCost>
+  <DMSNF_RailBaseStation_LoadHint>Loading: select a colonist and right-click the station. Stored {0}/{1}</DMSNF_RailBaseStation_LoadHint>
+  <DMSNF_RailBaseStation_NoPower>Base station unpowered</DMSNF_RailBaseStation_NoPower>
+  <DMSNF_RailBaseStation_NotManufacturing>Not manufacturing</DMSNF_RailBaseStation_NotManufacturing>
+  <DMSNF_RailBaseStation_InvalidPawn>Invalid target</DMSNF_RailBaseStation_InvalidPawn>
+  <DMSNF_RailBaseStation_Unavailable>Base station unavailable</DMSNF_RailBaseStation_Unavailable>
+  <DMSNF_RailBaseStation_PawnNotSpawned>Hemudu is not on the map</DMSNF_RailBaseStation_PawnNotSpawned>
+  <DMSNF_RailBaseStation_NotAtDock>Hemudu is not at the docking cell</DMSNF_RailBaseStation_NotAtDock>
+  <DMSNF_RailBaseStation_PawnBusy>Hemudu is busy</DMSNF_RailBaseStation_PawnBusy>
+  <DMSNF_RailBaseStation_NotOwner>This Hemudu is not assigned to this base station</DMSNF_RailBaseStation_NotOwner>
+  <DMSNF_RailBaseStation_DropCarriedFailed>Cannot drop carried items; docking aborted</DMSNF_RailBaseStation_DropCarriedFailed>
+  <DMSNF_RailBaseStation_StoreFailed>Failed to store Hemudu</DMSNF_RailBaseStation_StoreFailed>
+  <DMSNF_RailBaseStation_NotStored>Hemudu is not stored here</DMSNF_RailBaseStation_NotStored>
+  <DMSNF_RailBaseStation_DockInvalid>Docking cell is invalid</DMSNF_RailBaseStation_DockInvalid>
+  <DMSNF_RailBaseStation_DockOccupied>Docking cell is occupied</DMSNF_RailBaseStation_DockOccupied>
+  <DMSNF_RailBaseStation_MissingRider>Hemudu is missing its rail rider component</DMSNF_RailBaseStation_MissingRider>
+  <DMSNF_RailBaseStation_DirectionUnknown>Docking cell direction is unknown (inherit rail without a stored direction)</DMSNF_RailBaseStation_DirectionUnknown>
+  <DMSNF_RailBaseStation_DeployFailed>Deployment failed</DMSNF_RailBaseStation_DeployFailed>
+  <DMSNF_RailBaseStation_ManufactureComplete>Manufacturing complete: {0}</DMSNF_RailBaseStation_ManufactureComplete>
+  <DMSNF_RailBaseStation_DestroyedUnowned>Base station destroyed; {1} Hemudu lost their home station. Reassign them to another base.</DMSNF_RailBaseStation_DestroyedUnowned>
+  <DMSNF_RailBaseStation_Title>Base station</DMSNF_RailBaseStation_Title>
+  <DMSNF_RailBaseStation_StatusLine>Capacity {0}/{1}; power: {2}</DMSNF_RailBaseStation_StatusLine>
+  <DMSNF_RailBaseStation_ManufacturingLine>Manufacturing: {0}/{1}</DMSNF_RailBaseStation_ManufacturingLine>
+  <DMSNF_RailBaseStation_Idle>Manufacturing: idle</DMSNF_RailBaseStation_Idle>
+  <DMSNF_RailBaseStation_OwnedHeader>Assigned Hemudu</DMSNF_RailBaseStation_OwnedHeader>
+  <DMSNF_RailBaseStation_NoOwned>No assigned Hemudu</DMSNF_RailBaseStation_NoOwned>
+  <DMSNF_RailBaseStation_StatusStored>Stored</DMSNF_RailBaseStation_StatusStored>
+  <DMSNF_RailBaseStation_StatusDeployed>Deployed</DMSNF_RailBaseStation_StatusDeployed>
+  <DMSNF_RailBaseStation_PawnRow>{0}  id {1}  {2}  energy {3}  HP {4}</DMSNF_RailBaseStation_PawnRow>
+  <DMSNF_RailBaseStation_Deploy>Deploy</DMSNF_RailBaseStation_Deploy>
+  <DMSNF_RailBaseStation_Store>Store</DMSNF_RailBaseStation_Store>
+  <DMSNF_RailBaseStation_ManufactureHeader>Manufacturing</DMSNF_RailBaseStation_ManufactureHeader>
+  <DMSNF_RailBaseStation_CostRow>{0}: {1}/{2}</DMSNF_RailBaseStation_CostRow>
+  <DMSNF_RailBaseStation_StartManufacture>Start manufacturing</DMSNF_RailBaseStation_StartManufacture>
+  <DMSNF_RailBaseStation_CancelManufacture>Cancel manufacturing</DMSNF_RailBaseStation_CancelManufacture>
+  <DMSNF_RailBaseStation_AutoReleaseOn>Auto release: on</DMSNF_RailBaseStation_AutoReleaseOn>
+  <DMSNF_RailBaseStation_AutoReleaseOff>Auto release: off</DMSNF_RailBaseStation_AutoReleaseOff>
+  <DMSNF_RailBaseStation_ReleaseThreshold>Release energy</DMSNF_RailBaseStation_ReleaseThreshold>
+  <DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOn>Dock when needed</DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOn>
+  <DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOff>Always dock</DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOff>
+  <DMSNF_RailBaseStation_AutoDockThreshold>Dock energy</DMSNF_RailBaseStation_AutoDockThreshold>
+  <DMSNF_RailBaseStation_NoMaintenanceNeeded>No repair or recharge needed; passing the station</DMSNF_RailBaseStation_NoMaintenanceNeeded>
+  <DMSNF_RailBaseStation_AutoDockDisabledByRelease>Auto release is off, so on-demand docking is disabled too</DMSNF_RailBaseStation_AutoDockDisabledByRelease>
+</LanguageData>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<!-- 自定义层：Toolkit -->
+	<ApparelLayerDef>
+		<defName>DMSNF_Toolkit</defName>
+		<label>工具包</label>
+		<drawOrder>310</drawOrder>
+	</ApparelLayerDef>
+
+	<!-- 抽象基类：DMSNF 工具包 -->
+	<ThingDef Abstract="True" Name="DMSNF_equipment" ParentName="ApparelBase">
+		<thingCategories>
+			<li>Apparel</li>
+		</thingCategories>
+
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+				<li>DMS_TableMachinePrinter</li>
+			</recipeUsers>
+		</recipeMaker>
+
+		<comps Inherit="false">
+			<li Class="CompProperties_Forbiddable"/>
+		</comps>
+
+		<tradeTags>
+			<li>Clothing</li>
+		</tradeTags>
+
+		<apparel>
+			<!-- 占用 Waist -->
+			<bodyPartGroups>
+				<li>Waist</li>
+			</bodyPartGroups>
+			<layers>
+				<li>DMSNF_Toolkit</li>
+			</layers>
+			<tags>
+				<li>DMSNF_Toolkit</li>
+			</tags>
+			<wearPerDay>0.5</wearPerDay>
+			<!-- 留空穿戴图形路径，避免穿戴时显示 -->
+			<wornGraphicPath></wornGraphicPath>
+		</apparel>
+
+		<statBases>
+			<WorkToMake>4000</WorkToMake>
+			<Mass>1.8</Mass>
+			<MaxHitPoints>75</MaxHitPoints>
+			<EquipDelay>1.5</EquipDelay>
+			<Flammability>0.4</Flammability>
+		</statBases>
+	</ThingDef>
+
+	<!-- 生存工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Survival_kit</defName>
+		<label>生存工具包</label>
+		<description>内含基础手工具与医疗用品，能简单应付各种工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Survival_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>40</Steel>
+			<WoodLog>30</WoodLog>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+			<ConstructionSpeed>0.08</ConstructionSpeed>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMS_EquipmentAdvanced</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+	<!-- 工坊工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Workshop_Kit</defName>
+		<label>工坊工具包</label>
+		<description>包含精工尺规与重型扳手套组等工具，能够提高建造与制造效率，适合建造与制造工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Workshop_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>35</Steel>
+			<WoodLog>20</WoodLog>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<GeneralLaborSpeed>0.28</GeneralLaborSpeed>
+			<ConstructionSpeed>0.32</ConstructionSpeed>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMSNF_Productivity_Enhancement_Tools</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+	<!-- 开采工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Mining_kit</defName>
+		<label>开采工具包</label>
+		<description>配备重型矿镐、撬棍与便携碎石筛，能够提高开采效率，适合开采工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Mining_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>35</Steel>
+			<WoodLog>20</WoodLog>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<MiningSpeed>0.32</MiningSpeed>
+			<MiningYield>0.20</MiningYield>
+			<DeepDrillingSpeed>0.24</DeepDrillingSpeed>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMSNF_Productivity_Enhancement_Tools</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+	<!-- 农业工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Agricultural_kit</defName>
+		<label>农业工具包</label>
+		<description>集成镰刀、锄头、与简易播种器，能够提高耕作、收割与畜牧管理效率，适合种植与驯兽工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Agricultural_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>35</Steel>
+			<WoodLog>20</WoodLog>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<PlantWorkSpeed>0.32</PlantWorkSpeed>
+			<AnimalGatherSpeed>0.20</AnimalGatherSpeed>
+			<AnimalGatherYield>0.12</AnimalGatherYield>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMSNF_Productivity_Enhancement_Tools</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+	<!-- 科研工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Research_kit</defName>
+		<label>科研工具包</label>
+		<description>配备基础测量仪器、标本采集工具与实验记录设备，能够提高科研与骇入的效率，适合智识工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Research_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>35</Steel>
+			<WoodLog>20</WoodLog>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<ResearchSpeed>0.24</ResearchSpeed>
+			<HackingSpeed>0.32</HackingSpeed>
+			<MechRepairSpeed>0.16</MechRepairSpeed>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMSNF_Productivity_Enhancement_Tools</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+	<!-- 医疗工具包 -->
+	<ThingDef ParentName="DMSNF_equipment">
+		<defName>DMSNF_Medical_kit</defName>
+		<label>医疗工具包</label>
+		<description>配备手术刀、止血钳、消毒器具与夹板，能提高医疗处理速度与手术成功率，适合医疗工作。</description>
+		<graphicData>
+			<texPath>Things/Apparel/Medical_kit</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<costList>
+			<Steel>35</Steel>
+			<WoodLog>20</WoodLog>
+			<MedicineIndustrial>1</MedicineIndustrial>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<equippedStatOffsets>
+			<MedicalOperationSpeed>0.24</MedicalOperationSpeed>
+			<MedicalSurgerySuccessChance>0.04</MedicalSurgerySuccessChance>
+			<MedicalTendQuality>0.16</MedicalTendQuality>
+			<MedicalTendSpeed>0.24</MedicalTendSpeed>
+		</equippedStatOffsets>
+		<recipeMaker>
+			<researchPrerequisite>DMSNF_Productivity_Enhancement_Tools</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+</Defs>

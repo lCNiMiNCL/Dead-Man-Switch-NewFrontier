@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Production.xml — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_Continuous_Sintering_Furnace.label>continuous sintering furnace</DMSNF_Continuous_Sintering_Furnace.label>
+  <DMSNF_Continuous_Sintering_Furnace.description>A large industrial sintering unit with high efficiency and automation. It uses a walking-beam conveyor to move saggars, delivering higher efficiency than intermittent sintering furnaces.</DMSNF_Continuous_Sintering_Furnace.description>
+
+  <DMSNF_Fueldrillingwell.label>fuel drilling rig</DMSNF_Fueldrillingwell.label>
+  <DMSNF_Fueldrillingwell.description>An efficient industrial drilling rig that uses electric drive and tungsten steel drill heads to extract deep crude and crack it into chemfuel. It uses an internal power buffer with three draw states: 1800W while charging, 1200W when full, and 0W when charging is unavailable (disconnected grid, solar flare, or locked buffer). It runs only when both stored charge and tungsten steel fuel are available. Surface use only.</DMSNF_Fueldrillingwell.description>
+
+  <DMSNF_DeepDrill_Auto.label>automated deep drill miner</DMSNF_DeepDrill_Auto.label>
+  <DMSNF_DeepDrill_Auto.description>A high-efficiency automated deep drill fitted with tungsten steel heads and automatic collection. It continuously mines deep resources without manual operation and switches to bedrock extraction after deposits are depleted. It uses an internal power buffer with three draw states: 800W while charging, 500W when full, and 0W when charging is unavailable (disconnected grid, solar flare, or locked buffer). It runs only when both stored charge and tungsten steel fuel are available. Surface use only.</DMSNF_DeepDrill_Auto.description>
+
+  <DMSNF_ICS.label>integrated cooking system</DMSNF_ICS.label>
+  <DMSNF_ICS.description>An automated integrated cooking station. It includes one automatic butcher, three forced-air ovens for even high-speed baking, and one multifunction wok station.</DMSNF_ICS.description>
+
+  <DMSNF_Cleanbench.label>ultra-clean workbench</DMSNF_Cleanbench.label>
+  <DMSNF_Cleanbench.description>An enclosed workbench with a high-efficiency filtration system, creating a local ultra-clean environment for processes with strict air cleanliness requirements, such as biosample handling and aseptic formulation.</DMSNF_Cleanbench.description>
+
+  <DMSNF_Biochemical_Reactor.label>biochemical reactor</DMSNF_Biochemical_Reactor.label>
+  <DMSNF_Biochemical_Reactor.description>A sealed automated bioreactor for microbial culture, enzyme-catalyzed reactions, and biosynthesis under tightly controlled conditions.</DMSNF_Biochemical_Reactor.description>
+  
+  <DMSNF_CompactRecharger.label>compact  mech recharger</DMSNF_CompactRecharger.label>
+  <DMSNF_CompactRecharger.description>A compact one-tile mech charger with airtight wall functionality for Odyssey environments. It uses the DMSNF power buffer workflow, so charging can continue from stored buffer power after grid loss until the buffer is depleted. Charging speed matches the standard DMS recharger, while toxic waste generation is 1.5x and internal waste capacity is half.</DMSNF_CompactRecharger.description>
+</LanguageData>

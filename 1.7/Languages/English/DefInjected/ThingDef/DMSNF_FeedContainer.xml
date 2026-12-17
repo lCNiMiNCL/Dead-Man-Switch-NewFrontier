@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_FeedContainer.xml — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_FeedContainer.label>receiving container</DMSNF_FeedContainer.label>
+  <DMSNF_FeedContainer.description>An open, directional storage bin that can sit beside a rail and be bound to a workbench within 4 cells. Materials dumped here count as delivered to that workbench - the bench treats the bin's contents as its own ingredients and skips the hauling trips.</DMSNF_FeedContainer.description>
+
+</LanguageData>

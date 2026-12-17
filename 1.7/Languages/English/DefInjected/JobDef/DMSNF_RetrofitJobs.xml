@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Jobs.xml — English overrides for retrofit job reports -->
+
+  <DMSNF_RetrofitBuilding.reportString>Retrofitting TargetA.</DMSNF_RetrofitBuilding.reportString>
+  <DMSNF_RetrofitUninstallBuilding.reportString>Uninstalling retrofit components.</DMSNF_RetrofitUninstallBuilding.reportString>
+</LanguageData>

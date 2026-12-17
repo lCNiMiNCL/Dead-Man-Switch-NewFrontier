@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+   <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Shield_ExclusionZone</defName>
+    <label>PIS-12“禁区”陆基护盾</label>
+    <description>PIS-12“禁区”是一型护盾生成器，能在 25 格半径内生成波动护盾，拦截近地与高角投射物。\n\n内置蓄能单元在未满时以较高功率从电网取电，充满后不再从电网取电；波动盾需要手动开启，开启期间仅消耗蓄能，自充满起连续覆盖约 6 小时后耗尽；耗尽后，将需要约 12 小时再次充满。\n\n当电网断电、太阳耀斑时无法充电；EMP 仅能短暂瘫痪投射器或力场。</description>
+    <designationCategory>Security</designationCategory>
+    <placeWorkers>
+      <li>DMSNF.PlaceWorker_ShieldRangePreview</li>
+    </placeWorkers>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/Goalarea_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.5, 5.5)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <costList>
+      <DMSNF_Ceramet>50</DMSNF_Ceramet>
+      <Tungsteel>400</Tungsteel>
+      <ComponentStamped>20</ComponentStamped>
+      <ComponentSpacer>4</ComponentSpacer>
+      <ComponentTransmitter>1</ComponentTransmitter>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+      </li>
+      <li Class="DMSNF.CompProperties_ShieldEnergyBuffer">
+        <powerChargingWatts>10000</powerChargingWatts>
+        <powerFullWatts>0</powerFullWatts>
+        <maxChargeTicks>50000</maxChargeTicks>
+        <chargePerUpdate>100</chargePerUpdate>
+        <drainPerUpdate>200</drainPerUpdate>
+        <unlockGraceUpdates>0</unlockGraceUpdates>
+        <consumePowerWhenFull>false</consumePowerWhenFull>
+        <shieldOnIconPath>UI/ShieldTurnOn</shieldOnIconPath>
+        <shieldOffIconPath>UI/ShieldTurnOff</shieldOffIconPath>
+      </li>
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>25</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptAirProjectiles>true</interceptAirProjectiles>
+        <color>(0.4, 0.4, 0.4)</color>
+        <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
+        <activeSound>BulletShield_Ambience</activeSound>
+        <hitPoints>3000</hitPoints>
+        <startWithMaxHitPoints>true</startWithMaxHitPoints>
+        <alwaysShowHitpointsGizmo>true</alwaysShowHitpointsGizmo>
+        <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+        <rechargeHitPointsIntervalTicks>5</rechargeHitPointsIntervalTicks>
+        <disarmedByEmpForTicks>180</disarmedByEmpForTicks>
+        <minIdleAlpha>0.2</minIdleAlpha>
+        <drawWithNoSelection>True</drawWithNoSelection>
+        <gizmoTipKey>ProjectileInterceptorTip</gizmoTipKey>
+      </li>
+    </comps>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+      <WorkToBuild>8000</WorkToBuild>
+      <Cleanliness>0</Cleanliness>
+      <Mass>50</Mass>  
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <tickerType>Normal</tickerType>
+    <size>(4, 4)</size>
+    <fillPercent>1.0</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <passability>Impassable</passability>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <tradeTags>
+      <li>ExoticBuilding</li>
+    </tradeTags>
+    <researchPrerequisites>
+        <li>AdvancedFabrication</li>
+        <li>DMS_Material</li>
+    </researchPrerequisites>
+    <building>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+  </ThingDef>
+
+</Defs>

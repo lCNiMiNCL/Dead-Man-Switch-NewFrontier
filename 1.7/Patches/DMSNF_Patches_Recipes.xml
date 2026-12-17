@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- 将手工冲压机添加到 ComponentStamped 配方的 recipeUsers 中（目标 RecipeDef 属基础模组，可能无 recipeUsers 节点，需双分支） -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStamped" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStamped"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_ManualPress</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStamped" and not(recipeUsers/li="DMSNF_ManualPress")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_ManualPress</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <!-- 连续烧结炉 补全 DMS 烧结炉配方支持 -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_Tungsteel" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_Tungsteel"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_Tungsteel" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_TungsteelMass" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_TungsteelMass"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_TungsteelMass" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_Ceramics" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_Ceramics"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_Ceramics" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_CeramicsMass" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_CeramicsMass"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_CeramicsMass" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <!-- 将手工冲压机添加到 DMS_Make_ComponentStampedMass（批量冲压件 x4）配方的 recipeUsers 中 -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStampedMass" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStampedMass"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_ManualPress</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Make_ComponentStampedMass" and not(recipeUsers/li="DMSNF_ManualPress")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_ManualPress</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <!-- 将手工冲压机添加到 DMS_Convert_ComponentIndustrial（冲压件转组件）配方的 recipeUsers 中 -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMS_Convert_ComponentIndustrial" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Convert_ComponentIndustrial"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_ManualPress</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMS_Convert_ComponentIndustrial" and not(recipeUsers/li="DMSNF_ManualPress")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_ManualPress</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+</Patch>

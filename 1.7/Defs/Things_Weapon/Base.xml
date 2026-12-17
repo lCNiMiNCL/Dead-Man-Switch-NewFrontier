@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+ <ThingDef Name="DMS.FILL" Abstract="True">
+	<thingClass>ThingWithComps</thingClass>
+	<tickerType>Normal</tickerType>
+	<graphicData>
+        <graphicClass>Graphic_Single</graphicClass>
+		<shaderType>Transparent</shaderType>
+	</graphicData>
+	<altitudeLayer>Filth</altitudeLayer>
+	<useHitPoints>true</useHitPoints>
+	<drawerType>MapMeshOnly</drawerType>
+	<selectable>false</selectable>
+	<rotatable>false</rotatable>
+	<statBases>
+		<Beauty>0</Beauty>
+		<Cleanliness>0</Cleanliness>
+		<Flammability>0</Flammability>
+		<MaxHitPoints>10</MaxHitPoints>
+	</statBases>
+	<category>Filth</category>
+ </ThingDef>
+  <!-- 生物化学武器-->
+  <!-- 毕兹-->
+ <ThingDef ParentName="DMS.FILL">
+	<defName>DMSNF_BZ</defName>
+	<label>毕兹烟雾</label>
+	<description>弥散到空气中的毕兹烟雾。</description>
+	<graphicData>
+		<texPath>Things/Ammo/Smoke</texPath>
+	</graphicData>
+	<statBases>
+		<Beauty>-5</Beauty>
+		<Cleanliness>-5</Cleanliness>
+	</statBases>
+	<comps>
+		<li Class="CompProperties_DestroyAfterDelay">
+			<delayTicks>15000</delayTicks>
+		</li>
+		<li Class="DMSNF.CompBiologicalWeaponization">
+			<hediff>DMSNF_BZ_Poisoning</hediff>
+			<range>1.5</range>
+			<severityPerSecond>0.003</severityPerSecond>
+			<allowMechs>false</allowMechs>
+		</li>
+	</comps>
+ </ThingDef>
+
+</Defs>

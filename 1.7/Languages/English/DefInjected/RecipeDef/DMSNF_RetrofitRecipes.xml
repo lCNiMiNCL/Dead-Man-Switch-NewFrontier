@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Recipe.xml — English overrides for retrofit-part crafting recipes -->
+
+  <DMSNF_Make_RetrofitPart_Ergonomic.label>Craft ergonomic workstation kit</DMSNF_Make_RetrofitPart_Ergonomic.label>
+  <DMSNF_Make_RetrofitPart_Ergonomic.description>Assemble an ergonomic retrofit kit using wood, steel, and components.</DMSNF_Make_RetrofitPart_Ergonomic.description>
+  <DMSNF_Make_RetrofitPart_Ergonomic.jobString>Crafting ergonomic workstation kit.</DMSNF_Make_RetrofitPart_Ergonomic.jobString>
+
+  <DMSNF_Make_RetrofitPart_Sewing.label>Craft servo sewing drive kit</DMSNF_Make_RetrofitPart_Sewing.label>
+  <DMSNF_Make_RetrofitPart_Sewing.description>Assemble a servo sewing transmission kit using steel and components.</DMSNF_Make_RetrofitPart_Sewing.description>
+  <DMSNF_Make_RetrofitPart_Sewing.jobString>Crafting servo sewing drive kit.</DMSNF_Make_RetrofitPart_Sewing.jobString>
+
+  <DMSNF_Make_RetrofitPart_VFD.label>Craft variable-frequency drive kit</DMSNF_Make_RetrofitPart_VFD.label>
+  <DMSNF_Make_RetrofitPart_VFD.description>Assemble a variable-frequency drive module using steel and components.</DMSNF_Make_RetrofitPart_VFD.description>
+  <DMSNF_Make_RetrofitPart_VFD.jobString>Crafting variable-frequency drive kit.</DMSNF_Make_RetrofitPart_VFD.jobString>
+
+  <DMSNF_Make_RetrofitPart_Combustion.label>Craft combustion optimization kit</DMSNF_Make_RetrofitPart_Combustion.label>
+  <DMSNF_Make_RetrofitPart_Combustion.description>Assemble a combustion-chamber upgrade module using ceramet, steel, and components.</DMSNF_Make_RetrofitPart_Combustion.description>
+  <DMSNF_Make_RetrofitPart_Combustion.jobString>Crafting combustion optimization kit.</DMSNF_Make_RetrofitPart_Combustion.jobString>
+
+  <DMSNF_Make_RetrofitPart_Standard.label>Craft standardization retrofit kit</DMSNF_Make_RetrofitPart_Standard.label>
+  <DMSNF_Make_RetrofitPart_Standard.description>Assemble a standardization retrofit kit using steel and components.</DMSNF_Make_RetrofitPart_Standard.description>
+  <DMSNF_Make_RetrofitPart_Standard.jobString>Crafting standardization retrofit kit.</DMSNF_Make_RetrofitPart_Standard.jobString>
+
+  <DMSNF_Make_RetrofitPart_PID.label>Craft PID temperature control kit</DMSNF_Make_RetrofitPart_PID.label>
+  <DMSNF_Make_RetrofitPart_PID.description>Assemble an industrial PID temperature-control module using steel and components.</DMSNF_Make_RetrofitPart_PID.description>
+  <DMSNF_Make_RetrofitPart_PID.jobString>Crafting PID temperature control kit.</DMSNF_Make_RetrofitPart_PID.jobString>
+
+  <DMSNF_Make_RetrofitPart_Cutting.label>Craft tungsten cutting kit</DMSNF_Make_RetrofitPart_Cutting.label>
+  <DMSNF_Make_RetrofitPart_Cutting.description>Assemble a tungsten cutting kit using tungsteel alloy, steel, ceramet, and components.</DMSNF_Make_RetrofitPart_Cutting.description>
+  <DMSNF_Make_RetrofitPart_Cutting.jobString>Crafting tungsten cutting kit.</DMSNF_Make_RetrofitPart_Cutting.jobString>
+
+  <DMSNF_Make_RetrofitPart_Chemical.label>Craft catalytic reaction kit</DMSNF_Make_RetrofitPart_Chemical.label>
+  <DMSNF_Make_RetrofitPart_Chemical.description>Assemble a catalytic reaction enhancement module using ceramet, steel, uranium, and components.</DMSNF_Make_RetrofitPart_Chemical.description>
+  <DMSNF_Make_RetrofitPart_Chemical.jobString>Crafting catalytic reaction kit.</DMSNF_Make_RetrofitPart_Chemical.jobString>
+
+  <DMSNF_Make_RetrofitPart_Automation.label>Craft automation retrofit kit</DMSNF_Make_RetrofitPart_Automation.label>
+  <DMSNF_Make_RetrofitPart_Automation.description>Assemble an automation-control retrofit kit using steel, components, and stamped parts.</DMSNF_Make_RetrofitPart_Automation.description>
+  <DMSNF_Make_RetrofitPart_Automation.jobString>Crafting automation retrofit kit.</DMSNF_Make_RetrofitPart_Automation.jobString>
+
+  <DMSNF_Make_RetrofitPart_Induction.label>Craft induction melting control kit</DMSNF_Make_RetrofitPart_Induction.label>
+  <DMSNF_Make_RetrofitPart_Induction.description>Assemble an induction melting control module using ceramet, steel, uranium, and components.</DMSNF_Make_RetrofitPart_Induction.description>
+  <DMSNF_Make_RetrofitPart_Induction.jobString>Crafting induction melting control kit.</DMSNF_Make_RetrofitPart_Induction.jobString>
+
+  <DMSNF_Make_RetrofitPart_ServoHammer.label>Craft electro-hydraulic servo hammer kit</DMSNF_Make_RetrofitPart_ServoHammer.label>
+  <DMSNF_Make_RetrofitPart_ServoHammer.description>Assemble an electro-hydraulic hammer upgrade module using tungsteel alloy, steel, and components.</DMSNF_Make_RetrofitPart_ServoHammer.description>
+  <DMSNF_Make_RetrofitPart_ServoHammer.jobString>Crafting electro-hydraulic servo hammer kit.</DMSNF_Make_RetrofitPart_ServoHammer.jobString>
+</LanguageData>

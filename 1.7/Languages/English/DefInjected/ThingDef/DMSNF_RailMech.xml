@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RailMech.xml — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_Mech_RailDrone.label>Hemudu</DMSNF_Mech_RailDrone.label>
+  <DMSNF_Mech_RailDrone.description>A fabricor with its autonomous intelligence removed. Its decision core has been stripped out, leaving only basic limb control, so it never looks for work, never fights, and never seeks out a charger on its own - it just stands where it is and waits for outside input, or gets carried along by rails. It does drain energy like any other mechanoid; when its energy is not full it stops at a charge node to top up before moving on. It can be ordered around by hand.</DMSNF_Mech_RailDrone.description>
+
+</LanguageData>

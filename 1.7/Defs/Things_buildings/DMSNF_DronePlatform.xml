@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BaseMechCharger">
+    <defName>DMSNF_LargeRecharger</defName>
+    <label>大型机兵充电站</label>
+    <description>大型的机兵充电站，充电速率是普通充电站的3倍。轻型、中型、重型和超重型机兵可以在此充电。充电期间会产生3倍的有毒垃圾并临时存放在站内，需要由搬运者定期清理。</description>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/LargeRecharger/LargeRecharger</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.42,2.52)</drawSize>
+      <shadowData>
+        <volume>(2.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <interactionCellOffset>(0,0,2)</interactionCellOffset>
+    <designationCategory>DMS_Category</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>80</Mass>
+      <Flammability>0.25</Flammability>
+    </statBases>
+    <size>(3,2)</size>
+    <building>
+      <requiredMechWeightClasses>
+        <li>Light</li>
+        <li>Medium</li>
+        <li>Heavy</li>
+        <li>UltraHeavy</li>
+      </requiredMechWeightClasses>
+      <barDrawData>
+        <north>
+          <preRotationOffset>(0.002166748,-0.3722534)</preRotationOffset>
+          <size>(0.4398041,0.1365509)</size>
+        </north>
+        <south>
+          <preRotationOffset>(-0.002609305,-0.6002655)</preRotationOffset>
+          <size>(0.4398041,0.121376)</size>
+        </south>
+        <east>
+          <preRotationOffset>(0.04148867,0.6301422)</preRotationOffset>
+          <size>(0.4066238,0.1425552)</size>
+        </east>
+        <west>
+          <preRotationOffset>(-0.02767944,0.6171188)</preRotationOffset>
+          <size>(0.397522,0.1395264)</size>
+        </west>
+      </barDrawData>
+    </building>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <costList>
+      <Steel>250</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>DMS_Automatroid</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="DMSNF.MechCharger.ModExtension_MechChargerTuning">
+        <chargeRateFactor>3.0</chargeRateFactor>
+        <wasteRateFactor>3.0</wasteRateFactor>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>DMSNF.MechCharger.CompMechChargerContainer</compClass>
+        <stackLimit>200</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMechCharger">
+    <defName>DMSNF_CompactRecharger</defName>
+    <label>紧凑型机兵充电站</label>
+    <description>紧凑的机兵充电站。具备自动设施蓄能缓冲能力：缓冲有电时可持续为机兵充电，断网后可由缓冲续充。紧凑充电站可作为墙体并具备气密性，但会产出1.5倍的有毒垃圾。</description>
+    <graphicData>
+      <texPath>Things/Building/CompactRecharger/CompactRecharger</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+      <drawOffsetEast>(0, 0, 0.2)</drawOffsetEast>
+      <drawOffsetWest>(0, 0, 0.2)</drawOffsetWest>
+    </graphicData>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
+    <designationCategory>DMS_Category</designationCategory>
+    <passability>Impassable</passability>
+    <statBases>
+      <MaxHitPoints>270</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>25</Mass>
+      <Flammability>0.25</Flammability>
+    </statBases>
+    <fillPercent>1</fillPercent>
+    <rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <building>
+      <isAirtight MayRequire="Ludeon.RimWorld.Odyssey">true</isAirtight>
+      <requiredMechWeightClasses>
+        <li>Light</li>
+        <li>Medium</li>
+        <li>Heavy</li>
+        <li>UltraHeavy</li>
+      </requiredMechWeightClasses>
+    </building>
+    <holdsRoof>true</holdsRoof>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>DMS_Automatroid</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="DMSNF.MechCharger.ModExtension_MechChargerTuning">
+        <chargeRateFactor>1.0</chargeRateFactor>
+        <wasteRateFactor>1.5</wasteRateFactor>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>DMSNF.MechCharger.CompMechChargerContainer</compClass>
+        <stackLimit>50</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="DMSNF.CompProperties_PowerBuffer">
+        <powerChargingWatts>600</powerChargingWatts>
+        <powerFullWatts>400</powerFullWatts>
+        <maxChargeTicks>120000</maxChargeTicks>
+        <chargePerUpdate>120</chargePerUpdate>
+        <drainPerUpdate>60</drainPerUpdate>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

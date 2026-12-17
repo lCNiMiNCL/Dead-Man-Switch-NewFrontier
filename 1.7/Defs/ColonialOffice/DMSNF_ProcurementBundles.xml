@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  合约征购套餐（ProcurementBundleDef）
+  ────────────────────────────────────
+  本文件决定「本季度征购要交哪些种类的物资」，不决定每种交多少个。
+  具体数量仍由游戏内价值换算公式在生成草案时自动计算（见 ColonialOffice 文档 §2.5.9）。
+
+  【怎么进本期征购】
+  玩家每持有一张 CPCB 证，就拥有对应「主题」套餐的参选资格。
+  例如同时持有 BS 与 MN，则 BS 主题套餐与 MN 主题套餐都会进入候选池，
+  再按各套餐的 weight 加权随机，抽出其中一个作为本季度清单的主题。
+
+  【无证】
+  若玩家尚未持有任何 CPCB（obtainedMask 为 0），不生成征购行，合约价值显示为空。
+
+  【每个套餐在说什么】
+  requiredBranch   — 主题证（BS / MN / SE / WP / PM）；须拥有该证才进候选池
+  weight           — 候选池内的相对权重，数值越大越常被抽到（SE 主题设得更高）
+  min/maxTotalLines — 本期物资表一共几行（每种物品占一行）
+  slots            — 分槽位随机；每槽从 catalogEntries 白名单里抽取 minLines～maxLines 行
+  catalogEntries   — 引用 DMSNF_MaterielCatalog.xml 里的 MaterielCatalogEntryDef.defName
+                     （不是 thingDef 名；未写入白名单的物品永远不会出现在征购里）
+
+  【槽位 label】
+  目前仅方便程序辨认，玩家实际游玩时界面暂不显示套餐名与槽位名。
+
+  【配表注意】
+  各槽 minLines 之和宜 ≤ minTotalLines；各槽在 maxTotalLines 约束下最多能填出的行数宜 ≥ minTotalLines。
+  否则本套餐会填不满而换另一套餐重试，甚至整期生成失败。
+
+  【可制造织物】
+  征购织物槽目前仅使用 DMS 可制造的 Polyester、Plasfiber。
+
+  【CE 弹药套餐】
+  见 1.7/Mods/Combat Extended/Defs/DMSNF_ProcurementBundles_CE.xml（CE 未启用时自动跳过）。
+
+  【第三方维护】
+  可补丁追加 <DMSNF.ColonialOffice.ProcurementBundleDef> 节点；勿引用不存在的 catalog defName。
+-->
+<Defs>
+
+	<!-- ═══════════════════════════════════════════════════════════
+	     BS · 自持经营主题（2 个套餐，weight 各 10）
+	     定位：生存口粮 + 基础原料 + 织物，主要是前中期内容
+	     ═══════════════════════════════════════════════════════════ -->
+
+	<!-- 生存食品 + 钢铁（最多 3 行；无织物槽） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_BS1</defName>
+		<label>survival ration pack</label>
+		<requiredBranch>BS</requiredBranch>
+		<weight>10</weight>
+		<minTotalLines>2</minTotalLines>
+		<maxTotalLines>3</maxTotalLines>
+		<slots>
+			<li>
+				<label>survival food</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_MealSurvivalPack</li></catalogEntries>
+			</li>
+			<li>
+				<label>raw materials</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Steel</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- 生存食品 + 钢铁 + 毛料/皮革/魔菇布（早期可获取织物） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_BS2</defName>
+		<label>frontier logistics pack</label>
+		<requiredBranch>BS</requiredBranch>
+		<weight>10</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>4</maxTotalLines>
+		<slots>
+			<li>
+				<label>survival food</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_MealSurvivalPack</li></catalogEntries>
+			</li>
+			<li>
+				<label>steel</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Steel</li></catalogEntries>
+			</li>
+			<li>
+				<label>textiles</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_WoolMuffalo</li>
+					<li>DMSNF_Materiel_Leather_Bluefur</li>
+					<li>DMSNF_Materiel_DevilstrandCloth</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- ═══════════════════════════════════════════════════════════
+	     MN · 机械制造主题（2 个套餐，weight 各 12）
+	     定位：原料 + 工业零部件；不含火控系统、湿件计算机等稀有物品
+	     ═══════════════════════════════════════════════════════════ -->
+
+	<!-- 口粮、陶瓷/钨钢等原料、零部件/冲压零件 -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_MN1</defName>
+		<label>industrial baseline</label>
+		<requiredBranch>MN</requiredBranch>
+		<weight>12</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>5</maxTotalLines>
+		<slots>
+			<li>
+				<label>food</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_MealSurvivalPack</li></catalogEntries>
+			</li>
+			<li>
+				<label>raw</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Steel</li>
+					<li>DMSNF_Materiel_DMS_Ceramics</li>
+					<li>DMSNF_Materiel_Tungsteel</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>components</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_ComponentIndustrial</li>
+					<li>DMSNF_Materiel_ComponentStamped</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- 钢铁/钨钢 + 塑钢纤维/聚酯纤维 + 零部件/冲压零件（无口粮槽） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_MN2</defName>
+		<label>workshop expansion</label>
+		<requiredBranch>MN</requiredBranch>
+		<weight>12</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>5</maxTotalLines>
+		<slots>
+			<li>
+				<label>raw</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Steel</li>
+					<li>DMSNF_Materiel_Tungsteel</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>fabric</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Plasfiber</li>
+					<li>DMSNF_Materiel_Polyester</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>components</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_ComponentIndustrial</li>
+					<li>DMSNF_Materiel_ComponentStamped</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- ═══════════════════════════════════════════════════════════
+	     SE · 航天制造主题（2 个套餐，weight 各 20，有意默认设置成权重比较高）
+	     定位：合金 + 可制造的高端组件（含 Spacer）；排除火控系统、湿件计算机、发射器等
+	     ═══════════════════════════════════════════════════════════ -->
+
+	<!-- 钢铁/玻璃钢 + 零部件/冲压零件/高级零部件（组件槽至少 2 行） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_SE1</defName>
+		<label>aerospace fabrication</label>
+		<requiredBranch>SE</requiredBranch>
+		<weight>20</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>5</maxTotalLines>
+		<slots>
+			<li>
+				<label>alloys</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Steel</li>
+					<li>DMSNF_Materiel_Plasteel</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>components</label>
+				<minLines>2</minLines>
+				<maxLines>3</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_ComponentIndustrial</li>
+					<li>DMSNF_Materiel_ComponentStamped</li>
+					<li>DMSNF_Materiel_ComponentSpacer</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- 玻璃钢 + 冲压零件/高级零部件 + 塑钢纤维 -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_SE2</defName>
+		<label>advanced fab line</label>
+		<requiredBranch>SE</requiredBranch>
+		<weight>20</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>4</maxTotalLines>
+		<slots>
+			<li>
+				<label>plasteel</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Plasteel</li></catalogEntries>
+			</li>
+			<li>
+				<label>components</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_ComponentStamped</li>
+					<li>DMSNF_Materiel_ComponentSpacer</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>fabric</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Plasfiber</li>
+					<li>DMSNF_Materiel_Polyester</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- ═══════════════════════════════════════════════════════════
+	     WP · 武器工业主题（2 个套餐，weight 各 14）
+	     定位：炮弹 + 轻型武器
+	     CE 专用弹药套餐见 CE 子目录 XML
+	     ═══════════════════════════════════════════════════════════ -->
+
+	<!-- 高爆/烟雾炮弹 + 战术手枪或 PDW -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_WP1</defName>
+		<label>ordnance package</label>
+		<requiredBranch>WP</requiredBranch>
+		<weight>14</weight>
+		<minTotalLines>2</minTotalLines>
+		<maxTotalLines>3</maxTotalLines>
+		<slots>
+			<li>
+				<label>shells</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Shell_HighExplosive</li>
+					<li>DMSNF_Materiel_Shell_BlasterSmoke</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>sidearms</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_DMS_TacticalPistol</li>
+					<li>DMSNF_Materiel_DMS_PDW</li>
+				</catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- 高爆炮弹 + PDW + 钢铁（钢铁槽可选，minLines=0） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_WP2</defName>
+		<label>field arms kit</label>
+		<requiredBranch>WP</requiredBranch>
+		<weight>14</weight>
+		<minTotalLines>2</minTotalLines>
+		<maxTotalLines>3</maxTotalLines>
+		<slots>
+			<li>
+				<label>shells</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Shell_HighExplosive</li></catalogEntries>
+			</li>
+			<li>
+				<label>pdw</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_DMS_PDW</li></catalogEntries>
+			</li>
+			<li>
+				<label>support steel</label>
+				<minLines>0</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Steel</li></catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- ═══════════════════════════════════════════════════════════
+	     PM · 药品生产主题（2 个套餐，weight 各 12）
+	     定位：药品/C口粮 + 生存食品
+	     ═══════════════════════════════════════════════════════════ -->
+
+	<!-- 清醒丸/C口粮 + 生存食品（2 槽，最多 3 行） -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_PM1</defName>
+		<label>pharma resupply</label>
+		<requiredBranch>PM</requiredBranch>
+		<weight>12</weight>
+		<minTotalLines>2</minTotalLines>
+		<maxTotalLines>3</maxTotalLines>
+		<slots>
+			<li>
+				<label>drugs</label>
+				<minLines>1</minLines>
+				<maxLines>2</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_WakeUp</li>
+					<li>DMSNF_Materiel_DMS_CombatRation</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>food</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_MealSurvivalPack</li></catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+	<!-- 受体凝胶 + C口粮 + 生存食品 -->
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_PM2</defName>
+		<label>field medicine</label>
+		<requiredBranch>PM</requiredBranch>
+		<weight>12</weight>
+		<minTotalLines>3</minTotalLines>
+		<maxTotalLines>4</maxTotalLines>
+		<slots>
+			<li>
+				<label>neuroglue</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Neuroglue</li></catalogEntries>
+			</li>
+			<li>
+				<label>combat ration</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_DMS_CombatRation</li></catalogEntries>
+			</li>
+			<li>
+				<label>survival</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_MealSurvivalPack</li></catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+</Defs>

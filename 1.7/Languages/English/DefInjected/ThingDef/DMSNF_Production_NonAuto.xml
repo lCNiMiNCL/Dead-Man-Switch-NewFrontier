@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Production_NonAuto.xml — English labels -->
+
+  <DMSNF_Improved_Deep_Drill.label>improved deep drill</DMSNF_Improved_Deep_Drill.label>
+  <DMSNF_Improved_Deep_Drill.description>An improved drilling device with stronger drill heads, allowing a wider extraction range.</DMSNF_Improved_Deep_Drill.description>
+
+  <DMSNF_ManualPress.label>manual stamping press</DMSNF_ManualPress.label>
+  <DMSNF_ManualPress.description>A manually operated pressure-processing machine for relatively simple stamping work, used as transitional equipment or for compact outpost-scale bases.</DMSNF_ManualPress.description>
+</LanguageData>

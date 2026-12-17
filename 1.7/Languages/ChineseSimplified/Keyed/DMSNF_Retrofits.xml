@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_Retrofit_Gizmo_Label>改装组件管理</DMSNF_Retrofit_Gizmo_Label>
+  <DMSNF_Retrofit_Gizmo_Desc>使用改装组件为生产设施及工作台进行改装，令其获得更强的性能与更多的功能。</DMSNF_Retrofit_Gizmo_Desc>
+  <DMSNF_Retrofit_Float_Menu_Empty>无可用改造</DMSNF_Retrofit_Float_Menu_Empty>
+  <DMSNF_Retrofit_State_Installed>已安装（点击卸载）</DMSNF_Retrofit_State_Installed>
+  <DMSNF_Retrofit_State_Install>安装中（点击取消）</DMSNF_Retrofit_State_Install>
+  <DMSNF_Retrofit_State_Uninstall>卸载中（点击取消）</DMSNF_Retrofit_State_Uninstall>
+  <DMSNF_Retrofit_State_None>未安装（点击安装）</DMSNF_Retrofit_State_None>
+  <DMSNF_Retrofit_Stats>效果：</DMSNF_Retrofit_Stats>
+  <DMSNF_Retrofit_InspectLine>改造：{0}</DMSNF_Retrofit_InspectLine>
+</LanguageData>

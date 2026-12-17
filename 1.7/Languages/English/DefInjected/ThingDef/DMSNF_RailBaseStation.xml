@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RailBaseStation.xml -->
+  <DMSNF_RailBaseStation.label>Hemudu base station</DMSNF_RailBaseStation.label>
+  <DMSNF_RailBaseStation.description>A station for managing individual Hemudu units. Point its docking cell at a rail tile: assigned Hemudu will automatically enter storage when they need repair or recharging. Stored units are recharged and repaired for free, then released back onto the rail once fully repaired and above the configured energy threshold. The station can also manufacture new Hemudu units from materials. It manages individuals only, never the rail network, and it never recalls units or pathfinds for them.</DMSNF_RailBaseStation.description>
+</LanguageData>

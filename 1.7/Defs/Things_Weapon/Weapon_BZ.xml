@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  <!-- 毕兹麻醉弹发射器 DMSNF_AnestheticGas_Grenade_Launcher（暂时搁置）
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>DMSNF_AnestheticGas_Grenade_Launcher</defName>
+    <label>毕兹麻醉弹发射器</label>
+    <description>毕兹麻醉弹发射器.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ToxbombLauncher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <generateCommonality>0.3</generateCommonality>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>HeavyTox</li>
+    </weaponTags>
+    <tradeTags>
+      <li>WeaponRanged</li>
+    </tradeTags>
+    <statBases>
+      <WorkToMake>30000</WorkToMake>
+      <Mass>3.4</Mass>
+      <RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>ToxGas</researchPrerequisite>
+      <displayPriority>470</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>DMSNF_AnestheticGasShell</defaultProjectile>
+        <warmupTime>2</warmupTime>
+        <range>30</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <burstShotCount>4</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+  -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DMSNF_AnestheticGasShell</defName>
+    <label>毕兹麻醉弹</label>
+    <graphicData>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(140,135,156)</color>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <speed>50</speed>
+      <damageDef>DMSNF_BZ</damageDef>
+      <explosionRadius>6</explosionRadius>
+      <explosionRadiusDisplayPadding>2</explosionRadiusDisplayPadding>
+      <arcHeightFactor>0.2</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+      <screenShakeFactor>0.5</screenShakeFactor>
+		  <preExplosionSpawnThingDef>DMSNF_BZ</preExplosionSpawnThingDef>
+		  <preExplosionSpawnChance>1</preExplosionSpawnChance>
+    </projectile>
+  </ThingDef>
+  
+	<DamageDef>
+     <defName>DMSNF_BZ</defName>
+     <label>毕兹</label>
+     <canInterruptJobs>false</canInterruptJobs>
+     <makesBlood>false</makesBlood>
+     <defaultDamage>0</defaultDamage>
+     <explosionCellFleck>BlastExtinguisher</explosionCellFleck>
+     <explosionColorEdge>(0.6, 0.8, 1.0, 0.05)</explosionColorEdge>
+     <harmsHealth>false</harmsHealth>
+     <soundExplosion>Explosion_Smoke</soundExplosion>
+     <combatLogRules>Damage_Smoke</combatLogRules>
+   </DamageDef>
+
+</Defs> 

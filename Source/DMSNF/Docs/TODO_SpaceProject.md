@@ -1,0 +1,86 @@
+# TODO - SpaceProject
+
+## 内容有：
+
+太空项目整体：发射台、火箭、任务载荷、终端 UI、在轨逻辑、空间站、深空探索。
+
+> 注：本分表由原 `TODO_SpaceLaunch.md` 改名而来，范围从「航天这一条线」扩大为「太空项目整体」。源码目录 `Source/DMSNF/SpaceLaunch/` 与命名空间 `DMSNF.SpaceLaunch` 的同步改名列为 `SP-001` 任务，暂未执行。
+
+> ⬜待办 🔵进行中 🟡待验证 ✅已完成 ⚪已废弃 ｜ 优先级 T0~T3（详见 [总表](../../../TODO.md)）
+
+## PF 依赖说明
+
+以下任务的框架层由 [PioneerFramework](https://github.com/lCNiMiNCL/PioneerFramework)（PF）提供，DMSNF 负责填充内容。PF 未接入前，框架部分无法动工；DMSNF 侧可先行准备 Def 数据与数值配置。
+
+- 依赖 PF 框架：`SL-001`、`SL-009`、`SL-003`、`SL-006`
+- DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`
+
+## 待办
+
+### 依赖 PF 框架
+
+- ⬜ `SL-001`（T0）— 终端 UI 与基础轨道控制逻辑接入 ｜ 框架依赖 PF
+  - 验收标准：终端能打开轨道控制窗口，至少能看到在轨设施基础列表和数量。
+  - 关联文件：`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Control_Terminal.xml`，`Source/DMSNF/SpaceLaunch/`
+  - PF 框架：终端窗口系统、轨道数据管理框架
+  - DMSNF 内容：终端 UI 具体页面布局、在轨设施 Def 数据接入
+  - 备注：终端建筑已做，UI 和逻辑未接上；需三人协作：白夜（美术）、追踪虫（前端）、星羽（后端）。框架部分待 PF 接入。
+- ⬜ `SL-009`（T0）— 发射台建造火箭入口与蓝图生成 ｜ 框架依赖 PF
+  - 验收标准：选中发射台时出现“建造火箭”按钮；点击后弹出悬浮菜单可选择火箭型号；选择后在发射处生成对应火箭蓝图。
+  - 关联文件：`Source/DMSNF/SpaceLaunch/`，`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Control_Terminal.xml`，`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Rockets.xml`
+  - PF 框架：悬浮菜单系统、蓝图生成框架
+  - DMSNF 内容：火箭型号定义（贴图已有，见 SL-008）、建造配方
+  - 备注：现有代码仅含返回舱重建入口（`RocketReturnedRebuildPatch`/`WorkGiver_RebuildRocket`），无初始建造入口与蓝图生成链路。框架部分待 PF 接入。
+- ⬜ `SL-003`（T1）— 任务载荷客制化流程 ｜ 框架依赖 PF
+  - 验收标准：做出“任务载荷客制化”流程，发射前可配置并校验容量。
+  - 关联文件：`Source/DMSNF/SpaceLaunch/`，`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Rockets.xml`
+  - PF 框架：客制化 UI 框架、容量校验逻辑
+  - DMSNF 内容：载荷类型定义、容量数值
+  - 备注：这项和终端 UI、发射流程要一起看。框架部分待 PF 接入。
+- ⬜ `SL-006`（T2）— 空间站地图 + 轨道装配回运闭环 ｜ 暂缓 ｜ 框架依赖 PF
+  - 验收标准：空间站地图 + 轨道装配回运形成完整闭环。
+  - 关联文件：`Source/DMSNF/SpaceLaunch/`
+  - PF 框架：自定义地图系统、装配系统框架
+  - DMSNF 内容：空间站布局、装配配方
+  - 备注：暂缓。恢复条件：PF 接入 + `SL-001`~`SL-003` 都进入稳定状态后再排。
+
+### DMSNF 独立
+
+- ⬜ `SL-002`（T0）— 载荷生产 Recipes
+  - 验收标准：补齐载荷生产入口，玩家能在工作台做出民用/军用基础载荷。
+  - 关联文件：`1.6/Defs/Things_item/DMSNF_SpaceItem.xml`，`1.6/Defs/Things_item/DMSNF_Recipe.xml`
+  - 备注：现在是“有载荷 defs、缺 recipe”。
+- ⬜ `SP-001`（T2）— 源码目录改名 SpaceLaunch→SpaceProject
+  - 验收标准：源码目录 `Source/DMSNF/SpaceLaunch/` → `SpaceProject/`；命名空间 `DMSNF.SpaceLaunch` → `DMSNF.SpaceProject`（含子命名空间 `DMSNF.SpaceLaunch.LaunchPad` → `DMSNF.SpaceProject.LaunchPad`）；XML 中 `thingClass` 同步修改；`csproj` 路径同步（通配符 `**\*.cs` 无需改）；所有 `using` 语句同步；编译通过且游戏内行为无回归。
+  - 关联文件：`Source/DMSNF/SpaceLaunch/`，`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/`，`Source/DMSNF/DMSNF.csproj`
+  - 备注：仅文档改名已完成（本分表已改名），源码改名作为独立任务执行。注意 `Building_DMSNFLaunchpadL`/`Building_DMSNFLaunchpadS` 类名含 "Launchpad"，是否一并改名待决断。
+
+## 已完成
+
+- ✅ `SL-007`（T0）— 大型火箭发射特效
+  - 验收标准：补齐大型火箭发射特效，覆盖大型火箭点火、升空与离场关键阶段，并与现有小型火箭发射特效表现保持一致。
+  - 关联文件：`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Rockets.xml`，`Source/DMSNF/SpaceLaunch/`
+  - 备注：已完成。大型火箭发射特效（导流槽柱状烟）已由 `LaunchPadRadialBlastSpawner.SpawnLaunchpadLDiversionColumnSmokeTick` 实现，并由 `MapComponent_DMSNFLaunchBlastFX` 在大型台场景调度。
+- ✅ `SL-008`（T0）— 四型号火箭贴图资源
+  - 验收标准：补齐 `CV-12`、`CV-10`、`CV-8`、`CV-3` 火箭贴图资源，至少包含主体、返回舱、第一级推进器三类贴图，并在游戏内显示正常。
+  - 关联文件：`1.6/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Rockets.xml`，`Textures/`
+  - 备注：已完成。`CV-12`(SS)、`CV-10`(CZ)、`CV-8`(NG)、`CV-3`(ZQ) 的主体/返回舱/推进器贴图均已到位（`Textures/Things/Building/SpaceLaunchTechnology/` 下共 21 个 png）；`DMSNF_Rockets.xml` 中 `graphicData.texPath` 已指向上述贴图。
+
+## 已废弃
+
+- ⚪ `SL-004`（T1）— 轨道容量计算 + 数据中继边际递减 ｜ 已删除（2026-08-01）
+  - 说明：经考虑后予以完全删除，不再作为 DMSNF 任务。
+- ⚪ `SL-005`（T1）— Rectenna 与空间太阳能电站联动 ｜ 已删除（2026-08-01）
+  - 说明：经考虑后予以完全删除，不再作为 DMSNF 任务。
+
+## 关联审查问题
+
+详见 [CodeReview 分表](./TODO_CodeReview.md)，属于 SpaceLaunch 模块的条目：
+
+- ✅ `CR-L5`（P0）— RocketBoosterReturnScheduler 三 List 未校验等长
+- ✅ `CR-L6`（P0）— FuelingPortGiverAtFuelingPortCell Postfix 仅取首个 Building
+- ✅ `CR-L7`（P0）— CurrentSkyfallerSpeed 硬编码 220 分母
+- ✅ `CR-L8`（P0）— BuildNeedMap 混用 Named/GetNamedSilentFail
+- ✅ `CR-M10`（P2）— RocketReturnedRebuildPatch Get(path,true) ?? BadTex 冗余（2026-08-02 改 reportFailure=false）
+- ✅ `CR-M11`（P3）— DiversionChannelRepresentativeCell 参数名 fifteenAlongX 与实参不符（2026-08-02 改名 longAlongX）
+- ✅ `CR-M12`（P3）— SpaceLaunch Launchpad vs LaunchPad 大小写三种拼写（2026-08-02 常量/方法名小范围统一，defName/翻译 key/类名不动）

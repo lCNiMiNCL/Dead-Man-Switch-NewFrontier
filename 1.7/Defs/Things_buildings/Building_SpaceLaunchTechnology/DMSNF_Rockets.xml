@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+<!-- 暂时搁置了重型火箭，现将其设置为不可建造-->
+  
+      <!-- 1、CV-12"巨神"级重型可回收运载火箭 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV12R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV12R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV12R</dropPodFaller>
+    <label>CV-12"巨神"级重型可回收运载火箭</label>
+    <description>作为殖民舰队的现役可回收重型火箭，其技术可以追溯到22世纪，当时量产的CV-12原型广泛地在"天路计划"中运载建设太空基础设施的物资。如今，CV-12已成为舰队向边缘世界投送大型轨道设施模块的重要工具。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/SS_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12,12)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationHotKey>Misc12</designationHotKey>
+    <fillPercent>0.5</fillPercent>
+    <uiOrder>2200</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>3000</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Tungsteel>500</Tungsteel>
+      <Steel>2500</Steel>
+      <Plasfiber>150</Plasfiber>
+      <ComponentIndustrial>40</ComponentIndustrial>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>500000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV12R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV12R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_Space_Launch_Technology</li>
+      <li>AdvancedFabrication</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+  <!-- 2、CV-8"堡垒"级重型可回收运载火箭 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV8R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV8R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV8R</dropPodFaller>
+    <label>CV-8"堡垒"级重型可回收运载火箭</label>
+    <description>由柏林机兵制造局主导开发的可回收重型运载火箭。有报告指出，部分此型号火箭曾被用于向前线快速补充机兵单位。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/NG_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(11,11)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationHotKey>Misc12</designationHotKey>
+    <fillPercent>0.5</fillPercent>
+    <uiOrder>2201</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>2800</MaxHitPoints>
+      <WorkToBuild>7500</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Tungsteel>250</Tungsteel>
+      <Steel>1200</Steel>
+      <Plasfiber>120</Plasfiber>
+      <ComponentIndustrial>25</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>25000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV8R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV8R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_Space_Launch_Technology</li>
+      <li>AdvancedFabrication</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+  <!-- 3、CV-10"远征"级重型运载火箭（不可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV10R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV10R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV10R</dropPodFaller>
+    <label>CV-10"远征"级重型运载火箭</label>
+    <description>由255装备设计局研制的不可回收重型火箭，以其高可靠性和强大的深空投送能力著称。在殖民舰队的序列中，它常被用于快速部署一整个卫星侦察网络或通讯中继星座。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/CZ_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationHotKey>Misc12</designationHotKey>
+    <fillPercent>0.5</fillPercent>
+    <uiOrder>2202</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>2900</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Tungsteel>350</Tungsteel>
+      <Steel>1700</Steel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>350000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV10R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV10R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_Space_Launch_Technology</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+  <!-- 4、CV-3"信使"级常规可回收运载火箭 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV3R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV3R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV3R</dropPodFaller>
+    <label>CV-3"信使"级常规可回收运载火箭</label>
+    <description>由奈良重工研制的运载火箭。它主要负责殖民地与高轨道设施之间的人员轮换、常规补给以及小型卫星的部署。其可重复使用的第一级，极大地缓解了边缘世界殖民地维持轨道访问能力的后勤压力，是殖民办公室推广标准化物流体系的关键一环。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/ZQ_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationHotKey>Misc12</designationHotKey>
+    <fillPercent>0.5</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2203</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Tungsteel>120</Tungsteel>
+      <Steel>700</Steel>
+      <Plasfiber>50</Plasfiber>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>15000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV3R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV3R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_Space_Launch_Technology</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+  <!-- 5、CV-1"开拓者"级常规运载火箭（不可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV1R</defName>
+    <dropPodActive>DMSNF_ActivePod_CV1R</dropPodActive>
+    <dropPodFaller>DMSNF_DropPodIncoming_CV1R</dropPodFaller>
+    <label>CV-1"开拓者"级常规运载火箭</label>
+    <description>作为殖民舰队装备历史最悠久、技术最成熟的运载火箭，其原型是于地球时期设计的洲际弹道导弹。尽管运力有限且不可回收，但其极高的可靠性和对简陋发射场地的适应性，使其在无数个初生的殖民世界上空划出了第一道航迹。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/R7_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0,0,4)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationHotKey>Misc12</designationHotKey>
+    <fillPercent>0.5</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2204</uiOrder>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Tungsteel>40</Tungsteel>
+      <Steel>300</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <massCapacity>2000</massCapacity>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+      </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <activeTransporterDef>DMSNF_ActivePod_CV1R</activeTransporterDef>
+        <skyfallerLeaving>DMSNF_FlyShipLeaving_CV1R</skyfallerLeaving>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>DMSNF_Space_Launch_Technology</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconScale>0.1</uiIconScale>
+  </ThingDef>
+
+</Defs>

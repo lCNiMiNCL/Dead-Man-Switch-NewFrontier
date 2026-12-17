@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 收料仓：轨道机械体的卸货目标；可绑定 4 格半径内的一台工作台。
+       它只是"带过滤的缓冲"：机械体把料卸进来（按进料过滤执行），
+       干活地板上的机械体开工时由 JobDriver_DoStagedBill 直接从仓里取走这单需要的配料。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_FeedContainer</defName>
+    <label>收料仓</label>
+    <description>一个带朝向的敞开式料仓，可以摆在轨道旁边，并绑定半径 4 格内的一台工作台。机械体把材料卸进这里就等于把材料送进了那台工作台——工作台会把仓里的材料当作自己的配料，省掉来回搬运。</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <passability>PassThroughOnly</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_FeedContainer">
+        <bindRadius>4</bindRadius>
+        <capacity>500</capacity>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

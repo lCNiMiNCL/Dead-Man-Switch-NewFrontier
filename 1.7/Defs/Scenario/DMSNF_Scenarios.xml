@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>DMSNF_Scenario_SentryPost</defName>
+    <label>新边疆：前哨据点</label>
+    <description>你的小队抵达一座预制舰队哨站坐标。建筑主体仍在——它将成为殖民地的起点。</description>
+    <scenario>
+      <name>前哨据点</name>
+      <summary>三名殖民者与地图中央一处完整的 DMS 哨站布局。</summary>
+      <description>你们来到了一座标准化的哨站：电力干线、掩体与小型机库轮廓仍清晰可辨。\n\n你们在此落地，守住阵地，并从残存设施上重建。</description>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>3</pawnCount>
+          <pawnChoiceCount>3</pawnChoiceCount>
+        </li>
+        <li Class="Fortified.Structures.ScenPart_AddStartingStructure">
+          <def>FFF_AddStartingStructure</def>
+          <structureLabel>舰队哨站</structureLabel>
+          <nearMapCenter>True</nearMapCenter>
+          <chooseFrom>
+            <li>Sentry_Post</li>
+          </chooseFrom>
+        </li>
+        <li Class="ScenPart_PlayerPawnsArriveMethod">
+          <def>PlayerPawnsArriveMethod</def>
+          <method>Standing</method>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Steel</thingDef>
+          <count>200</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MealSurvivalPack</thingDef>
+          <count>40</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MedicineIndustrial</thingDef>
+          <count>15</count>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <text>哨站布局与舰队手册上的图示一致——铺位、电力干路与小型机械师隔间。上一支驻守单位已不知所踪，但外壳仍归你们所有。\n\n新边疆自这一坐标开始。</text>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+</Defs>

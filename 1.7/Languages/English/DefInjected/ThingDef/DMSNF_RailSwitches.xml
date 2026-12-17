@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RailStations.xml (switches) — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_RailSwitch_Energy.label>rail switch (energy)</DMSNF_RailSwitch_Energy.label>
+  <DMSNF_RailSwitch_Energy.description>A rail node that reroutes by mechanoid energy. A mech stepping onto it compares its own energy with a setpoint: below the setpoint it takes exit 0, exactly equal takes exit 1, above takes exit 2. Which direction each exit points is set in the building's "Configure switch" dialog; an exit with no rail (left empty) means the mech just passes straight through in the direction it came from.</DMSNF_RailSwitch_Energy.description>
+
+  <DMSNF_RailSwitch_Item.label>rail switch (item list)</DMSNF_RailSwitch_Item.label>
+  <DMSNF_RailSwitch_Item.description>A rail node that reroutes by what the mech is carrying. A mech stepping onto it compares the item in its hands against a list: on the list it takes exit 0, not on the list takes exit 1, empty-handed takes exit 2. Both the list and the three exit directions are set in the building's "Configure switch" dialog (an empty list matches nothing); an exit left empty means the mech passes straight through in the direction it came from.</DMSNF_RailSwitch_Item.description>
+
+  <DMSNF_RailSwitch_UnitId.label>rail switch (unit id)</DMSNF_RailSwitch_UnitId.label>
+  <DMSNF_RailSwitch_UnitId.description>A rail node that reroutes by the mech's own unit id. Every mech carries a settable integer id (default 0); stepping onto this node it compares that id with a setpoint: lower takes exit 0, equal takes exit 1, higher takes exit 2. Both the three exit directions and the setpoint are set in the building's "Configure switch" dialog; an exit left empty means the mech passes straight through in the direction it came from.</DMSNF_RailSwitch_UnitId.description>
+
+</LanguageData>

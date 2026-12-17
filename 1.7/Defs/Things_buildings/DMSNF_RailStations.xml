@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 站点建筑：装货 / 卸货 / 干活 / 道岔 / 充电。前三种不需要旋转——它们不定义方向，踩上去沿用上一格的行进方向。
+       本身没有功能，只在生成/销毁时往 MapComponent_RailCommands 写入/擦除指令；
+       机械体读网格里的指令决定"在这里装货 / 卸货 / 找活干 / 走哪条支线 / 停下补电"。
+       贴图沿用旧版站点地板的贴图与配色，保持视觉一致。
+
+       道岔（DMSNF_RailSwitch_*）是三合一的节点：判据种类由 def 决定（电量 / 清单 / 编号），
+       三个出口的方向在建筑的配置面板里设置，存在地图指令网格的"附加层"里（一个字节塞不下三个方向）。
+       出口留空 = 没有这条支线，机械体按进入方向直行通过。
+
+       充电节点（DMSNF_RailStation_Charge）同样走附加层：那一格只记"是充电节点"这一个标志，
+       补电速率写在建筑上，机械体踩上去停下补电、满了继续走。 -->
+
+  <!-- 装货站：手空时把周围散落物捡起来 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailStation_Load</defName>
+    <label>装货站</label>
+    <description>一段装货用轨道（建筑版，可拆装、有血量）。无智机械体踩上去时会把周围散落的物品捡到身上，直到双手占满为止。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/StrawMatting</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(230,230,120)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>LoadStation</kind>
+      </li>
+      <li Class="DMSNF.CompProperties_RailLoadFilter" />
+    </comps>
+  </ThingDef>
+
+  <!-- 卸货站：把携带物卸进相邻工作台的收料仓 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailStation_Unload</defName>
+    <label>卸货站</label>
+    <description>一段卸货用轨道（建筑版，可拆装、有血量）。无智机械体踩上去时会把手上的货物倒进相邻工作台的收料容器里。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/Flagstone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(120,230,230)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>UnloadStation</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 干活地板：看相邻工作台有没有活，有就干 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailStation_Work</defName>
+    <label>干活地板</label>
+    <description>一段干活用轨道（建筑版，可拆装、有血量）。无智机械体踩上去时会查看相邻工作台有没有可做的活，有就动手做，没有就继续往前走——别的时候它不会主动找活。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/AncientTile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(255,140,200)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>WorkTile</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 道岔·电量：按机体电量（百分比）与设定值分流。低于设定值走出口 0，恰好相等走出口 1，高于走出口 2。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailSwitch_Energy</defName>
+    <label>道岔·电量</label>
+    <description>一个按"机体电量"改道的轨道节点。机械体踩上它时，会把自己的电量与设定值比较：低于设定值走出口 0，恰好相等走出口 1，高于设定值走出口 2。三个出口分别朝哪个方向，在建筑的"配置道岔"里设置；某个出口没铺轨道（留空）时，机械体按进入方向直行通过。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/StrawMatting</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(255,150,60)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>120</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>Branch</kind>
+      </li>
+      <li Class="DMSNF.CompProperties_RailBranch">
+        <condition>MechEnergy</condition>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 道岔·清单：按手中货物与一张清单分流。清单内走出口 0，清单外走出口 1，空手走出口 2。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailSwitch_Item</defName>
+    <label>道岔·清单</label>
+    <description>一个按"手里拿的是什么"改道的轨道节点。机械体踩上它时，会把手上的货物与一张清单比较：清单内的走出口 0，清单外的走出口 1，空手走出口 2。清单与三个出口的方向都在建筑的"配置道岔"里设置（空清单 = 什么货物都不算匹配）；某个出口留空时，机械体按进入方向直行通过。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/AncientTile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(190,120,255)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>120</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>Branch</kind>
+      </li>
+      <li Class="DMSNF.CompProperties_RailBranch">
+        <condition>CarriedItem</condition>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 道岔·编号：按机体自带的整数编号与设定值分流。更小走出口 0，相等走出口 1，更大走出口 2。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailSwitch_UnitId</defName>
+    <label>道岔·编号</label>
+    <description>一个按"机体编号"改道的轨道节点。机械体身上有一个可以在检视面板里设置的整数编号（默认 0），踩上它时会拿编号与设定值比较：更小走出口 0，相等走出口 1，更大走出口 2。三个出口的方向与比较值都在建筑的"配置道岔"里设置；某个出口留空时，机械体按进入方向直行通过。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/Flagstone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(235,235,235)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>120</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>Branch</kind>
+      </li>
+      <li Class="DMSNF.CompProperties_RailBranch">
+        <condition>UnitId</condition>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 充电节点：机械体踩上去停下补电，充满后继续沿轨道走 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailStation_Charge</defName>
+    <label>充电节点</label>
+    <description>一段给轨道机械体补电的轨道（建筑版，可拆装、有血量）。带电的机械体踩上去会停下、开始回电，充满后自动继续沿轨道前进。补电速率写在建筑上（默认 50 能量/天，与原版机械充电站同档）；这个节点不接电网，也不需要机械体自己去找充电站。</description>
+    <graphicData>
+      <texPath>Terrain/Surfaces/Flagstone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(110,255,140)</color>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>160</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>ChargeStation</kind>
+      </li>
+      <li Class="DMSNF.CompProperties_RailChargeNode">
+        <chargePerDay>50</chargePerDay>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

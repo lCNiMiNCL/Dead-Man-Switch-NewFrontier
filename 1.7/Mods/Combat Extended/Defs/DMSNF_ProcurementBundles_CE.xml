@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CE 激活时加载：WP 弹药主题套餐；未装 CE 时 catalog 条目不存在，槽位自动跳过。 -->
+<Defs>
+
+	<DMSNF.ColonialOffice.ProcurementBundleDef>
+		<defName>DMSNF_ProcBundle_WP_CEAmmo</defName>
+		<label>CE ammunition resupply</label>
+		<requiredBranch>WP</requiredBranch>
+		<weight>14</weight>
+		<minTotalLines>2</minTotalLines>
+		<maxTotalLines>3</maxTotalLines>
+		<slots>
+			<li>
+				<label>pistol ammo</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Ammo_50AE_FMJ</li>
+					<li>DMSNF_Materiel_Ammo_50AE_AP</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>rifle ammo</label>
+				<minLines>1</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries>
+					<li>DMSNF_Materiel_Ammo_338Lapua_FMJ</li>
+					<li>DMSNF_Materiel_Ammo_338Lapua_AP</li>
+				</catalogEntries>
+			</li>
+			<li>
+				<label>shells</label>
+				<minLines>0</minLines>
+				<maxLines>1</maxLines>
+				<catalogEntries><li>DMSNF_Materiel_Shell_HighExplosive</li></catalogEntries>
+			</li>
+		</slots>
+	</DMSNF.ColonialOffice.ProcurementBundleDef>
+
+</Defs>

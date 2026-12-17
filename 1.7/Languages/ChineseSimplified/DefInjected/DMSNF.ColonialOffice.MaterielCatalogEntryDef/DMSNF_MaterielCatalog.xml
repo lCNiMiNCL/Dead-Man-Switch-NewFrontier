@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 物资目录中文标签翻译 -->
+<LanguageData>
+
+  <!-- 技术资料 displayOrder 90–99 -->
+  <DMSNF_Materiel_DMS_Schematic.label>技术手册</DMSNF_Materiel_DMS_Schematic.label>
+  <DMSNF_Materiel_Schematic.label>技术指导书</DMSNF_Materiel_Schematic.label>
+  <DMSNF_Materiel_TextBook.label>教材</DMSNF_Materiel_TextBook.label>
+  <DMSNF_Materiel_MagneticTape.label>磁带</DMSNF_Materiel_MagneticTape.label>
+
+  <!-- 食品与药品 displayOrder 100–199 -->
+  <DMSNF_Materiel_Neuroglue.label>受体凝胶配给</DMSNF_Materiel_Neuroglue.label>
+  <DMSNF_Materiel_DMS_CombatRation.label>C口粮</DMSNF_Materiel_DMS_CombatRation.label>
+  <DMSNF_Materiel_WakeUp.label>清醒丸</DMSNF_Materiel_WakeUp.label>
+  <DMSNF_Materiel_MealSurvivalPack.label>包装生存食品</DMSNF_Materiel_MealSurvivalPack.label>
+
+  <!-- 原材料 displayOrder 200–299 -->
+  <DMSNF_Materiel_Steel.label>钢铁</DMSNF_Materiel_Steel.label>
+  <DMSNF_Materiel_Plasteel.label>玻璃钢</DMSNF_Materiel_Plasteel.label>
+  <DMSNF_Materiel_Uranium.label>铀</DMSNF_Materiel_Uranium.label>
+  <DMSNF_Materiel_DMSNF_Ceramet.label>金属陶瓷</DMSNF_Materiel_DMSNF_Ceramet.label>
+  <DMSNF_Materiel_Tungsteel.label>钨钢</DMSNF_Materiel_Tungsteel.label>
+  <DMSNF_Materiel_DMS_Ceramics.label>陶瓷</DMSNF_Materiel_DMS_Ceramics.label>
+
+  <!-- 织物 displayOrder 300–399 -->
+  <DMSNF_Materiel_Polyester.label>聚酯纤维</DMSNF_Materiel_Polyester.label>
+  <DMSNF_Materiel_Plasfiber.label>塑钢纤维</DMSNF_Materiel_Plasfiber.label>
+  <DMSNF_Materiel_DevilstrandCloth.label>魔菇布</DMSNF_Materiel_DevilstrandCloth.label>
+  <DMSNF_Materiel_WoolMuffalo.label>雪牛毛</DMSNF_Materiel_WoolMuffalo.label>
+  <DMSNF_Materiel_Leather_Bluefur.label>蓝色毛皮</DMSNF_Materiel_Leather_Bluefur.label>
+
+  <!-- 制造与工程 displayOrder 400–499 -->
+  <DMSNF_Materiel_ComponentIndustrial.label>零部件</DMSNF_Materiel_ComponentIndustrial.label>
+  <DMSNF_Materiel_ComponentSpacer.label>高级零部件</DMSNF_Materiel_ComponentSpacer.label>
+  <DMSNF_Materiel_ComponentFireControl.label>火控系统</DMSNF_Materiel_ComponentFireControl.label>
+  <DMSNF_Materiel_Artifuscle.label>人工肌腱</DMSNF_Materiel_Artifuscle.label>
+  <DMSNF_Materiel_ComponentStamped.label>冲压零件</DMSNF_Materiel_ComponentStamped.label>
+  <DMSNF_Materiel_Neurocomputer.label>湿件计算机</DMSNF_Materiel_Neurocomputer.label>
+  <DMSNF_Materiel_ComponentTransmitter.label>T/R组件</DMSNF_Materiel_ComponentTransmitter.label>
+  <DMSNF_Materiel_ComponentControlChip.label>集群控制晶片</DMSNF_Materiel_ComponentControlChip.label>
+
+  <!-- 武器 displayOrder 500–549 -->
+  <DMSNF_Materiel_DMS_TacticalPistol.label>机兵手枪</DMSNF_Materiel_DMS_TacticalPistol.label>
+  <DMSNF_Materiel_DMS_PDW.label>个人防卫武器</DMSNF_Materiel_DMS_PDW.label>
+  <DMSNF_Materiel_DMS_AssaultPiercer.label>突击冲锋枪</DMSNF_Materiel_DMS_AssaultPiercer.label>
+
+  <!-- 弹药 displayOrder 550–699 -->
+  <DMSNF_Materiel_Shell_HighExplosive.label>高爆弹</DMSNF_Materiel_Shell_HighExplosive.label>
+  <DMSNF_Materiel_Shell_BlasterSmoke.label>反电荷烟幕弹</DMSNF_Materiel_Shell_BlasterSmoke.label>
+
+</LanguageData>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+    <BackstoryDef>
+    <defName>DMSNF_Adult0A</defName>
+    <shuffleable>true</shuffleable>
+    <title>耳背炮手</title>
+    <titleShort>炮手</titleShort>
+    <description>[PAWN_nameDef]曾在一个火炮支援连待了几年,负责操作那些震耳欲聋的155毫米火炮。长年累月的巨大炮火轰鸣声让[PAWN_possessive]耳朵不像以前那么灵光了，但[PAWN_pronoun]反而练就了靠感觉和炮身震动来判断射击状态的绝活。[PAWN_possessive]最常说的话就是：“啊？你说大点声！”，但从来没打偏过目标。</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMS_Fighter</li>
+        <li>Mili_Standard</li>
+    </spawnCategories>
+    <skillGains>
+        <Shooting>8</Shooting>
+    </skillGains>
+    <requiredWorkTags>
+        <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>   
+    </BackstoryDef>
+
+    <!-- spawnCategories 必须与 DMS_Army.backstoryFilters 或对应 PawnKind.backstoryCategories 有交集；仅 DMS_Fighter 无法匹配派系过滤器 -->
+    <BackstoryDef>
+    <defName>DMSNF_MilAdult0A</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道防御系统操作员</title>
+    <titleShort>防御操作员</titleShort>
+    <description>[PAWN_nameDef]曾值守于殖民舰队的轨道防御平台。[PAWN_pronoun]的职责是监控深空传感器阵列，并操作点防御系统拦截任何未经授权靠近的物体——无论是高速袭来的导弹还是危险的太空残骸。[PAWN_possessive]过人的判断力曾多次让[PAWN_objective]及其同僚免于灭顶之灾。</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMS_Fighter</li>
+        <li>Mili_Expert</li>
+    </spawnCategories>
+    <skillGains>
+        <Shooting>10</Shooting>
+        <Intellectual>8</Intellectual>
+    </skillGains>
+    <requiredWorkTags>
+        <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+</Defs>

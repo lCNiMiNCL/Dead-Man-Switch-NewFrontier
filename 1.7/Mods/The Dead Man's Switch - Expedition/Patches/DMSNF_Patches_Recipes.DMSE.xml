@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- ============================================================ -->
+    <!-- DMSE（The Dead Man's Switch - Expedition）联动               -->
+    <!-- DMSNF_Continuous_Sintering_Furnace 与 DMS_Furnace 同类，      -->
+    <!-- 因此把 DMSE 为 DMS_Furnace 增加的真空烧结配方一并开放给 DMSNF -->
+    <!-- 配方本身保留 DMSE 的 OnlyInVacuum 生产条件。                 -->
+    <!-- ============================================================ -->
+
+    <!-- DMSE_Make_TantastenAlloy：钽钢 x25（真空） -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloy" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloy"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloy" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <!-- DMSE_Make_TantastenAlloyMass：钽钢 x100（真空） -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloyMass" and not(recipeUsers)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloyMass"]</xpath>
+            <value>
+                <recipeUsers>
+                    <li>DMSNF_Continuous_Sintering_Furnace</li>
+                </recipeUsers>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/RecipeDef[defName="DMSE_Make_TantastenAlloyMass" and not(recipeUsers/li="DMSNF_Continuous_Sintering_Furnace")]/recipeUsers</xpath>
+            <value>
+                <li>DMSNF_Continuous_Sintering_Furnace</li>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <!-- DMSE_TantastenAlloy 物品说明中补充连续烧结炉入口（与 DMS_Furnace 一致） -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="DMSE_TantastenAlloy" and not(descriptionHyperlinks)]</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="DMSE_TantastenAlloy"]</xpath>
+            <value>
+                <descriptionHyperlinks>
+                    <ThingDef>DMSNF_Continuous_Sintering_Furnace</ThingDef>
+                </descriptionHyperlinks>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="DMSE_TantastenAlloy" and not(descriptionHyperlinks/ThingDef="DMSNF_Continuous_Sintering_Furnace")]/descriptionHyperlinks</xpath>
+            <value>
+                <ThingDef>DMSNF_Continuous_Sintering_Furnace</ThingDef>
+            </value>
+        </nomatch>
+    </Operation>
+
+</Patch>

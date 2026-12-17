@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RailStations.xml (buildings) — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_RailStation_Load.label>rail loading station</DMSNF_RailStation_Load.label>
+  <DMSNF_RailStation_Load.description>A loading rail station (building version: deconstructable, has hit points). A brainless mechanoid standing on it picks up loose items from the surrounding cells until its hands are full.</DMSNF_RailStation_Load.description>
+
+  <DMSNF_RailStation_Unload.label>rail unloading station</DMSNF_RailStation_Unload.label>
+  <DMSNF_RailStation_Unload.description>An unloading rail station (building version: deconstructable, has hit points). A brainless mechanoid standing on it dumps whatever it carries into the receiving container of an adjacent workbench.</DMSNF_RailStation_Unload.description>
+
+  <DMSNF_RailStation_Work.label>rail work tile</DMSNF_RailStation_Work.label>
+  <DMSNF_RailStation_Work.description>A working rail tile (building version: deconstructable, has hit points). A brainless mechanoid standing on it looks for doable work at adjacent workbenches and does it. It never looks for work anywhere else.</DMSNF_RailStation_Work.description>
+
+  <DMSNF_RailStation_Charge.label>rail charge node</DMSNF_RailStation_Charge.label>
+  <DMSNF_RailStation_Charge.description>A rail node that recharges mechanoids (building version: deconstructable, has hit points). A mech with less than full energy stops on it and starts recharging, then continues along the rails once its energy is full again. The charge rate is set on the building (50 energy/day by default, the same as a vanilla mech recharger). The node draws no power and mechs never have to queue for it.</DMSNF_RailStation_Charge.description>
+
+</LanguageData>

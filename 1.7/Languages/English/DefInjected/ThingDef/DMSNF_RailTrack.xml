@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RailTrack.xml — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_RailTrack.label>rail</DMSNF_RailTrack.label>
+  <DMSNF_RailTrack.description>A single rotatable rail segment that carries in one of four directions. A brainless mechanoid standing on it is pushed the way it faces. There is no four-way art, so direction is shown by color: north blue, east orange, south green, west yellow. Rotate it in place instead of building a separate rail per direction.</DMSNF_RailTrack.description>
+
+</LanguageData>

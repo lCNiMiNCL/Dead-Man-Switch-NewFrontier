@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <!-- 发射台建造限制 -->
+    <MustPlaceOnLaunchpadCenter>必须将火箭放置在发射台的中心位置。</MustPlaceOnLaunchpadCenter>
+    <RocketTooLargeForLaunchpad>该火箭无法在此发射台上发射：{0} 对于 {1} 来说太大了。</RocketTooLargeForLaunchpad>
+    <LaunchpadOccupied>该发射台已被其他火箭占用。</LaunchpadOccupied>
+    <DMSNFRocketOnVanillaLauncherNotAllowed>DMSNF火箭无法在原版运输仓发射器上发射。请建造DMSNF专用发射台。</DMSNFRocketOnVanillaLauncherNotAllowed>
+    
+    <!-- 回收物放置限制 -->
+    <MustPlaceReturnedOnLaunchpadCenter>必须将回收的助推器放置在发射台的中心位置才能重建。</MustPlaceReturnedOnLaunchpadCenter>
+    <ReturnedTooLargeForLaunchpad>该回收助推器无法在此发射台上重建：{0} 对于 {1} 来说太大了。需要大型发射台。</ReturnedTooLargeForLaunchpad>
+    
+    <!-- 重建功能 -->
+    <RebuildRocket>重建火箭</RebuildRocket>
+    <RebuildRocketDesc>使用回收的第一级助推器将其转换为火箭框架。随后殖民者会搬运剩余材料并完成建造。剩余需要材料：{0}</RebuildRocketDesc>
+    <RebuildJobStarted>已指派{0}开始重建{1}。</RebuildJobStarted>
+    <NoAvailableWorkerForRebuild>没有可用的殖民者执行重建工作。需要分配建造工作的殖民者，或选择一个殖民者后点击按钮。</NoAvailableWorkerForRebuild>
+    <RocketRebuiltSuccess>成功重建了{0}。</RocketRebuiltSuccess>
+    <CannotFindResourceForRebuild>无法找到足够的{0}。</CannotFindResourceForRebuild>
+    <RebuildMissingMaterials>无法开始重建，缺少以下材料：\n{0}</RebuildMissingMaterials>
+    <RebuildMissingMaterialsLine>{0}: 当前{1} / 需要{2}（缺少{3}）</RebuildMissingMaterialsLine>
+    
+    <!-- 放置引导提示 -->
+    <PlaceReturnedLaunchpadGuide>将第一级助推器放置在发射台中心（绿色标记处）以重建火箭</PlaceReturnedLaunchpadGuide>
+    <PlaceRocketLaunchpadGuide>将火箭放置在发射台中心（绿色标记处）</PlaceRocketLaunchpadGuide>
+    
+    <!-- 重建按钮状态提示 -->
+    <NotOnLaunchpad>不在发射台上</NotOnLaunchpad>
+    <NotOnDMSNFLaunchpad>必须在DMSNF发射台上</NotOnDMSNFLaunchpad>
+    <NotOnLaunchpadCenter>必须移动到发射台中心</NotOnLaunchpadCenter>
+    <RebuildRequiresClaim>占有后再进行重建</RebuildRequiresClaim>
+    <LaunchpadTooSmallForRebuild>该发射台无法重建{0}（{1}太小）</LaunchpadTooSmallForRebuild>
+    <RebuildDisabledReason>无法重建：{0}</RebuildDisabledReason>
+
+    <!-- 助推器回收返回 -->
+    <DMSNFBoosterReturned>{0}的第一级助推器已返回。</DMSNFBoosterReturned>
+    <RocketRebuildFrameReady>助推器已转换为火箭框架。殖民者现在可以搬运材料并继续建造。</RocketRebuildFrameReady>
+    <RebuildFrameConvertFailed>无法将助推器转换为火箭框架。</RebuildFrameConvertFailed>
+    <RebuildFrameTargetDefMissing>重建目标定义缺失或无效：{0}。</RebuildFrameTargetDefMissing>
+</LanguageData>

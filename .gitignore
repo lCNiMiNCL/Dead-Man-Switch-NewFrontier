@@ -1,0 +1,24 @@
+# Visual Studio / Cursor
+.vs/
+**/.vs/
+
+# Build outputs
+**/bin/
+**/obj/
+Assemblies/*.pdb
+
+# User-specific files
+*.user
+*.suo
+*.cache
+
+# Logs
+*.log
+
+# AI assistant workspace
+.trae/
+.zcode/
+
+# Personal tooling scripts (local only, not for distribution)
+tools/*.local.ps1
+tools/__pycache__/

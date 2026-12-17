@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- ============================================================ -->
+    <!-- Retrofit 自动化接口：对机械加工台、精密装配台及（在城塞工业下）FT_TableConcreteMixer 等添加可改造 + Automatable 能力，安装后可使用 ModExtension_AutoWorkTable；品质逻辑见 Harmony Patch 方案 A -->
+    <!-- ============================================================ -->
+
+    <!-- TableMachining 机械加工台：可改造 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+        <value>
+            <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                <retrofits>
+                    <li>DMSNF_Retrofit_Automation</li>
+                    <li>DMSNF_Retrofit_Standard</li>
+                    <li>DMSNF_Retrofit_VFD</li>
+                    <li>DMSNF_Retro_Tungsten_Cutting</li>
+                    <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                    <li>DMSNF_Retro_Chem_Catalyst</li>
+                    <li>DMSNF_Retro_HeatElec_PID</li>
+                    <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                    <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                    <li>DMSNF_Retro_MeltElec_Induction</li>
+                    <li>DMSNF_Retro_Craft_Ergonomic</li>
+                </retrofits>
+            </li>
+        </value>
+    </Operation>
+    <!-- TableMachining：RetrofitWorkbenchProfile Automatable -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining" and not(modExtensions)]</xpath>
+        <value>
+            <modExtensions />
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining"]/modExtensions</xpath>
+        <value>
+            <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                <capabilityTags>
+                    <li>Mechanical</li>
+                    <li>Electric</li>
+                    <li>Automatable</li>
+                </capabilityTags>
+            </li>
+        </value>
+    </Operation>
+    <!-- 机械加工台：安装自动化接口后作为自动工作台 (Fortified.ModExtension_AutoWorkTable)，需 Normal ticker -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining" and not(tickerType)]</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="TableMachining"]/tickerType</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="TableMachining" and modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"]]/thingClass</xpath>
+        <value>
+            <thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining"]/modExtensions</xpath>
+        <value>
+            <li Class="Fortified.ModExtension_AutoWorkTable">
+                <workAmountPerStage>10000</workAmountPerStage>
+                <phaseEffecter_north>CutStone</phaseEffecter_north>
+                <phaseEffecter_south>CutStone</phaseEffecter_south>
+                <phaseEffecter_east>CutStone</phaseEffecter_east>
+                <phaseEffecter_west>CutStone</phaseEffecter_west>
+                <doneEffecter_north>CutStone</doneEffecter_north>
+                <doneEffecter_south>CutStone</doneEffecter_south>
+                <doneEffecter_east>CutStone</doneEffecter_east>
+                <doneEffecter_west>CutStone</doneEffecter_west>
+                <skills>
+                    <li>
+                        <key>Crafting</key>
+                        <value>2</value>
+                    </li>
+                </skills>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining"]/comps/li[@Class="CompProperties_Power" and not(idlePowerDraw)]</xpath>
+        <value>
+            <idlePowerDraw>350</idlePowerDraw>
+        </value>
+    </Operation>
+    <!-- 机械加工台：仅当已安装自动化改装时可链接 DMS_MachineCabinet（见 Harmony Patch） -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="TableMachining"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[not(li="DMS_MachineCabinet")]</xpath>
+        <value>
+            <li>DMS_MachineCabinet</li>
+        </value>
+    </Operation>
+
+    <!-- FabricationBench 精密装配台：可改造 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+        <value>
+            <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                <retrofits>
+                    <li>DMSNF_Retrofit_Automation</li>
+                    <li>DMSNF_Retrofit_Standard</li>
+                    <li>DMSNF_Retrofit_VFD</li>
+                    <li>DMSNF_Retro_Tungsten_Cutting</li>
+                    <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                    <li>DMSNF_Retro_Chem_Catalyst</li>
+                    <li>DMSNF_Retro_HeatElec_PID</li>
+                    <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                    <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                    <li>DMSNF_Retro_MeltElec_Induction</li>
+                    <li>DMSNF_Retro_Craft_Ergonomic</li>
+                </retrofits>
+            </li>
+        </value>
+    </Operation>
+    <!-- FabricationBench：RetrofitWorkbenchProfile Automatable -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench" and not(modExtensions)]</xpath>
+        <value>
+            <modExtensions />
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench"]/modExtensions</xpath>
+        <value>
+            <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                <capabilityTags>
+                    <li>Automatable</li>
+                    <li>Mechanical</li>
+                    <li>Electric</li>
+                </capabilityTags>
+            </li>
+        </value>
+    </Operation>
+    <!-- 精密装配台：安装自动化接口后作为自动工作台 (Fortified.ModExtension_AutoWorkTable)，需 Normal ticker -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench" and not(tickerType)]</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="FabricationBench"]/tickerType</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="FabricationBench" and modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"]]/thingClass</xpath>
+        <value>
+            <thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench"]/modExtensions</xpath>
+        <value>
+            <li Class="Fortified.ModExtension_AutoWorkTable">
+                <workAmountPerStage>10000</workAmountPerStage>
+                <phaseEffecter_north>ConstructMetal</phaseEffecter_north>
+                <phaseEffecter_south>ConstructMetal</phaseEffecter_south>
+                <phaseEffecter_east>ConstructMetal</phaseEffecter_east>
+                <phaseEffecter_west>ConstructMetal</phaseEffecter_west>
+                <doneEffecter_north>ConstructMetal</doneEffecter_north>
+                <doneEffecter_south>ConstructMetal</doneEffecter_south>
+                <doneEffecter_east>ConstructMetal</doneEffecter_east>
+                <doneEffecter_west>ConstructMetal</doneEffecter_west>
+                <skills>
+                    <li>
+                        <key>Crafting</key>
+                        <value>12</value>
+                    </li>
+                </skills>
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench"]/comps/li[@Class="CompProperties_Power" and not(idlePowerDraw)]</xpath>
+        <value>
+            <idlePowerDraw>250</idlePowerDraw>
+        </value>
+    </Operation>
+    <!-- 精密装配台：仅当已安装自动化改装时可链接 DMS_MachineCabinet（见 Harmony Patch） -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="FabricationBench"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[not(li="DMS_MachineCabinet")]</xpath>
+        <value>
+            <li>DMS_MachineCabinet</li>
+        </value>
+    </Operation>
+
+</Patch>

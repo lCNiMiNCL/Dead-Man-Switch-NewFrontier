@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- CV-3 第一级助推器（可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV3R_Returned</defName>
+    <label>CV-3的第一级助推器</label>
+    <description>一枚经历了亚轨道飞行和大气层再入的CV-3第一级火箭。尽管防热瓦和着陆缓冲系统已经损耗，但其主体结构、燃料储箱和发动机在经过检修后仍可继续使用。需要将其运回发射台中心并进行重建作业。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/ZQ_Booster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+      <drawOffset>(0, 0, 2)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <minifiedDrawScale>1.5</minifiedDrawScale>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Mass>200</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Buildings</li>
+    </thingCategories>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- CV-8 第一级助推器（可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV8R_Returned</defName>
+    <label>CV-8的第一级助推器</label>
+    <description>一枚经历了轨道飞行和大气层再入的CV-8第一级火箭。其垂直着陆缓冲支柱已经压缩，防热瓦部分脱落，但主发动机、燃料输送系统和航电设备经过检修后仍可再次使用。必须在发射台中心进行重建。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/NG_Booster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <minifiedDrawScale>1.8</minifiedDrawScale>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Mass>400</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Buildings</li>
+    </thingCategories>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- CV-12 第一级助推器（可回收） -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Building_CV12R_Returned</defName>
+    <label>CV-12的第一级助推器</label>
+    <description>一枚经历了深空任务和大气层再入的CV-12第一级火箭。作为殖民舰队的现役重型运载工具，其第一级返回舱即便在多次使用后仍保持结构完整性。需要大量检修工作，包括更换防热瓦、修复着陆系统和全面检修九台并联发动机。只能在大型发射台上重建。</description>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/SS_Booster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+      <drawOffset>(0, 0, 3)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <minifiedDrawScale>2.0</minifiedDrawScale>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <Mass>600</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Buildings</li>
+    </thingCategories>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

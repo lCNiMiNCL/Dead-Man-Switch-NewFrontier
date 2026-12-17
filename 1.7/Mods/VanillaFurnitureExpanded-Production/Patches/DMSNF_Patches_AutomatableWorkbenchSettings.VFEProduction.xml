@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- 将 VFE_TableMachiningLarge 纳入自动化工作台白名单 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/DMS.NF.Retrofit.AutomatableWorkbenchSettingsDef[defName="DMSNF_AutomatableWorkbenchSettings"]/automatableBenches[not(li="VFE_TableMachiningLarge")]</xpath>
+        <value>
+            <li>VFE_TableMachiningLarge</li>
+        </value>
+    </Operation>
+
+</Patch>

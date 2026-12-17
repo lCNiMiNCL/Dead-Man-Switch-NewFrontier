@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+    <BackstoryDef>
+    <defName>DMSNF_CivAdult0A</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道装配工</title>
+    <titleShort>装配工</titleShort>
+    <description>[PAWN_nameDef]是轨道船坞的结构装配师。[PAWN_possessive]职业生涯都在舰船龙骨与外部装甲板之间穿梭，凭借焊枪在低重力真空船坞中将巨型船体模块精密拼接。</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+        <li>Civil_Expert</li>
+    </spawnCategories>
+    <skillGains>
+        <Construction>16</Construction>
+        <Crafting>8</Crafting>
+    </skillGains>
+    <requiredWorkTags>
+        <li>ManualSkilled</li>
+        <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+    <BackstoryDef>
+    <defName>DMSNF_CivAdult0B</defName>
+    <shuffleable>true</shuffleable>
+    <title>设备操作技师</title>
+    <titleShort>设备技师</titleShort>
+    <description>[PAWN_nameDef]是舰队生产设施里的多面手。[PAWN_pronoun]的专长在于能熟练操作站内多种截然不同的生产设备：机械冲压机,高温烧结炉,或是微重力生产设施.[PAWN_pronoun]都能根据生产清单快速切换角色.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+        <li>Civil_Expert</li>
+    </spawnCategories>
+    <skillGains>
+        <Crafting>16</Crafting>
+        <Intellectual>8</Intellectual>
+    </skillGains>
+    <requiredWorkTags>
+        <li>ManualSkilled</li>
+        <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+    <BackstoryDef>
+    <defName>DMSNF_CivAdult0C</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道采掘平台操作员</title>
+    <titleShort>轨道采掘员</titleShort>
+    <description>[PAWN_nameDef]曾长期在殖民舰队资源采集单位工作，专门负责操作轨道采掘平台在含有矿藏的小行星上开采.虽然[PAWN_pronoun]不知道为什么经常能在小行星上挖到藏着远古敌对机械族的古墓,或是在低温休眠仓里冬眠的海盗,但这点"小惊喜"也让[PAWN_pronoun]无趣的开采任务带来了一点趣味</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+    </spawnCategories>
+    <skillGains>
+        <Mining>12</Mining>
+        <Crafting>12</Crafting>
+        <Intellectual>8</Intellectual>
+        <Shooting>6</Shooting>
+    </skillGains>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+    <BackstoryDef>
+    <defName>DMSNF_CivAdult0D</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道设施外科医生</title>
+    <titleShort>外科医生</titleShort>
+    <description>[PAWN_nameDef]曾为殖民舰队医疗部门工作,担任创伤外科医生。[PAWN_pronoun]最常处理的就是各种真空失压伤——从肺泡破裂导致的组织气肿，到体液沸腾引发的全身性栓塞。[PAWN_pronoun]接手的伤员总能痊愈,至于这么多伤员哪来的你就别问了.[PAWN_possessive]诊室总能传出[PAWN_possessive]抱怨声:"我求你们了出去散步和看星星穿上真空服啊!!!"</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+        <li>Civil_Expert</li>
+    </spawnCategories>
+    <skillGains>
+        <Medicine>18</Medicine>
+        <Intellectual>6</Intellectual>
+    </skillGains>
+    <requiredWorkTags>
+      <li>Caring</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+</Defs>

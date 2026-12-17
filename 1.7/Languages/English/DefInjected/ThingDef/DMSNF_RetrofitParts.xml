@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RetrofitPart_Items.xml — retrofit part ThingDefs -->
+
+  <DMSNF_RetrofitPart_Automation.label>automation retrofit kit</DMSNF_RetrofitPart_Automation.label>
+  <DMSNF_RetrofitPart_Automation.description>Used to install the automation retrofit, enabling precision benches to run automated job queues. Effect: enables automated job queues; idle power consumption becomes zero; working power consumption +160%.</DMSNF_RetrofitPart_Automation.description>
+
+  <DMSNF_RetrofitPart_Standard.label>standardization retrofit kit</DMSNF_RetrofitPart_Standard.label>
+  <DMSNF_RetrofitPart_Standard.description>A kit of precision calibration tools, metric fasteners, and universal adapter plates for higher stability and efficiency. Grants +25% work speed when installed. Effect: work speed +25%.</DMSNF_RetrofitPart_Standard.description>
+
+  <DMSNF_RetrofitPart_VFD.label>variable-frequency drive kit</DMSNF_RetrofitPart_VFD.label>
+  <DMSNF_RetrofitPart_VFD.description>Includes a VFD, sensors, and control board to optimize motor speed and greatly improve mechanical throughput. Effect: work speed +50%; power consumption +250W.</DMSNF_RetrofitPart_VFD.description>
+
+  <DMSNF_RetrofitPart_Cutting.label>tungsten cutting kit</DMSNF_RetrofitPart_Cutting.label>
+  <DMSNF_RetrofitPart_Cutting.description>Replacement cutting heads and collets made from high-strength tungsten alloy for better cutting speed and accuracy. Effect: work speed +25%.</DMSNF_RetrofitPart_Cutting.description>
+
+  <DMSNF_RetrofitPart_Combustion.label>combustion optimization kit</DMSNF_RetrofitPart_Combustion.label>
+  <DMSNF_RetrofitPart_Combustion.description>Upgrades burner layout and flue passages for cleaner, more complete combustion and better heating performance. Effect: work speed +20%; fuel consumption rate -40%.</DMSNF_RetrofitPart_Combustion.description>
+
+  <DMSNF_RetrofitPart_Chemical.label>catalytic reaction kit</DMSNF_RetrofitPart_Chemical.label>
+  <DMSNF_RetrofitPart_Chemical.description>Ducting module with highly active nanocatalysts to shorten chemical synthesis times. Effect: work speed +25%.</DMSNF_RetrofitPart_Chemical.description>
+
+  <DMSNF_RetrofitPart_PID.label>PID temperature control kit</DMSNF_RetrofitPart_PID.label>
+  <DMSNF_RetrofitPart_PID.description>Industrial microprocessor PID components for tight temperature control and higher heating throughput. Effect: work speed +20%; power consumption +20W.</DMSNF_RetrofitPart_PID.description>
+
+  <DMSNF_RetrofitPart_Sewing.label>servo sewing drive kit</DMSNF_RetrofitPart_Sewing.label>
+  <DMSNF_RetrofitPart_Sewing.description>Direct-drive servo motor and timing-belt upgrade tailored for tailoring benches. Effect: work speed +30%; power consumption +30W.</DMSNF_RetrofitPart_Sewing.description>
+
+  <DMSNF_RetrofitPart_ServoHammer.label>electro-hydraulic servo hammer kit</DMSNF_RetrofitPart_ServoHammer.label>
+  <DMSNF_RetrofitPart_ServoHammer.description>Combines hydraulic force with servo precision for heavy forging work. Effect: work speed +35%; power consumption +40W.</DMSNF_RetrofitPart_ServoHammer.description>
+
+  <DMSNF_RetrofitPart_Induction.label>induction melting control kit</DMSNF_RetrofitPart_Induction.label>
+  <DMSNF_RetrofitPart_Induction.description>Control hardware for mid/high-frequency induction coils to melt metal faster. Effect: work speed +30%; power consumption +35W.</DMSNF_RetrofitPart_Induction.description>
+
+  <DMSNF_RetrofitPart_Ergonomic.label>ergonomic workstation kit</DMSNF_RetrofitPart_Ergonomic.label>
+  <DMSNF_RetrofitPart_Ergonomic.description>Adjustable arms, damping pads, and custom tool racks to reduce fatigue and speed up hand work. Effect: work speed +15%.</DMSNF_RetrofitPart_Ergonomic.description>
+</LanguageData>

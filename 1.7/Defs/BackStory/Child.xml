@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+    <BackstoryDef>
+        <defName>DMSNF_Child0A</defName>
+        <shuffleable>true</shuffleable>
+        <title>轨道弃孩</title>
+        <description>[PAWN_nameDef]被殖民舰队的一支轨道探索小队在一处废弃轨道设施的低温休眠仓中发现,无任何身份记录。随后在星球地面上被抚养长大</description>
+        <titleShort>弃孩</titleShort>                         
+        <slot>Childhood</slot>
+        <spawnCategories>
+            <li>DMSCommon</li>
+            <li>FleetChild</li>
+        </spawnCategories>
+         <skillGains>
+            <Construction>2</Construction>
+            <Intellectual>2</Intellectual>
+        </skillGains>       
+    </BackstoryDef>
+
+    <BackstoryDef>
+        <defName>DMSNF_Child0B</defName>
+        <shuffleable>true</shuffleable>
+        <title>小机械迷</title>       
+        <titleShort>机械迷</titleShort>
+        <description>[PAWN_nameDef]在殖民舰队长大。第一次见到机兵时，[PAWN_pronoun]就被那些精密的钢铁造物深深吸引。舰船上的一切运转的机械都让[PAWN_pronoun]着迷。</description>
+        <slot>Childhood</slot>
+        <spawnCategories>
+            <li>DMSCommon</li>
+            <li>FleetChild</li>
+        </spawnCategories>
+        <skillGains>
+            <Intellectual>3</Intellectual>
+            <Construction>4</Construction>
+            <Crafting>4</Crafting>
+        </skillGains>
+    </BackstoryDef>
+
+</Defs>

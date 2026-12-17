@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MustPlaceOnLaunchpadCenter>The rocket must be placed at the center of the launch pad.</MustPlaceOnLaunchpadCenter>
+  <RocketTooLargeForLaunchpad>This rocket cannot launch from this pad: {0} is too large for {1}.</RocketTooLargeForLaunchpad>
+  <LaunchpadOccupied>This launch pad is already occupied by another rocket.</LaunchpadOccupied>
+  <DMSNFRocketOnVanillaLauncherNotAllowed>DMSNF rockets cannot launch from vanilla transport pod launchers. Build a DMSNF launch pad.</DMSNFRocketOnVanillaLauncherNotAllowed>
+
+  <MustPlaceReturnedOnLaunchpadCenter>Place the returned booster at the center of the launch pad to rebuild.</MustPlaceReturnedOnLaunchpadCenter>
+  <ReturnedTooLargeForLaunchpad>This returned booster cannot be rebuilt on this pad: {0} is too large for {1}. A larger launch pad is required.</ReturnedTooLargeForLaunchpad>
+
+  <RebuildRocket>Rebuild rocket</RebuildRocket>
+  <RebuildRocketDesc>Use a returned first-stage booster to convert it into a rocket frame. Colonists will then deliver remaining materials and finish construction. Remaining materials: {0}</RebuildRocketDesc>
+  <RebuildJobStarted>Assigned {0} to rebuild {1}.</RebuildJobStarted>
+  <NoAvailableWorkerForRebuild>No colonist is available for rebuild work. Assign construction work, or select a colonist and click the button.</NoAvailableWorkerForRebuild>
+  <RocketRebuiltSuccess>Successfully rebuilt {0}.</RocketRebuiltSuccess>
+  <CannotFindResourceForRebuild>Not enough {0} found.</CannotFindResourceForRebuild>
+  <RebuildMissingMaterials>Cannot start rebuild. Missing materials:\n{0}</RebuildMissingMaterials>
+  <RebuildMissingMaterialsLine>{0}: {1}/{2} (missing {3})</RebuildMissingMaterialsLine>
+
+  <PlaceReturnedLaunchpadGuide>Place the first-stage booster at the launch pad center (green marker) to rebuild the rocket</PlaceReturnedLaunchpadGuide>
+  <PlaceRocketLaunchpadGuide>Place the rocket at the launch pad center (green marker)</PlaceRocketLaunchpadGuide>
+
+  <NotOnLaunchpad>Not on a launch pad</NotOnLaunchpad>
+  <NotOnDMSNFLaunchpad>Must be on a DMSNF launch pad</NotOnDMSNFLaunchpad>
+  <NotOnLaunchpadCenter>Must be moved to launch pad center</NotOnLaunchpadCenter>
+  <RebuildRequiresClaim>Claim the booster before rebuilding.</RebuildRequiresClaim>
+  <LaunchpadTooSmallForRebuild>This launch pad cannot rebuild {0} ({1} is too small)</LaunchpadTooSmallForRebuild>
+  <RebuildDisabledReason>Cannot rebuild: {0}</RebuildDisabledReason>
+
+  <DMSNFBoosterReturned>First-stage booster of {0} has returned.</DMSNFBoosterReturned>
+  <RocketRebuildFrameReady>The booster has been converted into a rocket frame. Colonists can now deliver materials and build it.</RocketRebuildFrameReady>
+  <RebuildFrameConvertFailed>Failed to convert the booster into a rocket frame.</RebuildFrameConvertFailed>
+  <RebuildFrameTargetDefMissing>Rebuild target definition is missing or invalid: {0}.</RebuildFrameTargetDefMissing>
+</LanguageData>

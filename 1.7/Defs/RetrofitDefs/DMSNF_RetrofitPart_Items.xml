@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 基础改造组件定义（父类） -->
+  <ThingDef Name="DMSNF_RetrofitPartBase" ParentName="ResourceBase" Abstract="True">
+    <description>用于改造生产设施的专用组件。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Default</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>5</Mass>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>5</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- 具体改造组件定义 -->
+
+  <!-- 自动化改装组件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Automation</defName>
+    <label>自动化改装组件</label>
+    <description>用于安装自动化改装，使精密机械工作台支持自动任务队列。效果：支持自动任务队列；空闲时耗电归零；工作时耗电 +160%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Automation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>630</MarketValue>
+      <Mass>8</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 标准化改装组件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Standard</defName>
+    <label>标准化改装组件</label>
+    <description>一套包含精密校准工具、公制紧固件组与通用接口转换板的升级组件，为奈良重工的设备带来更高的运行稳定性和效率。安装后为工作台+25%工作效率。效果：工作效率 +25%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Standard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>605</MarketValue>
+      <Mass>7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 变频驱动套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_VFD</defName>
+    <label>变频驱动套件</label>
+    <description>一套包含变频器、传感器与控制主板的驱动改装套件，用于优化电机转速，显著提高机械设备的运行效率。效果：工作效率 +50%；电力消耗 +250W。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/VFD</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>463</MarketValue>
+      <Mass>6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 钨钢切割套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Cutting</defName>
+    <label>钨钢切割套件</label>
+    <description>一套由高强度钨钢合金制成的替换刀头及适配卡爪，能够有效提高切削效率和加工精度。效果：工作效率 +25%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Cutting</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>517</MarketValue>
+      <Mass>9</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 燃烧优化套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Combustion</defName>
+    <label>燃烧优化套件</label>
+    <description>一套用于改进燃烧室结构和烟气流道的升级组件，可使燃料燃烧更加充分，提升设备的加热效率。效果：工作效率 +20%；燃料消耗率 -40%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Combustion</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>416</MarketValue>
+      <Mass>7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 催化反应套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Chemical</defName>
+    <label>催化反应套件</label>
+    <description>内置了高活性纳米催化剂的管道升级模块，可大幅缩短化学合成所需的反应时间。效果：工作效率 +25%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Chemical</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>617</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- PID温控套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_PID</defName>
+    <label>PID温控套件</label>
+    <description>一套工业级的微电脑PID温控系统组件，用于精准控制加热设备的温度波动，提高整体处理效率。效果：工作效率 +20%；电力消耗 +20W。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/PID</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>491</MarketValue>
+      <Mass>5.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 伺服驱动缝纫套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Sewing</defName>
+    <label>伺服驱动缝纫套件</label>
+    <description>包含直驱伺服电机与同步带的传动升级套件，专为提高缝纫及裁缝类工作台的运转速度而设计。效果：工作效率 +30%；电力消耗 +30W。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Sewing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>297</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 电液伺服锤击套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_ServoHammer</defName>
+    <label>电液伺服锤击套件</label>
+    <description>结合了液压力量与伺服精准控制的高级锻造升级模块，可大幅提升重型锻打工作的效率。效果：工作效率 +35%；电力消耗 +40W。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/ServoHammer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>688</MarketValue>
+      <Mass>11</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 感应熔炼控制套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Induction</defName>
+    <label>感应熔炼控制套件</label>
+    <description>一套用于优化中高频电磁感应线圈的控制组件，能够显著加快金属的熔化速度。效果：工作效率 +30%；电力消耗 +35W。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Induction</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>918</MarketValue>
+      <Mass>6.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 人体工学套件 -->
+  <ThingDef ParentName="DMSNF_RetrofitPartBase">
+    <defName>DMSNF_RetrofitPart_Ergonomic</defName>
+    <label>人体工学套件</label>
+    <description>包含可调式悬臂、减震垫与定制工具挂架的改善套件，旨在减少操作者的疲劳，提升手工制作效率。效果：工作效率 +15%。</description>
+    <graphicData>
+      <texPath>Things/Resource/RetrofitParts/Ergonomic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>228</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+  </ThingDef>
+
+</Defs>

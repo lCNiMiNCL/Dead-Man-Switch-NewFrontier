@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.302
+          cache: true
+          cache-dependency-path: Source/DMSNF/DMSNF.csproj
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build DMSNF (Debug)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Debug -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_debug -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Build DMSNF (Release)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_release -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Verify deterministic Release build
+        shell: pwsh
+        run: |
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_a -p:AppendTargetFrameworkToOutputPath=false
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_b -p:AppendTargetFrameworkToOutputPath=false
+          $hashA = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          $hashB = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_b/DMSNF.dll").Hash
+          if ($hashA -ne $hashB) {
+            Write-Host "hashA=$hashA"
+            Write-Host "hashB=$hashB"
+            throw "Deterministic build check failed: same source produced different DLL bytes"
+          }
+
+      - name: Verify committed DLL consistency
+        shell: pwsh
+        run: |
+          $committed = (Get-FileHash "Assemblies/DMSNF.dll").Hash
+          $built = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          if ($committed -ne $built) {
+            Write-Host "committed=$committed"
+            Write-Host "built    =$built"
+            throw "Committed Assemblies/DMSNF.dll differs from CI Release build. Rebuild with tools/rebuild-dll.ps1 using the pinned SDK and commit separately."
+          }
+
+      - name: Run unit tests (if any)
+        shell: pwsh
+        run: |
+          $testProjects = Get-ChildItem -Path Source -Recurse -Filter "*Tests.csproj" -ErrorAction SilentlyContinue
+          if ($testProjects.Count -gt 0) {
+            foreach ($project in $testProjects) {
+              dotnet test $project.FullName --configuration Debug -v:minimal
+            }
+          } else {
+            Write-Host "No test projects found; skipping unit tests."
+          }
+
+      - name: Validate XML / DefOf / localization
+        run: python tools/validate_config.py
+      - name: Verify formatting (test project)
+        run: dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes --no-restore
+
+
+      - name: Upload DMSNF.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmsnf-dll
+          path: ${{ runner.temp }}/dmsnf_release/DMSNF.dll

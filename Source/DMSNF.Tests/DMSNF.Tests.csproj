@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 只链接纯逻辑源码，不引用 DMSNF 工程或游戏 DLL。 -->
+    <Compile Include="..\DMSNF\ColonialOffice\Procurement\ProcurementSplitMath.cs" Link="Source\ProcurementSplitMath.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Procurement\ProcurementSuspensionRules.cs" Link="Source\ProcurementSuspensionRules.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Procurement\ProcurementPayoutMath.cs" Link="Source\ProcurementPayoutMath.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Procurement\ProcurementQuantityMath.cs" Link="Source\ProcurementQuantityMath.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Procurement\ProcurementProgressMath.cs" Link="Source\ProcurementProgressMath.cs" />
+    <Compile Include="..\DMSNF\MechCharger\MechChargerContainerState.cs" Link="Source\MechChargerContainerState.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Materiel\MaterielAllowanceMath.cs" Link="Source\MaterielAllowanceMath.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Materiel\MaterielEconomyRates.cs" Link="Source\MaterielEconomyRates.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Def\MaterielAllowanceFormula.cs" Link="Source\MaterielAllowanceFormula.cs" />
+    <Compile Include="..\DMSNF\ColonialOffice\Def\MaterielCategory.cs" Link="Source\MaterielCategory.cs" />
+    <Compile Include="..\DMSNF\RailAutomation\RailCommand.cs" Link="Source\RailCommand.cs" />
+    <Compile Include="..\DMSNF\RailAutomation\RailBaseStationMath.cs" Link="Source\RailBaseStationMath.cs" />
+  </ItemGroup>
+
+</Project>

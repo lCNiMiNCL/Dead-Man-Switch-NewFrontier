@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_ShieldBuffer_GizmoLabel>Shield</DMSNF_ShieldBuffer_GizmoLabel>
+  <DMSNF_ShieldBuffer_GizmoDesc>Activate the Pulse Shield and generate a kinetic repulsion field. While active, the buffer discharges over time. When empty, the shield turns off and the buffer recharges from the grid.</DMSNF_ShieldBuffer_GizmoDesc>
+  <DMSNF_ShieldBuffer_NoCharge>Buffer empty — recharge before enabling.</DMSNF_ShieldBuffer_NoCharge>
+  <DMSNF_ShieldBuffer_ChargePct>Buffer charge: {0}</DMSNF_ShieldBuffer_ChargePct>
+  <DMSNF_ShieldBuffer_StateOn>Shield: on</DMSNF_ShieldBuffer_StateOn>
+  <DMSNF_ShieldBuffer_StateOff>Shield: off</DMSNF_ShieldBuffer_StateOff>
+  <DMSNF_ShieldBuffer_Charging>Drawing power to recharge buffer.</DMSNF_ShieldBuffer_Charging>
+</LanguageData>

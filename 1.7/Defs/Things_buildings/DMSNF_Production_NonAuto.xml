@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+ <!--改进型建筑 -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Improved_Deep_Drill</defName>
+    <label>改良深钻井</label>
+    <tickerType>Normal</tickerType>
+    <description>一种经过改进的钻井装置，使用了强度更高的钻头，使可开采的范围更大。</description>
+    <designationCategory>Production</designationCategory>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/Improved_Deepdrill</texPath>
+      <drawSize>(2,2)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(0.52, 0.53, 0.09)</volume>
+        <offset>(0,0,-0.43)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Production</designationCategory>
+    <specialDisplayRadius>9</specialDisplayRadius> <!-- 9格半径-->
+    <rotatable>true</rotatable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <uiIconOffset>(0, 0.03)</uiIconOffset>
+    <uiIconScale>0.85</uiIconScale>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <building>
+      <uninstallWork>1800</uninstallWork>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Tungsteel>20</Tungsteel>
+    </costList>
+    <placeWorkers>
+      <li>PlaceWorker_DeepDrill</li> 
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+      <li>PlaceWorker_InvalidOverSubstructure</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <researchPrerequisites>
+      <li>DeepDrilling</li>
+      <li>DMS_Material</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-25</Beauty>
+      <Mass>50</Mass>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="DMSNF.CompProperties_ImprovedDeepDrill"/>
+      <li Class="CompProperties_CreatesInfestations"/>
+    </comps>
+    <modExtensions>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Electric</li>
+          <li>Mechanical</li>
+          <li>Drill</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!--实验性建筑 -->
+
+  <ThingDef ParentName="DMS_BenchBase">
+    <defName>DMSNF_ManualPress</defName>
+    <label>手工冲压机</label>
+    <description>一种需要手动操作的压力加工设备，能够进行相对简单的冲压作业，被用于满足过渡时期设备或某些袖珍型基地的需求。</description>
+    <designationCategory>DMS_Category</designationCategory>
+    <graphicData>
+      <texPath>Things/Building/ManualPress/ManualPress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>15</Mass>
+      <WorkToBuild>3600</WorkToBuild>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.25</Flammability>
+      <Cleanliness>-5</Cleanliness>
+      <WorkTableWorkSpeedFactor>0.90</WorkTableWorkSpeedFactor>
+    </statBases>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <size>(2,1)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <recipes>
+    </recipes>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>600</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Smithing</li>
+      <li>DMS_Material</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Fortified.ModExtension_RecipeInheritance">
+        <inheritRecipesFrom>
+          <li>ElectricSmithy</li>
+        </inheritRecipesFrom>
+      </li>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Mechanical</li>
+          <li>Forging</li>
+          <li>Electric</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </modExtensions>
+    <minifiedDef>MinifiedThing</minifiedDef>
+  </ThingDef>
+
+</Defs>

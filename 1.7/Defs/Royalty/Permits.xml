@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RoyalTitlePermitDef>
+    <defName>DMSNF_AdditionalBandwidthSupport</defName>
+    <label>额外带宽支援</label>
+    <description>与殖民舰队的数据中继空间站连接,获取更多的带宽支援。提供的带宽大小取决于申请者的官阶。除非申请人死亡或叛逃，否则该支持将长期有效。</description>
+    <workerClass>Fortified.RoyalTitlePermitWorker_Bandwidth</workerClass>
+    <minTitle>DMS_WarrantOfficer</minTitle>
+    <faction>DMS_Army</faction>
+    <permitPointCost>1</permitPointCost>
+    <uiPosition>(0,3)</uiPosition>
+    <cooldownDays>30</cooldownDays>
+    <royalAid>
+      <favorCost>1</favorCost>
+    </royalAid>
+    <modExtensions>
+      <li Class="Fortified.BandwidthSupportExtension">
+        <hediff>DMS_Advancedbandwidthprotocol</hediff>
+        <titles>
+          <li>
+            <title>DMS_WarrantOfficer</title>
+            <level>1</level>
+          </li>
+          <li>
+            <title>DMS_Lieutenant</title>
+            <level>2</level>
+          </li>
+          <li>
+            <title>DMS_Captain</title>
+            <level>3</level>
+          </li>
+          <li>
+            <title>DMS_Major</title>
+            <level>4</level>
+          </li>
+          <li>
+            <title>DMS_Colonel</title>
+            <level>5</level>
+          </li>
+          <li>
+            <title>DMS_Brigadier</title>
+            <level>6</level>
+          </li>
+        </titles>
+      </li>
+    </modExtensions>
+  </RoyalTitlePermitDef>
+
+<!-- 
+
+  <RoyalTitlePermitDef>
+    <defName>DMSNF_Drone_formation_bombing</defName>
+    <label>无人机编队轰炸</label>
+    <description>呼叫无人机对目标位置周围进行一次轰炸.</description>
+    <workerClass>RoyalTitlePermitWorker_OrbitalStrike</workerClass>
+    <minTitle>DMS_Brigadier</minTitle>
+    <faction>DMS_Army</faction>
+    <permitPointCost>1</permitPointCost>
+    <prerequisite>DMS_CallOrbitalSalvo</prerequisite>
+    <cooldownDays>4</cooldownDays>
+    <uiPosition>(2,5)</uiPosition>
+    <royalAid>
+      <favorCost>8</favorCost>
+      <targetingRange>44.9</targetingRange>
+      <radius>17.5</radius>
+      <explosionRadiusRange>5.9</explosionRadiusRange>
+      <explosionCount>15</explosionCount>
+      <intervalTicks>60</intervalTicks>
+      <warmupTicks>120</warmupTicks>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef>
+    <defName>DMSNF_orbital_bombardmentI</defName>
+    <label>轨道急促射</label>
+    <description>指示一座在行星低轨道的UOAF"Gorgon"对目标位置周围进行一轮203mm火炮急促射.</description>
+    <workerClass>RoyalTitlePermitWorker_OrbitalStrike</workerClass>
+    <minTitle>DMS_Colonel</minTitle>
+    <faction>DMS_Army</faction>
+    <permitPointCost>1</permitPointCost>
+    <cooldownDays>5</cooldownDays>
+    <uiPosition>(3,5)</uiPosition>
+    <royalAid>
+      <favorCost>8</favorCost>
+      <targetingRange>50</targetingRange>
+      <radius>10</radius>
+      <explosionRadiusRange>6</explosionRadiusRange>
+      <explosionCount>15</explosionCount>
+      <intervalTicks>60</intervalTicks>
+      <warmupTicks>120</warmupTicks>
+    </royalAid>
+  </RoyalTitlePermitDef>
+
+  <RoyalTitlePermitDef>
+    <defName>DMSNF_orbital_bombardmentII</defName>
+    <label>轨道效力射</label>
+    <description>指示数座在行星低轨道的UOAF"Gorgon"对目标位置周围进行一轮203mm火炮效力射.</description>
+    <workerClass>RoyalTitlePermitWorker_OrbitalStrike</workerClass>
+    <minTitle>DMS_Brigadier</minTitle>
+    <faction>DMS_Army</faction>
+    <permitPointCost>1</permitPointCost>
+    <prerequisite>DMSNF_orbital_bombardmentI</prerequisite>
+    <cooldownDays>10</cooldownDays>
+    <uiPosition>(4,5)</uiPosition>
+    <royalAid>
+      <favorCost>10</favorCost>
+      <targetingRange>60</targetingRange>
+      <radius>20</radius>
+      <explosionRadiusRange>10</explosionRadiusRange>
+      <explosionCount>20</explosionCount>
+      <intervalTicks>60</intervalTicks>
+      <warmupTicks>120</warmupTicks>
+    </royalAid>
+  </RoyalTitlePermitDef>
+ 
+ -->
+</Defs>

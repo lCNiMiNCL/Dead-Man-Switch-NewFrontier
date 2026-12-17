@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 殖民办公室军事支援编队（B1′）：各 PawnGroupKindDef 对应 Patch DMS_Army 中 makers，见 DMSNF_Patches_DMS_Army_SupportCombat.xml -->
+<Defs>
+  <PawnGroupKindDef>
+    <defName>DMS_SupportCombat_Line</defName>
+    <label>DMS support combat line</label>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  <PawnGroupKindDef>
+    <defName>DMS_SupportCombat_Assault</defName>
+    <label>DMS support combat assault</label>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  <PawnGroupKindDef>
+    <defName>DMS_SupportCombat_DragoonSweep</defName>
+    <label>DMS support combat dragoon sweep</label>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  <PawnGroupKindDef>
+    <defName>DMS_SupportCombat_DragoonSweep_Fallback</defName>
+    <label>DMS support combat dragoon sweep fallback</label>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  <PawnGroupKindDef>
+    <defName>DMS_SupportCombat_Heavy</defName>
+    <label>DMS support combat heavy</label>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+</Defs>

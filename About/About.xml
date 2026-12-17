@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>The Dead Man's Switch - New Frontier</name>
+	<author>NewFrontierTeam</author>
+	<packageId>DMS.Submod.NewFrontier</packageId>
+	<modVersion IgnoreIfNoMatchingField="true">0.4.0</modVersion>
+	<modIconPath IgnoreIfNoMatchingField="true">UI/DMSNF_ModIcon</modIconPath>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+			<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>ludeon.rimworld.biotech</packageId>
+			<displayName>Biotech</displayName>
+		</li>
+		<li>
+			<packageId>Aoba.DeadManSwitch.Core</packageId>
+			<displayName>The Dead Man's Switch</displayName>
+			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3121742525</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>AOBA.Framework</packageId>
+			<displayName>Fortified Feature Framework</displayName>
+			<downloadUrl>https://github.com/AobaKuma/Fortified-Framework</downloadUrl>
+			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3498575851</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>AOBA.USAC.Core</li>
+		<li>AOBA.Framework</li>
+		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+		<li>CETeam.CombatExtended</li>
+		<li>Aoba.DeadManSwitch.Core</li>
+		<li>Aoba.Fortress.Industrial</li>
+		<li>Aoba.Fortress.Industrial.Citadel</li>
+		<li>BreadMo.Cinders</li>
+		<li>Aoba.DeadManSwitch.Expedition</li>
+		<li>VanillaExpanded.VFEProduction</li>
+		<li>VanillaExpanded.VFEPower</li>
+	</loadAfter>
+	<description>“新边疆”是失能机关的拓展模组，聚焦于殖民舰队技术的迭代与在地化融合。它增添了更多工业设备、电力设施与新型材料，并扩展了多种功能的机兵单位与武器系统。模组还增强了与殖民舰队交互的内容，并注重与其他模组的联动兼容。</description>
+</ModMetaData>

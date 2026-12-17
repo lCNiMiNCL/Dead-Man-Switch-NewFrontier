@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--改进型建筑 -->
+
+    <ThingDef ParentName="DMS_AutofacturerBenchBase">
+        <defName>DMSNF_Continuous_Sintering_Furnace</defName>
+        <label>连续式烧结炉</label>
+        <description>连续式烧结炉是一种高效、自动化程度高的大型工业烧结设备，通过步进梁移动料舟，与间歇式烧结炉相比效率更高。</description>
+        <designationCategory>DMS_Category</designationCategory>
+        <graphicData>
+            <texPath>Things/Building/ContinuousSinteringFurnace/Continuous_Sintering_Furnace</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(11,6)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <costList>
+            <Steel>800</Steel>
+            <ComponentIndustrial>8</ComponentIndustrial>
+        </costList>
+        <statBases>
+            <WorkToBuild>8000</WorkToBuild>
+            <MaxHitPoints>3600</MaxHitPoints>
+            <Flammability>0</Flammability>
+            <Cleanliness>-10</Cleanliness>
+            <WorkTableWorkSpeedFactor>4.0</WorkTableWorkSpeedFactor>
+        </statBases>
+        <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+        <size>(8,4)</size>
+        <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+        <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+        <recipes/>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>3000</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(217,112,33,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>3</heatPerSecond>
+      </li>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+        <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Smithing</li>
+      <li>DMS_Autofacturer</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Melting</li>
+          <li>Electric</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+      <li Class="Fortified.ModExtension_AutoWorkTable">
+        <northOnly>true</northOnly>
+        <activeMote>DMS_Mote_SinteringFurnaceActive</activeMote>
+        <skills>
+          <li>
+            <key>Crafting</key>
+            <value>10</value>
+          </li>
+        </skills>
+      </li>
+      <li Class="Fortified.ModExtension_RecipeInheritance">
+        <inheritRecipesFrom>
+          <li>ElectricSmelter</li>
+        </inheritRecipesFrom>
+      </li>
+    </modExtensions>
+    </ThingDef>
+
+<!-- 自动化设施-->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_Fueldrillingwell</defName>
+    <thingClass>DMSNF.Building_AutoFacilityBuffered</thingClass>
+    <label>自动燃料钻井</label>
+    <description>一种高效的工业钻井设备，通过电力驱动和钨钢钻头，从深层岩层中提取原油并裂解合成化合燃料。内置蓄能缓冲：缓冲未满且可充电时耗电 1800W，缓冲充满后维持耗电 1200W，不可充电（断网/太阳耀斑/锁定）时为 0W。设施仅在“缓冲有电+有钨钢耗材”时运转。仅能在地表工作。</description>
+    <designationCategory>DMS_Category</designationCategory>
+    <graphicData>
+      <texPath>Things/Building/Fueldrillingwell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4, 4)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <costList>
+      <Steel>250</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Tungsteel>50</Tungsteel>
+    </costList>
+    <building>
+      <spawnedConceptLearnOpportunity>DMS_Autofacturer</spawnedConceptLearnOpportunity>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="DMSNF.CompProperties_PowerBuffer">
+        <powerChargingWatts>1800</powerChargingWatts>
+        <powerFullWatts>1200</powerFullWatts>
+        <maxChargeTicks>120000</maxChargeTicks>
+        <chargePerUpdate>120</chargePerUpdate>
+        <drainPerUpdate>60</drainPerUpdate>
+      </li>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>5</fuelConsumptionRate>
+        <fuelCapacity>50.0</fuelCapacity>
+        <functionsInVacuum MayRequire="Ludeon.RimWorld.Odyssey">false</functionsInVacuum>
+        <fuelFilter>
+          <thingDefs>
+            <li>Tungsteel</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+      </li>
+      <!-- 自定义产出系统 -->
+      <li Class="DMSNF.CompProperties_FuelAndPowerSpawner">
+        <thingToSpawn>Chemfuel</thingToSpawn>
+        <spawnCount>150</spawnCount>
+        <spawnIntervalTicks>60000</spawnIntervalTicks>
+        <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
+      </li>
+      <!-- 开工钻探期：建成后先补 100 钢铁，再钻探 3 天，期间不产出 -->
+      <li Class="DMSNF.CompProperties_DrillingCommission">
+        <requiredSteel>100</requiredSteel>
+        <drillingTicks>180000</drillingTicks>
+        <requirePowerDuringDrilling>true</requirePowerDuringDrilling>
+        <resetSpawnerOnComplete>true</resetSpawnerOnComplete>
+      </li>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+        <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+      </li>
+    </comps>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>-10</Beauty>
+      <WorkToBuild>8000</WorkToBuild>
+      <Cleanliness>-10</Cleanliness>
+      <Mass>50</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <tickerType>Normal</tickerType>
+    <size>(3, 3)</size>
+    <fillPercent>1.0</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <passability>Impassable</passability>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <researchPrerequisites>
+      <li>DMS_Autofacturer</li>
+      <li>DeepDrilling</li>
+      <li>BiofuelRefining</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="DMSNF.ModExtension_PowerBufferBarDraw">
+        <size>(0.9,0.055)</size>
+        <offset>(-0.5,0.1,0.15)</offset>
+      </li>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Chemical</li>
+          <li>Drill</li>
+          <li>Electric</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_DeepDrill_Auto</defName>
+    <label>自动钻井矿机</label>
+    <description>一种高效的自动化深钻井设备，配备了钨钢钻头与自动采集系统，无需人工操作即可持续开采深层矿物资源，当深层矿物耗尽后会自动转为开采基岩。内置蓄能缓冲：缓冲未满且可充电时耗电 800W，缓冲充满后维持耗电 500W，不可充电（断网/太阳耀斑/锁定）时为 0W。设施仅在“缓冲有电+有钨钢耗材”时运转。仅能在地表工作。</description>
+    <thingClass>DMSNF.Building_AutoFacilityBuffered</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <designationCategory>DMS_Category</designationCategory>
+    <graphicData>
+      <texPath>Things/Building/Auto_Drilling_Miner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.5, 6.5)</drawSize>
+      <drawOffset>(0,0,-0.5)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.5, 0.6, 1.5)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3, 3)</size>
+    <altitudeLayer>ItemImportant</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1.0</fillPercent>
+    <specialDisplayRadius>9</specialDisplayRadius>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>  
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <costList>
+      <Steel>300</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentStamped>2</ComponentStamped>
+      <Tungsteel>50</Tungsteel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-15</Beauty>
+      <Mass>80</Mass>
+    </statBases>
+    <building>
+      <uninstallWork>1500</uninstallWork>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_DeepDrill</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+      <li>PlaceWorker_InvalidOverSubstructure</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <researchPrerequisites>
+      <li>DeepDrilling</li>
+      <li>DMS_Autofacturer</li>
+    </researchPrerequisites>
+    <comps>
+      <!--  原版深钻组件（必须保留，用于虫害系统、UI识别） -->
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_DeepDrill"/>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="DMSNF.CompProperties_PowerBuffer">
+        <powerChargingWatts>800</powerChargingWatts>
+        <powerFullWatts>500</powerFullWatts>
+        <maxChargeTicks>120000</maxChargeTicks>
+        <chargePerUpdate>120</chargePerUpdate>
+        <drainPerUpdate>60</drainPerUpdate>
+      </li>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>5</fuelConsumptionRate>
+        <fuelCapacity>50</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <functionsInVacuum MayRequire="Ludeon.RimWorld.Odyssey">false</functionsInVacuum>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <fuelFilter>
+          <thingDefs>
+            <li>Tungsteel</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+      <li Class="CompProperties_CreatesInfestations"/>
+      <!-- 自动工作 -->
+      <li Class="DMSNF.CompProperties_AutoMiner">
+        <autoWorkSpeed>6.13</autoWorkSpeed>
+        <yieldFactor>0.9</yieldFactor>
+        <tickInterval>60</tickInterval>
+      </li>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+        <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+      </li>
+    </comps>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <modExtensions>
+      <li Class="DMSNF.ModExtension_PowerBufferBarDraw">
+        <size>(1.2,0.06)</size>
+        <offset>(-0.4,0.1,0.25)</offset>
+      </li>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Electric</li>
+          <li>Drill</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="DMS_AutofacturerBenchBase">
+    <defName>DMSNF_ICS</defName>
+    <label>综合烹调系统</label>
+    <description>一个自动化的综合烹饪台。包含一个自动屠宰机，三台利用高速循环热风实现均匀烘烤的风烘炉以及一个多功能烹炒锅。</description>
+    <designationCategory>Production</designationCategory>
+    <graphicData>
+        <texPath>Things/Building/ICS/ICS</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(6,6)</drawSize>
+        <drawOffsetNorth>(0,0,0.5)</drawOffsetNorth>
+        <drawOffsetSouth>(0,0,0.5)</drawOffsetSouth>
+        <damageData>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+            <cornerBL>Damage/Corner</cornerBL>
+            <cornerBR>Damage/Corner</cornerBR>
+        </damageData>
+    </graphicData>
+    <costList>
+        <Steel>400</Steel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <statBases>
+        <WorkToBuild>5000</WorkToBuild>
+        <MaxHitPoints>800</MaxHitPoints>
+        <Flammability>0</Flammability>
+        <Cleanliness>0</Cleanliness>
+        <WorkTableWorkSpeedFactor>2.0</WorkTableWorkSpeedFactor>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <size>(4,2)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <recipes/>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <building>
+      <isMealSource>true</isMealSource>
+      <spawnedConceptLearnOpportunity>DMS_Autofacturer</spawnedConceptLearnOpportunity>
+      <heatPerTickWhileWorking>0.10</heatPerTickWhileWorking>
+      <workTableRoomRole>Kitchen</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>900</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>48</heatPerSecond>
+      </li>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+        <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>DMS_Autofacturer</li>
+    </researchPrerequisites>
+    <modExtensions>
+        <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+            <capabilityTags>
+                <li>Heating</li>
+                <li>Electric</li>
+                <li>Nara</li>
+            </capabilityTags>
+        </li>
+        <li Class="Fortified.ModExtension_AutoWorkTable">
+            <northOnly>true</northOnly>
+            <activeMote>DMS_Mote_SinteringFurnaceActive</activeMote>
+            <skills>
+                <li>
+                    <key>Cooking</key>  <!-- 只要你会一点烹饪就能用 -->
+                    <value>2</value>
+                </li>
+            </skills>
+        </li>
+        <li Class="Fortified.ModExtension_RecipeInheritance">
+            <inheritRecipesFrom>
+                <li>ElectricStove</li>
+                <li>TableButcher</li>
+            </inheritRecipesFrom>
+        </li>
+    </modExtensions>
+</ThingDef>
+<!-- 生物化学科技-->
+
+<ThingDef ParentName="DMS_AutofacturerBenchBase">
+    <defName>DMSNF_Cleanbench</defName>
+    <label>超净工作台</label>
+    <description>一种配备高效过滤系统的封闭式工作台，可在局部空间内创造超洁净环境，适用于生物样本处理、无菌制剂配制等对空气洁净度要求极高的工艺。</description>
+    <graphicData>
+      <texPath>Things/Building/Cleanbench/Cleanbench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(4.5,3.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>3500</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Cleanliness>0</Cleanliness>
+      <WorkTableWorkSpeedFactor>1.5</WorkTableWorkSpeedFactor>
+    </statBases>
+    <size>(3,2)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <spawnedConceptLearnOpportunity>DMS_Autofacturer</spawnedConceptLearnOpportunity>
+      <paintable>true</paintable>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+    <comps>
+      <!-- 电力组件（自动工作台必需） -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>150</basePowerConsumption>
+        <idlePowerDraw>25</idlePowerDraw>
+      </li>
+      <!-- 发光（可选，表示运行状态） -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,220,255,0)</glowColor> <!--冷白色灯光-->
+      </li>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+        <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>DrugProduction</li>
+      <li>DMS_Plasfiber</li>
+      <li>DMS_Autofacturer</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Fortified.ModExtension_AutoWorkTable">
+        <workTime>250</workTime> <!-- 比烧结炉快，精密操作 -->
+        <workAmountPerStage>8000</workAmountPerStage> <!-- 每阶段工作量适中 -->
+        <skills>
+          <li>
+            <key>Crafting</key>
+            <value>4</value> <!-- 需要一定技能操作精密设备 -->
+          </li>
+        </skills>
+      </li>
+      <li Class="Fortified.ModExtension_RecipeInheritance">
+          <inheritRecipesFrom>
+            <li>DrugLab</li>
+          </inheritRecipesFrom>
+      </li>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Chemical</li>
+          <li>Electric</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+<ThingDef ParentName="DMS_AutofacturerBenchBase">
+   <defName>DMSNF_Biochemical_Reactor</defName>
+   <label>生化反应釜</label>
+   <description>一种密闭式自动化生物反应设备，用于在严格控制的环境下进行微生物培养、酶催化反应及生物合成过程。</description>
+   <graphicData>
+     <texPath>Things/Building/BiochemicalReactor</texPath>
+     <graphicClass>Graphic_Single</graphicClass>
+     <drawRotated>false</drawRotated>
+     <shaderType>CutoutComplex</shaderType>
+     <drawSize>(3,3)</drawSize>
+     <drawOffset>(0,0,0.5)</drawOffset>
+     <damageData>
+       <cornerTL>Damage/Corner</cornerTL>
+       <cornerTR>Damage/Corner</cornerTR>
+       <cornerBL>Damage/Corner</cornerBL>
+       <cornerBR>Damage/Corner</cornerBR>
+     </damageData>
+   </graphicData>
+   <costList>
+     <Steel>120</Steel>
+     <ComponentIndustrial>4</ComponentIndustrial>
+   </costList>
+   <statBases>
+     <WorkToBuild>3500</WorkToBuild>
+     <MaxHitPoints>120</MaxHitPoints>
+     <Flammability>0</Flammability>
+     <Cleanliness>0</Cleanliness>
+     <WorkTableWorkSpeedFactor>1.5</WorkTableWorkSpeedFactor>
+   </statBases>
+   <size>(2,2)</size>
+   <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+   <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+   <building>
+     <spawnedConceptLearnOpportunity>DMS_Autofacturer</spawnedConceptLearnOpportunity>
+     <paintable>true</paintable>
+     <workTableRoomRole>Laboratory</workTableRoomRole>
+     <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+   </building>
+    <rotatable>true</rotatable>
+   <comps>
+     <li Class="CompProperties_Power">
+       <compClass>CompPowerTrader</compClass>
+       <shortCircuitInRain>true</shortCircuitInRain>
+       <basePowerConsumption>200</basePowerConsumption>
+       <idlePowerDraw>0</idlePowerDraw>
+     </li>
+     <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+       <retrofits>
+          <li>DMSNF_Retrofit_Automation</li>
+          <li>DMSNF_Retrofit_Standard</li>
+          <li>DMSNF_Retrofit_VFD</li>
+          <li>DMSNF_Retro_Tungsten_Cutting</li>
+          <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+          <li>DMSNF_Retro_Chem_Catalyst</li>
+          <li>DMSNF_Retro_HeatElec_PID</li>
+          <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+          <li>DMSNF_Retro_MechElec_ServoHammer</li>
+          <li>DMSNF_Retro_MeltElec_Induction</li>
+          <li>DMSNF_Retro_Craft_Ergonomic</li>
+        </retrofits>
+     </li>
+   </comps>
+   <researchPrerequisites>
+     <li>DrugProduction</li>
+     <li>DMS_Plasfiber</li>
+     <li>DMS_Autofacturer</li>
+   </researchPrerequisites>
+   <modExtensions>
+     <li Class="Fortified.ModExtension_AutoWorkTable">
+       <workTime>250</workTime>
+       <workAmountPerStage>8000</workAmountPerStage>
+       <skills>
+         <li>
+           <key>Crafting</key>
+           <value>4</value>
+         </li>
+       </skills>
+     </li>
+     <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+       <capabilityTags>
+         <li>Chemical</li>
+         <li>Electric</li>
+         <li>Nara</li>
+       </capabilityTags>
+     </li>
+   </modExtensions>
+ </ThingDef>
+</Defs>
