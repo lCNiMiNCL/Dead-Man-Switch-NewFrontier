@@ -1,6 +1,9 @@
 # DMSE 巡航导弹（Missile）机制参考
 
-本文档整理 **参考模组 DMSE**（源码路径：`参考Source/DMSE`）中 **Scorer MLS / 巡航导弹** 从地图升空、飞离地图、世界航行到目标地图再入的完整数据流，供 **DMSNF** 在自定义火箭、Skyfaller 子类或世界物体接力逻辑时对照。叙述以 **RimWorld 1.7** 与 DMSE 当前结构为准；原版 `Skyfaller` 行为以 `Source/RimWorld/Skyfaller.cs` 为准。
+> **历史归档 / 外部参考**：本文是非当前实现依据的外部模组研究记录。归档日期：2026-12-17。
+> 参考源（DMSE 模组）不在本仓库，内容可能随外部版本过期；当前实现 / 主文档见 [`../TransportPod,Shuttle,DMSNF_Rockets机制与实现.md`](../TransportPod,Shuttle,DMSNF_Rockets机制与实现.md)。
+
+本文档整理 **参考模组 DMSE**（历史参考源目录：`参考Source/DMSE`，不在本仓库）中 **Scorer MLS / 巡航导弹** 从地图升空、飞离地图、世界航行到目标地图再入的完整数据流，供 **DMSNF** 在自定义火箭、Skyfaller 子类或世界物体接力逻辑时对照。叙述以 **RimWorld 1.7** 与 DMSE 当时结构为准；原版 `Skyfaller` 行为以 `Source/RimWorld/Skyfaller.cs` 为准。
 
 ---
 
@@ -235,7 +238,7 @@ XML 摘要：**`rotateGraphicTowardsDirection`** 为 true，下落中贴图朝�
 | 世界航线 | 自写 **`Slerp` + `traveledPct`** | 不依赖 **`TravellingTransporters`** 亦可实现点对点航行 |
 | 再入 | 第二套 **ThingDef Skyfaller**（incoming） | 与 DMSNF `DMSNF_RocketSkyfallers.xml` 中离港/入轨分工类似 |
 
-若需与原版运输舱升空对比，可一并阅读同目录 **`TransportPod,Shuttle,DMSNF_Rockets机制与实现.md`** 第 4.1 节（**`DropPodLeaving`** 为 **`Decelerate`**，DMSE 巡航导弹升空为 **`Accelerate`**，二者 **`reversed` 时间轴相同但位移公式不同**）。
+若需与原版运输舱升空对比，可一并阅读 **`../TransportPod,Shuttle,DMSNF_Rockets机制与实现.md`** 第 4.1 节（**`DropPodLeaving`** 为 **`Decelerate`**，DMSE 巡航导弹升空为 **`Accelerate`**，二者 **`reversed` 时间轴相同但位移公式不同**）。
 
 ---
 

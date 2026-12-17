@@ -1,5 +1,7 @@
 # DMSNF Retrofit 改造系统与自动化实现指南
 
+> 最后核对：2026-12-17
+
 本文档总结了 DMSNF 改造系统（Retrofit System）及其自动化分支（DMSNF_Retrofit_Automation）的底层实现细节与当前状态。经过深度性能优化，核心逻辑具备极低 CPU 占用、**Tick / 设施链接等热路径尽量避免分配**，以及高度可配的特点（UI、工作扫描等仍会有常规模组分配）。
 
 ## 实现方案与状态概要
@@ -319,10 +321,9 @@ Retrofit 相关 XPath 补丁**按主题拆成多个文件**，且 **`1.7/Patches
 
 ## 5. 命名空间规范（全库约定）
 
-代码审查（`CR-S2`，见 [TODO_CodeReview.md](./TODO_CodeReview.md)）发现子目录命名空间使用不一致。统一约定如下：
+代码审查（`CR-S2`，见 [TODO_CodeReview.md](./archive/TODO_CodeReview.md)）发现子目录命名空间使用不一致。统一约定如下：
 
 - **新子目录**：一律使用 `DMSNF.<目录名>` 子命名空间（如 `DMSNF.SpaceLaunch.LaunchPad`、`DMSNF.ColonialOffice.Harmony`）。
 - **已平铺目录**：以下目录保持现状（namespace `DMSNF`），**不迁移**，避免牵动 20+ 处 XML 反射引用与全部 using 语句：`AutoFacilities`、`Biological`、`CompProperties`、`Items`、`Security`。
 - **Retrofit 独立命名空间**：`DMS.NF.Retrofit`（及 `DMS.NF.Retrofit.*` 子命名空间）继承自 DMS 母模组命名空间体系，被 Def 根节点、xpath 谓词、driverClass 深度依赖，**保持不动**。
 - **例外**：因 XML 反射引用（`Class="..."` / `thingClass` / `compClass`）按全限定名解析，任何已发布类的命名空间改动必须同步全部 XML 引用并做 Grep 回归。
-

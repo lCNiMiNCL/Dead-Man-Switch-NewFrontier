@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 文档与仓库维护
+
+- 收敛协作文档：分支、冲突与未跟踪文件规则统一并入 `CONTRIBUTING.md`，删除重复流程文档；历史设计与审查资料移入 `Source/DMSNF/Docs/archive/`。
+- CI 拆分为托管 `checks`（单测、配置校验、格式、参考 DLL 守卫）与自托管 `build` / `release`（完整构建与发布）；本机以 `tools/verify-all.ps1` 与 `tools/verify-deterministic.ps1` 完成完整验证。
+- 清理文档与配置中的个人路径与内部协作痕迹，新增脱敏的 RimWorld 1.7 迁移备忘。
+
 ### 修复：自动钻井矿机 / 禁区护盾 贴图与占地对位
 
 - 自动钻井矿机 `DMSNF_DeepDrill_Auto`：贴图为 2160×3840（9:16），原 `drawSize (6.5, 6.5)` 把 9:16 贴图铺进正方片，横向被拉伸约 1.78×；`drawOffset (0,0,-0.5)` 又把整机下压半格，底座落到 3×3 占地之外。改为 `(3.656, 6.5)`（= 6.5 × 2160/3840，保比例）与 `(-0.025, 0, 1.435)`：内容底边（alpha bbox y=3653）压到占地南线；水平按底座板（housing x304-1883，中心 1094）居中，不按含左侧悬臂的整图 bbox（中心 1056）——实机首版用 `+0.041` 时底座整体偏右约 5px。
@@ -11,7 +17,7 @@
 - 纯 XML 改动：未动贴图、未动 `size`、未改 C#、未重建 DLL。`python tools/validate_config.py` 全绿（本分支 10 项检查；两处 `texPath` 已人工核对，指向现存贴图）。
 - 验证：实机第一轮 ghost / 选中框截图与推导一致（钻井底座偏右约 5px、护盾北溢 0.94 格、横向 0.26 格），本轮数值据此回调；第二轮实机仍待确认。
 
-### 清理：更纯净的边疆（第一批，分支 `feat/purer-frontier`）
+### 清理：更纯净的边疆（第一批，2026-11 清理批次）
 
 - 删除毕兹（BZ）整条化武链：`HediffDef DMSNF_BZ_Poisoning`、毒气 `ThingDef DMSNF_BZ`、弹丸 `DMSNF_AnestheticGasShell`、`DamageDef DMSNF_BZ`，以及 `Biological.cs` 中的 `CompBiological` / `CompBiologicalWeaponization`。唯一发射器早已注释搁置，这条链已无任何入口。
 - 删除皇家许可「额外带宽支援」（`DMSNF_AdditionalBandwidthSupport`）及其 hediff `DMS_Advancedbandwidthprotocol`，并清掉同文件内 3 条早先注释掉的旧 permit（无人机编队轰炸、轨道急促射/效力射）。
@@ -22,20 +28,20 @@
 - 同步清理中英文 `DMSNF_LaunchPad_Keys.xml` 中全部回收/重建文案（仅保留 4 条发射台放置校验 key），并重建 `Assemblies/DMSNF.dll`。
 - 不提供旧存档兼容：已存在的回收舱、重建 designation、带宽 hediff 等会以 missing def 报错，本分支不做迁移。
 
-### 清理：更纯净的边疆（第二批，分支 `feat/purer-frontier`）
+### 清理：更纯净的边疆（第二批，2026-11 清理批次）
 
-- 删除三条自 `06ec4b6e`（2026-03-28）起整段注释、从未加载的材料线：`ThingDef DMSNF_GPTS`（引力相变钢）、`ThingDef DMSNF_GravityWell_Module`（势阱模块），以及 `RecipeDef DMSNF_Make_GPTS` / `DMSNF_Make_GravityWell_Module` / `DMSNF_Make_Shield_Core`，共 282 行注释块。
+- 删除三条自 2026-03-28 起整段注释、从未加载的材料线：`ThingDef DMSNF_GPTS`（引力相变钢）、`ThingDef DMSNF_GravityWell_Module`（势阱模块），以及 `RecipeDef DMSNF_Make_GPTS` / `DMSNF_Make_GravityWell_Module` / `DMSNF_Make_Shield_Core`，共 282 行注释块。
 - 删除仅被上述注释块引用的 `GPTS_icon.png` / `GWM_icon.png`。
 - 护盾核心的本地生产入口不再恢复；物品 `BroadshieldCore` 仍由 DMS 核心模组提供。
-- 顺带清理第一批遗留的过期文档：火箭机制文档正文、`TODO_Production` 的 `PR-002`、`RailAutomation_Introduction` 的 FoldableSolarArray 记录、`Retrofit_Compatibility_Whitelist.txt` 的改良深钻井条目、`Implementation_Guide` 的 `Hediffs` 目录条目。
+- 顺带清理第一批遗留的过期文档：火箭机制文档正文、`TODO_Production` 的 `PR-002`、`RailAutomation` 的 FoldableSolarArray 记录、`Retrofit_Compatibility_Whitelist.txt` 的改良深钻井条目、`Implementation_Guide` 的 `Hediffs` 目录条目。
 
-### 清理：更纯净的边疆（第三批，分支 `feat/purer-frontier`）
+### 清理：更纯净的边疆（第三批，2026-11 清理批次）
 
 - 火箭建造逻辑整体移交 PioneerFrameworkLite，DMSNF 侧全部删除：CV-3 / CV-1 移除 `designationCategory`、`costList`、`WorkToBuild`、研究/建造技能前置、`designationHotKey` 与 `placeWorkers`；删除 `PlaceWorker_NeedsFuelingPortPatches`、`ThingDefExtensions` 与中英 `DMSNF_LaunchPad_Keys.xml`（四条放置校验文案）。
 - 重型线整线删除：ThingDef `DMSNF_Building_CV12R` / `CV8R` / `CV10R`，9 个 `*_CV12R/CV8R/CV10R` skyfaller（离港/入轨/落地），贴图 `SS_Rocket` / `NG_Rocket` / `CZ_Rocket` 与三张 `*ReturnCarbin`，以及对应的英文 DefInjected 与 `CenteredFuelingPortUtil` 重型判定。
 - 保留：两座发射台（`DMSNF_LaunchpadS/L`）、居中燃料口补丁、发射/离港特效、CV-3 / CV-1 的发射数据（`CompTransporter` + `CompLaunchable_TransportPod` + skyfaller 引用）。
 - 控制终端与质量加速器不动。
-- 文档同步：README 特性行、`TODO_SpaceProject` 的 `SL-009`、火箭机制文档（12.1–12.4、12.6、12.7、14.1–14.2）与 `TODO_CodeReview` 的 `NF-8`。PFL 本轮只更新文档，不接线。
+- 文档同步：README 特性行、`TODO_SpaceProject` 的 `SL-009`、火箭机制文档（12.1–12.4、12.6、12.7、14.1–14.2）与归档 CodeReview 分表（`archive/TODO_CodeReview.md`）的 `NF-8`。PFL 当时只更新文档，不接线。
 
 ### 改版：殖民办公室「特许采办」
 
@@ -50,10 +56,10 @@
 
 ### 构建：更新 RimWorld 1.7 依赖库
 
-- 更新 `0Harmony` 到模组版本 3.0.1.0 / 程序集版本 3.0.0.0-rc.3。
-- 更新 `Fortified` 到 AOBA.Framework 1.7 当前构建 `1.0.0+b81b26e`。
-- 更新 `Assembly-CSharp` 到 `1.7.9810.32479`，并同步更新 `UnityStubs`、`Waylith`、`Waylith.UnityCompat`。
-- `README_build.md` 同步记录新的程序集版本。
+- 更新 `0Harmony` 到模组版本 3.0.5.0 / 程序集版本 3.0.0.0-rc.11。
+- `Fortified`（`1.0.0+5a9b2b0`）改为外部前置、不内置：不再放入 `Libs/`、不进入 Git 或发布包；构建时由 `tools/sync-libs.ps1` 写入本机 `Fortified.local.props` 作外部引用。
+- 更新 `Assembly-CSharp` 到 `1.7.9846.31964`；`UnityStubs` 为 `1.0.0+957eb954`，`Waylith` / `Waylith.UnityCompat` 为 `1.0.0+f624e02c`。
+- 编译期参考 DLL 不入库，统一由 `tools/sync-libs.ps1` 从本机同步；`README_build.md` 同步记录版本与来源。
 
 ### 新增：空天计划研究页
 
@@ -80,7 +86,7 @@
 - 两层指令网格（主层字节 + 附加层 int）与配套建筑：轨道、装货站、卸货站、干活地板、充电节点、三种道岔（电量/清单/编号判据）、收料仓
 - 三条派单路径：普通工作台 = 收料仓供料 + 原版配方 toil；Fortified 半自动台 = 它自己的 `StartBill`/`TickInterval`/`Finish` 账本；原版台 + 自动化改装 = 本 mod 的 `CompAutonomousWorkbench`
 - 兼容补丁合集：未完成品创建者、仅限机械体台账、电量需求补挂、技能要求按固定技能等级判定
-- 设计说明见 [`Source/DMSNF/Docs/RailAutomation_Introduction.md`](Source/DMSNF/Docs/RailAutomation_Introduction.md)
+- 设计说明见 [`Source/DMSNF/Docs/RailAutomation.md`](Source/DMSNF/Docs/RailAutomation.md)
 
 ### 改善：轨道自动化界面
 

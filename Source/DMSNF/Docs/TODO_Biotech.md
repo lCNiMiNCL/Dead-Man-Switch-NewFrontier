@@ -21,9 +21,9 @@
 
 ## 关联审查问题
 
-详见 [CodeReview 分表](./TODO_CodeReview.md)，属于 Biological 模块的条目：
+详见 [CodeReview 分表](./archive/TODO_CodeReview.md)，属于 Biological 模块的条目：
 
-- ✅ `CR-S3`（P1）— Biological.cs 类名 DMSBiological/DMSBiological_weaponization 不符合约定（2026-08-02 重命名为 CompBiological/CompBiologicalWeaponization，同步 Base.xml:40）
-- ✅ `CR-M13`（P2）— Biological.cs PostSpawnSetup Log.Message 未受 DevMode 限制（2026-08-02 DevMode 门控）
+- ✅ `CR-S3`（P1）— Biological.cs 类名 DMSBiological/DMSBiological_weaponization 不符合约定（仅历史；2026-08-02 重命名为 CompBiological/CompBiologicalWeaponization，同步 Base.xml:40）
+- ✅ `CR-M13`（P2）— Biological.cs PostSpawnSetup Log.Message 未受 DevMode 限制（仅历史；2026-08-02 DevMode 门控）
 
-> **2026-11-20**：`Biological.cs`（`CompBiological` / `CompBiologicalWeaponization`）、`Base.xml` 与整条毕兹毒气链已随分支 `feat/purer-frontier` 删除（见 `TODO_CodeReview.md` 的 `NF-2`）。上两条记录只保留历史，不再对应现存代码。
+> **2026-11-20**：`Biological.cs`（`CompBiological` / `CompBiologicalWeaponization`）、`Base.xml` 与整条毕兹毒气链已随 2026-11 清理批次（`NF-2`）删除（见[归档 CodeReview 分表](./archive/TODO_CodeReview.md)）。上两条记录只保留历史，不再对应现存代码。

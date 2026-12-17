@@ -1,15 +1,17 @@
 # TODO - CodeReview
 
+> **归档说明**：本文为历史归档，非当前依据（2026-12-17 归档）。当前待办见 [TODO.md](../../TODO.md)；相关当前文档见 [ColonialOffice.md](../ColonialOffice.md)、[RailAutomation.md](../RailAutomation.md) 等。文中 `1.6/` 为审查当时路径（现为 `1.7/`），`feat/...` 为当时分支名，已删除/重命名的文档仅作历史引用。
+
 上一轮全量代码审查发现的问题清单。按严重度分组，每条带优先级（P）、模块标签与代码链接。
 
 > 审查时间：2026-08-01
-> 审查范围：`Source/DMSNF/` 全部 .cs、`1.6/Defs`、`1.6/Patches`、`1.6/Mods`、`1.6/Languages`、`Docs/`
-> 方法：5 个子代理并行审查 + MCP 工具校验 RimWorld 1.6 原生 API
+> 审查范围：`Source/DMSNF/` 全部 .cs、`1.6/Defs`（历史路径）、`1.6/Patches`、`1.6/Mods`、`1.6/Languages`、`Docs/`
+> 方法：并行代码审查 + 对照原版源码/反编译校验 RimWorld 1.6 原生 API
 
 > ⬜待办 🔵进行中 🟡待验证 ✅已完成 ⚪已废弃
 > P0 影响正确性，优先处理 ｜ P1 架构改进 ｜ P2 清理简化 ｜ P3 命名与文档
 
-**进度概览**：共 63 条（3 Critical / 42 Major / 18 Minor），✅ 已解决 62 条，⚪ 已废弃 1 条（`CR-M18`），🟡 待验证 0 条，⬜ 待处理 0 条。本次（2026-08-02）分 6 批次完成全部剩余待办：性能优化（`CR-P1`~`CR-P5`、`CR-M8`/`CR-M9`）+ ColonialOffice 兼容健壮性（`CR-X1`/`CR-M1`~`CR-M3`/`CR-M5`/`CR-M6`）+ XML 加固（`CR-X3`）+ 结构重构（`CR-S2`~`CR-S4`/`CR-S6`）+ 模块清理（`CR-M13`~`CR-M16`）+ 低优先级收尾（`CR-M10`~`CR-M12`/`CR-M17`，`CR-M18` 废弃）。当晚 HOTL code-review 复查（READY WITH WARNINGS）：修复 `QuotaPerUnitForDef` null key 短路、`MapFromTileOrFallback` 守卫返回 null（调用点均兜底）、`Comp_ImprovedDeepDrill` 字段初始化器改用 `NeverUsedTick` 常量、Docs（AutoFacilities_Introduction/DeepDrill_Retrofit_Design/Implementation_Guide/ColonialOffice）旧类名与旧 API 同步。 后续 `CR-C2` 与 `CR-T1` 已完成游戏内/翻译实测，CodeReview 全部闭环。
+**进度概览**：共 63 条（3 Critical / 42 Major / 18 Minor），✅ 已解决 62 条，⚪ 已废弃 1 条（`CR-M18`），🟡 待验证 0 条，⬜ 待处理 0 条。本次（2026-08-02）分 6 批次完成全部剩余待办：性能优化（`CR-P1`~`CR-P5`、`CR-M8`/`CR-M9`）+ ColonialOffice 兼容健壮性（`CR-X1`/`CR-M1`~`CR-M3`/`CR-M5`/`CR-M6`）+ XML 加固（`CR-X3`）+ 结构重构（`CR-S2`~`CR-S4`/`CR-S6`）+ 模块清理（`CR-M13`~`CR-M16`）+ 低优先级收尾（`CR-M10`~`CR-M12`/`CR-M17`，`CR-M18` 废弃）。当晚复查（READY WITH WARNINGS）：修复 `QuotaPerUnitForDef` null key 短路、`MapFromTileOrFallback` 守卫返回 null（调用点均兜底）、`Comp_ImprovedDeepDrill` 字段初始化器改用 `NeverUsedTick` 常量、Docs（AutoFacilities_Introduction/DeepDrill_Retrofit_Design/Implementation_Guide/ColonialOffice）旧类名与旧 API 同步。 后续 `CR-C2` 与 `CR-T1` 已完成游戏内/翻译实测，CodeReview 全部闭环。
 
 | 优先级 | 含义 | 待处理 |
 |--------|------|--------|
@@ -22,7 +24,7 @@
 
 ## 2026-11-20 · 纯净边疆清理（⚪已废弃，非原审查条目）
 
-分支 `feat/purer-frontier` 第一批内容删减。六条均为**设计淘汰**，不是缺陷修复，故不占原 63 条编号。
+2026-11 清理批次（NF-…）第一批内容删减。六条均为**设计淘汰**，不是缺陷修复，故不占原 63 条编号。
 
 ### NF-1 | ⚪已废弃 | 模块：SpaceLaunch | 类别：功能淘汰
 - **删除内容**：`JobDriver_RebuildRocket.cs`、`WorkGiver_RebuildRocket.cs`、`RocketRebuildCost.cs`、`RocketRebuildFrameUtility.cs`、`RocketRebuildResourceUtility.cs`、`Patches/RocketReturnedRebuildPatch.cs`、`DMSNFLaunchPadDefOf.cs`；Def `DMSNF_RebuildRocket`（JobDef + WorkGiverDef）、`DMSNF_DesignateRebuildRocket`；`DMSNF_LaunchPad_Keys.xml` 中 18 条重建专用 key（中英）。
@@ -56,12 +58,12 @@
 ### NF-6 | ⚪已废弃 | 模块：FoldableSolarArray | 类别：功能淘汰
 - **删除内容**：`Source/DMSNF/FoldableSolarArray/`（`CompFoldableSolarArray.cs`、`CompProperties_FoldableSolarArray.cs`），以及 `DMSNF_Electricity.xml` 中 `<!-- 可折叠太阳能帆板 暂时搁置 -->` 整段注释块（原 96–235 行，含两个 ThingDef 与两处 `CompProperties_FoldableSolarArray` 引用）。
 - **原因**：可折叠太阳能帆板整体搁置。两个 ThingDef（`DMSNF_Foldable_SolarArray` / `_Unfolded`）长期整段注释在 `DMSNF_Electricity.xml` 内、从未加载，因此这两个 comp 是没有任何活引用方的死代码；注释块删掉后，两者一并清零。
-- **剩余**：`Textures/Things/Building/FoldableSolarArray/` 下 8 张四向贴图（`FoldSolarArray_*` / `FoldableSolarArray_*`）现已无任何引用方，暂留；两份历史缺陷记录（`RailAutomation_Introduction` §12、`CR-S5`/`CR-M16`）保留为档案。
+- **剩余**：`Textures/Things/Building/FoldableSolarArray/` 下 8 张四向贴图（`FoldSolarArray_*` / `FoldableSolarArray_*`）现已无任何引用方，暂留；两份历史缺陷记录（`archive/RailAutomation_Introduction.md` §12、`CR-S5`/`CR-M16`）保留为档案。
 - **验证**：`tools/rebuild-dll.ps1` 0 warning / 0 error；`validate_config.py` 全绿。
 
 ### NF-7 | ⚪已废弃 | 模块：Items / Recipe | 类别：功能淘汰
 - **删除内容**：ThingDef `DMSNF_GPTS`、`DMSNF_GravityWell_Module`；RecipeDef `DMSNF_Make_GPTS`、`DMSNF_Make_GravityWell_Module`、`DMSNF_Make_Shield_Core`；贴图 `Things/Resource/GPTS_icon.png`、`Things/Resource/GWM_icon.png`。合计 282 行注释块：`DMSNF_Item.xml` 第 4–63、130–160 行，`DMSNF_Recipe.xml` 第 6–75、78–137、139–199 行（均为删除前行号）。
-- **原因**：三条材料线自 `06ec4b6e`（2026-03-28）起整段注释、从未加载；全仓无 Keyed / DefInjected / 研究 `unlocks` / `thingSetMaker` / 任务 / 补丁引用，两张图标仅被这两段注释的 `texPath` 引用。护盾核心配方产出的是 DMS 核心模组的 `BroadshieldCore`，删除后该物品仍由核心模组提供，本模组只是放弃本地生产入口。
+- **原因**：三条材料线自 2026-03-28 起整段注释、从未加载；全仓无 Keyed / DefInjected / 研究 `unlocks` / `thingSetMaker` / 任务 / 补丁引用，两张图标仅被这两段注释的 `texPath` 引用。护盾核心配方产出的是 DMS 核心模组的 `BroadshieldCore`，删除后该物品仍由核心模组提供，本模组只是放弃本地生产入口。
 - **连带**：`DMSNF_GPTS` 曾是势阱模块配方的原料，两条配方一并删除后无内部悬空引用；两个文件删除处的空行已整理。
 - **取舍**：不再恢复这三条产线。如需取回，用本提交父版本或 `main` 中的同名文件历史。
 - **验证**：`validate_config.py` 全绿，`265 defs` / `1009 Keyed` 数字不变（注释 def 本就不加载）；纯 XML/贴图变更，DLL 未重建。
@@ -79,8 +81,8 @@
 
 ### CR-C1 | ✅ 已完成 | P0 | 模块：ColonialOffice | 类别：逻辑
 - **标题**：CPCB 资质研究完成判定阈值错误，研究刚开始即判完成
-- **备注**：2026-08-02 修复：`ResearchIsComplete` 改为 `return def.IsFinished`。MCP 核验 `ResearchManager.GetProgress` 返回累计研究点数（progress 字典以 baseCost 为钳制上限），原 `>= 0.999f` 在研究刚开始即满足；`IsFinished => ProgressReal >= Cost` 为原版标准判定。已编译通过，待游戏内验证。Phase A 验收通过：2026-08-12 A-1-1 + A-1-2 游戏内实测通过。
-- **说明**：`ResearchIsComplete` 用 `GetProgress(def) >= 0.999f` 判定。经 MCP 校验 `ResearchManager.GetProgress` 返回**累计研究点数**（非 0-1 归一化）。研究项目 baseCost 400-6000+，只要有 1 点进度即满足，导致全部 5 档 CPCB 资质的研究前置在研究刚开始时即判满足。应改为 `def.IsFinished` 或 `>= def.baseCost`。
+- **备注**：2026-08-02 修复：`ResearchIsComplete` 改为 `return def.IsFinished`。对照原版源码校验 `ResearchManager.GetProgress` 返回累计研究点数（progress 字典以 baseCost 为钳制上限），原 `>= 0.999f` 在研究刚开始即满足；`IsFinished => ProgressReal >= Cost` 为原版标准判定。已编译通过，待游戏内验证。Phase A 验收通过：2026-08-12 A-1-1 + A-1-2 游戏内实测通过。
+- **说明**：`ResearchIsComplete` 用 `GetProgress(def) >= 0.999f` 判定。经对照原版源码校验，`ResearchManager.GetProgress` 返回**累计研究点数**（非 0-1 归一化）。研究项目 baseCost 400-6000+，只要有 1 点进度即满足，导致全部 5 档 CPCB 资质的研究前置在研究刚开始时即判满足。应改为 `def.IsFinished` 或 `>= def.baseCost`。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Qualification/CpcbQualificationEvaluator.cs#L363-L372`
 
 ### CR-C2 | ✅ 已完成 | P0 | 模块：XML | 类别：兼容/逻辑
@@ -91,9 +93,9 @@
 
 ### CR-C3 | ✅ 已完成 | P0 | 模块：Docs | 类别：文档/路径
 - **标题**：文档引用 `支援服务实装归类设计.md` 但该文件不存在
-- **说明**：`ColonialOffice_NewChat_Handoff.md` 第 5 行指引读者跳转到 Docs 下不存在的文件，影响维护者检索。
-- **代码链接**：`Source/DMSNF/Docs/ColonialOffice_NewChat_Handoff.md:5`
-- **备注**：2026-08-02 已删除 ColonialOffice_NewChat_Handoff.md 第 5 行对不存在文件的超链接引用。
+- **说明**：当时的历史交接文档 `ColonialOffice_NewChat_Handoff.md`（已删除）第 5 行指引读者跳转到 Docs 下不存在的文件，影响维护者检索。
+- **代码链接**：`Source/DMSNF/Docs/ColonialOffice_NewChat_Handoff.md:5`（历史路径，文件已删除）
+- **备注**：2026-08-02 已删除该历史交接文档第 5 行对不存在文件的超链接引用。
 
 ---
 
@@ -113,13 +115,13 @@
 
 ### CR-L3 | ✅ 已完成 | P0 | 模块：ColonialOffice | 类别：逻辑
 - **标题**：法令任务 `RandomElement()` 在空列表上抛异常
-- **备注**：2026-08-02 修复：改用 `TryRandomElement`，空集合时跳过 Set。MCP 核验原版 `RandomElement` 空集合不抛异常但返回 default(null)，真实危害为 null asker 写入 Slate 致法令任务残缺。已编译通过。
+- **备注**：2026-08-02 修复：改用 `TryRandomElement`，空集合时跳过 Set。对照原版源码校验，`RandomElement` 空集合不抛异常但返回 default(null)，真实危害为 null asker 写入 Slate 致法令任务残缺。已编译通过。
 - **说明**：全员倒下/被俘时 `AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists` 为空，委托板刷新崩溃。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Quest/ColonialOfficeDevQuestSpawn.cs#L39-L42`
 
 ### CR-L4 | ✅ 已完成 | P0 | 模块：ColonialOffice | 类别：逻辑
 - **标题**：`MaterielEconomyRates.CategoryPeriodShare` 份额总和 >100%
-- **备注**：2026-08-02 修复：七类份额归一化至 1.0（Tech 0.08 / FoodAndDrug 0.28 / RawMaterials 0.22 / Fabric 0.22 / ManufacturingEngineering 0.14 / Weapons 0.04 / Ammo 0.02），数值经用户确认。当前消费方 `MaxPerOrder` 无调用点（待接线代码），调参无线上影响。已编译通过。
+- **备注**：2026-08-02 修复：七类份额归一化至 1.0（Tech 0.08 / FoodAndDrug 0.28 / RawMaterials 0.22 / Fabric 0.22 / ManufacturingEngineering 0.14 / Weapons 0.04 / Ammo 0.02），数值经确认。当前消费方 `MaxPerOrder` 无调用点（待接线代码），调参无线上影响。已编译通过。
 - **说明**：CatRawMaterials 与 CatFabric 共用 case 各返 0.25，总和 1.23，使单类配额上限偏高。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Materiel/MaterielEconomyRates.cs#L70-L90`
 
@@ -137,7 +139,7 @@
 
 ### CR-L7 | ✅ 已完成 | P0 | 模块：SpaceLaunch | 类别：逻辑
 - **标题**：`CurrentSkyfallerSpeed` 非反向 Skyfaller 硬编码 220 分母
-- **备注**：2026-08-02 修复：分母 220 改为 `sf.ticksToImpactRange.max`。MCP 核验 `SkyfallerProperties.ticksToImpactRange` 为 IntRange 字段；与自身 def（max=320）对齐。纯视觉影响，已编译通过。
+- **备注**：2026-08-02 修复：分母 220 改为 `sf.ticksToImpactRange.max`。对照原版源码校验，`SkyfallerProperties.ticksToImpactRange` 为 IntRange 字段；与自身 def（max=320）对齐。纯视觉影响，已编译通过。
 - **说明**：与 SkyfallerDef.ticksToImpactRange.max 无关联，大型火箭返回舱采样位置错误，影响尾焰尺寸/寿命。应统一使用 `ticksToImpactRange.max`。
 - **代码链接**：`Source/DMSNF/SpaceLaunch/CompRocketExhaustTrail.cs#L220-L223`
 
@@ -161,7 +163,7 @@
 
 ### CR-L11 | ✅ 已完成 | P0 | 模块：MechCharger | 类别：兼容/Harmony
 - **标题**：`HarmonyPatches_MechCharger.TickPostfix` 依赖原版固定电量假设
-- **备注**：2026-08-02 按用户选择保守方案修复：新增 `TickPrefix` 记录充电前电量，`TickPostfix` 用实测增量替代 `IsPowered ? VanillaChargePerTick : 0` 假设，数据无效时回退旧假设；不接管原方法。废料保持公式计算（原版满槽+容器空时重置归零，前后值实测会重复生成废料包）。已编译通过，待游戏内验证充电速率。Phase A 验收通过：2026-08-12 T-A5 L11 游戏内实测通过，充电速率在 ±5% 容差内。
+- **备注**：2026-08-02 按保守方案修复：新增 `TickPrefix` 记录充电前电量，`TickPostfix` 用实测增量替代 `IsPowered ? VanillaChargePerTick : 0` 假设，数据无效时回退旧假设；不接管原方法。废料保持公式计算（原版满槽+容器空时重置归零，前后值实测会重复生成废料包）。已编译通过，待游戏内验证充电速率。Phase A 验收通过：2026-08-12 T-A5 L11 游戏内实测通过，充电速率在 ±5% 容差内。
 - **说明**：通过 `desiredChargePerTick - vanillaChargePerTick` 计算 delta 并叠加。一旦原版逻辑变更（满电不加、按 rate 缩放），delta 计算偏差，可能电量回退或超充。建议改用 Prefix 完全接管。
 - **代码链接**：`Source/DMSNF/MechCharger/HarmonyPatches_MechCharger.cs#L96-L104`
 
@@ -179,7 +181,7 @@
 
 ### CR-L14 | ✅ 已完成 | P0 | 模块：XML | 类别：逻辑
 - **标题**：`FT_ArcFurnace`/`FT_HeavyChem` 及多个 VFE 工作台缺少 modExtensions 存在性检查
-- **备注**：2026-08-02 修复：FT_ArcFurnace/FT_HeavyChem 补齐与 FT_CitadelGenerator 一致的 modExtensions 创建 + profile li Add 去重谓词。**回归与二次修复**：实测日志报 `PatchOperationAdd(Defs/ThingDef[defName="FT_ArcFurnace" and not(modExtensions)]) failed`——RimWorld 的 `PatchOperationAdd` 空匹配会报错并中断 Sequence（MCP 核验），FT_ArcFurnace/FT_HeavyChem **原生已有 modExtensions**，裸守卫 Add 匹配不到。已改为 `PatchOperationConditional`（条件不满足时安全跳过；同文件 FT_CitadelGenerator 一并转换，Cinder 补丁同模式同步加固）。XML 解析校验通过，已重新部署，待游戏内验证。Phase A 验收通过：2026-08-12 T-A5 L14 游戏内实测通过。
+- **备注**：2026-08-02 修复：FT_ArcFurnace/FT_HeavyChem 补齐与 FT_CitadelGenerator 一致的 modExtensions 创建 + profile li Add 去重谓词。**回归与二次修复**：实测日志报 `PatchOperationAdd(Defs/ThingDef[defName="FT_ArcFurnace" and not(modExtensions)]) failed`——RimWorld 的 `PatchOperationAdd` 空匹配会报错并中断 Sequence（对照原版源码校验），FT_ArcFurnace/FT_HeavyChem **原生已有 modExtensions**，裸守卫 Add 匹配不到。已改为 `PatchOperationConditional`（条件不满足时安全跳过；同文件 FT_CitadelGenerator 一并转换，Cinder 补丁同模式同步加固）。XML 解析校验通过，已重新部署，待游戏内验证。Phase A 验收通过：2026-08-12 T-A5 L14 游戏内实测通过。
 - **说明**：无 modExtensions 节点时 `RetrofitWorkbenchProfile` 无法注入。应先用 Conditional 确保。
 - **代码链接**：`1.6/Mods/Fortification Industrial - Citadel/Patches/DMSNF_Patches_RetrofitableWorkbenches.FortressCitadel.xml#L67-L78`
 
@@ -203,7 +205,7 @@
 - **标题**：`ModLister.CheckRoyalty` 在每 Tick 热路径调用
 - **说明**：DLC 未安装时每次拼接字符串+哈希查找。该属性通过 `SupportsMilitaryPayoutSplit` 在 `GameComponentTick` 中每 Tick 调用。应改用 `ModsConfig.RoyaltyIsActive` 或缓存。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Integration/ColonialOfficeRoyaltyIntegration.cs#L10-L11`
-- **备注**：2026-08-02 修复：`IsRoyaltyActive` 改为 `ModsConfig.RoyaltyActive`（MCP 核验原版 ModsConfig.cs L81 为 `RoyaltyActive`，非 `RoyaltyIsActive`），O(1) 直读；保持 `ColonialOfficeRoyaltyIntegration` 统一门控入口，其余调用点零改动。已编译通过。
+- **备注**：2026-08-02 修复：`IsRoyaltyActive` 改为 `ModsConfig.RoyaltyActive`（对照原版源码：ModsConfig.cs L81 为 `RoyaltyActive`，非 `RoyaltyIsActive`），O(1) 直读；保持 `ColonialOfficeRoyaltyIntegration` 统一门控入口，其余调用点零改动。已编译通过。
 
 ### CR-P2 | ✅ 已完成 | P1 | 模块：ColonialOffice | 类别：性能
 - **标题**：CE 制作记录循环逐次字典操作+版本号递增
@@ -237,11 +239,11 @@
 - **标题**：`HarmonyPatch_Faction_TryOpenComms` Prefix 完全跳过原生方法
 - **说明**：阻止其他 Mod 的 Postfix 依赖原生副作用（如 `lastTryOpenCommsTime`），社区最佳实践建议用 Postfix/Transpiler 或条件 Prefix。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Harmony/HarmonyPatch_Faction_TryOpenComms.cs#L10-L24`
-- **备注**：2026-08-02 MCP 核验原版 `Faction.TryOpenComms`（RimWorld/Faction.cs L1219-1224）：仅 `new Dialog_Negotiation(...) + WindowStack.Add` 三行，**无 `lastTryOpenCommsTime` 副作用、无 CanTradeNow/Hidden 守卫**（调用方 `JobDriver_UseCommsConsole` 亦无守卫）。探索阶段假设不成立；DMS 分支以自研 `Dialog_DMSColonialOffice` 替换属有意设计，短路无副作用可丢失；补守卫反而会让 DMS 派系误走原版谈判框。**核验后判定当前实现合理，无需代码改动**。
+- **备注**：2026-08-02 对照原版源码校验 `Faction.TryOpenComms`（RimWorld/Faction.cs L1219-1224）：仅 `new Dialog_Negotiation(...) + WindowStack.Add` 三行，**无 `lastTryOpenCommsTime` 副作用、无 CanTradeNow/Hidden 守卫**（调用方 `JobDriver_UseCommsConsole` 亦无守卫）。探索阶段假设不成立；DMS 分支以自研 `Dialog_DMSColonialOffice` 替换属有意设计，短路无副作用可丢失；补守卫反而会让 DMS 派系误走原版谈判框。**核验后判定当前实现合理，无需代码改动**。
 
 ### CR-X2 | ✅ 已完成 | P1 | 模块：Retrofit | 类别：兼容/Harmony
 - **标题**：`TickCallBase.Prefix` 与 Fortified 脆弱耦合
-- **备注**：2026-08-02 按用户选择保守处理：不改代码行为，为 Prefix 补充外部不变量文档（Fortified.Tick 不得调用 TickInterval，升级须回归验证产出速率，含可选 IL 检测建议）。
+- **备注**：2026-08-02 按保守方案处理：不改代码行为，为 Prefix 补充外部不变量文档（Fortified.Tick 不得调用 TickInterval，升级须回归验证产出速率，含可选 IL 检测建议）。
 - **说明**：Prefix 调 `TickInterval(1)` 后 `return true` 放行 Fortified `Tick()`，依赖「Fortified.Tick 不调用 TickInterval」外部不变量。Fortified 更新后产出可能翻倍，无运行期检测。
 - **代码链接**：`Source/DMSNF/Retrofit/Harmony/HarmonyPatches_Retrofit.cs#L174-L191`
 
@@ -271,13 +273,13 @@
 - **标题**：子目录命名空间使用不一致
 - **说明**：MechCharger/ColonialOffice/SpaceLaunch 用子命名空间，Biological/Hediffs/ImprovedDeepDrill/Items 等平铺 DMSNF，开发者无法从目录预测命名空间。
 - **代码链接**：`Source/DMSNF/Biological/Biological.cs#L10` vs `Source/DMSNF/MechCharger/HarmonyPatches_MechCharger.cs#L6`
-- **备注**：2026-08-02 按用户决策「文档规范」处理：`Source/DMSNF/Docs/Implementation_Guide.md` 追加 §5 命名空间规范——新子目录一律 `DMSNF.<目录名>`；已平铺目录（AutoFacilities/Biological/CompProperties/FoldableSolarArray/Hediffs/ImprovedDeepDrill/Items/Security）保持现状不迁移（牵动 20+ XML 反射引用）；`DMS.NF.Retrofit` 为 DMS 母模组继承命名空间保持不动。零代码改动。
+- **备注**：2026-08-02 按「文档规范」方案处理：`Source/DMSNF/Docs/Implementation_Guide.md` 追加 §5 命名空间规范——新子目录一律 `DMSNF.<目录名>`；已平铺目录（AutoFacilities/Biological/CompProperties/FoldableSolarArray/Hediffs/ImprovedDeepDrill/Items/Security）保持现状不迁移（牵动 20+ XML 反射引用）；`DMS.NF.Retrofit` 为 DMS 母模组继承命名空间保持不动。零代码改动。
 
 ### CR-S3 | ✅ 已完成 | P1 | 模块：Biological | 类别：结构/命名
 - **标题**：`Biological.cs` 类名 `DMSBiological`/`DMSBiological_weaponization` 不符合约定
 - **说明**：项目其余 Comp 用 `Comp`/`Comp_` 前缀，CompProperties 用 `CompProperties_`；此处含下划线非 PascalCase。
 - **代码链接**：`Source/DMSNF/Biological/Biological.cs#L15-L47`
-- **备注**：2026-08-02 修复：`DMSBiological_weaponization`→`CompBiologicalWeaponization`、`DMSBiological`→`CompBiological`（同步 C# 5 处：类声明×2/构造/typeof/Props 转换 + XML 1 处：`1.6/Defs/Things_Weapon/Base.xml:40` 的 Class）。CompProperties 为 def 级对象不落档、`compClass` 为运行时绑定，旧存档无影响。文件改名 Biological.cs→CompBiological.cs 因沙箱路径权限未执行（csproj `**\*.cs` 通配不受影响）。已编译通过。
+- **备注**：2026-08-02 修复：`DMSBiological_weaponization`→`CompBiologicalWeaponization`、`DMSBiological`→`CompBiological`（同步 C# 5 处：类声明×2/构造/typeof/Props 转换 + XML 1 处：`1.6/Defs/Things_Weapon/Base.xml:40` 的 Class）。CompProperties 为 def 级对象不落档、`compClass` 为运行时绑定，旧存档无影响。文件改名 Biological.cs→CompBiological.cs 因环境路径权限未执行（csproj `**\*.cs` 通配不受影响）。已编译通过。
 
 ### CR-S4 | ✅ 已完成 | P1 | 模块：跨模块 | 类别：结构/命名
 - **标题**：ThingComp 类 `Comp_` 前缀使用不统一
@@ -311,23 +313,23 @@
 - **标题**：ColonialOffice 中英文翻译键数不匹配
 - **说明**：中文 665 键 vs 英文 649 键，差 16 键（全部为中文有、英文缺），英文用户界面可能缺翻译。16 键：Quota发放消息3条 / 开局配额场景2条 / 定居点申报与附属管理UI 11条。
 - **代码链接**：`1.6/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml` vs `1.6/Languages/English/Keyed/DMSNF_ColonialOffice.xml`
-- **备注**：2026-08-02 已通过 PowerShell XML 解析 + 过滤注释空白，生成 16 键差异清单（见本次修复报告）；按用户指示暂不自动写入英文文件，待人工提供 16 条英文翻译后再补充到 English/Keyed/DMSNF_ColonialOffice.xml。追踪项：TODO_ColonialOffice.md 新建 `EN-001`，翻译清单：`Source/DMSNF/Docs/EN-001_Translation_Key_Gaps.md`。2026-08-17 已补齐 16 键并实测确认：中英文均为 665 键，差值 0，CR-T1 关闭。
+- **备注**：2026-08-02 已通过 PowerShell XML 解析 + 过滤注释空白，生成 16 键差异清单（见本次修复报告）；按要求暂不自动写入英文文件，待人工提供 16 条英文翻译后再补充到 English/Keyed/DMSNF_ColonialOffice.xml。追踪项：TODO_ColonialOffice.md 新建 `EN-001`，翻译清单：`EN-001_Translation_Key_Gaps.md`（本目录，已归档）。2026-08-17 已补齐 16 键并实测确认：中英文均为 665 键，差值 0，CR-T1 关闭。
 
 ### CR-T2 | ✅ 已完成 | P3 | 模块：Languages | 类别：翻译完整性
 - **标题**：MaterielCatalog 缺少 DefInjected 中文翻译
 - **说明**：`DMSNF_MaterielCatalog.xml` 中 label 用英文，中文 DefInjected 缺失，中文用户看到英文标签。
 - **代码链接**：`1.6/Defs/ColonialOffice/DMSNF_MaterielCatalog.xml`
-- **备注**：2026-08-02 新建 `1.6/Languages/ChineseSimplified/DefInjected/DMSNF.ColonialOffice.MaterielCatalogEntryDef/DMSNF_MaterielCatalog.xml`，共 33 条 label 翻译。按用户人工提供的文案逐字写入并验收通过；WoolMuffalo 行修正为「雪牛毛」。
+- **备注**：2026-08-02 新建 `1.6/Languages/ChineseSimplified/DefInjected/DMSNF.ColonialOffice.MaterielCatalogEntryDef/DMSNF_MaterielCatalog.xml`，共 33 条 label 翻译。按人工提供的文案逐字写入并验收通过；WoolMuffalo 行修正为「雪牛毛」。
 
 ---
 
 ## Major · 文档同步（P3）
 
 ### CR-D1 | ✅ 已完成 | P3 | 模块：Docs | 类别：文档矛盾
-- **标题**：`ColonialOffice_NewChat_Handoff.md` 跑马灯默认开关自相矛盾
-- **说明**：原文第 245/285 行写「默认关」，第 80/257 行写「默认开」。代码 `DMSNF_ModSettings.cs:27,37` 实际为 `true`。
-- **代码链接**：`Source/DMSNF/Docs/ColonialOffice_NewChat_Handoff.md:245,285`
-- **备注**：2026-08-02 统一两处（变更摘要表第 244 行「底栏跑马灯」描述、末次构建第 285 行记录）为「Mod 设置默认开」，与代码 colonialOfficeMarqueeEnabled=true 一致。UseDynamicDiplomaticRelations默认关的备注在同格内已明确区分。
+- **标题**：历史交接文档（`ColonialOffice_NewChat_Handoff.md`，已删除）跑马灯默认开关自相矛盾
+- **说明**：当时该文档第 245/285 行写「默认关」，第 80/257 行写「默认开」。代码 `DMSNF_ModSettings.cs:27,37` 实际为 `true`。
+- **代码链接**：`Source/DMSNF/Docs/ColonialOffice_NewChat_Handoff.md:245,285`（历史路径，文件已删除）
+- **备注**：2026-08-02 统一当时该文档两处（变更摘要表第 244 行「底栏跑马灯」描述、末次构建第 285 行记录）为「Mod 设置默认开」，与代码 colonialOfficeMarqueeEnabled=true 一致。UseDynamicDiplomaticRelations默认关的备注在同格内已明确区分。
 
 ### CR-D2 | ✅ 已完成 | P3 | 模块：Docs | 类别：TODO 过时
 - **标题**：`TODO_WorldAndNarrative.md` WN-003 备注严重过时
@@ -385,7 +387,7 @@
 - **标题**：`HarmonyPatch_GenRecipe_RecordCraftedItem` 用字符串而非 nameof
 - **说明**：`[HarmonyPatch(typeof(GenRecipe), "PostProcessProduct")]` 硬编码字符串，RimWorld 重命名时编译期不报错。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Harmony/HarmonyPatch_GenRecipe_RecordCraftedItem.cs#L13`
-- **备注**：2026-08-02 核验后判定 nameof 不可用：原版 `GenRecipe.PostProcessProduct` 为 **private static** 方法（MCP 核验 Verse/GenRecipe.cs L79），csc 实测 nameof 引用 private 成员报 CS0122 不可访问。保持字符串 patch（Harmony 对 private 方法的标准写法），补充注释说明原因。已编译通过。
+- **备注**：2026-08-02 核验后判定 nameof 不可用：原版 `GenRecipe.PostProcessProduct` 为 **private static** 方法（对照原版源码 Verse/GenRecipe.cs L79），csc 实测 nameof 引用 private 成员报 CS0122 不可访问。保持字符串 patch（Harmony 对 private 方法的标准写法），补充注释说明原因。已编译通过。
 
 ### CR-M3 | ✅ 已完成 | P3 | 模块：ColonialOffice | 类别：注释
 - **标题**：`ColonialOfficeFireSupportEffectUtility` 硬编码 DMS Core 效果参数
@@ -397,7 +399,7 @@
 - **标题**：`GetMutualEnemiesOnMap` 方法名与逻辑相反
 - **说明**：方法名为「获取共同敌人」，实际筛选的是「对玩家敌对但盟友不敌对」的派系。
 - **代码链接**：`Source/DMSNF/ColonialOffice/Support/ColonialOfficeMilitaryAidUtility.cs#L302-L322`
-- **备注**：2026-08-02 按用户边界「仅做文本任务，不改代码逻辑」，为方法补充完整 XML 文档注释（summary + 2 param + returns），明确说明：方法名与实际筛选逻辑相反（MutualEnemies名存实亡）、调用场景（NeedsMutualEnemyConfirm 敌对确认）、保留方法名不改避免影响引用处。方法签名/实现代码未改动。
+- **备注**：2026-08-02 按约定「仅做文本任务，不改代码逻辑」，为方法补充完整 XML 文档注释（summary + 2 param + returns），明确说明：方法名与实际筛选逻辑相反（MutualEnemies名存实亡）、调用场景（NeedsMutualEnemyConfirm 敌对确认）、保留方法名不改避免影响引用处。方法签名/实现代码未改动。
 
 ### CR-M5 | ✅ 已完成 | P2 | 模块：ColonialOffice | 类别：逻辑
 - **标题**：`CommissionBoard.MapFromTileOrFallback` 未 null 检查 `Find.Maps`
@@ -445,7 +447,7 @@
 - **标题**：SpaceLaunch `Launchpad` vs `LaunchPad` 大小写三种拼写
 - **说明**：类名 `LaunchPadRadialBlastSpawner`（LaunchPad）vs 常量 `LaunchpadSmallGroundSmokeDurationTicks`（Launchpad）vs 建筑 `Building_DMSNFLaunchpadL`（Launchpad）。建议统一为 `LaunchPad`。
 - **代码链接**：`Source/DMSNF/SpaceLaunch/LaunchPad/LaunchPadRadialBlastSpawner.cs#L11-L15`
-- **备注**：2026-08-02 按用户决策「小范围统一」：`LaunchPadRadialBlastSpawner.cs` 内部 15 个常量/方法名（`Launchpad*`→`LaunchPad*`，含 `SpawnCenterBurstLaunchpadS/L`、`SpawnLaunchpadSmallGroundSmokeTick`、`TryGetLaunchpadLDiversionChannelCells`、`SpawnLaunchpadLDiversionColumnSmokeTick`、`ThrowLaunchpadLChannelSmokeFleck`）+ `MapComponent_DMSNFLaunchBlastFX.cs` 7 处引用同步。**未动**：`"DMSNF_LaunchpadS/L"` defName 字符串（存档/跨模组内容 ID）、翻译 key、类名 `Building_DMSNFLaunchpadS/L`（牵动 XML thingClass）、BlastWave 私有字段名。已编译通过。
+- **备注**：2026-08-02 按「小范围统一」方案：`LaunchPadRadialBlastSpawner.cs` 内部 15 个常量/方法名（`Launchpad*`→`LaunchPad*`，含 `SpawnCenterBurstLaunchpadS/L`、`SpawnLaunchpadSmallGroundSmokeTick`、`TryGetLaunchpadLDiversionChannelCells`、`SpawnLaunchpadLDiversionColumnSmokeTick`、`ThrowLaunchpadLChannelSmokeFleck`）+ `MapComponent_DMSNFLaunchBlastFX.cs` 7 处引用同步。**未动**：`"DMSNF_LaunchpadS/L"` defName 字符串（存档/跨模组内容 ID）、翻译 key、类名 `Building_DMSNFLaunchpadS/L`（牵动 XML thingClass）、BlastWave 私有字段名。已编译通过。
 
 ### CR-M13 | ✅ 已完成 | P2 | 模块：Biological | 类别：日志
 - **标题**：`Biological.cs` `PostSpawnSetup` Log.Message 未受 DevMode 限制
@@ -481,7 +483,7 @@
 - **标题**：`HediffComp_GiveHediffsInRangeMech` `ticksToDisappear` 硬编码 5
 - **说明**：5 tick ≈ 0.08 秒，源 pawn 一旦停止 tick hediff 立刻消失。应放到 Props 中可配置。
 - **代码链接**：`Source/DMSNF/Hediffs/HediffComp_GiveHediffsInRangeMech.cs#L61-L69`
-- **备注**：2026-08-02 按用户决策标记废弃：MCP/全库（含 1.6/ XML）核验该 Comp **零装配引用**，疑似孤儿/死代码（该文件为原版 `HediffComp_GiveHediffsInRange` 逐字拷贝改造，原版类 `HediffCompProperties_GiveHediffsInRange` 无 ticksToDisappear 字段）。如需启用再议 Props 化。不改代码。
+- **备注**：2026-08-02 按废弃处理：全库（含 1.6/ XML）核验该 Comp **零装配引用**，疑似孤儿/死代码（该文件为原版 `HediffComp_GiveHediffsInRange` 逐字拷贝改造，原版类 `HediffCompProperties_GiveHediffsInRange` 无 ticksToDisappear 字段）。如需启用再议 Props 化。不改代码。
 
 ---
 

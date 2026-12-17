@@ -6,13 +6,13 @@
 
 > 注：本分表由原 `TODO_SpaceLaunch.md` 改名而来，范围从「航天这一条线」扩大为「太空项目整体」。源码目录 `Source/DMSNF/SpaceLaunch/` 与命名空间 `DMSNF.SpaceLaunch` 的同步改名列为 `SP-001` 任务，暂未执行。
 
-> ⬜待办 🔵进行中 🟡待验证 ✅已完成 ⚪已废弃 ｜ 优先级 T0~T3（详见 [总表](../TODO.md)）
+> ⬜待办 🔵进行中 🟡待验证 ✅已完成 ⚪已废弃/已移交 ｜ 优先级 T0~T3（详见 [总表](../TODO.md)）
 
 ## PF 依赖说明
 
 以下任务的框架层由 [PioneerFramework](https://github.com/lCNiMiNCL/PioneerFramework)（PF）提供，DMSNF 负责填充内容。PF 未接入前，框架部分无法动工；DMSNF 侧可先行准备 Def 数据与数值配置。
 
-- 依赖 PF 框架：`SL-001`、`SL-009`、`SL-003`、`SL-006`
+- 依赖 PF 框架：`SL-001`、`SL-003`、`SL-006`；`SL-009` 已移交 PioneerFrameworkLite
 - DMSNF 独立（不依赖 PF）：`SL-002`、`SP-001`
 
 ## 待办
@@ -25,13 +25,13 @@
   - PF 框架：终端窗口系统、轨道数据管理框架
   - DMSNF 内容：终端 UI 具体页面布局、在轨设施 Def 数据接入
   - 备注：终端建筑已做，UI 和逻辑未接上；需三人协作：白夜（美术）、追踪虫（前端）、星羽（后端）。框架部分待 PF 接入。
-- ⬜ `SL-009`（T0）— 发射台建造火箭入口与蓝图生成 ｜ 框架依赖 PF
+- ⚪ `SL-009`（T0）— 发射台建造火箭入口与蓝图生成 ｜ 已移交 PioneerFrameworkLite（外部依赖，不在本仓库）
   - 验收标准：选中发射台时出现“建造火箭”按钮；点击后弹出悬浮菜单可选择火箭型号；选择后在发射处生成对应火箭蓝图。
   - 关联文件：`Source/DMSNF/SpaceLaunch/`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Control_Terminal.xml`，`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/DMSNF_Rockets.xml`
   - PF 框架：悬浮菜单系统、蓝图生成框架
   - DMSNF 内容：火箭型号定义（贴图已有，见 SL-008）、建造配方
-  - 备注：火箭建造与蓝图生成整体由 PioneerFrameworkLite 承接，DMSNF 不再实现（原返回舱重建入口已随 `NF-1` / `NF-4` 删除）。
-    - **2026-11-20 更新**：重建入口与回收链均已删除（`feat/purer-frontier`，见 `TODO_CodeReview.md` 的 `NF-1` / `NF-4`）。
+  - 备注：已移交 PioneerFrameworkLite：火箭建造与蓝图生成整体由外部框架承接，不在本仓库实现（原返回舱重建入口已随 `NF-1` / `NF-4` 删除）。
+    - **2026-11-20 更新**：重建入口与回收链均已删除（2026-11 清理批次 `NF-1` / `NF-4`，见[归档 CodeReview 分表](./archive/TODO_CodeReview.md)）。
     - **2026-11-24 更新（`NF-8`）**：DMSNF 侧火箭建造入口已全部删除（CV-3 / CV-1 摘掉 `designationCategory` 与建造数据），重型线（CV-12 / CV-8 / CV-10）整线删除；本仓库只保留发射台 `DMSNF_LaunchpadS/L`、燃料口居中补丁、发射/离港特效与 CV-3 / CV-1 的发射数据。PFL 接入前，火箭只能由开发者模式生成。
 - ⬜ `SL-003`（T1）— 任务载荷客制化流程 ｜ 框架依赖 PF
   - 验收标准：做出“任务载荷客制化”流程，发射前可配置并校验容量。
@@ -77,7 +77,7 @@
 
 ## 关联审查问题
 
-详见 [CodeReview 分表](./TODO_CodeReview.md)，属于 SpaceLaunch 模块的条目：
+详见 [CodeReview 分表](./archive/TODO_CodeReview.md)，属于 SpaceLaunch 模块的条目：
 
 > 下列条目中的代码文件多数已随 `NF-1` / `NF-4` / `NF-8` 删除，仅保留审查历史。
 

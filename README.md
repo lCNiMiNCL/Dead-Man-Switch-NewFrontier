@@ -27,6 +27,7 @@
 2. 确保已安装以下依赖：
    - [Harmony](https://github.com/pardeike/HarmonyRimWorld/releases/latest)
    - RimWorld Biotech DLC
+   - RimWorld Odyssey DLC
    - [The Dead Man's Switch](https://steamcommunity.com/sharedfiles/filedetails/?id=3121742525)
    - [Fortified Feature Framework](https://github.com/AobaKuma/Fortified-Framework)
 3. 在游戏 Mod 列表中启用 DMSNF，并确保其加载顺序在依赖之后。
@@ -43,6 +44,8 @@
 - Cinders of the Embergarden
 - Vanilla Expanded Power / Production
 - Royalty 相关支援与许可内容
+
+Retrofit 对第三方工作台/设施的兼容范围记录在 [Retrofit_Compatibility_Whitelist.txt](Retrofit_Compatibility_Whitelist.txt)（资料文件，非游戏内加载配置）。
 
 具体加载目录见 `LoadFolders.xml`。
 

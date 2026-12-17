@@ -45,21 +45,21 @@
 
 ## 关联审查问题
 
-详见 [CodeReview 分表](./TODO_CodeReview.md)，属于 Retrofit 模块的条目：
+详见 [CodeReview 分表](./archive/TODO_CodeReview.md)，属于 Retrofit 模块的条目：
 
-- ⬜ `CR-X2`（P1）— TickCallBase.Prefix 与 Fortified 脆弱耦合
+- ✅ `CR-X2`（P1）— TickCallBase.Prefix 与 Fortified 脆弱耦合
 - ✅ `CR-P5`（P1）— Patch_CompRefuelable_FuelEfficiency 全局拦截 ConsumeFuel（2026-08-02 惰性 HashSet\<ThingDef\> 短路）
-- ⬜ `CR-L15`（P0）— CompRetrofittable.PostDeSpawn 对 map null 检查不一致
-- ⬜ `CR-L16`（P0）— OpenRetrofitMenu 闭包捕获 state 快照
-- ⬜ `CR-S7`（P1）— ModExtension_FuelEfficiency.cs 混放 DefModExtension 与 Harmony Patch
+- ✅ `CR-L15`（P0）— CompRetrofittable.PostDeSpawn 对 map null 检查不一致
+- ✅ `CR-L16`（P0）— OpenRetrofitMenu 闭包捕获 state 快照
+- ✅ `CR-S7`（P1）— ModExtension_FuelEfficiency.cs 混放 DefModExtension 与 Harmony Patch
 
 ## 经验教训
 
 ### `LL-1` — PatchOperation 空匹配语义与 modExtensions 守卫误用
 
-- **来源**：`CR-L14`（见 [TODO_CodeReview.md](./TODO_CodeReview.md)），Retrofit 模块 XML 兼容补丁
+- **来源**：`CR-L14`（见 [TODO_CodeReview.md](./archive/TODO_CodeReview.md)），Retrofit 模块 XML 兼容补丁
 - **关联**：`RT-006`（兼容补丁白名单化）
-- **核心知识点**（MCP 核验 RimWorld 1.6 原生源码）：
+- **核心知识点**（对照原版源码核验；历史核验为 RimWorld 1.6，当前仓库为 1.7）：
   1. **`PatchOperationAdd.ApplyWorker` 空匹配返回 `false`，非静默跳过**（`Assembly-CSharp/Verse/PatchOperationAdd.cs:11-41`）：遍历 `xml.SelectNodes(this.xpath)`，无命中时 `flag` 保持 `false`，最终 `return flag`。
   2. **`PatchOperation.Complete` 在从未成功时报红字日志**（`Assembly-CSharp/Verse/PatchOperation.cs:50-61`）：`neverSucceeded==true` 时执行 `Log.Error("[modIdentifier] Patch operation {this} failed")`。`Apply`（同文件:12-40）仅当 `flag==true` 时把 `neverSucceeded` 置 `false`；`success` 字段默认 `Normal`，不翻转 `flag`。
   3. **`PatchOperationSequence.ApplyWorker` 任一步失败立即中断**（`Assembly-CSharp/Verse/PatchOperationSequence.cs:8-51`）：`foreach` 中任一 `patchOperation.Apply(xml)` 返回 `false` 立即 `return false`，**后续 operation 不再执行**。

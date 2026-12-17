@@ -1,10 +1,12 @@
 # EN-001 英文翻译补全清单（CR-T1）
 
-> ✅ 已于 2026-08-17 补齐 16 键并写入 `1.6/Languages/English/Keyed/DMSNF_ColonialOffice.xml`。
+> **归档说明**：本文为历史归档，非当前依据（2026-12-17 归档）。当前翻译一致性由 `tools/validate_config.py` 守护；当前维护文档见 [ColonialOffice.md](../ColonialOffice.md)。原 `1.6/` 路径已统一改为 `1.7/`。
 
-跟踪项：TODO_ColonialOffice.md `EN-001`（P3/T3）
-源文件：1.6/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml（665 键）
-目标文件：1.6/Languages/English/Keyed/DMSNF_ColonialOffice.xml（665 键，已补齐）
+> ✅ 已于 2026-08-17 补齐 16 键并写入 `1.7/Languages/English/Keyed/DMSNF_ColonialOffice.xml`。
+
+历史跟踪项：TODO_ColonialOffice.md `EN-001`（P3/T3，已关闭）
+源文件：1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml（665 键）
+目标文件：1.7/Languages/English/Keyed/DMSNF_ColonialOffice.xml（665 键，已补齐）
 
 > 规则：不自动生成翻译。人工填写右列「英文译文」后，将 `<li Key="...">...</li>` 追加到目标文件末尾，保持组注释风格一致。
 
@@ -44,8 +46,8 @@
 完成全部 16 键英文填写并写入目标文件后，执行以下 PowerShell 命令，差值应为 0：
 
 ```powershell
-$zh = [xml](Get-Content -Raw -Encoding UTF8 '1.6\Languages\ChineseSimplified\Keyed\DMSNF_ColonialOffice.xml');
-$en = [xml](Get-Content -Raw -Encoding UTF8 '1.6\Languages\English\Keyed\DMSNF_ColonialOffice.xml');
+$zh = [xml](Get-Content -Raw -Encoding UTF8 '1.7\Languages\ChineseSimplified\Keyed\DMSNF_ColonialOffice.xml');
+$en = [xml](Get-Content -Raw -Encoding UTF8 '1.7\Languages\English\Keyed\DMSNF_ColonialOffice.xml');
 $zhKeys = @($zh.LanguageData.ChildNodes | Where-Object { $_.NodeType -eq 'Element' } | ForEach-Object { $_.Name }).Count;
 $enKeys = @($en.LanguageData.ChildNodes | Where-Object { $_.NodeType -eq 'Element' } | ForEach-Object { $_.Name }).Count;
 Write-Host "差值: $($zhKeys - $enKeys)";  # 目标：0

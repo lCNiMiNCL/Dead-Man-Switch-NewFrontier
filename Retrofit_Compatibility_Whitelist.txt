@@ -18,7 +18,7 @@ Retrofit Tag Group 参考（来自 DMSNF_RetrofitDefs.xml）：
 ============================================================
 packageId: DMS.Submod.NewFrontier
 模组名称: 失能机关：新边疆
-参考来源: About/About.xml + 1.6/Defs/Things_buildings/*.xml + 1.6/CE/*.xml
+参考来源: About/About.xml + 1.7/Defs/Things_buildings/*.xml + 1.7/Mods/Combat Extended/**/*.xml
 ============================================================
 
 1) defName: DMSNF_Continuous_Sintering_Furnace
@@ -64,7 +64,7 @@ packageId: DMS.Submod.NewFrontier
 ============================================================
 packageId: Aoba.DeadManSwitch.Core
 模组名称: 失能机关
-参考来源: 1.6/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.6/CE/DMSNF_Retrofit.xml
+参考来源: 1.7/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.7/Mods/Combat Extended/Patches/DMSNF_Patches_RetrofitableWorkbenches.CE.xml
 ============================================================
 
 1) defName: DMS_TableArtifuscle
@@ -105,7 +105,7 @@ packageId: Aoba.DeadManSwitch.Core
 ============================================================
 packageId: Aoba.Fortress.Industrial
 模组名称: 防御工事 - 工业
-参考来源: 1.6/Mods/Aoba.Fortress.Industrial/Patches/*.xml
+参考来源: 1.7/Mods/Fortifications - Industrial/Patches/*.xml
 ============================================================
 
 1) defName: FT_TableChemistry
@@ -121,7 +121,7 @@ packageId: Aoba.Fortress.Industrial
 ============================================================
 packageId: Aoba.Fortress.Industrial.Citadel
 模组名称: 防御工事 工业 - 城塞
-参考来源: 1.6/Mods/Aoba.Fortress.Industrial.Citadel/Patches/*.xml
+参考来源: 1.7/Mods/Fortification Industrial - Citadel/Patches/*.xml
 ============================================================
 
 1) defName: FT_CitadelGenerator
@@ -142,7 +142,7 @@ packageId: Aoba.Fortress.Industrial.Citadel
 ============================================================
 packageId: BreadMo.Cinders
 模组名称: 余烬花园的灰姑娘
-参考来源: 1.6/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
+参考来源: 1.7/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
 ============================================================
 
 1) defName: Cinder_AncientWorkstation
@@ -153,7 +153,7 @@ packageId: BreadMo.Cinders
 ============================================================
 packageId: VanillaExpanded.VFEProduction
 模组名称: 原版家具扩展 - 生产
-参考来源: 1.6/Mods/VanillaExpanded.VFEProduction/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml + VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Production/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
+参考来源: 1.7/Mods/VanillaFurnitureExpanded-Production/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml + 外部资料（非本仓库）：VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Production/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
 验证日期: 2026-04-17
 验证范围: Def 级兼容补丁覆盖与 tag group 匹配核对
 已知限制: 本轮未将 VFE 工作台纳入自动化白名单（Automatable）；仅提供 Retrofit 基础兼容
@@ -207,7 +207,7 @@ packageId: VanillaExpanded.VFEProduction
 ============================================================
 packageId: VanillaExpanded.VFEPower
 模组名称: 原版家具扩展 - 电力
-参考来源: 1.6/Mods/VanillaExpanded.VFEPower/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml + VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Power/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
+参考来源: 1.7/Mods/VanillaFurnitureExpanded-Power/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml + 外部资料（非本仓库）：VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Power/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
 验证日期: 2026-04-17
 验证范围: Def 级兼容补丁覆盖与 fuel/electric 相关 tag group 匹配核对
 已知限制: 仅覆盖可补给燃料或核反应堆类型发电建筑；不含风/光/地热等无燃料建筑
@@ -247,8 +247,8 @@ packageId: VanillaExpanded.VFEPower
 
 ======================================================================
 Retrofit Compatibility Whitelist (Non-Official Mods Only)
-Last Updated: 2026-04-17
-RimWorld Version: 1.6
+Last Updated: 2026-11-24
+RimWorld Version: 1.7
 ======================================================================
 
 Retrofit Tag Group Reference (from DMSNF_RetrofitDefs.xml):
@@ -267,7 +267,7 @@ Retrofit Tag Group Reference (from DMSNF_RetrofitDefs.xml):
 ============================================================
 packageId: DMS.Submod.NewFrontier
 modName: The Dead Man's Switch - New Frontier
-source: About/About.xml + 1.6/Defs/Things_buildings/*.xml + 1.6/CE/*.xml
+source: About/About.xml + 1.7/Defs/Things_buildings/*.xml + 1.7/Mods/Combat Extended/**/*.xml
 ============================================================
 
 1) defName: DMSNF_Continuous_Sintering_Furnace
@@ -313,7 +313,7 @@ source: About/About.xml + 1.6/Defs/Things_buildings/*.xml + 1.6/CE/*.xml
 ============================================================
 packageId: Aoba.DeadManSwitch.Core
 modName: The Dead Man's Switch (Core)
-source: 1.6/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.6/CE/DMSNF_Retrofit.xml
+source: 1.7/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.7/Mods/Combat Extended/Patches/DMSNF_Patches_RetrofitableWorkbenches.CE.xml
 ============================================================
 
 1) defName: DMS_TableArtifuscle
@@ -354,7 +354,7 @@ source: 1.6/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.6
 ============================================================
 packageId: Aoba.Fortress.Industrial
 modName: Fortress Industrial
-source: 1.6/Mods/Aoba.Fortress.Industrial/Patches/*.xml
+source: 1.7/Mods/Fortifications - Industrial/Patches/*.xml
 ============================================================
 
 1) defName: FT_TableChemistry
@@ -370,7 +370,7 @@ source: 1.6/Mods/Aoba.Fortress.Industrial/Patches/*.xml
 ============================================================
 packageId: Aoba.Fortress.Industrial.Citadel
 modName: Fortress Industrial - Citadel
-source: 1.6/Mods/Aoba.Fortress.Industrial.Citadel/Patches/*.xml
+source: 1.7/Mods/Fortification Industrial - Citadel/Patches/*.xml
 ============================================================
 
 1) defName: FT_CitadelGenerator
@@ -391,7 +391,7 @@ source: 1.6/Mods/Aoba.Fortress.Industrial.Citadel/Patches/*.xml
 ============================================================
 packageId: BreadMo.Cinders
 modName: Cinders of the Embergarden
-source: 1.6/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
+source: 1.7/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
 ============================================================
 
 1) defName: Cinder_AncientWorkstation
@@ -402,7 +402,7 @@ source: 1.6/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWo
 ============================================================
 packageId: VanillaExpanded.VFEProduction
 modName: Vanilla Furniture Expanded - Production
-source: 1.6/Mods/VanillaExpanded.VFEProduction/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml
+source: 1.7/Mods/VanillaFurnitureExpanded-Production/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml
 verifiedDate: 2026-04-17
 verificationScope: Def-level patch coverage and tag group matching review
 knownLimits: VFE benches are not in Automatable whitelist in this pass; only baseline Retrofit compatibility is provided
@@ -456,7 +456,7 @@ knownLimits: VFE benches are not in Automatable whitelist in this pass; only bas
 ============================================================
 packageId: VanillaExpanded.VFEPower
 modName: Vanilla Furniture Expanded - Power
-source: 1.6/Mods/VanillaExpanded.VFEPower/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml
+source: 1.7/Mods/VanillaFurnitureExpanded-Power/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml
 verifiedDate: 2026-04-17
 verificationScope: Def-level patch coverage and fuel/electric tag group matching review
 knownLimits: Only refuelable generators and nuclear reactor are covered; non-fuel power sources are excluded in this pass
@@ -486,4 +486,3 @@ knownLimits: Only refuelable generators and nuclear reactor are covered; non-fue
    label: nuclear reactor
    capabilityTags: [FuelDependent, Electric]
    matchedTagGroups: [FuelDependent]
-
