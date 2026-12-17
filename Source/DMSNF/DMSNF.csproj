@@ -22,6 +22,21 @@
     <AnalysisLevel>latest</AnalysisLevel>
   </PropertyGroup>
 
+  <!--
+    Fortified Features Framework is an external prerequisite and is never
+    vendored. tools/sync-libs.ps1 writes the local DLL path into the
+    gitignored Fortified.local.props; RIMWORLD_FORTIFIED_DLL is an alternative
+    for CI or command-line builds.
+  -->
+  <Import Project="Fortified.local.props" Condition="Exists('Fortified.local.props')" />
+  <PropertyGroup>
+    <FortifiedReferencePath Condition="'$(FortifiedReferencePath)' == '' and '$(RIMWORLD_FORTIFIED_DLL)' != ''">$(RIMWORLD_FORTIFIED_DLL)</FortifiedReferencePath>
+  </PropertyGroup>
+
+  <Target Name="EnsureFortifiedReference" BeforeTargets="PrepareForBuild" Condition="'$(FortifiedReferencePath)' == '' or !Exists('$(FortifiedReferencePath)')">
+    <Error Text="Fortified Features Framework is an external prerequisite and is not bundled in this repository. Run tools/sync-libs.ps1 on a machine with the AOBA.Framework 1.7 mod installed, or set RIMWORLD_FORTIFIED_DLL / -p:FortifiedReferencePath to its Fortified.dll." />
+  </Target>
+
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>Libs\0Harmony\0Harmony.dll</HintPath>
@@ -31,8 +46,8 @@
       <HintPath>Libs\RimWorld\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="Fortified">
-      <HintPath>Libs\Fortified\Fortified.dll</HintPath>
+    <Reference Include="Fortified" Condition="'$(FortifiedReferencePath)' != ''">
+      <HintPath>$(FortifiedReferencePath)</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityStubs">
