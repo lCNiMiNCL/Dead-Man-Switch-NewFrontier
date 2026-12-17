@@ -1,8 +1,10 @@
 # RimWorld 运输舱（Transport Pod）实现机制
 
+> 本文档是原版运输舱 / 穿梭机机制与 DMSNF 当前火箭发射实现的主文档；历史归档见 [`archive/`](./archive/)，其中 [`DMSNF_Rocket_Archived_Designs.md`](./archive/DMSNF_Rocket_Archived_Designs.md) 记录已停用的火箭实现方案。
+
 本文面向模组与 C# 扩展开发：前半概括原版 **运输舱建筑（`ThingDef`：`TransportPod`）** 从建造、装载、发射到落地的数据流与关键类型；**第 5 节** 说明 **穿梭机（Shuttle）** 与运输舱的共用与分叉；**第 12 节** 说明 **DMSNF** 在 `Source/DMSNF/SpaceLaunch` 中如何在同一套机制上实现自定义发射台、居中燃料口、**发射/离港视觉特效**（**12.9 节**），以及 **`DMSNF_RocketSkyfallers.xml`** 中的离港/入轨轨迹与贴图（**12.8 节**）。叙述以 **1.7 / 当前主线逻辑** 为准。
 
-> **2026-11-20 变更（分支 `feat/purer-frontier`）：回收与重建链已整体删除，本文相关小节转为历史参考。**
+> **2026-11-20 变更（2026-11 清理批次 `NF-1` / `NF-4`）：回收与重建链已整体删除，本文相关小节转为历史参考。**
 >
 > DMSNF 自建的「发射 → 第一级返回 → 回收舱 → 搬到发射台中心 → 转 Frame → 补料 → 建成新火箭」整条流程移除，涉及：
 > `RocketBoosterReturnUtility`、`MapComponent_DMSNFRocketBoosterReturnScheduler`、`JobDriver_RebuildRocket`、
@@ -267,7 +269,7 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 1. **自定义发射台建筑**（`DMSNF_LaunchpadS` / `DMSNF_LaunchpadL`）替代或并行于 **`PodLauncher`**；
 2. **Harmony 补丁**把「燃料口格」从原版的前方偏移改为**发射台占地中心**，使大型占地发射台与 `FuelingPortUtility` 兼容；
 3. ~~**`PlaceWorker_NeedsFuelingPort` 补丁**约束火箭/助推器只能放在 DMSNF 发射台**中心**，并区分小型/大型台与重型火箭；禁止把 DMSNF 火箭放在**原版**运输舱发射器上；~~ **（已删除）** 火箭建造入口整体移交 PioneerFrameworkLite，相关放置校验、幽灵绘制与 keyed 文案随 `NF-8` 删除；
-4. ~~**可回收第一级**（`*_Returned` 建筑）通过 **`JobDriver_RebuildRocket`** 在发射台中心消耗材料后**替换**为完整火箭 Thing。~~ **（已删除）** 回收舱与重建链已随 `feat/purer-frontier` 的 `NF-1` / `NF-4` 整链移除；回收与装配改由 PioneerFrameworkLite 的 `Gameplay/GroundAssembly`（`CompRocketAssembler` / `CompReturnedBooster`）承接。
+4. ~~**可回收第一级**（`*_Returned` 建筑）通过 **`JobDriver_RebuildRocket`** 在发射台中心消耗材料后**替换**为完整火箭 Thing。~~ **（已删除）** 回收舱与重建链已随 2026-11 清理批次 `NF-1` / `NF-4` 整链移除；回收与装配改由 PioneerFrameworkLite 的 `Gameplay/GroundAssembly`（`CompRocketAssembler` / `CompReturnedBooster`）承接。
 
 相关 Def 主要在 **`1.7/Defs/Things_buildings/Building_SpaceLaunchTechnology/`**（`DMSNF_LauncherPad.xml`、`DMSNF_Rockets.xml`；`DMSNF_RocketReturned.xml` 已随 `NF-4` 删除）、**`1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml`**（离港/入轨 skyfaller、贴图与离港尾迹 Comp）；C# 在 **`Source/DMSNF/SpaceLaunch/LaunchPad/`**（发射台与 Harmony）及 **`Source/DMSNF/SpaceLaunch/`**（离港 **`ThingComp`** 尾迹）。
 
@@ -328,7 +330,7 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 > **2026-11-20 已删除（`NF-1` / `NF-4`）**：本节原先记录的回收舱（`DMSNF_RocketReturned.xml`）、
 > `RocketRebuildCost`、`RocketReturnedRebuildPatch`、`JobDriver_RebuildRocket` 与 `WorkGiver_RebuildRocket`
-> 已随 `feat/purer-frontier` 整链移除。回收与装配改由 PioneerFrameworkLite 的
+> 已随 2026-11 清理批次 `NF-1` / `NF-4` 整链移除。回收与装配改由 PioneerFrameworkLite 的
 > `Gameplay/GroundAssembly`（`CompRocketAssembler` / `CompReturnedBooster`）承接；本节仅保留历史说明。
 
 ---
@@ -430,7 +432,7 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 ## 13. DMSNF 火箭离港尾焰调优记录与当前问题
 
-> 本节完整合并自 `DMSNF_RocketLaunch_Exhaust_Tuning_Status.md`，作为离港尾焰的详细技术说明。
+> 本节为离港尾焰调优的合并记录（原独立文档未随仓库保留），作为离港尾焰的详细技术说明。
 
 ### 13.1 背景目标
 
@@ -444,7 +446,7 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 - `1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml`
 - `Source/DMSNF/SpaceLaunch/CompProperties_RocketExhaustTrail.cs`  
 - `Source/DMSNF/SpaceLaunch/CompRocketExhaustTrail.cs`  
-- 归档参考：`DMSNF_Rocket_Archived_Designs.md`（A 章：左右喷烟历史方案）
+- 归档参考：[`archive/DMSNF_Rocket_Archived_Designs.md`](./archive/DMSNF_Rocket_Archived_Designs.md)（A 章：左右喷烟历史方案）
 
 ### 13.3 当前机制（已实现）
 
@@ -540,6 +542,6 @@ DMSNF 的运载火箭**不实现独立的世界飞行逻辑**，而是在 **第 
 
 #### 14.2.3 第一级推进器（返场 Booster 链路，已删除）
 
-> **2026-11-20 已删除（`NF-4`）**：6 个 `*_Booster` 坠落物与 3 个 `DMSNF_Building_CVxR_Returned` 回收舱已随 `feat/purer-frontier` 整链移除，
+> **2026-11-20 已删除（`NF-4`）**：6 个 `*_Booster` 坠落物与 3 个 `DMSNF_Building_CVxR_Returned` 回收舱已随 2026-11 清理批次 `NF-4` 整链移除，
 > `NG_Booster` / `SS_Booster` / `ZQ_Booster` 三张贴图也已删除。原文记录的 texPath 映射仅具历史价值；
-> 如需恢复，见 `main` 分支的 `DMSNF_RocketSkyfallers.xml` / `DMSNF_RocketReturned.xml` 与提交 `6828bd1^`。
+> 对应贴图与 Def 已不在仓库中。

@@ -25,10 +25,6 @@ Source/DMSNF/Fortified.local.props
 # Logs
 *.log
 
-# AI assistant workspace
-.trae/
-.zcode/
-
 # Personal tooling scripts (local only, not for distribution)
 tools/*.local.ps1
 tools/__pycache__/

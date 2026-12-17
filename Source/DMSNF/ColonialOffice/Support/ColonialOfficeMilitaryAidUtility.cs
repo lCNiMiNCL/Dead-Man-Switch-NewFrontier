@@ -303,7 +303,7 @@ namespace DMSNF.ColonialOffice
 		/// 【命名历史遗留】获取地图上对玩家殖民地敌对、但对指定 allyFaction（殖民地陆军）不敌对的派系。
 		/// ⚠️ 方法名 "MutualEnemies"（共同敌人）与实际筛选逻辑相反：实际返回的是「玩家独有、盟友不视为敌对」的派系，
 		/// 用于确认盟友抵达后是否需要先与这些派系确立敌对关系（经 NeedsMutualEnemyConfirm 检查）。
-		/// 历史命名保留不改，避免影响引用处，详见 CR-M4（TODO_CodeReview）。
+		/// 历史命名保留不改，避免影响引用处，详见 CR-M4（Docs/archive/TODO_CodeReview.md）。
 		/// </summary>
 		/// <param name="map">当前地图</param>
 		/// <param name="allyFaction">盟友派系（通常为殖民地陆军 DMS_Army）</param>

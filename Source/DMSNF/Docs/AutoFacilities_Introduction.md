@@ -15,7 +15,7 @@
 | **位置** | `Source/DMSNF/AutoFacilities/`、`Source/DMSNF/CompProperties/`（`CompProperties_PowerBuffer`） |
 | **用途** | 为「非工作台」类建筑提供「**蓄能可用** + **有燃料（若配置）**」即自动运行的能力；燃料钻井另支持定时产出 |
 | **依赖** | 原版 `CompDeepDrill`（自动矿机）、`CompPowerTrader`、`CompRefuelable`；可选 `CompRetrofittable` |
-| **性能** | Tick 内以简单算术与本地缓存为主；与 Retrofit 的对接采用**事件驱动缓存**，无每 tick 跨组件查询；详见 [§9](#9-可靠性与性能实现要点) |
+| **性能** | Tick 内以简单算术与本地缓存为主；与 Retrofit 的对接采用**事件驱动缓存**，无每 tick 跨组件查询；详见 [§10](#10-可靠性与性能实现要点) |
 
 当前设施逻辑与辅助类型：
 

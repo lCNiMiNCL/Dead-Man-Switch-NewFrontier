@@ -2,9 +2,9 @@
 
 本文说明 **The Dead Man's Switch - New Frontier（DMSNF）** 模组内「殖民舰队殖民办公室」交互界面的**定位、行为、代码结构、当前 UI 实况与后续计划**。界面为 **暖调暗色夜间色板（v2.1，唯一规范色板）+ 直角 IMGUI** 壳层，含 **六分区导航（含主页）**、**主页 / FAQ / 值班官** 叙事入口。该功能属于 **DMSNF**，**不属于** DMS Core；不将 VEF 列为 `modDependencies`，雇佣/合同通过**运行时检测 + 反射**对接。
 
-**文档同步**：2026-11-15 已更新「特许采办」改版：指定物品清单、特许采办货柜、DMS 货柜资产复用、无 Quest 的现有逻辑闭环。
+**文档同步**：2026-11-15 已更新「特许采办」改版：指定物品清单、特许采办货柜、DMS 货柜资产复用、无 Quest 的现有逻辑闭环；2026-12-17 文档收敛：按源码复核统计与状态，原交接/前端资料的独有细节并入正文。
 
-**新对话继承**：可复制提示词见同目录 **[ColonialOffice_NewChat_Handoff.md](./ColonialOffice_NewChat_Handoff.md)**（末次同步 **2026-07**：底栏跑马灯 **NEWS v4 Def 驱动：NewsEntryDef + DMSNF_NewsEntries.xml + `ColonialOfficeMarqueeExtension` Harmony 预留** + **`UseDynamicDiplomaticRelations`** Mod 设置 + 军事支援接收人、收益比例结算前可调、Royalty 门控、**`ColonialOfficeTipCard` 通用初次引导提示** + **CPCB 评定条件重设：制作记录+经营天数+财富+运输仓发射**）。**跑马灯新闻生成机制的图文教程见 **[跑马灯新闻生成机制.md](./跑马灯新闻生成机制.md)**（含一步步添加新闻的实例）。
+**维护提示**：改代码前先读 **§2 / §4 / §6**；历史变更见根目录 [CHANGELOG.md](../../../CHANGELOG.md)。底栏跑马灯新闻生成的**分步教程**见 [跑马灯新闻生成机制.md](./跑马灯新闻生成机制.md)（含一步步添加新闻的实例）；历史代码审查记录见 [archive/TODO_CodeReview.md](./archive/TODO_CodeReview.md)。
 
 ---
 
@@ -36,7 +36,7 @@
 #### 2.1.1 网址栏与底栏跑马灯（与实现对齐）
 
 - **网址栏**：背景 **`ColWindowBg`**，**顶边与底边各一条** `SpecDivider` 横线。**左侧**：地址由代码拼接 **`cf://colony-office/`** + 路径段（小写 ASCII，尾 `/`），与 **`ColonialOfficeSection`** 对应：`home/`、`qualifications/`、`materiel/`、`tasks/`、`procurement/`、`support/`；**`GameFont.Tiny` + `Widgets.Label`**，字色 **`SpecTextMutedBlue`**，**`GUI.BeginGroup` 裁剪**；地址区最大宽度为 **`rect.width - rightBlockW - 左缘 padding`**（`rightBlockW` 由右侧 **三枚**操作区宽度与 **`UrlBarActionGap`（16px）× 2** 间距累加，较原四键布局 **URL 可视区略宽**）。**右侧**（自右向左）：**关闭**（`UrlBar_Close` + `UrlBar_CloseTip`）、**主页**（`UrlBar_Home`；点击时 **`ClearUrlBarHistory`**、**`ResetHomeToLanding`**、**`NavigateToSection(Home, recordHistory:false)`**；非「已在主页门面」可用，悬停 **`SpecStatusGreen`** 插值）、**上一页**（`UrlBar_Back`；**`List<UrlBarHistoryFrame>`** 栈非空时可点，悬停军绿；栈空字色 **`SpecDisabledBg`**、**无** Tooltip、**无**命中）。单钮命中盒宽度为 **`Text.CalcSize` + 16**（左右各 **8px** 内边距），与 **`Widgets.ButtonInvisible`** 对齐；关闭钮暖铜 **`SpecWarmCopper` → `SpecWarmCopperHover`** 由 **`urlCloseHoverVisual`** 插值（`unscaledDeltaTime*12`）；主页/上一页悬停插值字段 **`urlHomeHoverVisual` / `urlBackHoverVisual`**。历史帧为 **`UrlBarHistoryFrame(Section, HomeSub)`**（非 Home 时 `HomeSub` 存 `Landing` 且仅在回到 Home 时忽略）；在 **主导航 Tab 切换**、**`NavigateToSection`**（FAQ 跳转）、**`BeginDutyOfficerView` / `BeginHomeLandingView`** 于目标帧与当前帧不同前 **`TryPushHistoryBeforeTransition`**；**`ApplyHistoryFrame`** 弹栈恢复；**`PreOpen` / `PostClose` / 主页键** 清空栈。不嵌入自定义字体文件。
-- **底栏跑马灯（官网新闻，开发中）**：
+- **底栏跑马灯（官网新闻）**：
   - **产品定位**：DMS_Army **官方门户网站**底栏滚动公告；文案以舰队/殖民办公室为主语，服务舰队对外叙事（**非**中立截获电讯、**非**教程口吻、**不写**具体游戏数值）。
   - **功能开关**：**`DMSNF_ModSettings.colonialOfficeMarqueeEnabled`**（**默认 `true`**）；模组设置 → **新边疆** → Keyed **`DMSNF_Mod_Settings_ColonialOfficeMarquee`**；运行时 **`DMSNF_ModSettings.ResolveColonialOfficeMarqueeEnabled()`**；**`ResetToDefaults`** 重置为开。**关闭**或 **§2.5.8 敌对**时：仍绘 **24px** 条带（**`ColWindowBg`** + 顶线），**不绘任何文字**。
   - **动态外交关系检测**：**`DMSNF_ModSettings.useDynamicDiplomaticRelations`**（**默认 `false`**）；Keyed **`DMSNF_Mod_Settings_UseDynamicDiplomaticRelations`**；开启后跑马灯**单派系槽位**面向友好与中立派系（排除敌对/海盗，**Renegades 例外**），按好感分流 Friendly（Ally/好感≥75）/ Neutral；关闭时单派系槽位排除敌对派系（**Pirate/Renegades 例外**，走专属池）、Friendly/Neutral 池合并按「敌对/非敌对」选池。双派系槽位两种模式均按目标关系选池（默认模式 Friendly/Neutral 合并）。
@@ -60,7 +60,7 @@
 
 ### 2.4 主导航与底栏
 
-- **六枚 Tab**（顺序）：**主页**、资质许可、**物资配给**、任务承接、特许采办、支援服务；各占一行内均分宽度（长译名时自动缩小字号）。**默认打开主页**。切换到**不同** Tab 时，在改 `currentSection` 前 **`TryPushHistoryBeforeTransition`**（与 **`NavigateToSection`** 同源规则），并关闭 FAQ；主内容区播放 **`SectionSwitchDuration`（0.18s）** ease-out **`t*(2-t)`**：**alpha** `0.3→1`，**Y** `+6px→0`（`DrawMainContent` 内 `BeginGroup`）；再点当前已选 Tab **不**重播。
+- **六枚 Tab**（顺序）：**主页**、资质许可、**物资配给**、任务承接、特许采办、支援服务；各占一行内均分宽度；长译名超过均分宽 **0.92** 时降为 **`GameFont.Tiny`**（`Dialog_DMSColonialOffice` 缓存 `cachedNavTabFont`）。**默认打开主页**。切换到**不同** Tab 时，在改 `currentSection` 前 **`TryPushHistoryBeforeTransition`**（与 **`NavigateToSection`** 同源规则），并关闭 FAQ；主内容区播放 **`SectionSwitchDuration`（0.18s）** ease-out **`t*(2-t)`**：**alpha** `0.3→1`，**Y** `+6px→0`（`DrawMainContent` 内 `BeginGroup`）；再点当前已选 Tab **不**重播。
 - **选中态**：Tab 底缘 **2px** **军绿色**（`#6B8E5A`）强调条；悬停有轻微高亮/描边感。**无** Tab 级长 Tooltip（历史 `MainNav_Tip_*` 键已移除，FAQ/主页承担说明职能）。
 - **底栏跑马灯**：实现细节见 **§2.1.1**（`GameFont.Tiny` + `Widgets.Label` + `BeginClip`）。
 
@@ -73,7 +73,7 @@
 | **物资配给** | `Page_MaterialAllocation` | **第三版三栏**。目录由 **`MaterielCatalogEntryDef`** XML 维护（**`1.7/Defs/ColonialOffice/DMSNF_MaterielCatalog.xml`**；CE 子弹 **`1.7/Mods/Combat Extended/Defs/DMSNF_MaterielCatalog_CE.xml`**，**LoadFolders** 按需加载）。顶栏**固定七类**（**技术资料**置顶 + 「武器」+「弹药」常显）；CE 仅决定 **`Ammo_*`** 是否进档，**不**再切换栏数。炮弹（如 **`Shell_HighExplosive`**、**`Shell_BlasterSmoke`**）在主目录 **`category=Ammo`**（弹药栏，非 CE 专属）。**`quotaPerUnit` / `maxPerOrder` 完全手写**；申领资格见 **§2.5.6**。原材料、织物与弹药栏 **Shift ±100 / Ctrl ±10**（**§2.5.4**）。 |
 | 任务承接 | `Page_TaskUndertaking` | **双栏（左 220px + 竖分割线 alpha 0.25 + 右弹性详情）**；数据来源 **`CommissionBoard`**（`WorldComponent`）：每 **7 天**刷新 **3** 条委托配方（`QuestScriptDef` + `CanRun` 校验；Royal 槽候选见 **§4.2** **`ResolvedRoyalAutomaticBoardDefNames`**；Biotech 且 Def 存在时池内可含 **`CommissionKind.PollutionDump`**）；左栏顶 **28px** 条内 **`Tasks_BoardHeader`** + **`Tasks_NextRefresh`**；委托行高 **70px**；右栏 **DRAFT-ORDER**、Keyed 摘要（最多 6 行）、预估奖励虚线框、**发布任务至调度网络**（`QuestUtility.GenerateQuestAndMakeAvailable`，匪营 **`EnsureDmsArmyInvolvedForOffice`**）；**不**在此承接任务；底链 **打开任务标签页**。 |
 | 特许采办 | `Page_ProcurementContract` | **双栏（左约 55% + 间距 24px + 右约 40%）**。左：**采办状态追踪**（季度内剩余天数、特别调拨提示、封缄清单、签署/调拨特许采办货柜）。右：**采办权益分配** ±10%、**军事支援接收人**（Royalty）、预期权益预览、确认。详见 **§2.5.9**。 |
-| 支援服务 | `Page_Cooperation` | **v4 军事**：左导航 **164px**；商贸 **880**；军事 **760×1**（**战斗增援** 编群×规模 Segmented + 编成表；**编群×规模** 受 **CPCB 持有数量** 解锁，见 **§2.5.7**）；**火力支援** 第二张简报 **已接通后端**（见 **§2.5.10**）；外部雇佣 **480**；后勤仍为旧卡。 |
+| 支援服务 | `Page_Cooperation` | **v4 军事**：左导航 **164px**；商贸 **880**；军事 **760×2**（**战斗增援** 编群×规模 Segmented + 编成表；**火力支援** 第二张简报；**编群×规模** 受 **CPCB 持有数量** 解锁，见 **§2.5.7**；火力支援见 **§2.5.10**）；外部雇佣 **480**；后勤仍为旧卡。 |
 
 ### 2.5.1 主页子状态（`Dialog_DMSColonialOffice` 实例字段）
 
@@ -91,7 +91,7 @@
 
 - **形象区 `DrawShowcase`**：**`ShowcaseHeight = 140`**；**`DrawLightGrid`** step **32** α**0.06**；**仅右下**十字准线（inset **16**、臂 **8**、α**0.10**）；军徽左 **12px** 垂直居中；文字区 **emblem 右缘 + 10px**；行1 **`Medium` + `SpecTextTitle`**（**`Home_ShowcaseTitle`**）、行2 **`Small` + `SpecTextMutedBlue`**（**`Home_ShowcaseWelcome`**，`CalcHeight` 多行），间距 **4px** 块垂直居中；**无**运行时派系名；**`[+ 了解更多]`** 右置垂直居中。
 - **了解更多档案 `DrawAboutArchive`**：高度 **`max(两页测算, 200px)`**，**不封顶**；溢出由门面 **`DrawLandingScrollable`** 外层 **`homeScroll`** 滚动（**无**档案内 `ScrollView`）；主区 **Medium/Small**；翻页 **`PageTurnLeft/Right`**。
-- **常见咨询三卡（D3）**：**`CardFixedH = 80`**；仅 **32×32** 图标 + 短标题（**不再**绘制 **`Home_Card*_Summary`**）；悬停 **`SpecPanelBgHighlight`** + 左 **2px** **`SpecStatusGreen`** 竖条；图标 **`DrawConsultCardIcon`**（优先 **`UI/ColonialOffice/ConsultCard_*`** PNG，缺失则 **`Widgets.DrawLine`** 矢量，`ConsultCardIconLineWidth = 2f`）；整卡 **`Mouse.IsOver`** 驱动图标 **`SpecTextMutedBlue` → `SpecWarmCopper`** 插值。
+- **常见咨询三卡（D3）**：**`CardFixedH = 80`**；仅 **32×32** 图标 + 短标题（**不再**绘制 **`Home_Card*_Summary`**）；悬停 **`SpecPanelBgHighlight`** + 左侧 **`SpecStatusGreen`** 竖条由 **0 动画至 4px**（`GetEaseTowardTarget("homeCardStrip_"+i, hover, 0.12f)`，ease-out）；图标 **`DrawConsultCardIcon`**（优先 **`UI/ColonialOffice/ConsultCard_*`** PNG，缺失则 **`Widgets.DrawLine`** 矢量，`ConsultCardIconLineWidth = 2f`）；整卡 **`Mouse.IsOver`** 驱动图标 **`SpecTextMutedBlue` → `SpecWarmCopper`** 插值。
 - **FAQ 面板**：**`body`** 内横向纤维纹理（**`FaqPanelFiberAlpha = 0.06`**，**`SpecDivider`**）；标题栏右 **`Home_FaqArchiveRef`**（**`Tiny`** + **`SpecDivider`**）；问句 **`›`** 仅来自 Keyed（代码 **不** 另画 bullet）；问句下 **双线**（实线 + 虚线）；回答左 **1px** 竖线。
 - **值班官立绘**：**`Duty_PortraitCaption`** 绘制于 **24px** **`ColWindowBg` α0.5** 保护条内（叠于立绘之上）；底 **2px** 暖铜线不变。
 - **FAQ 条目间分割线**：在 `BeginScrollView` 内容坐标内、相邻 Q&A 之间绘制 **1px 高** **`Widgets.DrawBoxSolid`**；水平宽度 **`viewInnerW × 0.8`**，左边距 **`viewInnerW × 0.1`**（左右各约 **10%** 留白）；颜色 **`SpecDivider`**，alpha **`0.45 × rowMul`**（与条目 **stagger** 一致），随列表滚动。
@@ -295,11 +295,14 @@
 **数据**：**`GameComponent_DMSNFColonialOfficeProcurement`**（草案/签署/货柜/核验/结算/违约）；**`GameComponent_DMSNFColonialOfficeProcurementSplit`**（三项权益比例 + **军事支援接收人**，允许 **100/0/0**）；**`ProcurementPayoutState`**（冻结首次结算义务并持久化剩余额度）；**`ProcurementContractGenerator`** + **`ProcurementBundleSelector`**；规模系数 **`DMSNF_ModSettings.procurementContractScale`**。
 
 **草案生成**：
-- 无 CPCB：空清单、`contractSilverValue = 0`，显示 `EmptyDraft_NoQual`。
-- 候选池：玩家已持证主题对应的 **`ProcurementBundleDef`**。
-- 抽选：按 `weight` 抽 1 个套餐，槽位洗牌后从 `catalogEntries` 抽指定行；生成后立即形成**固定 Def + 固定数量**的采办清单。
+- **套餐池**：`1.7/Defs/ColonialOffice/DMSNF_ProcurementBundles.xml` 当前共 **10** 个 `ProcurementBundleDef`（**BS / MN / SE / WP / PM** 各 2 个，5 种主题 ×2）；CE 弹药扩展另见 `1.7/Mods/Combat Extended/Defs/DMSNF_ProcurementBundles_CE.xml`。
+- 无 CPCB：空清单、`contractSilverValue = 0`，显示 `EmptyDraft_NoQual`；有 CPCB 但生成失败显示 `EmptyDraft_Failed`（`Page_ProcurementContract`，Keyed 中英文均含）。
+- 候选池：玩家已持证主题对应的 **`ProcurementBundleDef`**；目标总行数在 `minTotalLines`～`maxTotalLines` 之间随机，槽位洗牌后从 `catalogEntries` 抽指定行；生成后立即形成**固定 Def + 固定数量**的采办清单。
+- **填充兜底**：若 `filled.Count < bundle.minTotalLines`，则从剩余候选按 `weight` 换下一个套餐重试（`ProcurementBundleSelector.SelectAndFill`；全部套餐耗尽仍不足则返回空清单并 `Log.Warning`）。
+- **银价锚定与调量**：以持证 `CpcbBranch` **最高档**（`ResolveHighestObtainedBranch`）的基础银价 × 地图财富系数 × `procurementContractScale` 得到 `contractSilverValue`；再由 `AllocateInitialQuantities` 配初始数量、`TuneToTargetAg` 调量收敛至目标银价（`ProcurementContractGenerator.GenerateDraft`）。
 - 套餐内容只允许 DMSNF 专项物品（技术档案、认证机械件、自动机/火控湿件、特许军械、医疗保障等）；不得放回普通口粮、普通药品、基础织物、石材或通用补给。
-- CE 弹药扩展仍由 `1.7/Mods/Combat Extended/Defs/DMSNF_ProcurementBundles_CE.xml` 提供。
+- **UI 不显示套餐名**：当前界面不展示 `ProcurementBundleDef` 名称/主题；v1 仅按 `requiredBranch` 主题匹配。
+- **规模系数生效时点**：`procurementContractScale` 仅在季度草案生成（`GenerateDraft`）时读取，修改后在**下季度首日**生效。
 
 **货柜**：**`DMSNF_CharteredProcurementPod`** 复用 DMS 补给货柜的贴图、`DMS_SupplyPodIncoming` / `DMS_SupplyPodLeaving` 与 `DMS_LifterPlatform`，但使用 **`CompCharteredProcurementPod`** 独立核验封缄清单：
 
@@ -309,17 +312,18 @@
 - 所有条目均满足后才能点击「确认特许采办交付」；
 - 交付只消耗清单要求的数量，多余物品在离场时退回；
 - 货柜被摧毁或合约违约时，活动货柜会撤离并把本次采办判为违约。
+- 库存口径：UI 库存显示与自动装填共用 **`ProcurementColonyInventory`**；`IsEligibleProcurementStock` 排除已销毁与被禁止（forbidden）的物品，保证两处一致。
 - 原版装载对话框经 `HarmonyPatch_TransporterUtility_CharteredProcurement` 过滤：只显示封缄清单内的精确物品，殖民者候选为空；不修改 DMS 普通补给货柜。
 - 原版装载 Gizmo 在特许采办货柜上隐藏；玩家只使用「装填特许采办清单」命令自动指派精确物品。Harmony 过滤作为第三方入口的防线保留。
 
 **双栏布局**：**`MainAxisInset 24px`**；**55 : 40**；列间距 **24px**；面板 chrome 同前。
 
 **左栏 · 采办状态追踪**：
-- 标题 `Contract_MonitorTitle` + 状态徽章（待签署 / 执行中 / 已履行）；
-- 剩余天数；
+- 标题 `Contract_MonitorTitle` + 状态徽章（待签署 / 执行中 / 已履行；`Tiny` 居中，完成态 `SpecStatusGreen`、其余 `SpecAmber`，底色同色 **α0.1**）；
+- 剩余天数（`Procurement_DaysRemaining`）；
 - `CharteredProcurement_Notice` 特别调拨提示；
-- 封缄清单：32×32 `DefIcon`、物品名、精确需求数量；进行中显示已交付进度；库存不足时数量列用 `SpecAmber`；
-- 采办价值与主按钮：
+- 封缄清单：行高 **44px**，**32×32** `DefIcon`、物品名 `Small`（悬停暖铜、点击 `Dialog_InfoCard`）、右侧数量列 `Tiny` 右对齐；进行中显示已交付进度；库存不足时数量列用 `SpecAmber`；
+- 采办价值（`Procurement_ContractAg` / `ContractAgUnset`）与主按钮（**168×36**）：
   - 待签署：**签署采办合约**；
   - 执行中：**调拨特许采办货柜**（每季度 1 次）；
   - 已履行无按钮。
@@ -329,7 +333,9 @@
 - 白银 / 配额 / 军事（Royalty）各行 **±10%**，单项可至 0%；
 - 可调窗口：`!违约 && !已履行 && !开始结算`；
 - 点击「确认权益分配方案」写入 `ProcurementSplit`；
-- 军事支援接收人 FloatMenu 立即保存；未指定时按联络员 → 领袖 → 首个合格殖民者；
+- 军事支援接收人：左 `Contract_MilitaryRecipient_Label`（`Tiny` / `SpecTextMutedBlue`），右为暖铜 `DrawTextLink` + `▼`，点击弹 **FloatMenu** 立即保存；**无肖像**。
+- **候选池**：`ProcurementMilitaryRecipientUtility.EnumerateCandidates` 取 `PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoSuspended`（全地图 + 商队 + 旅行运输舱中的自由殖民者），并要求 `pawn.royalty != null`（`IsEligible`）。
+- **默认链**：最近联络员 → 领袖 → 首个合格殖民者；`Dialog_DMSColonialOffice.PreOpen` 调用 `GameComponent_DMSNFColonialOfficeProcurementSplit.RecordOfficeNegotiator(Negotiator)` 记录联络员（仅玩家派系）供默认链使用；指定失效（`Contract_MilitaryRecipient_Invalid`）时清空并回退默认链。
 - 预期权益预览与 `Contract_ExpectedHeader` 一致。
 
 **流程摘要**：季度首日草案 → 签署 → 选择投放点并调拨特许采办货柜 → 精确清单自动/手动装填 → 全部条目满足并确认交付 → `ProcurementSettlement` 按白银/配额/军事三项余额结算 → 已履行。交付确认后结算与离场解耦，`ProcurementPayoutState` 可断点续付。
@@ -349,7 +355,7 @@
 | 项 | 说明 |
 | --- | --- |
 | 玩家可见 | 支援服务 → 军事 Tab **显示「战斗增援」+「火力支援」两张 760px 简报**；火力支援含 Segmented / 效果表 / 条件清单 / 「请求炮击」按钮。 |
-| 开关 | **`Page_Cooperation`** 内 **`FireSupportBriefUiEnabled = true`**；**`FireSupportFrontendOnly = false`**（实现期间保留 mock 回退开关，验证通过后移除）。 |
+| 开关 | **`Page_Cooperation`** 内 **`FireSupportBriefUiEnabled = true`**（第二张简报已显示；原 mock/前端回退开关已移除）。 |
 | 后端链路 | **`ColonialOfficeSupportPermitBridge.TryBeginFireSupport`**：检查条件 → 设置 Fortified Targeter → **发起时按弹种扣配额**（迫击炮 192～1024 配额点数 / 榴弹炮 512 配额点数）→ **记录 DMSNF 独立冷却**（读取 DMS permit `cooldownDays`）→ 进入选点。 |
 | 派发复验 | 最终确认时重新检查工人/火力条件，在扣费前准备派发参数；已登记工人任务遇回调异常仍保留在役期限；外部派发异常后保留扣费并阻止同一选址器重复派发。校验地图与派发地图不一致时拒绝。 |
 | 效果表 | **`ColonialOfficeFireSupportEffectUtility`** 优先读取 DMS Core `AirSupportDef`（`DMS_Mortar_Bombard` / `DMS_155mm_Bombard`）中的 `AirSupportComp_Bombard` 字段；Def 缺失时回退内置常量。 |
@@ -363,7 +369,7 @@
 
 #### 2.5.11 Royalty DLC 门控与解耦边界
 
-**定位**：本轮为 **「门控式解耦」**（无 DLC 时功能降级、隐藏不可兑现选项），**非**「架构式解耦」（零 Royalty 编译依赖）。**`About.xml`** 未将 Royalty 列为 **`modDependencies`**（强制依赖仍为 Biotech + DMS Core + FFF）；Royalty 为**运行时可选能力**，完整军事分成与工人队体验**建议启用 Royalty**。
+**定位**：当前为 **「门控式解耦」**（无 DLC 时功能降级、隐藏不可兑现选项），**非**「架构式解耦」（零 Royalty 编译依赖）。**`About.xml`** 未将 Royalty 列为 **`modDependencies`**（强制依赖仍为 Biotech + DMS Core + FFF）；Royalty 为**运行时可选能力**，完整军事分成与工人队体验**建议启用 Royalty**。
 
 **统一门控**：**`Integration/ColonialOfficeRoyaltyIntegration.cs`**
 
@@ -401,7 +407,7 @@
 | **中** | 委托 Honor 奖励 | Royal 任务池已门控；vanilla 含 `QuestPart_GiveRoyalFavor` 的任务仍可能触达 |
 | **低** | Keyed 与门控不同步 | FAQ/关于页等叙事文案待按能力旗标条件化 |
 
-**后续扩展挂点**（本轮未实现）：`ProcurementMilitaryPayout.Deliver` 策略接口、非许可版劳工投放、穿梭机着陆与 Royalty Worker 解绑。见计划 §3.6 / §7。
+**后续扩展挂点**（当前未实现）：`ProcurementMilitaryPayout.Deliver` 策略接口、非许可版劳工投放、穿梭机着陆与 Royalty Worker 解绑。见计划 §3.6 / §7。
 
 #### 2.5.12 初次引导提示卡片（`ColonialOfficeTipCard`）
 
@@ -434,6 +440,7 @@
 
 ### 2.6 全局控件与配色（规范节选）
 
+- **设计定位与风格**：DMS_Army（武装殖民舰队）官方「**联络终端**」风格的一体化多页窗口；设计哲学为 **瑞士国际主义网格 + 复古未来 / 磁带朋克 CRT 终端**，单行「登记字段」、暖铜链接、无 Tab 级长 Tooltip；装饰边界：**无**全窗扫描线、**无**主内容/遮罩层稀疏噪点、**无圆角**。滚动条仍用 RimWorld 默认皮肤。
 - 主操作按钮（含支援页 VEF 按钮）：**启用**时背景 **`#5A7A4A`**、悬停 **`#6B8E5A`**，字色 **`#FAF7F2`**；**禁用**灰底灰字。
 - 小步进按钮（▲▼）：常态深底线框，悬停 **军绿** 填充。
 - 规范色集中在 `ColonialOfficeUIUtility`（**暖调暗色 v2.1** 夜间深渊底 **`#0D1018`**、面板 **`#151A22`**、**`SpecPanelBgHighlight` `#1A1F28`**、分割线、主/次文本、暖铜链接、战术琥珀、危险红、跑马灯字色等；军绿 **`SpecMilitaryButton` / `SpecStatusGreen` / `SpecAccentMilitary`** 与 v2 一致）。
@@ -462,7 +469,7 @@
 
 ## 4. 代码结构
 
-殖民办公室 C# 位于 **`Source/DMSNF/ColonialOffice/`**，按子文件夹分类（**98** 个 `.cs`，约 **17 760** 行，2026-10-18 静态统计）；**`DMSNF.csproj`** 使用 **`**\*.cs`** 通配编译，**移动文件不改命名空间**（仍以 **`DMSNF.ColonialOffice`** 为主；通讯 Harmony 为 **`DMSNF.ColonialOffice.Harmony`**）。完成度与耦合见 **§9**。
+殖民办公室 C# 位于 **`Source/DMSNF/ColonialOffice/`**，按子文件夹分类（**102** 个 `.cs`、**21 403** 行，2026-12-17 实测，口径：`Source/DMSNF/ColonialOffice/**/*.cs` 递归、含空行；非空行 18 277）；**`DMSNF.csproj`** 使用 **`**\*.cs`** 通配编译，**移动文件不改命名空间**（仍以 **`DMSNF.ColonialOffice`** 为主；通讯 Harmony 为 **`DMSNF.ColonialOffice.Harmony`**）。完成度与耦合见 **§9**。
 
 ### 4.0 目录一览
 
@@ -476,7 +483,7 @@
 | **`Def/`** | **`MaterielCatalogEntryDef`**、**`MaterielCategory`**、**`ProcurementBundleDef`**、**`ProcurementBundleSlot`**、**`NewsEntryDef`**（跑马灯新闻条目） |
 | **`Materiel/`** | 目录 **`MaterielCatalog`**、经济母尺、空投 **Designator** |
 | **`Procurement/`** | 特许采办生成（**`ProcurementContractGenerator`**、**`ProcurementBundleSelector`**、**`ProcurementBundleValidator`**）、库存、**`ProcurementMilitaryRecipientUtility`**、结算、**`CompCharteredProcurementPod`** / **`CompProperties_CharteredProcurementPod`** / **`CharteredProcurementPodDelivery`**、**`ProcurementSplitMath`**、**`ProcurementPayoutState`** |
-| **`Support/`** | 军事/商贸/后勤支援、编群规模、公平填点；**火力支援**（逻辑保留，UI 见 **§2.5.10**） |
+| **`Support/`** | 军事/商贸/后勤支援、编群规模、公平填点；**火力支援**（UI 已接通，见 **§2.5.10**） |
 | **`Commission/`** | **`CommissionBoard`** / **`CommissionEntry`** |
 | **`Quest/`** | 舰队任务策展、委托过滤、PollutionDump Harmony（**`DMSNF.ColonialOffice`** 命名空间） |
 | **`Harmony/`** | 通讯入口、公平选兵 Transpiler（**`DMSNF.ColonialOffice.Harmony`**） |
@@ -699,7 +706,7 @@ flowchart TB
 12. **任务承接（委托板）**：**`CommissionBoard`** 有则左列 **7 日**刷新倒计时（**`Tasks_NextRefresh`**）与委托行（**70px** 行高）可滚动、可选中；右栏 **DRAFT-ORDER**、摘要、预估奖励、**发布** 短动画后经 **`TryPublishCommission`** 写入原版任务列表（**`QuestUtility.GenerateQuestAndMakeAvailable`**）；终端内 **不**承接/提交；底链可打开 **任务** Tab；空板 / 无组件 Keyed（**`Tasks_Empty*`**、**`Tasks_NoBoard`**）合理。**Biotech**：池内可出现 **`PollutionDump`** 行，发布后 asker 由 **§4.1** Harmony 与 Slate 路径一致。**DevMode**：开发者窗 **「刷新委托板」**、选单 **ProbeCanRun** 与委托板 **`MapForSlateProbe`** 行为可对齐抽查。
 13. **开发者调试（可选）**：开启游戏 **开发者模式**，**Debug actions → General**：**`DMSNF: Goodwill ±10 (DMS_Army)`** 仅调整玩家与 **`DMS_Army`** 的好感（与原版 **`FactionDialogMaker`** 调试项同源）；殖民办公室 **开发者** 窗另有 **配额 ±2000/清零** 与 **DMS 任务白名单生成**。
 14. **资质许可 + 定居点**：资质页 **无** 定居点底栏；**≥2** 殖民地首次进资质 Tab 弹 **`AuditBase_Intro_*`**；顶栏 **变更申报** / **管理附属** 与 §2.5.6 一致；附属弹窗仅列出有玩家存在或已勾选的 Map；口袋图标注 **(口袋地图)**。CPCB 评定：BS 需 biome 合规 + 经营≥30天 + 财富>30000；MN/WP 需制造对应品质武器（手榴弹/步枪）；SE 需制造高级零部件 + 发射运输仓；PM 需制造医药；制作或发射后资质页条件即时刷新。
-15. **支援服务（v4 军事）**：军事 Tab **单简报 760**（战斗增援）；编群×规模 Segmented（**CPCB 0～5 档** 对应许可 **0～5**，灰显 + Tooltip **`Support_CombatPermit_*`**）；编成表；条件 `[✗]` 失败标记；Dev 用 **CPCB 档案调试** 发证验收 §2.5.7 表。**火力支援** 已接通后端并可验收（§2.5.10）。
+15. **支援服务（v4 军事）**：军事 Tab **两张 760 简报**（战斗增援 + 火力支援）；编群×规模 Segmented（**CPCB 0～5 档** 对应许可 **0～5**，灰显 + Tooltip **`Support_CombatPermit_*`**）；编成表；条件 `[✗]` 失败标记；Dev 用 **CPCB 档案调试** 发证验收 §2.5.7 表。**火力支援** 已接通后端并可验收（§2.5.10）。
 16. **特许采办**：季度首日草案（持证主题套餐加权抽选；无证空表）；签署后清单显示进度；**每季度 1 次**特许采办货柜；殖民者按封缄清单装填；全部条目满足并确认后结算；模组选项规模系数 **0.5～3.0** 滑条显示当前档位 + **恢复默认**；违约后 UI 回到新草案。
 17. **敌对封锁**：与 `DMS_Army` 敌对时 **§2.5.8** 全宽双栏封锁页（右栏三信息卡）；导航/顶栏灰显；底栏 **无跑马灯文字**；联络官/切换原版/开发者可点；关系恢复立即解封。
 18. **特许采办 UI**：**§2.5.9** 状态徽章三态、DefIcon 物品行、特别调拨提示、进行中不足数量琥珀色、签署不要求库存、封缄清单逐项核验；空表 **`EmptyDraft_*`**、无价 **`ContractAgUnset`**；Royalty 下 **军事支援接收人** 暖铜链接行。
@@ -727,7 +734,7 @@ flowchart TB
 | **F. 兼容与维护**     | VEF 版本变更时复核反射；可选 Harmony `After` 显式声明（若未来冲突增多）。                      | 文档化兼容 VEF 版本区间。   |
 
 
-当前交付：**通讯入口**；**夜间壳层 UI（暖调暗色 v2.1）**（六 Tab 含主页、**26px 网址栏** `cf://` 动态路径、**三键**与 **`UrlBarHistoryFrame` 浏览历史栈**、**顶栏三行垂直居中**（**`Header_StatusLine`**）/ 导航/底栏、四角 **L 形描边**）；**主页 / FAQ / 值班官**（FAQ **条目间分割线**、三卡 **FAQ 滚动锚点占位**、值班官选项 **`>`** 前缀、值班官下 **暖铜** **切换原版通讯** + **`Prefs.DevMode`** 时 **开发者** 与 **`Dialog_DMSColonialOfficeDeveloper`**）；推入动画、关窗重置子状态）；底栏跑马灯 **Pattern 1_1～3_14 句型**（**DMS 官网新闻**口吻，**`colonialOfficeMarqueeEnabled` 默认开**，悬停加速滚动）；**6.4/6.5** 与占位数据、收益比例存档；**`GameFont` 文本**（§2.3）；**VEF 反射桥接**、通讯台过滤与 **i18n**；**开发者模式**下 **`DmsnfDebugActionsFactionGoodwill`** 仅 **`DMS_Army`** 好感 **±10**。**D 及以后**为下一阶段。
+当前交付：**通讯入口**；**夜间壳层 UI（暖调暗色 v2.1）**（六 Tab 含主页、**26px 网址栏** `cf://` 动态路径、**三键**与 **`UrlBarHistoryFrame` 浏览历史栈**、**顶栏三行垂直居中**（**`Header_StatusLine`**）/ 导航/底栏、四角 **L 形描边**）；**主页 / FAQ / 值班官**（FAQ **条目间分割线**、三卡 **FAQ 滚动锚点占位**、值班官选项 **`>`** 前缀、值班官下 **暖铜** **切换原版通讯** + **`Prefs.DevMode`** 时 **开发者** 与 **`Dialog_DMSColonialOfficeDeveloper`**）；推入动画、关窗重置子状态）；底栏跑马灯 **NEWS Def 驱动（`NewsEntryDef`，28 条 + `Marquee_Opener` / `Marquee_Idle`）**（**DMS 官网新闻**口吻，**`colonialOfficeMarqueeEnabled` 默认开**，悬停加速滚动）；**6.4/6.5** 与占位数据、收益比例存档；**`GameFont` 文本**（§2.3）；**VEF 反射桥接**、通讯台过滤与 **i18n**；**开发者模式**下 **`DmsnfDebugActionsFactionGoodwill`** 仅 **`DMS_Army`** 好感 **±10**。**E 及以后**为下一阶段。
 
 ### 7.1 待完成事项与验收状态
 
@@ -739,7 +746,7 @@ flowchart TB
 | --- | --- | --- |
 | FAQ 浮层鼠标穿透防护 | **已通过验收** | `FaqOverlayBlocksHomeChrome` 时对顶栏/导航/主内容/跑马灯 `GUI.enabled = false`；`Page_Home.DrawConsultCards` 双保险。 |
 | 跑马灯悬停加速 | **已实现** | `DrawFooterMarquee`：`Mouse.IsOver(rect)` 时用 **`MarqueeScrollPixelsPerSecondHover`（`60f`）**，否则 **`MarqueeScrollPixelsPerSecond`（`20f`）**；须 **`colonialOfficeMarqueeEnabled`** 开启。 |
-| 跑马灯 NEWS 体系 + Mod 开关 | **已实现（开发中）** | **`Marquee_Opener` + `NEWS_{A-K}_{01-04}` + `Marquee_Idle`**（旧 `Marquee_Pattern_1_1～3_14` 与 `Marquee_Fallback` 注释备份）；**默认关**；敌对同关字表现。 |
+| 跑马灯 NEWS 体系 + Mod 开关 | **已实现（默认开）** | **`Marquee_Opener` + `NEWS_{A-K}_{01-06}` + `Marquee_Idle`**（旧 `Marquee_Pattern_1_1～3_14` 与 `Marquee_Fallback` 注释备份）；**`colonialOfficeMarqueeEnabled` 默认 `true`**；敌对/关闭时同条带无字表现。 |
 | 跑马灯段距与句间分隔 | **已按产品调整** | `BuildMarquee` 句间为 **`"    |    "`**；`DrawFooterMarquee` 平铺 **`MarqueeTileCount = 3`**，间距系数 **`MarqueeTileGapWidthFactor = 1`**（见 §2.1.1）。极长单段文案时同屏仍可能视觉上偏密，可再调系数或语料长度。 |
 | FAQ 条目间 80% 分割线 / 三卡滚动锚点 | **已实现（锚点待校准）** | 见 **§2.5.3**；锚点 Y 为占位，FAQ 文案定稿后需重测。 |
 | 值班官选项 `>` 前缀 | **已实现** | **`DrawDutyOptionButton`**，§2.5.3。 |
@@ -759,9 +766,7 @@ flowchart TB
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
-| 主导航 Tab 文本测量缓存 | **已实现** | P-03：`EnsureMainNavMetricsCached`（窗宽 + 语言失效）。 |
-| 顶栏测量 + 定居点 Map 列表缓存 | **已实现** | P-04：`EnsureHeaderLayoutCached` + `EnsurePlayerHomeMapsCacheFresh` 指纹节流；资质页去重 `RefreshPlayerHomeMapsCache`。 |
-| 网址栏三键宽度缓存 | **已实现** | P-05：`EnsureUrlBarButtonWidthsCached`（语言失效）。 |
+| P-01～P-13 UI 缓存 | **已实现** | 逐项实现见 **§8.2**；其中 P-12 跑马灯默认保持 `MarqueeTileCount = 3`。 |
 | 滚动条换肤 | 待办 | 仍为 RimWorld 默认 `BeginScrollView`；§6 已知限制。 |
 
 #### 远期备忘（未纳入本仓库排期）
@@ -832,15 +837,9 @@ flowchart TB
 
 ### 8.5 优化记录（2026-07 全量性能优化）
 
-1. **P-01 特许采办库存 UI**：`EnsureStockUiSnapshot`（30 tick + scope 指纹）；特许采办货柜/结算 `GetStockCount` 路径不变。
-2. **P-02～P-05 壳层**：主导航、顶栏、Map 列表、网址栏按钮宽度缓存。  
-3. **P-06～P-07 资质页**：`BuildConditions` 按 branch 指纹缓存；左栏标题截断缓存。  
-4. **P-08～P-10 Tab 页**：任务详情测量、购物车 `pendingStacksScratch`、FAQ/值班官高度缓存。  
-5. **P-11 支援页**：审查确认已达标，无代码改动。  
-6. **P-12 跑马灯**：profiling 门控，默认保持 3 份平铺。  
-7. **P-13 列表裁剪**：特许采办/物资 ScrollView 仅绘可见行。
-8. **特许采办右栏**：已移除「预期回报」旁 `[?]` 与 `Contract_TotalPreview_Tip` Keyed。
-9. **2026-10 追加**：首页档案布局缓存并延迟折叠测量；合作支援复用同次绘制的条件/编队资格快照；物资配给复用绘制汇总并裁剪购物车行；资格公告复用条件缓存；壳层缓存长文本截断结果。页面/详情/频道/任务行透明度独立传递，绘制颜色只合成一次；暂停时资格选择动画按实时时间推进。
+1. **P-01～P-13**：实现要点见 **§8.2** 表（P-11 审查确认已达标，无代码改动）。
+2. **特许采办右栏**：已移除「预期回报」旁 `[?]` 与 `Contract_TotalPreview_Tip` Keyed。
+3. **2026-10 追加**：首页档案布局缓存并延迟折叠测量；合作支援复用同次绘制的条件/编队资格快照；物资配给复用绘制汇总并裁剪购物车行；资格公告复用条件缓存；壳层缓存长文本截断结果。页面/详情/频道/任务行透明度独立传递，绘制颜色只合成一次；暂停时资格选择动画按实时时间推进。
 
 **若 profiling 仍偏高**：可执行 P-12 将 `MarqueeTileCount` 降为 2 或 1；滚动条换肤为产品项，非性能必选项。
 
@@ -848,14 +847,14 @@ flowchart TB
 
 ## 9. 代码库完成度与耦合审查
 
-> **审查基准**：`Source/DMSNF/ColonialOffice/` 全目录（**98** 个 `.cs`，约 **17 760** 行，2026-10-18 静态统计）；与 §2 / §7 / §8 交叉核对。供排期与重构参考，**非** Profiler 实测报告。
+> **审查基准**：`Source/DMSNF/ColonialOffice/` 全目录（**102** 个 `.cs`、**21 403** 行，2026-12-17 实测，口径同 §4：递归统计、含空行）；与 §2 / §7 / §8 交叉核对。供排期与重构参考，**非** Profiler 实测报告。
 
 ### 9.1 总体结论
 
 | 维度 | 评价 |
 | --- | --- |
 | **完成度（可玩闭环）** | 约 **85～90%**；六 Tab 均已接真实 Page |
-| **复杂度** | **中等偏高**；5 个文件 **650+** 行（`ColonialOfficeMarqueeText` ~659、`Page_Cooperation` ~979、`Page_MaterialAllocation` ~946、`ColonialOfficeUIUtility` ~917、`Dialog_DMSColonialOffice` ~878） |
+| **复杂度** | **中等偏高**；5 个文件超过 **1200** 行（`Page_MaterialAllocation` 1442、`Page_Home` 1286、`Dialog_DMSColonialOffice` 1284、`Page_Cooperation` 1260、`ColonialOfficeUIUtility` 1225；2026-12-17 实测） |
 | **对外耦合** | DMS Core（许可 Def / 派系）、Royalty、VEF（反射）、Fortified（火力支援，后端已接通 §2.5.10） |
 | **性能** | 局域、可接受；窗口关闭后开销 ≈ 0（§8）；**P-01～P-13 UI 缓存已落地** |
 
@@ -872,7 +871,7 @@ flowchart TB
 | **敌对封锁** | ★★★★★ | `Page_ColonialOfficeBlocked` |
 | **定居点** | ★★★★★ | 顶栏 + `ColonyScope/` |
 | **支援·军事** | ★★★★☆ | 战斗增援 v4 完整 |
-| **支援·火力** | ★☆☆☆☆（搁置） | UI 隐藏 §2.5.10；逻辑保留 |
+| **支援·火力** | ★★★★☆ | UI 已显示第二张简报（§2.5.10）；待游戏内最终验收 |
 | **支援·商贸 / 后勤 / 外部雇佣** | ★★★★☆ | 商队 + 工人队旧卡 + VEF 反射 |
 | **开发者工具** | ★★★★★ | 好感/配额/委托板/特许采办/CPCB 调试；特许采办 **模拟结算** 条件灰显 |
 
@@ -895,7 +894,7 @@ flowchart TB
 
 **代码卫生**
 
-- `Page_Cooperation` 火力支援已启用；mock 辅助方法在验证通过后移除
+- `Page_Cooperation` 火力支援 UI 已启用；mock/前端回退辅助方法已移除
 - Keyed 中 `Metric_*`、`Page_PeriodicProcurement_Body`、`Contract_*` 旧键等多条 **代码未引用**
 
 ### 9.4 耦合与架构风险
@@ -905,8 +904,8 @@ flowchart TB
 | **VEF 反射** | `VefColonialOfficeBridge`、`CommsTargetsFilter` | 类型全名/字段变更即断 |
 | **DMS Royalty 许可** | `ColonialOfficeSupportPermitBridge` | 硬编码 Def 名 + Harmony 反射 `RoyalTitlePermitWorker_Targeted` |
 | **Fortified** | 火力支援 `CallAirSupport` | 后端已接通，仍需编译依赖 |
-| **God Page** | `Page_Cooperation`（四频道 + 火力支援） | 单文件近 1000 行，改一频道易牵动测高 |
-| **God Dialog** | `Dialog_DMSColonialOffice`（FAQ/动画/URL/顶栏定居点） | 878 行，职责偏多 |
+| **God Page** | `Page_Cooperation`（四频道 + 火力支援） | 单文件约 1260 行，改一频道易牵动测高 |
+| **God Dialog** | `Dialog_DMSColonialOffice`（FAQ/动画/URL/顶栏定居点） | 约 1284 行，职责偏多 |
 | **特许采办库存** | `ProcurementColonyInventory` ↔ `ColonyScope` | 正确但 UI 层 per-row 调用频繁 |
 
 **优点**：`Shell / Pages / GameComponents / Support / …` 分层清晰；页面统一 `IColonialOfficePage`；业务状态在 `GameComponent_*`；`Page_Cooperation` 等复用 scratch List 减 GC。
@@ -914,8 +913,8 @@ flowchart TB
 ### 9.5 建议推进顺序（维护向）
 
 1. ~~特许采办页库存 UI 缓存~~（**P-01 已完成**）
-2. ~~主导航 Tab `CalcSize` 缓存~~（**P-03～P-13 已完成**，见 §8.5）  
-3. 火力依赖修复或 `#if` 剥离  
+2. ~~主导航 Tab `CalcSize` 缓存~~（**P-03～P-13 已完成**，见 §8.2）
+3. 火力依赖修复或 `#if` 剥离
 4. Royalty 架构解耦（穿梭机着陆、军事 M 替代交付、许可桥接反射化，见 **§2.5.11**）  
 5. 拆分 `Page_Cooperation`（若继续扩支援频道）  
 6. 滚动条换肤（产品决策，§6 已知限制）
@@ -924,16 +923,16 @@ flowchart TB
 
 ## 10. 主页完善 — 文件研究索引
 
-> **用途**：下一阶段「主页完善」改代码前的 **文件地图** 与 **欠项清单**。交互规格仍以 §2.5 / §2.5.3 为准。
+> **用途**：后续「主页完善」改代码前的 **文件地图** 与 **欠项清单**。交互规格仍以 §2.5 / §2.5.3 为准。
 
 ### 10.1 源码文件（按职责）
 
 | 文件 | 行数（约） | 职责 |
 | --- | --- | --- |
-| **`Pages/Page_Home.cs`** | ~724 | **门面**（形象区/关于我们/三卡/底栏）、**FAQ 浮层**、**值班官**全屏子视图；静态 `FaqPairsByCard` |
-| **`Shell/Dialog_DMSColonialOffice.cs`** | ~878 | 主页 **子状态机**（`homeSubViewTarget` / `homeSlideProgress`）、FAQ 开关/动画/遮罩、`dutyChatLines` / `dutyOptionsUsed`、网址栏 Home/Back 与 **`OpenFaqFromCard`** |
+| **`Pages/Page_Home.cs`** | ~1286 | **门面**（形象区/关于我们/三卡/底栏）、**FAQ 浮层**、**值班官**全屏子视图；静态 `FaqPairsByCard` |
+| **`Shell/Dialog_DMSColonialOffice.cs`** | ~1284 | 主页 **子状态机**（`homeSubViewTarget` / `homeSlideProgress`）、FAQ 开关/动画/遮罩、`dutyChatLines` / `dutyOptionsUsed`、网址栏 Home/Back 与 **`OpenFaqFromCard`** |
 | **`Shell/ColonialOfficeHomeTypes.cs`** | ~26 | `ColonialOfficeHomeSubView`（Landing/DutyOfficer）、`DutyChatLine`、`DutyChatSpeaker` |
-| **`Shell/ColonialOfficeUIUtility.cs`** | ~917 | `DrawAboutPageTurnButton`、`TryLoadAboutPageTurnIcon`、`TryLoadAboutBlueprint`、… |
+| **`Shell/ColonialOfficeUIUtility.cs`** | ~1225 | `DrawAboutPageTurnButton`、`TryLoadAboutPageTurnIcon`、`TryLoadAboutBlueprint`、… |
 | **`1.7/Languages/.../DMSNF_ColonialOffice.xml`** | — | 前缀 **`Home_*`**、**`FAQ*_*`**、**`Duty_*`**（简中约 **50+** 键与主页相关） |
 | **`Textures/UI/DMSNF_ModIcon.png`** | — | 顶栏/主页形象区军徽（`ContentFinder` `UI/DMSNF_ModIcon`） |
 | **`Textures/UI/Lin.png`** | — | 值班官立绘（`UI/Lin`；缺失则不绘制） |
@@ -995,5 +994,10 @@ flowchart TB
 ## 11. 相关文档
 
 - 世界观与叙事任务分表：[TODO_WorldAndNarrative.md](./TODO_WorldAndNarrative.md)
+- 模块待办：[TODO_ColonialOffice.md](./TODO_ColonialOffice.md)
+- 跑马灯新闻生成：[跑马灯新闻生成机制.md](./跑马灯新闻生成机制.md)
+- 历史代码审查：[archive/TODO_CodeReview.md](./archive/TODO_CodeReview.md)
+- 翻译一致性：`tools/validate_config.py`；历史翻译清单见 [archive/EN-001_Translation_Key_Gaps.md](./archive/EN-001_Translation_Key_Gaps.md)
 - 根目录总表：[TODO.md](../TODO.md)
-- **主页完善**：改代码前读 **§10**；继承提示词 [ColonialOffice_NewChat_Handoff.md](./ColonialOffice_NewChat_Handoff.md)
+- 历史变更：[CHANGELOG.md](../../../CHANGELOG.md)
+- **主页完善**：改代码前读 **§10**；维护提示见文首。

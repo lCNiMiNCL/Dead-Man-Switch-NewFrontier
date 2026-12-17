@@ -1,12 +1,15 @@
 # DMSNF 火箭历史实现归档（已停用 / 未启用方案）
 
+> **历史归档**：本文汇总已停用 / 未启用的火箭实现方案，非当前实现依据。归档日期：2026-12-17。
+> 当前实现 / 主文档见 [`../TransportPod,Shuttle,DMSNF_Rockets机制与实现.md`](../TransportPod,Shuttle,DMSNF_Rockets机制与实现.md)。
+
 本文件汇总了当前版本中已停用或未启用的火箭实现方案，仅作配置备份与对照参考，**不会被 RimWorld 加载**。若需回滚某一方案，可按对应小节说明将片段合并回主线 XML / 代码。
 
 ---
 
 ## A. 起飞第一阶段左右喷烟（已停用）
 
-源文件：`DMSNF_RocketLaunch_Stage1_LateralSmoke_ArchivedReference.md`
+原独立参考文档未随仓库保留。
 
 当前版本已移除该效果，起飞初段烟火由发射台特效链路负责（`MapComponent_DMSNFLaunchBlastFX` / `LaunchPadRadialBlastSpawner`），保留此节仅供回溯。
 
@@ -46,11 +49,11 @@
 
 ## B. 入轨轨迹旧版配置（未启用）
 
-源文件：`DMSNF_RocketIncoming_Trajectory_ArchivedReference.md`
+原独立参考文档未随仓库保留。
 
 本节记录的是测试阶段采用的入轨父类片段，**未包含**后续为「尖端朝上」而增加的 `rotationCurve` 与切线 Comp 的末段修正；现在版本已改用更新实现。
 
-若需恢复此版本，可将下方 XML 片段合并回 `1.6/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml` 中 `DMSNF_RocketIncomingBase` 对应节点（并视情况撤销 `CompRocketTangentGraphic.cs` 中入轨末段 `sq` 过小时的逻辑）。
+若需恢复此版本，可将下方 XML 片段合并回 `1.7/Defs/ThingDefs_Misc/Ethereal/DMSNF_RocketSkyfallers.xml` 中 `DMSNF_RocketIncomingBase` 对应节点（当时为 1.6 路径；并视情况撤销 `CompRocketTangentGraphic.cs` 中入轨末段 `sq` 过小时的逻辑）。
 
 ### B.1 `DMSNF_RocketIncomingBase` 旧版存档片段
 
@@ -118,4 +121,3 @@
     </comps>
   </ThingDef>
 ```
-

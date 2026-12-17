@@ -1,9 +1,12 @@
 # 轨道自动化系统（Rail-Automation）接手代码审查报告
 
+> **历史归档**：本文是 2026-09-18 接手时的代码审查记录，非当前实现依据。归档日期：2026-12-17。
+> 当前主文档见 [`RailAutomation.md`](../RailAutomation.md)；文中 1.6 路径、20 个源文件、51 个测试等为审查当时的历史事实。
+
 > 审查日期：2026-09-18
-> 审查范围：`Source/DMSNF/RailAutomation/` 全部 20 个源文件 + `Source/DMSNF.Tests/` 下 3 个轨道相关测试文件 + `Docs/RailAutomation_Introduction.md` 介绍文档
-> 审查模式：接手代码全量审查（非 git diff 范围），未关联 HOTL workflow 文件
-> 基线版本：0.3.1 / RimWorld 1.6
+> 审查范围：`Source/DMSNF/RailAutomation/` 全部 20 个源文件 + `Source/DMSNF.Tests/` 下 3 个轨道相关测试文件 + `RailAutomation_Introduction.md`（归档）介绍文档
+> 审查模式：接手代码全量审查（非 git diff 范围），未关联前置工作流文件
+> 基线版本：0.3.1 / RimWorld 1.6（历史）
 > 上一份介绍文档：[RailAutomation_Introduction.md](RailAutomation_Introduction.md)
 
 ---
@@ -13,49 +16,49 @@
 ### 1.1 审查的文件
 
 **核心逻辑（3 个，纯逻辑、进单测）**
-- [RailCommand.cs](../RailAutomation/RailCommand.cs) — 单格指令字节打包、附加层节点、道岔判据映射
-- [RailInfrastructure.cs](../RailAutomation/RailInfrastructure.cs) — 调试日志、读网格入口、朝向→格偏移、±步长
-- [DMSNF_RailDefOf.cs](../RailAutomation/DMSNF_RailDefOf.cs) — JobDef 引用
+- [RailCommand.cs](../../RailAutomation/RailCommand.cs) — 单格指令字节打包、附加层节点、道岔判据映射
+- [RailInfrastructure.cs](../../RailAutomation/RailInfrastructure.cs) — 调试日志、读网格入口、朝向→格偏移、±步长
+- [DMSNF_RailDefOf.cs](../../RailAutomation/DMSNF_RailDefOf.cs) — JobDef 引用
 
 **地图组件与生命周期（2 个）**
-- [MapComponent_RailCommands.cs](../RailAutomation/MapComponent_RailCommands.cs) — 主层 byte[] + 附加层 int[] 稀疏存盘、对照地图校验、工作台→收料仓反查表
-- [MapInject_MapComponent_RailCommands.cs](../RailAutomation/MapInject_MapComponent_RailCommands.cs) — 每张地图注入组件 + 触发校验
+- [MapComponent_RailCommands.cs](../../RailAutomation/MapComponent_RailCommands.cs) — 主层 byte[] + 附加层 int[] 稀疏存盘、对照地图校验、工作台→收料仓反查表
+- [MapInject_MapComponent_RailCommands.cs](../../RailAutomation/MapInject_MapComponent_RailCommands.cs) — 每张地图注入组件 + 触发校验
 
 **Harmony 兼容补丁（1 个）**
-- [HarmonyPatches_RailCompatibility.cs](../RailAutomation/HarmonyPatches_RailCompatibility.cs) — 4 个补丁：BoundWorker、mechsOnly 放行、电量需求挂载、技能要求
+- [HarmonyPatches_RailCompatibility.cs](../../RailAutomation/HarmonyPatches_RailCompatibility.cs) — 4 个补丁：BoundWorker、mechsOnly 放行、电量需求挂载、技能要求
 
 **建筑侧 Comp（6 个）**
-- [Comp_RailCommandSource.cs](../RailAutomation/Comp_RailCommandSource.cs) — 方向/站点建筑写指令
-- [Comp_RailChargeNode.cs](../RailAutomation/Comp_RailChargeNode.cs) — 充电节点写附加层
-- [Comp_RailBranch.cs](../RailAutomation/Comp_RailBranch.cs) — 道岔出口权威副本 + 判据求值
-- [Comp_FeedContainer.cs](../RailAutomation/Comp_FeedContainer.cs) — 收料仓（含 Dialog_FeedFilter 进料过滤窗口）
-- [Comp_AutonomousWorkbench.cs](../RailAutomation/Comp_AutonomousWorkbench.cs) — 原版台 + 自动化改装的账本补丁
-- [FortifiedBenchOperator.cs](../RailAutomation/FortifiedBenchOperator.cs) — Fortified 半自动台反射助手
+- [Comp_RailCommandSource.cs](../../RailAutomation/Comp_RailCommandSource.cs) — 方向/站点建筑写指令
+- [Comp_RailChargeNode.cs](../../RailAutomation/Comp_RailChargeNode.cs) — 充电节点写附加层
+- [Comp_RailBranch.cs](../../RailAutomation/Comp_RailBranch.cs) — 道岔出口权威副本 + 判据求值
+- [Comp_FeedContainer.cs](../../RailAutomation/Comp_FeedContainer.cs) — 收料仓（含 Dialog_FeedFilter 进料过滤窗口）
+- `Comp_AutonomousWorkbench.cs`（已删除，P0 清理） — 原版台 + 自动化改装的账本补丁
+- [FortifiedBenchOperator.cs](../../RailAutomation/FortifiedBenchOperator.cs) — Fortified 半自动台反射助手
 
 **机械体侧 Comp（5 个）**
-- [Comp_RailRider.cs](../RailAutomation/Comp_RailRider.cs) — 寻路（轨道带动）
-- [Comp_RailPowerCell.cs](../RailAutomation/Comp_RailPowerCell.cs) — 充电逻辑（机体侧）
-- [Comp_RailFreight.cs](../RailAutomation/Comp_RailFreight.cs) — 装卸
-- [Comp_RailWorker.cs](../RailAutomation/Comp_RailWorker.cs) — 干活地板派单
-- [Comp_RailUnitId.cs](../RailAutomation/Comp_RailUnitId.cs) — 机体编号（含 Dialog_RailUnitId）
+- [Comp_RailRider.cs](../../RailAutomation/Comp_RailRider.cs) — 寻路（轨道带动）
+- [Comp_RailPowerCell.cs](../../RailAutomation/Comp_RailPowerCell.cs) — 充电逻辑（机体侧）
+- [Comp_RailFreight.cs](../../RailAutomation/Comp_RailFreight.cs) — 装卸
+- [Comp_RailWorker.cs](../../RailAutomation/Comp_RailWorker.cs) — 干活地板派单
+- [Comp_RailUnitId.cs](../../RailAutomation/Comp_RailUnitId.cs) — 机体编号（含 Dialog_RailUnitId）
 
 **JobDriver（2 个）**
-- [JobDriver_DoStagedBill.cs](../RailAutomation/JobDriver_DoStagedBill.cs) — 普通台用仓里料做单 + StagedBillIngredientMatcher 反射匹配器
-- [JobDriver_OperateAutonomousBench.cs](../RailAutomation/JobDriver_OperateAutonomousBench.cs) — 半自动台开动驱动
+- [JobDriver_DoStagedBill.cs](../../RailAutomation/JobDriver_DoStagedBill.cs) — 普通台用仓里料做单 + StagedBillIngredientMatcher 反射匹配器
+- [JobDriver_OperateAutonomousBench.cs](../../RailAutomation/JobDriver_OperateAutonomousBench.cs) — 半自动台开动驱动
 
 **界面（1 个）**
-- [Dialog_RailSwitch.cs](../RailAutomation/Dialog_RailSwitch.cs) — 道岔配置 + 货物清单过滤
+- [Dialog_RailSwitch.cs](../../RailAutomation/Dialog_RailSwitch.cs) — 道岔配置 + 货物清单过滤
 
 **单元测试（3 个）**
-- [RailCommandTests.cs](../../DMSNF.Tests/RailCommandTests.cs) — 4 个测试，钉主层字节位序
-- [RailBranchTests.cs](../../DMSNF.Tests/RailBranchTests.cs) — 9 个测试，钉道岔出口打包与判据映射
-- [RailAuxNodeTests.cs](../../DMSNF.Tests/RailAuxNodeTests.cs) — 5 个测试，钉附加层种类位与出口位
+- [RailCommandTests.cs](../../../DMSNF.Tests/RailCommandTests.cs) — 4 个测试，钉主层字节位序
+- [RailBranchTests.cs](../../../DMSNF.Tests/RailBranchTests.cs) — 9 个测试，钉道岔出口打包与判据映射
+- [RailAuxNodeTests.cs](../../../DMSNF.Tests/RailAuxNodeTests.cs) — 5 个测试，钉附加层种类位与出口位
 
 ### 1.2 验证证据
 
 - **门禁命令**（介绍文档 §10）：`dotnet build` Release 0 警告（TreatWarningsAsErrors）、`python tools/validate_config.py`、`dotnet test` 纯逻辑 51 个测试、`dotnet format --verify-no-changes`
 - **本次审查未执行上述命令**：本次为静态代码审查，未运行构建/测试。下一接手者应在动手前先跑一遍门禁，建立"绿色基线"。
-- **HOTL 状态**：未发现 `.hotl/state/` 或 `.hotl/reports/` 目录，无前置 workflow 工件可参照。
+- **前置工作流状态**：无前置工作流工件可参照。
 
 ### 1.3 总体规模
 
@@ -69,7 +72,7 @@
 
 ### 2.1 计划对齐（Plan alignment）
 
-**状态：跳过**（没有 HOTL workflow 文件、没有 spec 文件可对齐）
+**状态：跳过**（没有前置工作流文件、没有 spec 文件可对齐）
 
 介绍文档 §12 自报的"未做 / 待定"清单是事实上的 backlog，本次审查把它当作隐性计划对齐基准。结论：**介绍文档自报的未完成项与代码现状一致**，没有"文档说没做但代码里偷偷做了"或反过来的漂移。
 
@@ -112,9 +115,9 @@
 
 **未覆盖**：未对照 `docs/checklists/removal-and-simplification.md`（仓库无此文件）
 
-### 2.6 HOTL 治理（HOTL governance）
+### 2.6 流程合规（Process governance）
 
-**状态：跳过**（无 HOTL workflow、无 risk_level 标注、无敏感数据路径）
+**状态：跳过**（无前置工作流、无 risk_level 标注、无敏感数据路径）
 
 无密钥/PII 泄漏；Harmony 补丁修改的是游戏内私有字段（`Bill.mechsOnly`、`Pawn_NeedsTracker.pawn`），不涉及外部系统。
 
@@ -130,21 +133,21 @@
 
 #### [WARN-01] `CompAutonomousWorkbench.LiveWorker` 未校验 `Spawned`
 
-- [Comp_AutonomousWorkbench.cs:231-249](../RailAutomation/Comp_AutonomousWorkbench.cs#L231-L249)
+- `Comp_AutonomousWorkbench.cs:231-249`（已删除）
 - **现象**：`LiveWorker` 只检查 `lastOperator.Destroyed`，没检查 `lastOperator.Spawned`。倒地（`Downed`）但未销毁的机械体会被当作有效收尾者传给 `GenRecipe.MakeRecipeProducts`。
 - **为何重要**：原版 `GenRecipe.MakeRecipeProducts` 对 `Pawn` 参数有内建假设（活、能工作）。倒地机械体可能触发未定义分支，至少会让品质曲线落到意外档位。
 - **修复方向**：把判定改成 `lastOperator != null && !lastOperator.Destroyed && lastOperator.Spawned && !lastOperator.Downed`。注意第二处 fallback `return lastOperator != null && !lastOperator.Destroyed ? lastOperator : null;` 也要同步改。
 
 #### [WARN-02] `CompAutonomousWorkbench` 的效率下限钳制不符合预期
 
-- [Comp_AutonomousWorkbench.cs:168](../RailAutomation/Comp_AutonomousWorkbench.cs#L168)
+- `Comp_AutonomousWorkbench.cs:168`（已删除）
 - **现象**：`efficiency = Mathf.Max(1f, parent.GetStatValue(StatDefOf.WorkTableEfficiencyFactor, true));` 把效率下限钉在 1.0。
-- **为何重要**：`WorkTableEfficiencyFactor` 低于 1（被连接设施拖累、缺料、损坏）时本应跑得更慢，这里被强制拉回 1.0，等于"效率惩罚对自动化台无效"。这看起来不像设计意图，倒像是写错了下限（应该是 `Mathf.Max(0.01f, ...)` 才对，对照同文件 [Comp_AutonomousWorkbench.cs:111](../RailAutomation/Comp_AutonomousWorkbench.cs#L111) 处理 `WorkTableWorkSpeedFactor` 时就用的 0.01）。
+- **为何重要**：`WorkTableEfficiencyFactor` 低于 1（被连接设施拖累、缺料、损坏）时本应跑得更慢，这里被强制拉回 1.0，等于"效率惩罚对自动化台无效"。这看起来不像设计意图，倒像是写错了下限（应该是 `Mathf.Max(0.01f, ...)` 才对，对照同文件 `Comp_AutonomousWorkbench.cs:111`（已删除）处理 `WorkTableWorkSpeedFactor` 时就用的 0.01）。
 - **修复方向**：改成 `Mathf.Max(0.01f, parent.GetStatValue(StatDefOf.WorkTableEfficiencyFactor, true));`。改之前先和产品确认是不是有意为之（毕竟介绍文档没提）。
 
 #### [WARN-03] `Dialog_RailUnitId` 不符合本仓库 UI 规范
 
-- [Comp_RailUnitId.cs:62-101](../RailAutomation/Comp_RailUnitId.cs#L62-L101)
+- [Comp_RailUnitId.cs:62-101](../../RailAutomation/Comp_RailUnitId.cs#L62-L101)
 - **现象**：
   1. 没用 `ColonialOfficeUIUtility`，直接用原版 `Widgets.Label` + 全局 `Text.Font`（违反介绍文档 §11"轨道系统的窗口不自建配色"）
   2. `InitialSize => new Vector2(440f, 220f);` 写死高度（违反介绍文档 §11.3"窗口高度由内容算出来，不用手数坐标"）
@@ -154,14 +157,14 @@
 
 #### [WARN-04] `CompRailBranch.FindAt` 与 `CompRailChargeNode.FindAt` 一致性缺陷
 
-- [Comp_RailBranch.cs:270-288](../RailAutomation/Comp_RailBranch.cs#L270-L288) vs [Comp_RailChargeNode.cs:65-88](../RailAutomation/Comp_RailChargeNode.cs#L65-L88)
+- [Comp_RailBranch.cs:270-288](../../RailAutomation/Comp_RailBranch.cs#L270-L288) vs [Comp_RailChargeNode.cs:65-88](../../RailAutomation/Comp_RailChargeNode.cs#L65-L88)
 - **现象**：`CompRailChargeNode.FindAt` 过滤了 `things[i].Destroyed`，`CompRailBranch.FindAt` 没过滤。
 - **为何重要**：销毁流程中（`Destroy` → `PostDeSpawn` 之间）的建筑可能仍残留在 thingGrid，道岔会拿到一个半死不活的实例。当前没炸是因为原版销毁流程足够快，但这是定时炸弹。
 - **修复方向**：在 `CompRailBranch.FindAt` 的循环里加 `if (things[i].Destroyed) continue;`。
 
 #### [WARN-05] `CompProperties_RailFreight` 两个开关从未生效
 
-- [Comp_RailFreight.cs:13-16](../RailAutomation/Comp_RailFreight.cs#L13-L16) + 介绍文档 §12 自报
+- [Comp_RailFreight.cs:13-16](../../RailAutomation/Comp_RailFreight.cs#L13-L16) + 介绍文档 §12 自报
 - **现象**：`enablePickup` / `enableDelivery` 在所有 XML def 中都未设置，恒为默认值 true。
 - **为何重要**：要么是设计预留但从未启用（属死代码），要么是漏写 XML。两种情况都该收口：要么删，要么在 def 里显式写上。
 - **修复方向**：和产品确认意图。删则移除字段 + 4 处 `Props.enableXxx` 判断；保留则在 `1.6/Defs/Things_race/DMSNF_RailMech.xml` 显式写上 `<comps><li Class="DMSNF.CompProperties_RailFreight"><enablePickup>true</enablePickup>...</li></comps>`。
@@ -170,42 +173,42 @@
 
 #### [NOTE-01] `MapComponent_RailCommands.RailDefs()` 静态缓存跨地图共享
 
-- [MapComponent_RailCommands.cs:250-277](../RailAutomation/MapComponent_RailCommands.cs#L250-L277)
+- [MapComponent_RailCommands.cs:250-277](../../RailAutomation/MapComponent_RailCommands.cs#L250-L277)
 - **现象**：`railDefs` 是 `static` 字段，第一次任何地图调用后缓存，所有地图共用。
 - **影响**：DefDatabase 本身是全局的，所以缓存内容对所有地图一致，目前不会出错。但静态可变状态在测试场景、Mod 热重载场景下是隐患。
 - **建议**：可改为实例字段（每张地图首次 `ValidateAgainstMap` 时填一次），或保留静态但加注释说明依赖 DefDatabase 全局性。
 
 #### [NOTE-02] `CompRailRider.PowerCell` 缓存永不失效
 
-- [Comp_RailRider.cs:173-189](../RailAutomation/Comp_RailRider.cs#L173-L189)
+- [Comp_RailRider.cs:173-189](../../RailAutomation/Comp_RailRider.cs#L173-L189)
 - **现象**：`powerCellResolved` 一旦 true 永不重查。
 - **影响**：当前机械体 comp 不会在运行时增删，所以不会触发。但如果未来有 hediff / 装备能临时挂/摘 `CompRailPowerCell`，缓存会失效。
 - **建议**：保持现状即可，但加一行注释说明"假设 comp 在机械体生命周期内不变"。
 
 #### [NOTE-03] `CompRailWorker.TryTakeJob` 的 `failReason` 只记第一个
 
-- [Comp_RailWorker.cs:153-353](../RailAutomation/Comp_RailWorker.cs#L153-L353)
+- [Comp_RailWorker.cs:153-353](../../RailAutomation/Comp_RailWorker.cs#L153-L353)
 - **现象**：`if (failReason == null) failReason = ...` 模式贯穿全函数，只保留第一台台子的失败原因。
 - **影响**：玩家看到"为什么没干活"时，可能不是最关键的那条原因（比如第一台没料、第二台被人占着，显示的是"没料"）。
 - **建议**：可改为"优先级最高的一条"或"全部拼接"。当前行为可接受，不强求改。
 
 #### [NOTE-04] `JobDriver_OperateAutonomousBench.StandTicks = 240` 写死
 
-- [JobDriver_OperateAutonomousBench.cs:30](../RailAutomation/JobDriver_OperateAutonomousBench.cs#L30)
+- [JobDriver_OperateAutonomousBench.cs:30](../../RailAutomation/JobDriver_OperateAutonomousBench.cs#L30)
 - **现象**：4 秒站立时间写死，未暴露到 `CompProperties_AutonomousWorkbench` 或 def。
 - **影响**：玩家无法调整。Mod 作者调整需要改源码。
 - **建议**：低优先级。若未来开放 mod 配置再说。
 
 #### [NOTE-05] `CompRailBranch.EvaluateOutput` 的 `itemFilter` 冗余判空
 
-- [Comp_RailBranch.cs:148-162](../RailAutomation/Comp_RailBranch.cs#L148-L162)
-- **现象**：`itemFilter != null && itemFilter.Allows(carried!)` 中的 `itemFilter != null` 是冗余的——`ItemFilter` 属性（[Comp_RailBranch.cs:69-76](../RailAutomation/Comp_RailBranch.cs#L69-L76)）已经保证非空。
+- [Comp_RailBranch.cs:148-162](../../RailAutomation/Comp_RailBranch.cs#L148-L162)
+- **现象**：`itemFilter != null && itemFilter.Allows(carried!)` 中的 `itemFilter != null` 是冗余的——`ItemFilter` 属性（[Comp_RailBranch.cs:69-76](../../RailAutomation/Comp_RailBranch.cs#L69-L76)）已经保证非空。
 - **影响**：无功能问题，只是死代码。
 - **建议**：可删可不删。`EvaluateOutput` 直接读字段 `itemFilter` 而不是走属性，所以判空其实是防御 `PostExposeData` 中间态——保留也合理。
 
 #### [NOTE-06] `Dialog_RailSwitch.DrawEnergyThreshold` 双重钳制
 
-- [Dialog_RailSwitch.cs:227-241](../RailAutomation/Dialog_RailSwitch.cs#L227-L241)
+- [Dialog_RailSwitch.cs:227-241](../../RailAutomation/Dialog_RailSwitch.cs#L227-L241)
 - **现象**：`Widgets.TextFieldNumeric(fieldRect, ref value, ref energyBuffer, 0f, 100f);` 已经把输入钳制到 [0, 100]，外层 `Mathf.Max(0f, ...)` / `Mathf.Min(100f, ...)` 是冗余的。
 - **影响**：无问题，只是多余调用。
 - **建议**：保留也无妨——步进按钮路径不经过 `TextFieldNumeric` 的钳制，外层钳制对步进有意义。
@@ -228,14 +231,14 @@
 
 本次审查是静态代码审查，以下内容**未在本次审查范围内**：
 
-1. **运行时行为验证**：未启动游戏实测机械体装卸、干活、充电、道岔分流等流程；旧存档兼容性已取消要求（见 `RailAutomation_Research.md` §16）
+1. **运行时行为验证**：未启动游戏实测机械体装卸、干活、充电、道岔分流等流程；旧存档兼容性已取消要求（见 [`RailAutomation.md`](../RailAutomation.md) §16）
 2. **门禁命令执行**：未跑 `dotnet build` / `python tools/validate_config.py` / `dotnet test` / `dotnet format --verify-no-changes`。**接手者第一件事应是跑通这四条**，建立绿色基线
 3. **XML Def 文件审查**：`1.6/Defs/Things_buildings/DMSNF_RailTrack.xml`、`DMSNF_RailStations.xml`、`1.6/Defs/Things_race/DMSNF_RailMech.xml` 等只读了介绍文档的描述，未逐字段核对 def 与 C# 代码的契约（例如 `<compClass>` 是否匹配、`<mechFixedSkillLevel>` 是否真是 20）
 4. **Languages/Keyed 与 DefInjected 审查**：未核对翻译键集是否中英同步（介绍文档 §10 说 `validate_config.py` 校验，但未跑）
 5. **Patches 文件审查**：`1.6/Patches/DMSNF_Patches_AutonomousWorkbench.xml` 等未读，不知道给哪些 def 挂了 `CompAutonomousWorkbench`
 6. **与 Retrofit 模块的耦合验证**：`FortifiedBenchOperator.HasAutomationRetrofit` 调用 `DMS.NF.Retrofit.Harmony.DMS_Operate_AutomationRetrofitHelper.ShouldBlockDoBill`，未审查 Retrofit 侧实现
 7. **与 ColonialOffice 模块的 UI 集成验证**：`ColonialOfficeUIUtility` 的色板/方法签名未核对
-8. **HOTL workflow 对齐**：无 workflow 文件可对齐
+8. **前置工作流对齐**：无工作流文件可对齐
 9. **架构/安全/性能/简化的扩展 checklist**：`docs/checklists/*.md` 在仓库中不存在，按 best-effort 完成
 10. **git 历史与 PR 上下文**：未查 git log，不知道哪些是近期改动、哪些是历史遗留
 
@@ -297,7 +300,7 @@
 ### 接手者第一周建议工作流
 
 1. 跑通门禁（P0）
-2. 读完 `Docs/RailAutomation_Introduction.md` 全文（已读的话再过一遍 §9 踩坑清单）
+2. 读完 `RailAutomation_Introduction.md`（归档）全文（已读的话再过一遍 §9 踩坑清单）
 3. 修 WARN-01 / WARN-02（P0）
 4. 在游戏里造一条最小化轨道线（装货站 → 轨道 → 卸货站 + 收料仓 + 工作台 + 干活地板），实测一遍装卸与做单
 5. 修 WARN-04 / WARN-05（P1）
@@ -309,6 +312,6 @@
 ## 附录 A：审查方法论
 
 - 全量阅读 20 个源文件 + 3 个测试文件 + 1 个介绍文档
-- 按 code-review skill 的 6 维度框架（计划对齐 / 代码质量 / 安全可靠 / 性能边界 / 移除简化 / HOTL 治理）逐项检查
+- 按既定的 6 维度审查框架（计划对齐 / 代码质量 / 安全可靠 / 性能边界 / 移除简化 / 流程合规）逐项检查
 - 未运行任何命令、未启动游戏、未读 XML def 与 Patches 文件
 - 报告输出契约遵循 `docs/contracts/code-review-output.md` 的 6 段结构（Scope / Dimensions / Findings / Not Covered / Residual Risks / Verdict）

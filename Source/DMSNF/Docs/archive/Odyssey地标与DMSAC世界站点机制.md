@@ -1,6 +1,9 @@
 # Odyssey 地标（Landmark）与 DMSAC 世界站点（WorldSite）机制笔记
 
-本文汇总对官方 Odyssey DLC 与参考模组 DMSAC（Ancient Corps）源码与 Def 的阅读结论，供 DMSNF 开发对照。引用路径以本机参考源为准，可按需替换为本地 `RimWorldOfficial` / `DMSAC` 位置。
+> **历史归档 / 外部参考**：本文是官方 Odyssey DLC 与外部模组 DMSAC 的研究记录，非当前实现依据。归档日期：2026-12-17。
+> 参考源（RimWorld 官方源码 / DMSAC 模组）不在本仓库，内容可能随外部版本过期；当前实现 / 主文档见 [`../TODO_WorldAndNarrative.md`](../TODO_WorldAndNarrative.md)。
+
+本文汇总对官方 Odyssey DLC 与参考模组 DMSAC（Ancient Corps）源码与 Def 的阅读结论，供 DMSNF 开发对照。文中路径为历史参考源的目录结构（`RimWorldOfficial` / `DMSAC`），不在本仓库中。
 
 ---
 
@@ -72,7 +75,7 @@ Odyssey 地标由 **`WorldGenStep_Landmarks`** 在世界生成第 650 步执行�
 
 ## 第二部分：DMSAC — WorldSite 生成与实现
 
-以下基于参考源 **`参考Source/DMSAC`**（Def：`1.7/Defs/WorldSite/`，源码：`Source/AncientCorps/`）。
+以下基于历史参考源 **`参考Source/DMSAC`**（不在本仓库；Def：`1.7/Defs/WorldSite/`，源码：`Source/AncientCorps/`）。
 
 ### 2.1 数据骨架
 

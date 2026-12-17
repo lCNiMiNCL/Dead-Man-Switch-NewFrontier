@@ -1,8 +1,11 @@
 # 轨道自动化系统（设计与实现）
 
-> 状态：功能完整（在 `Source/DMSNF/RailAutomation/`，20 个源文件）。界面已改造两扇窗口（道岔配置、收料仓过滤），见 §11。
+> **历史归档**：本文是设计初衷与使用说明的历史版本，非当前实现依据。归档日期：2026-12-17。
+> 当前主文档见 [`RailAutomation.md`](../RailAutomation.md)；代码审查历史见 [`RailAutomation_CodeReview.md`](RailAutomation_CodeReview.md)。
+
+> 状态：功能完整（在 `Source/DMSNF/RailAutomation/`，20 个源文件，历史计数）。界面已改造两扇窗口（道岔配置、收料仓过滤），见 §11。
 > 本文件记录"为什么这么做"和"怎么用"；具体实现细节以代码注释为准（注释写得很密）。
-> 涉及模块：新系统本身 + 与 `Retrofit`（自动化改装）的对接。基线版本 0.3.1 / RimWorld 1.6；2026-10-18 已同步当前仓库的 1.7 路径。
+> 涉及模块：新系统本身 + 与 `Retrofit`（自动化改装）的对接。基线版本 0.3.1 / RimWorld 1.6（历史）；2026-10-18 已同步当前仓库的 1.7 路径。
 
 ---
 
@@ -146,7 +149,7 @@
 ```powershell
 dotnet build Source/DMSNF/DMSNF.csproj -c Release     # Release 0 警告（TreatWarningsAsErrors）
 python tools/validate_config.py                       # XML/DefOf/键集/DefInjected/枚举值
-dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj     # 纯逻辑单测（当前 51 个）
+dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj     # 纯逻辑单测（历史：51 个）
 dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 ```
 
@@ -157,7 +160,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 ## 11. 界面（UI）
 
 轨道系统的窗口**不自建配色**：一律用 `ColonialOfficeUIUtility`（`DMSNF.ColonialOffice`，`internal static`，同程序集加个 `using` 就能用）。
-理由写在 [ColonialOffice.md](ColonialOffice.md) §2.5.2——那套暖调暗色 v2.1 是本仓库的**唯一规范色板**，明确要求"代码里不得自造别名、无双主题"。
+理由写在 [ColonialOffice.md](../ColonialOffice.md) §2.5.2——那套暖调暗色 v2.1 是本仓库的**唯一规范色板**，明确要求"代码里不得自造别名、无双主题"。
 窗口形态照 `Dialog_DMSColonialOfficeColonyScope`（107 行）：普通原版 `Window`，**不设** `doWindowBackground = false`、不写自定义窗框，
 就在里面用调色板画文字与控件。
 
@@ -173,7 +176,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 
 步长实现在 `RailInfrastructure.RailStepUtility.DeltaFromModifiers()`：无修饰键 ±1、Shift ±10、Ctrl（macOS 是 Command）±5，
 Shift 与 Ctrl 同时按下取较大档（±10），点击那一刻读 `Event.current`。
-出处是 [ColonialOffice.md](ColonialOffice.md) §2.5.4 与 `Page_MaterialAllocation` / `Page_ProcurementContract`——
+出处是 [ColonialOffice.md](../ColonialOffice.md) §2.5.4 与 `Page_MaterialAllocation` / `Page_ProcurementContract`——
 那两处是页面私有方法，所以这是同一约定的**第二份实现**（约定本身只有一套）。
 
 界面上的形式也是照抄的：`DrawSmallStepButton(rect, "−"|"+", enabled)` + 一个 `Tiny` / `SpecTextTitle` / 居中的读数，
@@ -204,7 +207,7 @@ Shift 与 Ctrl 同时按下取较大档（±10），点击那一刻读 `Event.cu
 
 - **gizmo 图标**：道岔 / 收料仓 / 机体编号共 5 个按钮的 `icon` 为空。原版 `Command.DrawIcon` 在 `icon == null` 时回退到
   `BaseContent.BadTex`——也就是**洋红色的"贴图缺失"占位**，不是"空按钮"。所以这是可见缺陷，不是"朴素"。
-  （全库同类缺陷清单见 §12 备注：轨道系统之外已无同类玩家可见项——原 `FoldableSolarArray` 一处已随 `feat/purer-frontier` 的 `NF-6` 删除。）
+  （全库同类缺陷清单见 §12 备注：轨道系统之外已无同类玩家可见项——原 `FoldableSolarArray` 一处已随 2026-11 清理批次（`NF-6`）删除。）
 - **地图内的选中可视化**：站点作用范围、轨道推向哪一格、道岔出口连线——现在只能靠贴图（而贴图是占位）。
   原版钩子是 `ThingComp.PostDrawExtraSelectionOverlays()`，不需要给建筑单独写 `thingClass`。
 - **检视面板**：轨道朝向、站点作用格（本格 + 上下左右四格，不含斜角）都还没有。
@@ -218,8 +221,8 @@ Shift 与 Ctrl 同时按下取较大档（±10），点击那一刻读 `Event.cu
 - `RailDebugLog.Log(...)` 的调用点是"先拼串、再判开关"（其中 rider 的"卡住"日志在退避循环里）；没开调试时白分配。
 - `Comp_RailCommandSource` / `Comp_RailChargeNode` / `Comp_RailBranch` 三者的"生成时写、销毁时擦、跨图搬移"生命周期几乎一样（各约 15 行），可抽共用助手。
 - **全系统贴图是占位**：站点/道岔都是"原版地形贴图染色"，轨道是原版小货架（`drawSize (2,2)` 铺在 1×1 上，会溢出到邻格）。
-  界面这一轮没碰贴图（要真美术资源），而是用 §11.5 列出的那些可视化手段补"看不出是什么、往哪走"——那些即便贴图换了也值得留着，
+  界面侧未改贴图（要真美术资源），而是用 §11.5 列出的那些可视化手段补"看不出是什么、往哪走"——那些即便贴图换了也值得留着，
   因为它们表达的是机制（作用范围、出口去向）而不是贴图缺陷。
 - 界面侧：道岔的"编号比较值"那一行还没加 ±（只有电量阈值加了），同一个窗口里因此显得不一致；机体编号窗口整个没做（§11.4）。
-- 全库同类缺陷（`icon` 为空的 gizmo）：轨道系统之外已无玩家可见项（原 `FoldableSolarArray` 一处已随 `feat/purer-frontier` 的 `NF-6` 删除），
+- 全库同类缺陷（`icon` 为空的 gizmo）：轨道系统之外已无玩家可见项（原 `FoldableSolarArray` 一处已随 2026-11 清理批次（`NF-6`）删除），
   另有 11 处只在 God mode / `Prefs.DevMode` / `ShowDevGizmos` 下出现，属开发者按钮，未动。

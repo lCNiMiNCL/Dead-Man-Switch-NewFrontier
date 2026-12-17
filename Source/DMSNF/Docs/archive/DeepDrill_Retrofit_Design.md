@@ -1,10 +1,13 @@
 ## DeepDrill Retrofit 设计草案（暂缓实现）
 
+> **历史归档 / 已暂缓设计草案**：非当前实现依据。归档日期：2026-12-17。
+> 当前实现 / 主文档见 [`../Implementation_Guide.md`](../Implementation_Guide.md)（Retrofit）与 [`../AutoFacilities_Introduction.md`](../AutoFacilities_Introduction.md)（自动深钻）。
+
 本节记录为原版 DeepDrill 设计「钨钢钻头」改造（Retrofit）的尝试过程、实现思路与遇到的困难，方便将来在具备更完善源码/IL 信息后重新启用。
 
-> **2026-11-20 变更（分支 `feat/purer-frontier`）**：本文正文仍有三处把 `CompImprovedDeepDrill` 当作现成参考实现，
-> 但改良深钻井（`DMSNF_Improved_Deep_Drill`）与 `CompImprovedDeepDrill` 已随本分支整体删除
-> （见 `TODO_CodeReview.md` 的 `NF-5`）。因此这份草案目前**没有任何可参考的实现**，
+> **2026-11-20 变更（2026-11 清理批次 `NF-5`）**：本文正文仍有三处把 `CompImprovedDeepDrill` 当作现成参考实现，
+> 但改良深钻井（`DMSNF_Improved_Deep_Drill`）与 `CompImprovedDeepDrill` 已随 2026-11 清理批次整体删除
+> （见 [`TODO_CodeReview.md`](TODO_CodeReview.md) 的 `NF-5`）。因此这份草案目前**没有任何可参考的实现**，
 > 文中「对齐 9 格半径扫描」的做法需重新设计，或直接改用原版 `CompDeepDrill` / 自动深钻 `CompAutoMiner` 的实现作参照。
 
 ---
@@ -175,4 +178,3 @@ foreach (var cell in GenRadial.RadialCellsAround(parent.Position, radius, true))
 - 或者，以保留的自动深钻 `CompAutoMiner` / `DMSNF_DeepDrill_Auto` 为参照，将「高效率 + 大范围」作为**独立建筑线**重新设计，而不强行为原版 DeepDrill 加装 Retrofit。
 
 目前，关于 DeepDrill Retrofit 的所有实现细节与设计权衡都记录在此文档中，供后续版本或其他开发者参考。
-

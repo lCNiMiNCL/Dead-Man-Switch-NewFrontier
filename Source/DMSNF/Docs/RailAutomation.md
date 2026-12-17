@@ -1,15 +1,10 @@
-# 轨道自动化（河姆渡）研究文档
+# Rail 轨道自动化设计与维护（当前主文档）
 
-> 本文是 `RailAutomation` 系统的长期维护文档，整合并取代阅读以下两份文档时的重复检索：
->
-> - `Docs/RailAutomation_Introduction.md`：为什么这么设计、怎么用。
-> - `Docs/RailAutomation_CodeReview.md`：接手时的全量代码审查与风险清单。
->
-> 本文补充了后续讨论中的兼容性研究、方案评估和待办方向，供以后接手开发直接使用。
->
-> 基线版本：0.3.1 / RimWorld 1.6；2026-10-18 已同步当前仓库的 1.7 路径。
-> 核心目录：`Source/DMSNF/RailAutomation/`（20 个源文件）  
-> 相关测试：`Source/DMSNF.Tests/RailCommandTests.cs`、`RailBranchTests.cs`、`RailAuxNodeTests.cs`
+> 本文是 `RailAutomation` 系统的**当前主文档**，只记录当前有效的设计、实现与未决风险。
+> 历史设计初衷与使用说明见 [`archive/RailAutomation_Introduction.md`](archive/RailAutomation_Introduction.md)；接手时的全量代码审查与风险清单见 [`archive/RailAutomation_CodeReview.md`](archive/RailAutomation_CodeReview.md)。
+> 适用版本：RimWorld 1.7（2026-10-18 起路径已同步为 1.7）；模组版本基线 0.3.1。
+> 核心目录：`Source/DMSNF/RailAutomation/`（31 个源文件）。
+> 相关测试：`Source/DMSNF.Tests/` 下的 `RailCommandTests.cs`、`RailBranchTests.cs`、`RailAuxNodeTests.cs`、`RailBaseStationMathTests.cs`（4 个文件；全仓共 89 个测试，2026-12 统计）。
 
 ---
 
@@ -340,6 +335,13 @@ Def 文件：
 - 派单退避：同一台台子 2 秒内再次派单 → 跳过 10 秒，避免“起来就死”循环。
 - 开动后通知 `CompRailWorker.NotifyKickOffFinished`：本格别再找活，等轨道带走。
 
+### 8.5 与「自动化改装」（Retrofit）的边界
+
+- 「自动化改装」承诺“使工作台支持自动任务处理”，但改装挂的是 comp，**改不了 Thing 的类**。Retrofit 的 XML 补丁把名单内工作台的 `thingClass` 静态改成 `Fortified.Building_WorkTableAutonomous`，真正的自动化门禁在运行期：`CompRetrofittable` → `AutomatableBenches` → `DMS_Operate_AutomationRetrofitHelper.ShouldBlockDoBill`。
+- **类 == Fortified ≠ 已自动化**：没装改装的名单内工作台只是被静态转了类，`AutomatableBenches` 里没有它们，Fortified 的自动 tick 也不会跑；`Comp_RailWorker` 必须查 `HasAutomationRetrofit` / `CanOperateAutomatically`，不能只查类。
+- 装了改装后：Retrofit 的 Tick 补丁只对 `AutomatableBenches`（可自动化改装名单）生效，台子自己按 tick 扣工作量；河姆渡只负责投料 + `StartBill` + 陪几秒，**绝不能双推 `TickInterval`**（会双倍扣量 / 翻倍产出）。
+- DMS 原生 Fortified 设施（烧结炉、ICS、洁净台、生化反应器）不在 `AutomatableWorkbenchSettings` 名单内，没有自动化改装门禁，河姆渡按操作员路线替它们推 `TickInterval` / `PlayEffecter`。
+
 ---
 
 ## 9. 原版/机械体兼容补丁
@@ -358,32 +360,45 @@ Def 文件：
 
 ## 10. 界面（UI）
 
-规范：
+规范（窗口色板与控件约定）见 [ColonialOffice.md](ColonialOffice.md) §2.5.2 与 §2.5.4，轨道系统不自建一套：
 
-- 轨道系统窗口不自建配色，统一使用 `DMSNF.ColonialOffice.ColonialOfficeUIUtility`。
-- 窗口高度由内容算出来，不用手数坐标。
-- 测量/绘制共用同一套几何方法。
-- 输入框暂时保留原版 `Widgets.TextFieldNumeric`。
+- 轨道系统窗口不自建配色，统一使用 `DMSNF.ColonialOffice.ColonialOfficeUIUtility`（`internal static`，同程序集加 `using` 即可）。那套暖调暗色 v2.1 是本仓库的唯一规范色板，见 [ColonialOffice.md](ColonialOffice.md) §2.5.2。
+- 窗口形态照 `Dialog_DMSColonialOfficeColonyScope`：普通原版 `Window`，不设 `doWindowBackground = false`、不写自定义窗框，在调色板里画文字与控件。
+- 窗口高度由内容算出来，不用手数坐标；只用 `Text.LineHeightOf(font)`（纯数组查表、不依赖 GUI 上下文），**不要用 `Text.CalcHeight`**（那个走 `GUIStyle`）。唯一会换行的段落用 `DrawBriefDescription`，封顶 3 行，按 3 行上限预留。
+- **同一套几何只能算一处**：窗口高度、列位置等测量/绘制调用点都调同一个方法（道岔窗口是 `MeasureContentHeight()`，收料仓窗口是 `RowColumns(...)` + `ScrollbarWidth`），不在调用点手写偏移。历史踩坑：道岔窗口高度漏算出口行最后行距；收料仓表头用 `inner.width`、数据行用 `viewRect.width`，表头与数据错列 20px。
+- 输入框保留原版 `Widgets.TextFieldNumeric`（暗色界面尚未样式化输入框），编号、阈值需要直接跳到某个值。
+- **± 步进**：`RailInfrastructure.RailStepUtility.DeltaFromModifiers()`——无修饰键 ±1、Shift ±10、Ctrl（macOS 为 Command）±5，Shift 与 Ctrl 同时按下取较大档 ±10，点击那一刻读 `Event.current`。这是 [ColonialOffice.md](ColonialOffice.md) §2.5.4 约定的第二份实现（原实现是 `Page_MaterialAllocation` / `Page_ProcurementContract` 的页面私有方法）。控件形态为 `DrawSmallStepButton(rect, "−"|"+", enabled)` + 居中读数，到量程两端按钮置灰。道岔的电量阈值（0–100）与编号比较值均已加 ±；收料仓单种上限（1–100000）量程太大未加。
+- **判据输出号 0/1/2 不上界面**：它们是 `RailCommand` 指令协议与存档格式里的内部编号（§4），玩家只需要语义。界面行标一律用 `OutputHint(index)`（“电量低于设定值”/“清单内”/“编号更小”等），检视面板同样按语义列。`DMSNF_RailSwitch_Output`（“输出 {0}”）已删除，不要恢复。
 
-已改造：
+已改造的窗口：
 
-- `Dialog_RailSwitch`：道岔配置。
-- `Dialog_FeedFilter`：收料仓过滤。
-- `Dialog_RailUnitId`：已接入 `ColonialOfficeUIUtility`，高度由内容计算，保留原版数字输入框并增加 ± 步进。
+| 窗口 | 状态 |
+|---|---|
+| `Dialog_RailSwitch`（道岔配置） | 已改造：三个出口各一行、行标为语义、右侧五段方向选择（北/东/南/西/空，段下标与 `RailDirection` 枚举对齐）、三个出口各用一档 accent 色；电量阈值与编号比较值带 ± |
+| `Dialog_FeedFilter`（收料仓进料过滤） | 已改造：标题/提示/三列表头/列表/底栏；表头与数据行共用列几何；空列表用 `DrawChannelEmptyState`；移除与清空用 `SpecDanger` 危险色；含卸货优先级行（± 步进） |
+| `Dialog_RailUnitId`（机体编号） | 已改造：定义在 `Comp_RailUnitId.cs` 内（没有独立文件），使用 `ColonialOfficeUIUtility` + `MeasureContentHeight()` + 原版数字输入框 + ± 步进 |
+| `Dialog_RailSwitchFilter`（道岔货物清单） | 已知限制：主体是原版 `ThingFilterUI`，只能换标题；要换皮需自行重写物品选择器 |
+| `Dialog_RailControlHub` / `Dialog_RailDiagnostics` / `Dialog_RailBaseStation` | 已接入 ColonialOffice UI：统一入口、线路体检、基站管理 |
 
-只读诊断：
+只读诊断（均在检视面板打开时扫描小范围，不参与运行期 tick）：
 
-- 装货站：显示相邻可捡物品数量，并提示可用小型储物架 / stockpile 做缓冲。
+- 装货站：显示相邻可捡物品数量与缓冲提示；过滤开启时显示状态与允许种类数。
 - 干活地板：显示相邻工作台数量、有清单数量、已绑收料仓数量。
 - 卸货站：显示相邻收料仓数量。
-- 所有诊断都只在检视面板打开时扫描小范围，不参与运行期 tick。
+- 方向轨道：显示当前朝向（`DMSNF_RailStation_DirectionInspect`）。
+- 道岔 / 充电节点 / 收料仓 / 机体编号 / 基站 / 机械体：各自检视状态（过滤、优先级、绑定、编号、归属、携带物等）。
+
+已实现的可视化与图标：
+
+- 地图内选中可视化：站点作用范围（`Comp_RailCommandSource.PostDrawExtraSelectionOverlays`）、道岔出口连线（`Comp_RailBranch`）、收料仓 ↔ 工作台绑定线（`Comp_FeedContainer`）、机械体路径预览（`Comp_RailRider`）、基站停靠格高亮（`Comp_RailBaseStation`），均带 `RailDrawGuard` 兜底；全局轨道方向箭头由轨道控制中心开关（`MapComponent_RailCommands.MapComponentDraw`）。
+- gizmo 图标：玩家可见按钮均已填 `TexCommand` 原版图标兜底（道岔、收料仓、装货过滤、机体编号、基站、控制终端等），不再出现空的 `icon`（原版会把 `icon == null` 回退成洋红色缺失贴图）；专用图标与正式贴图仍待补（TODO `RA-005` / `RB-001`）。
+- 全库同类备注：`icon` 为空的原版回退问题在轨道系统之外已无玩家可见项（原 `FoldableSolarArray` 一处已随 2026-11 清理批次 `NF-6` 删除）；剩余空 `icon` 仅出现在 `Prefs.DevMode` 下的开发者按钮（如基站 DEV gizmo），不计入玩家可见缺陷。
 
 未完成 / 已知问题：
 
-- `Dialog_RailSwitchFilter`：主体是原版 `ThingFilterUI`，只能换标题。
-- gizmo 图标：道岔 / 收料仓 / 机体编号已使用原版 `TexCommand` 图标；其余看情况补专用图标。
-- 地图内选中可视化：已实现站点作用范围、道岔出口连线、收料仓绑定线、机械体路径预览；全局轨道方向箭头由轨道控制中心开关。
-- 检视面板仍缺少轨道朝向。
+- `Dialog_RailSwitchFilter` 只能换标题（见上表）。
+- 专用 gizmo 图标与轨道 / 站点 / 基站正式贴图未到位，当前为 `TexCommand` 与占位贴图。
+- 检视面板已补站点基础状态与方向轨道朝向；后续新增站点或字段时需同步补。
 
 ---
 
@@ -405,7 +420,7 @@ Def 文件：
 
 ## 12. 代码审查发现与当前状态
 
-> 以下为接手审查（`RailAutomation_CodeReview.md`）结论。本文整合时未逐项修复，状态供后续开发跟踪。
+> 历史审查见 [`archive/RailAutomation_CodeReview.md`](archive/RailAutomation_CodeReview.md)；下表状态已按 2026-12 源码核对更新，仍存在的风险见 §12.5。
 
 ### 12.1 WARN 级
 
@@ -421,14 +436,14 @@ Def 文件：
 
 - `MapComponent_RailCommands.railDefs` 静态缓存跨地图共享。
 - `CompRailRider.PowerCell` 缓存永不失效。
-- `CompRailWorker.TryTakeJob` 的 `failReason` 只记第一个。
+- `CompRailWorker.TryTakeJob` 的 `failReason`：已改为按优先级保留最相关原因（RA-010）。
 - `JobDriver_OperateAutonomousBench.StandTicks = 240`：已收口为设计常量，见 §8.2 / §20。
-- `CompRailBranch.EvaluateOutput` 的 `itemFilter != null` 冗余判空。
-- `Dialog_RailSwitch.DrawEnergyThreshold` 双重钳制。
-- gizmo 图标：道岔 / 收料仓 / 机体编号已用原版 `TexCommand` 图标兜底；专用图标仍可后续补。
-- 全系统贴图是占位。
-- 三个 Comp 生命周期逻辑重复，可抽助手。
-- `RailDebugLog.Log(...)` 先拼串再判开关。
+- `CompRailBranch.EvaluateOutput` 的 `itemFilter != null` 冗余判空：已删除（RA-013）。
+- `Dialog_RailSwitch.DrawEnergyThreshold` 双重钳制：保留，± 步进路径不经过 `TextFieldNumeric`，仍需外层钳制。
+- gizmo 图标：玩家可见按钮已用原版 `TexCommand` 图标兜底；专用图标待补（RA-005 / RB-001）。
+- 全系统贴图是占位（轨道为原版小货架 `drawSize (2,2)`，站点为原版地形贴图染色；基站为占位贴图）。
+- 三个 Comp 生命周期逻辑重复：已抽出 `CompRailGridProjector`（RA-008）。
+- `RailDebugLog.Log(...)` 先拼串再判开关：已收口，调用点先判 `RailDebugLog.Enabled`（RA-009）。
 - 测试工程只链接纯逻辑源码；新逻辑想进单测必须切成不依赖 Verse 的函数。
 
 ---
@@ -447,6 +462,30 @@ Def 文件：
 - `Comp_RailWorker` 只保留两条路径：普通台 `JobDriver_DoStagedBill`，Fortified 台 `JobDriver_OperateAutonomousBench`。
 - 删除 `DMSNF_AutoBench_Idle` / `DMSNF_AutoBench_Working` / `DMSNF_RailWorker_AutoRunning` 等不再使用的 Keyed。
 - 自动化的唯一职责路径确认为：**Fortified 台 + Retrofit 的 `StartBill` / `TickInterval` / 自动化门禁**。
+
+### 12.4 已踩过的坑（实现约束）
+
+- **稀疏存盘里 0 = “这格没数据”**：打包编码必须让“空”是 0（道岔出口最初写成“0=北”，结果“出口 0=北、其余留空”正好打包成 0，被静默丢掉）。
+- **位序就是存档格式**：改主层/附加层位序必须同步 `*Tests`。
+- **容器里的物品 `Spawned == false`**：原版很多分支只处理“地上的物品”（造未完成品时配料会重复存档，已有全局补丁）。
+- **读档时不要在 `PostSpawnSetup` 清理“尚未 spawn 的工作台”**：RimWorld 读档时建筑按 `def.size.Magnitude` 从小到大 spawn，`1x1` 收料仓可能先于 `3x1` 工作台；此时 `!bench.Spawned` 会把有效绑定误判为失效并永久解绑。绑定反查表在 `PostMapInit`、即全部建筑 spawn 完成后重建（F10.2）。
+- **复用原版 recipe toil**：驱动者必须继承 `JobDriver_DoBill`（`Toils_Recipe` 有 4 处硬转换）。
+- **直接 `StartJob` 而不先 `CanReserve`**：原版红字 + 半状态坏任务（§8.4）。
+- **XML 里的枚举值写错**只有进游戏读 def 才炸（`ParseHelper.FromString` 抛异常、整个 def 加载失败）⇒ `tools/validate_config.py` 已加对应检查。
+- **机械族没有 `skills`**（原版只给 Humanlike 建）⇒ 技能要求只能靠 `mechFixedSkillLevel` + 技能门槛补丁。
+- **Fortified 自动台**：`StartBill` 是启动开关；`TickInterval` / `PlayEffecter` 是 protected，需要反射取（`FortifiedBenchOperator` 缓存委托）。
+- **标签 / 文案**：新增 Keyed 键必须中英同步（`validate_config.py` 校验键集一致）。
+- **收料仓内物品 `MapHeld == null`**：holder 链只到 `ThingComp`；不要用依赖 `MapHeld` 的原版检查（§8.1、§17.8）。
+
+### 12.5 残留风险
+
+1. **Fortified 反射耦合脆性**：`FortifiedBenchOperator` 反射调用 `TickInterval` / `PlayEffecter` / `StartBill` / `Notify_HauledTo` / `Finish`，并读取 `activeBill` / `prepared` / `totalWorkAmount` / `lastHandler`。Fortified 更新改名、改签名或改字段都会让河姆渡操作半自动台失效；当前靠 `Log.WarningOnce` 兜底，不崩但会静默退化。已加 `FortifiedBenchUtility.ValidateReflection` 与开发者菜单「DMSNF: 轨道反射自检」（RA-006），升级 Fortified / RimWorld 后先跑自检。
+2. **`WorkGiver_DoBill.TryFindBestBillIngredientsInSet` 反射同理**：`StagedBillIngredientMatcher` 反射调用原版私有方法，原版更新改名会让机械体配不出料；当前软失败 + 警告，不崩。
+3. **静态可变状态**：`MapComponent_RailCommands.railDefs`、`FortifiedBenchOperator` 的反射缓存、Harmony 补丁的静态字段在首次解析后不重建；当前假设 ThingDef 与 comp 在 spawn 后不变（RA-012 已注释说明）。Mod 热重载或运行期注入 / 移除 ThingDef、comp 时需手动失效。
+4. **派单退避是经验值**：`DispatchLoopWindowTicks = 120` / `DispatchBackoffTicks = 600`。若未来出现 2 秒内必然失败的新台子，退避会误判；当前注释清晰，可接受。
+5. **收料仓 holder 链语义**：`物品 → CompFeedContainer → ThingComp.ParentHolder(=null)`，仓内物品 `MapHeld == null`、`Spawned == false`。轨道驱动已绕开依赖 `MapHeld` 的原版检查，但第三方逻辑若假设仓内物品可按地图物品处理会出问题。
+6. **`RailDrawGuard` 仍是临时兜底**（RA-003）：绘制异常被捕获、当帧降级为不画该层；拿到真实堆栈定位后应删除 `RailDrawGuard.cs` 与各处 `try/catch`。
+7. **近期实现待实测**：基站 v2、输入仓硬过滤、装货站过滤、卸货优先级、多仓聚合供料、总览与体检等均已实现但未完成实机验证（见 `TODO_RailAutomation.md`）。
 
 ## 13. 后续研究方向
 
@@ -639,11 +678,13 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - `RailCommand.cs`：朝向枚举、指令 byte、附加层、道岔出口、判据映射。
 - `RailInfrastructure.cs`：调试日志、读网格入口、朝向→格偏移、± 步长。
 - `DMSNF_RailDefOf.cs`：JobDef 引用。
+- `RailBaseStationMath.cs`：基站容量 / 自动入库 / 制造进度 / 自动放出的纯逻辑（被单测直接链接）。
 
 ### 15.2 地图组件与生命周期
 
 - `MapComponent_RailCommands.cs`：主层/附加层、稀疏存盘、对照地图校验、反查表。
 - `MapInject_MapComponent_RailCommands.cs`：地图注入 + 校验触发。
+- `RailDrawGuard.cs`：叠加层绘制异常兜底（临时诊断层，见 RA-003）。
 
 ### 15.3 Harmony 补丁
 
@@ -655,7 +696,10 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - `Comp_RailCommandSource.cs`：方向/站点写指令。
 - `Comp_RailChargeNode.cs`：充电节点写附加层 + 速率。
 - `Comp_RailBranch.cs`：道岔权威副本 + 判据求值。
-- `Comp_FeedContainer.cs`：收料仓 + 过滤窗口。
+- `Comp_FeedContainer.cs`：收料仓 + `Dialog_FeedFilter`。
+- `Comp_RailBaseStation.cs`：河姆渡基站（归属、停靠入库、充电/维修、制造）。
+- `Comp_RailLoadFilter.cs`：装货站过滤 + `Dialog_RailLoadFilter`。
+- `Comp_RailGridProjector.cs`：建筑指令网格投影生命周期基类（RA-008）。
 - `FortifiedBenchOperator.cs`：Fortified 反射助手。
 
 ### 15.5 机械体侧
@@ -664,10 +708,8 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - `Comp_RailPowerCell.cs`：充电逻辑。
 - `Comp_RailFreight.cs`：装卸。
 - `Comp_RailWorker.cs`：干活派单。
-- `Comp_RailUnitId.cs`：机体编号 + 设置窗口。
+- `Comp_RailUnitId.cs`：机体编号 + 归属管理 + `Dialog_RailUnitId`（同文件定义）。
 - `Comp_RailControlTerminal.cs`：控制终端 gizmo 入口（打开轨道控制中心）。
-- `Dialog_RailControlHub.cs`：轨道控制中心（统一入口 + 全局叠加层开关 + 体检入口）。
-- `Dialog_RailDiagnostics.cs`：线路体检窗口。
 
 ### 15.6 JobDriver
 
@@ -676,13 +718,17 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 
 ### 15.7 UI
 
-- `Dialog_RailSwitch.cs`：道岔配置 + 货物清单过滤。
+- `Dialog_RailSwitch.cs`：道岔配置 + `Dialog_RailSwitchFilter`（货物清单过滤）。
+- `Dialog_RailControlHub.cs`：轨道控制中心（统一入口 + 全局叠加层开关 + 体检入口）。
+- `Dialog_RailDiagnostics.cs`：线路体检窗口。
+- `Dialog_RailBaseStation.cs`：基站管理窗口。
 
 ### 15.8 测试
 
 - `RailCommandTests.cs`
 - `RailBranchTests.cs`
 - `RailAuxNodeTests.cs`
+- `RailBaseStationMathTests.cs`
 
 ### 15.9 开发者工具
 
@@ -867,7 +913,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - **不加小储物架（P3-2）**：岩块 `stackLimit = 1`，储物架会把物品变成"仓内物品"，
   与 `CompRailFreight.TryPickup`（只扫地面格）存在口径风险；当前"一格一份"的料位已实机验证可用。
 - **收料仓 holder 链（P3-3）**：**不改**。`物品 → CompFeedContainer → ThingComp.ParentHolder(=null)` 到不了 `Map`，
-  所以仓内物品 `MapHeld == null`；本轮已用驱动自带的 `AnyStagedIngredientMissing` 绕开原版那条依赖 `MapHeld` 的检查。
+  所以仓内物品 `MapHeld == null`；已用驱动自带的 `AnyStagedIngredientMissing` 绕开原版那条依赖 `MapHeld` 的检查。
   给 `CompFeedContainer` 加 `ParentHolder => parent.Map` 只能修 `MapHeld`、修不了 `SpawnedOrAnyParentSpawned`，
   且会让原版把"仓内物品"当"图上的物品"，收益不明、风险不明 ⇒ 维持"仓内物品不在图上"的语义并在本节声明。
 - **本地一条龙门禁（P3-4）**：新增 `tools/verify-all.ps1`（构建 → 重新部署 → 制品一致性 → 单测 → 配置校验 → 格式）。
@@ -917,8 +963,8 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 Unity 的 `RegisterUECatcher` 只记下 `NullReferenceException` 这一句，没有调用栈，排查完全没有线索。
 （已排除 tick 路径：`TickList.Tick` 会把每个东西的 `DoTick()` 包起来并打出 `Exception ticking ...`；也排除了 OnGUI。）
 
-**处理**：新增 `RailDrawGuard`，包住四个 `PostDrawExtraSelectionOverlays`（站点作用范围、道岔出口、
-收料仓连线、路径推演）和 `MapComponent_RailCommands.MapComponentDraw`：
+**处理**：新增 `RailDrawGuard`，包住五个 `PostDrawExtraSelectionOverlays`（站点作用范围、道岔出口、
+收料仓连线、路径推演、基站停靠格）和 `MapComponent_RailCommands.MapComponentDraw`：
 
 ```csharp
 try
@@ -934,7 +980,7 @@ catch (System.Exception ex)
 - 出错时用 `Log.ErrorOnce` 打印**带堆栈**的错误，同一对象只报一次（日志关键词：`轨道叠加层绘制异常`）；
 - 这一层叠加图当帧不画，不让它把整局游戏带走（丢的只是画线，不碰任何模拟逻辑）。
 
-**这是诊断用的临时兜底**：拿到堆栈、定位并修掉真正的空引用之后，应当把 `RailDrawGuard.cs` 和那五处
+**这是诊断用的临时兜底**：拿到堆栈、定位并修掉真正的空引用之后，应当把 `RailDrawGuard.cs` 和全部
 `try/catch` 一起删掉，恢复"绘制出错就暴露出来"的默认行为。要验证它到底抓到了什么，
 就在开着全局叠加层、选中铺轨建筑的情况下复现崩溃，然后 grep `轨道叠加层绘制异常`。
 
@@ -1404,10 +1450,9 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 - 归属不影响轨道行进；
 - 源码与 DLL 同提交。
 
-### 19.12 实现落地记录（本轮）
+### 19.12 实现落地记录
 
 > 状态：代码 / 配置 / 单测已落地，待游戏内实测。
-> 本轮不提交。
 
 已按 §19.10 阶段 1–4 完成基站第一版实现，关键落地选择如下：
 
@@ -1441,10 +1486,10 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 验证结果：
 
 - Release 构建 0 警告 / 0 错误；
-- 单元测试 81 通过；
+- 单元测试全仓 89 个（2026-12 统计口径；其中轨道相关 4 个测试文件共 28 个）；
 - `python tools/validate_config.py` 全绿；
 - `Assemblies/DMSNF.dll` 已按最终源码重建并通过制品一致性校验；
-- 尚未游戏内实测，也没有提交。
+- 尚未游戏内实测。
 
 游戏内最小验证线：
 
@@ -1459,9 +1504,9 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 9. 拆除基站，确认输入材料与存放河姆渡掉落，已部署归属被清除并收到通知；
 10. 同一条轨道网络上放两台基站，确认停机与管理互不干扰。
 
-### 19.13 第二轮修复与演示更新（本轮）
+### 19.13 修复与演示更新
 
-本轮针对基站实机暴露的问题做了以下修正，并更新了 Dev 演示：
+针对基站实机暴露的问题做了以下修正，并更新了 Dev 演示：
 
 - **基站停靠格随旋转改变**：`DMSNF_RailBaseStation` 补 `<hasInteractionCell>true</hasInteractionCell>`。
   此前只有 `interactionCellOffset` 而没有 `hasInteractionCell`，RimWorld 会退化成固定顺序的相邻格选择，
@@ -1494,7 +1539,7 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 
 ### 19.14 按需自动入库（方案 A）
 
-状态：已实现，未改演示线路，未提交。
+状态：已实现，未改演示线路，待实机验证。
 
 为避免河姆渡满电满血也每圈进站、反复 `DeSpawn` / `Spawn`，基站自动入库改为“仅在需要维修或补电时入库”：
 
@@ -1522,11 +1567,11 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 - 旧存档若因缺失字段读入，会落到默认 true / 70%；该兼容路径仅为历史实现，当前开发期不作为验收要求。
 - 该方案不改变 `RailCommand` 存档格式，不引入 JobGiver / ThinkTree / 通用寻路，也不做召回。
 
-## 20. 轨道/基站收口（本轮）
+## 20. 轨道/基站收口
 
-> 状态：已实现，未提交。基站 v1 已通过 `15ae5ab` 单独提交。
+> 状态：已实现；基站 v1 的基础实现已落地，本节只记录收口内容。
 
-本轮不做新玩法，只收口已验收的轨道/基站功能。
+收口阶段不做新玩法，只处理已验收的轨道/基站功能。
 
 ### 20.1 RA-008：轨道网格投影生命周期助手
 
@@ -1566,13 +1611,13 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 
 ### 20.5 RB 待办
 
-基站后续任务已记入 `TODO_Production.md`：
+基站后续任务已记入 [TODO_RailAutomation.md](TODO_RailAutomation.md)：
 
 - `RB-001` 基站 / 轨道专用 gizmo 图标与正式贴图 — 等美术。
 - ✅ `RB-002` 基站诊断与全局总览 — 已实现：诊断窗口增加基站检查项；控制中心显示基站容量 / 电力 / 制造状态，河姆渡条目显示归属。
 - `RB-003` 基站数值与制造平衡实测。
 - `RB-004` 多基站 / 归属 / 跨档回归。
-- `RB-005` 基站 v2 / 轨道物流进阶 — 用户选择的 C 方向，收口完成后启动。
+- `RB-005` 基站 v2 / 轨道物流进阶 — 已选方向 C，收口完成后启动。
 
 ### 20.6 收口后仍搁置
 
@@ -1581,9 +1626,9 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 - `RA-007`：建设预览 / L 形拖拽，优先级低于收口。
 - 线路编辑器 / ASF 软适配：进入 C 方向设计阶段后再拆。
 
-## 21. 基站 v2：输入仓硬过滤（本轮）
+## 21. 基站 v2：输入仓硬过滤
 
-> 状态：代码已实现，未提交；待实机验证。
+> 状态：代码已实现；待实机验证。
 > 制造队列方案已评审撤回：基站制造是低频操作，排队、预留、队列按钮和对应文案都显得多余。
 
 ### 21.1 输入仓硬过滤
@@ -1613,9 +1658,9 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
   - `放出电量`
   - `入库电量`
 
-## 22. 基站 v2 / 轨道物流进阶：C2 装货过滤与卸货优先级（本轮）
+## 22. 基站 v2 / 轨道物流进阶：C2 装货过滤与卸货优先级
 
-> 状态：代码已实现，未提交；待实机验证。
+> 状态：代码已实现；待实机验证。
 
 ### 22.1 装货站过滤（RB-009）
 
@@ -1669,7 +1714,7 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 5. 主仓满后，河姆渡转向备用仓；备用仓过滤不满足时继续携带并报告原因。
 6. 存档 / 读档后，装货过滤、优先级都恢复。
 
-### 22.5 多仓聚合供料（本轮修复）
+### 22.5 多仓聚合供料（修复）
 
 - `CompFeedContainer` 的绑定关系从单一 `Thing` 改为 `List<Thing>`；一个收料仓可绑多台工作台。
 - `MapComponent_RailCommands` 的反查表从“工作台 → 单个仓”改为“工作台 → 仓列表”。
@@ -1681,9 +1726,9 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 - 普通台收尾包装原版 `finish.initAction`，临时 `DropOnFloor` 并 `finally` 还原 `storeMode` / `storeGroup`；`Comp_RailWorker` 过滤 `Bill_Mech`（F10.1）。
 
 
-## 23. 轨道物流总览与诊断（C3，本轮）
+## 23. 轨道物流总览与诊断（C3）
 
-> 状态：代码已实现，未提交；待实机验证。
+> 状态：代码已实现；待实机验证。
 
 ### 23.1 控制中心
 
@@ -1717,3 +1762,7 @@ Textures/Things/Building/RailBaseStation/BaseStation_Pan.png
 4. 河姆渡显示携带物与归属。
 5. 体检能提示“过滤开启但白名单为空”。
 6. 两个相邻收料仓优先级相同时，体检能提示。
+
+---
+
+> 维护约定：本文只记录当前设计与未决风险；实现过程、历史评审与已撤回方案进入 `archive/` 与 `CHANGELOG.md`。
