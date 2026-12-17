@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- DMSNF_RocketSkyfallers.xml — English labels (source defs default to Chinese per DMSNF convention) -->
+
+  <DMSNF_FlyShipLeaving_CV3R.label>rocket (leaving)</DMSNF_FlyShipLeaving_CV3R.label>
+  <DMSNF_FlyShipLeaving_CV1R.label>rocket (leaving)</DMSNF_FlyShipLeaving_CV1R.label>
+
+  <DMSNF_DropPodIncoming_CV3R.label>CV-3 return carbin (incoming)</DMSNF_DropPodIncoming_CV3R.label>
+  <DMSNF_DropPodIncoming_CV1R.label>CV-1 return carbin (incoming)</DMSNF_DropPodIncoming_CV1R.label>
+
+  <DMSNF_ActivePod_CV3R.label>CV-3 return carbin</DMSNF_ActivePod_CV3R.label>
+  <DMSNF_ActivePod_CV1R.label>CV-1 return carbin</DMSNF_ActivePod_CV1R.label>
+</LanguageData>

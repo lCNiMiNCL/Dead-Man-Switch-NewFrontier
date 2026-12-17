@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- 将 FT_TableConcreteMixer 交给 DMS_Operate -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/WorkGiverDef[defName="DMS_Operate" and not(fixedBillGiverDefs/li="FT_TableConcreteMixer")]/fixedBillGiverDefs</xpath>
+        <value>
+            <li>FT_TableConcreteMixer</li>
+        </value>
+    </Operation>
+
+</Patch>

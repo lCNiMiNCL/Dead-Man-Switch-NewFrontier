@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 改造建筑：分配安装改造组件工作 -->
+  <WorkGiverDef>
+    <defName>DMSNF_RetrofitBuilding</defName>
+    <label>改造建筑</label>
+    <giverClass>DMS.NF.Retrofit.WorkGiver_RetrofitBuilding</giverClass>
+    <workType>Construction</workType>
+    <verb>改造</verb>
+    <gerund>正在改造</gerund>
+    <priorityInType>50</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- 改造建筑：分配卸载改造组件工作 -->
+  <WorkGiverDef>
+    <defName>DMSNF_RetrofitUninstallBuilding</defName>
+    <label>卸载改造建筑组件</label>
+    <giverClass>DMS.NF.Retrofit.WorkGiver_RetrofitUninstallBuilding</giverClass>
+    <workType>Construction</workType>
+    <verb>卸载改造组件</verb>
+    <gerund>正在卸载改造组件</gerund>
+    <priorityInType>50</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- 综合烹调系统：使用 Cooking 类型的自动化 WorkGiver，覆盖烹饪与屠宰配方 -->
+  <WorkGiverDef>
+    <defName>DMSNF_OperateCooking</defName>
+    <label>操作综合烹调系统</label>
+    <giverClass>Fortified.WorkGiver_DoAutonomousBill</giverClass>
+    <workType>Cooking</workType>
+    <priorityInType>141</priorityInType>
+    <fixedBillGiverDefs>
+      <li>DMSNF_ICS</li>
+    </fixedBillGiverDefs>
+    <verb>操作</verb>
+    <gerund>正在操作</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- 自动燃料钻井：输送钻探材料 -->
+  <WorkGiverDef>
+    <defName>DMSNF_DeliverDrillMaterial</defName>
+    <label>输送钻探材料</label>
+    <giverClass>DMSNF.WorkGiver_DeliverDrillMaterial</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>40</priorityInType>
+    <verb>输送钻探材料</verb>
+    <gerund>正在输送钻探材料</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

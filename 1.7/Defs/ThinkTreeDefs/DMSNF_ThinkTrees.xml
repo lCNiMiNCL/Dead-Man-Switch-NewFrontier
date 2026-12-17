@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 阉割AI机械体专用思考树：只保留离场/倒地状态处理和玩家手动指令，
+       不含任何工作、战斗、游荡、充电的 JobGiver，因此机械体永远不会自己找活干。 -->
+  <ThinkTreeDef>
+    <defName>DMSNF_EmptyThinkTree</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob"></li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>

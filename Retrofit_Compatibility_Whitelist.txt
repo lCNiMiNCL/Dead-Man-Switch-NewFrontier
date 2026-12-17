@@ -1,0 +1,489 @@
+Retrofit 兼容白名单（仅非官方 MOD）
+最后更新：2026-11-24
+RimWorld 版本：1.7
+
+Retrofit Tag Group 参考（来自 DMSNF_RetrofitDefs.xml）：
+- [Automatable]
+- [Nara]
+- [Electric, Mechanical]
+- [Mechanical]
+- [FuelDependent]
+- [Chemical]
+- [Heating, Electric]
+- [Crafting, Electric]
+- [Forging, Electric]
+- [Melting, Electric]
+- [Crafting]
+
+============================================================
+packageId: DMS.Submod.NewFrontier
+模组名称: 失能机关：新边疆
+参考来源: About/About.xml + 1.6/Defs/Things_buildings/*.xml + 1.6/CE/*.xml
+============================================================
+
+1) defName: DMSNF_Continuous_Sintering_Furnace
+   label: 连续式烧结炉
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+2) defName: DMSNF_Fueldrillingwell
+   label: 燃料钻井
+   capabilityTags: [Chemical, Drill, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+3) defName: DMSNF_DeepDrill_Auto
+   label: 自动钻井矿机
+   capabilityTags: [Electric, Drill, Nara]
+   matchedTagGroups: [Nara]
+
+4) defName: DMSNF_ICS
+   label: 综合烹调系统
+   capabilityTags: [Heating, Electric, Nara]
+   matchedTagGroups: [Nara], [Heating, Electric]
+
+5) defName: DMSNF_Cleanbench
+   label: 超净工作台
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+6) defName: DMSNF_Biochemical_Reactor
+   label: 生化反应釜
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+7) defName: DMSNF_ManualPress
+   label: 手工冲压机
+   capabilityTags: [Mechanical, Forging, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical], [Forging, Electric]
+
+8) defName: DMSNF_Stirling_Generator
+   label: 斯特林发电机
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+============================================================
+packageId: Aoba.DeadManSwitch.Core
+模组名称: 失能机关
+参考来源: 1.6/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.6/CE/DMSNF_Retrofit.xml
+============================================================
+
+1) defName: DMS_TableArtifuscle
+   label: Artifuscle Chamber
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+2) defName: DMS_LabReactor
+   label: Lab reactor
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+3) defName: DMS_LabFurnace
+   label: Lab Furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+4) defName: DMS_ReactionChamber
+   label: Pressure Chamber
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+5) defName: DMS_Furnace
+   label: Sintering Furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+6) defName: DMS_TableMachinePrinter
+   label: Machinery Printer
+   capabilityTags: [Mechanical, Forging, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical], [Forging, Electric]
+
+7) defName: DMS_TableAmmoPrinter
+   label: Ammunition stamping machine
+   capabilityTags: [Mechanical, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical]
+
+============================================================
+packageId: Aoba.Fortress.Industrial
+模组名称: 防御工事 - 工业
+参考来源: 1.6/Mods/Aoba.Fortress.Industrial/Patches/*.xml
+============================================================
+
+1) defName: FT_TableChemistry
+   label: 化学制造桌
+   capabilityTags: [Chemical]
+   matchedTagGroups: [Chemical]
+
+2) defName: FT_TableConcreteMixer
+   label: 混凝土加工机
+   capabilityTags: [Electric, Automatable, Nara]
+   matchedTagGroups: [Automatable], [Nara]
+
+============================================================
+packageId: Aoba.Fortress.Industrial.Citadel
+模组名称: 防御工事 工业 - 城塞
+参考来源: 1.6/Mods/Aoba.Fortress.Industrial.Citadel/Patches/*.xml
+============================================================
+
+1) defName: FT_CitadelGenerator
+   label: 燃油发电设施
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+2) defName: FT_ArcFurnace
+   label: 电弧炉
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+3) defName: FT_HeavyChem
+   label: 裂解炉
+   capabilityTags: [Chemical, Electric, Heating, Nara]
+   matchedTagGroups: [Nara], [Chemical], [Heating, Electric]
+
+============================================================
+packageId: BreadMo.Cinders
+模组名称: 余烬花园的灰姑娘
+参考来源: 1.6/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
+============================================================
+
+1) defName: Cinder_AncientWorkstation
+   label: 远古工作站
+   capabilityTags: [Crafting, Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical], [Crafting, Electric], [Crafting]
+
+============================================================
+packageId: VanillaExpanded.VFEProduction
+模组名称: 原版家具扩展 - 生产
+参考来源: 1.6/Mods/VanillaExpanded.VFEProduction/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml + VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Production/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
+验证日期: 2026-04-17
+验证范围: Def 级兼容补丁覆盖与 tag group 匹配核对
+已知限制: 本轮未将 VFE 工作台纳入自动化白名单（Automatable）；仅提供 Retrofit 基础兼容
+============================================================
+
+1) defName: VFE_ComponentFabricationBench
+   label: 简易装配台
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+2) defName: VFE_TableButcherElectric
+   label: 屠宰台（电力）
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+3) defName: VFE_TableDrugLabElectric
+   label: 药物实验台（电力）
+   capabilityTags: [Chemical, Electric]
+   matchedTagGroups: [Chemical]
+
+4) defName: VFE_FueledSmelter
+   label: 熔炼器（燃料）
+   capabilityTags: [Melting, FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+5) defName: VFE_TableStonecutterElectric
+   label: 切石桌（电力）
+   capabilityTags: [Mechanical, Electric]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+6) defName: VFE_TableMachiningLarge
+   label: 机械加工中心
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+7) defName: VFE_TableSmithyLarge
+   label: 锻造中心
+   capabilityTags: [Forging, Electric]
+   matchedTagGroups: [Forging, Electric]
+
+8) defName: VFE_TableStoveLarge
+   label: 烹饪中心
+   capabilityTags: [Heating, Electric]
+   matchedTagGroups: [Heating, Electric]
+
+9) defName: VFE_TableTailorLarge
+   label: 裁缝中心
+   capabilityTags: [Crafting, Tailoring, Electric]
+   matchedTagGroups: [Crafting, Electric], [Crafting]
+
+============================================================
+packageId: VanillaExpanded.VFEPower
+模组名称: 原版家具扩展 - 电力
+参考来源: 1.6/Mods/VanillaExpanded.VFEPower/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml + VanillaFurnitureExpanded/翻译模组/Cont/Vanilla Furniture Expanded - Power/Languages/ChineseSimplified/DefInjected/ThingDef/*.xml
+验证日期: 2026-04-17
+验证范围: Def 级兼容补丁覆盖与 fuel/electric 相关 tag group 匹配核对
+已知限制: 仅覆盖可补给燃料或核反应堆类型发电建筑；不含风/光/地热等无燃料建筑
+============================================================
+
+1) defName: VFE_PortableWoodFiredGenerator
+   label: 便携式木柴发电机
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+2) defName: VFE_PortableChemfuelPoweredGenerator
+   label: 便携式化合燃料发电机
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+3) defName: VFE_IndustrialWoodFiredGenerator
+   label: 高级木柴发电机
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+4) defName: VFE_IndustrialChemfuelPoweredGenerator
+   label: 高级化合燃料发电机
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+5) defName: VPE_NuclearGenerator
+   label: 核能反应堆
+   capabilityTags: [FuelDependent, Electric]
+   matchedTagGroups: [FuelDependent]
+
+
+
+======================== 以下为英文版 ========================
+======================== English Version ========================
+
+
+
+======================================================================
+Retrofit Compatibility Whitelist (Non-Official Mods Only)
+Last Updated: 2026-04-17
+RimWorld Version: 1.6
+======================================================================
+
+Retrofit Tag Group Reference (from DMSNF_RetrofitDefs.xml):
+- [Automatable]
+- [Nara]
+- [Electric, Mechanical]
+- [Mechanical]
+- [FuelDependent]
+- [Chemical]
+- [Heating, Electric]
+- [Crafting, Electric]
+- [Forging, Electric]
+- [Melting, Electric]
+- [Crafting]
+
+============================================================
+packageId: DMS.Submod.NewFrontier
+modName: The Dead Man's Switch - New Frontier
+source: About/About.xml + 1.6/Defs/Things_buildings/*.xml + 1.6/CE/*.xml
+============================================================
+
+1) defName: DMSNF_Continuous_Sintering_Furnace
+   label: continuous sintering furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+2) defName: DMSNF_Fueldrillingwell
+   label: fuel drilling rig
+   capabilityTags: [Chemical, Drill, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+3) defName: DMSNF_DeepDrill_Auto
+   label: automated deep drill miner
+   capabilityTags: [Electric, Drill, Nara]
+   matchedTagGroups: [Nara]
+
+4) defName: DMSNF_ICS
+   label: integrated cooking system
+   capabilityTags: [Heating, Electric, Nara]
+   matchedTagGroups: [Nara], [Heating, Electric]
+
+5) defName: DMSNF_Cleanbench
+   label: ultra-clean workbench
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+6) defName: DMSNF_Biochemical_Reactor
+   label: biochemical reactor
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+7) defName: DMSNF_ManualPress
+   label: manual stamping press
+   capabilityTags: [Mechanical, Forging, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical], [Forging, Electric]
+
+8) defName: DMSNF_Stirling_Generator
+   label: Stirling generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+============================================================
+packageId: Aoba.DeadManSwitch.Core
+modName: The Dead Man's Switch (Core)
+source: 1.6/Patches/DMSNF_Patches_RetrofitableWorkbenches.DMSBuildings.xml + 1.6/CE/DMSNF_Retrofit.xml
+============================================================
+
+1) defName: DMS_TableArtifuscle
+   label: Artifuscle Chamber
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+2) defName: DMS_LabReactor
+   label: Lab reactor
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+3) defName: DMS_LabFurnace
+   label: Lab Furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+4) defName: DMS_ReactionChamber
+   label: Pressure Chamber
+   capabilityTags: [Chemical, Electric, Nara]
+   matchedTagGroups: [Nara], [Chemical]
+
+5) defName: DMS_Furnace
+   label: Sintering Furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+6) defName: DMS_TableMachinePrinter
+   label: Machinery Printer
+   capabilityTags: [Mechanical, Forging, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical], [Forging, Electric]
+
+7) defName: DMS_TableAmmoPrinter
+   label: Ammunition stamping machine
+   capabilityTags: [Mechanical, Electric, Nara]
+   matchedTagGroups: [Nara], [Electric, Mechanical], [Mechanical]
+
+============================================================
+packageId: Aoba.Fortress.Industrial
+modName: Fortress Industrial
+source: 1.6/Mods/Aoba.Fortress.Industrial/Patches/*.xml
+============================================================
+
+1) defName: FT_TableChemistry
+   label: Chemistry table
+   capabilityTags: [Chemical]
+   matchedTagGroups: [Chemical]
+
+2) defName: FT_TableConcreteMixer
+   label: Concrete mixer
+   capabilityTags: [Electric, Automatable, Nara]
+   matchedTagGroups: [Automatable], [Nara]
+
+============================================================
+packageId: Aoba.Fortress.Industrial.Citadel
+modName: Fortress Industrial - Citadel
+source: 1.6/Mods/Aoba.Fortress.Industrial.Citadel/Patches/*.xml
+============================================================
+
+1) defName: FT_CitadelGenerator
+   label: Stationary chemfuel generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+2) defName: FT_ArcFurnace
+   label: Electric arc furnace
+   capabilityTags: [Melting, Electric, Nara]
+   matchedTagGroups: [Nara], [Melting, Electric]
+
+3) defName: FT_HeavyChem
+   label: Pyrolysis plant
+   capabilityTags: [Chemical, Electric, Heating, Nara]
+   matchedTagGroups: [Nara], [Chemical], [Heating, Electric]
+
+============================================================
+packageId: BreadMo.Cinders
+modName: Cinders of the Embergarden
+source: 1.6/Mods/Cinders of the Embergarden/Patches/DMSNF_Patches_RetrofitableWorkbenches.Cinder.xml
+============================================================
+
+1) defName: Cinder_AncientWorkstation
+   label: Ancient workstation
+   capabilityTags: [Crafting, Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical], [Crafting, Electric], [Crafting]
+
+============================================================
+packageId: VanillaExpanded.VFEProduction
+modName: Vanilla Furniture Expanded - Production
+source: 1.6/Mods/VanillaExpanded.VFEProduction/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEProduction.xml
+verifiedDate: 2026-04-17
+verificationScope: Def-level patch coverage and tag group matching review
+knownLimits: VFE benches are not in Automatable whitelist in this pass; only baseline Retrofit compatibility is provided
+============================================================
+
+1) defName: VFE_ComponentFabricationBench
+   label: assembly bench
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+2) defName: VFE_TableButcherElectric
+   label: electric butcher
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+3) defName: VFE_TableDrugLabElectric
+   label: electric drug lab
+   capabilityTags: [Chemical, Electric]
+   matchedTagGroups: [Chemical]
+
+4) defName: VFE_FueledSmelter
+   label: fueled smelter
+   capabilityTags: [Melting, FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+5) defName: VFE_TableStonecutterElectric
+   label: electric stonecutter's table
+   capabilityTags: [Mechanical, Electric]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+6) defName: VFE_TableMachiningLarge
+   label: large machining table
+   capabilityTags: [Electric, Mechanical]
+   matchedTagGroups: [Electric, Mechanical], [Mechanical]
+
+7) defName: VFE_TableSmithyLarge
+   label: large electric smithy
+   capabilityTags: [Forging, Electric]
+   matchedTagGroups: [Forging, Electric]
+
+8) defName: VFE_TableStoveLarge
+   label: large stove
+   capabilityTags: [Heating, Electric]
+   matchedTagGroups: [Heating, Electric]
+
+9) defName: VFE_TableTailorLarge
+   label: large tailoring table
+   capabilityTags: [Crafting, Tailoring, Electric]
+   matchedTagGroups: [Crafting, Electric], [Crafting]
+
+============================================================
+packageId: VanillaExpanded.VFEPower
+modName: Vanilla Furniture Expanded - Power
+source: 1.6/Mods/VanillaExpanded.VFEPower/Patches/DMSNF_Patches_RetrofitableWorkbenches.VFEPower.xml
+verifiedDate: 2026-04-17
+verificationScope: Def-level patch coverage and fuel/electric tag group matching review
+knownLimits: Only refuelable generators and nuclear reactor are covered; non-fuel power sources are excluded in this pass
+============================================================
+
+1) defName: VFE_PortableWoodFiredGenerator
+   label: portable wood-fired generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+2) defName: VFE_PortableChemfuelPoweredGenerator
+   label: portable chemfuel powered generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+3) defName: VFE_IndustrialWoodFiredGenerator
+   label: industrial wood-fired generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+4) defName: VFE_IndustrialChemfuelPoweredGenerator
+   label: industrial chemfuel powered generator
+   capabilityTags: [FuelDependent]
+   matchedTagGroups: [FuelDependent]
+
+5) defName: VPE_NuclearGenerator
+   label: nuclear reactor
+   capabilityTags: [FuelDependent, Electric]
+   matchedTagGroups: [FuelDependent]
+

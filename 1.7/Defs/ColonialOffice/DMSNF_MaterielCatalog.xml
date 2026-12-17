@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  价值兑换说明（策划参考，非运行时）：
+  - 名义：1 配额(Q) ≈ 1 标准银当量(SE)；1 军事支援(M) = 256 Q
+  - 标准采办期（30% 配额槽）：约 360 Q / 期
+  定价估算（填 quotaPerUnit / maxPerOrder 前心算，见 ColonialOffice.md §2.5.5）：
+  - quotaPerUnit ≈ max(1, round(MV × k))，k：口粮1.25 / 原料·织物1.0 / 制造1.1(稀有0.6) / 武器1.3
+  - maxPerOrder ≈ clamp(floor(360 × α / quotaPerUnit), 1, hardMax)，α：口粮0.35 / 原料·织物0.25 / 制造0.18 / 武器0.10
+
+  ── 周期可领件数上限（运行时）──
+  记 B = maxPerOrder，C = 已持 CPCB 档位数（至少按 1 计），M = 模组设置「数目倍率」。
+  本行 allowanceFormula（写在 maxPerOrder 下一行）指定用哪条公式，与 category 无关；再统一：上限 = max(1, ceil(中间值 × M))。
+  category 仅决定顶栏哪一栏显示；band 细系数见 DMSNF_MaterielAllowanceTuning.xml。
+
+  allowanceFormula 取值与公式：
+  ① Bulk           中间值 = B × C
+  ② HighValue      中间值 = ceil(B × (1 + (C − 1) × 0.5))
+  ③ SmallCaliberAmmo   中间值 = ceil(B × C × 1.5)
+  ④ LargeCaliberShell  中间值 = ceil(B × C × 0.5)
+
+  第三方维护：追加 <DMSNF.ColonialOffice.MaterielCatalogEntryDef> 节点即可；勿随意改动 displayOrder 以免同会话购物车错位。
+  字段含义见下方「受体凝胶」示例条目。
+
+  qualificationRequirement（CPCB 申领资格，四类 Class）：
+    QualRequirement_None          — 无资质要求
+    QualRequirement_Single        — <branch>PM</branch> 等单证
+    QualRequirement_AnyOf         — <branches><li>BS</li>…</branches> 任一证
+    QualRequirement_AllOf         — 须同时具备所列全部证
+  配表模板（详见 ColonialOffice.md §2.5.6）：
+    生存食品 None | 药品 Single(PM) | 钢/铀/基础织物皮革 AnyOf(五证)
+    高端原料/Plasfiber AnyOf(MN,SE) | 普通制造件 AnyOf(MN,SE) | 稀有件 Single(SE) 等
+-->
+<Defs>
+
+	<!-- 技术资料 displayOrder 90–99 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_Schematic</defName>
+		<label>technical instruction</label>
+		<displayOrder>90</displayOrder>
+		<thingDef>DMS_Schematic</thingDef>
+		<category>TechnicalDocuments</category>
+		<quotaPerUnit>300</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>BS</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Schematic</defName>
+		<label>schematic</label>
+		<displayOrder>91</displayOrder>
+		<thingDef>Schematic</thingDef>
+		<category>TechnicalDocuments</category>
+		<quotaPerUnit>165</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>BS</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_TextBook</defName>
+		<label>textbook</label>
+		<displayOrder>92</displayOrder>
+		<thingDef>TextBook</thingDef>
+		<category>TechnicalDocuments</category>
+		<quotaPerUnit>175</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>BS</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_MagneticTape</defName>
+		<label>magnetic tape</label>
+		<displayOrder>93</displayOrder>
+		<thingDef>DMSNF_MagneticTape</thingDef>
+		<category>TechnicalDocuments</category>
+		<quotaPerUnit>400</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>BS</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 食品与药品 displayOrder 100–199 -->
+	<!-- ▼ 示例：受体凝胶（Neuroglue）。其他条目可对照字段与算式。 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Neuroglue</defName><!-- 目录内部名；特许采办套餐用 defName 引用，不是 thingDef -->
+		<label>neuroglue ration</label><!-- Def 英文标签；游戏里显示 thingDef 的物品名 -->
+		<displayOrder>100</displayOrder><!-- 「食品与药品」栏排序，越小越靠上 -->
+		<thingDef>Neuroglue</thingDef><!-- 空投到地图的物品 -->
+		<category>FoodAndDrug</category><!-- 顶栏「食品与药品」；与下方公式无关 -->
+		<quotaPerUnit>19</quotaPerUnit><!-- 单价：领 1 件扣 19 配额点-->
+		<maxPerOrder>3</maxPerOrder><!-- B=3：每持 1 档证的基础件数 -->
+		<allowanceFormula>Bulk</allowanceFormula><!-- ① 公式：持 PM 且 C=2、M=1.0 → 3×2=6 件/期 -->
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>PM</branch><!-- 须已持 PM（药品级）CPCB；无证灰显，不参与补货 -->
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_CombatRation</defName>
+		<label>combat ration</label>
+		<displayOrder>110</displayOrder>
+		<thingDef>DMS_CombatRation</thingDef>
+		<category>FoodAndDrug</category>
+		<quotaPerUnit>10</quotaPerUnit>
+		<maxPerOrder>6</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>PM</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_WakeUp</defName>
+		<label>wake-up</label>
+		<displayOrder>120</displayOrder>
+		<thingDef>WakeUp</thingDef>
+		<category>FoodAndDrug</category>
+		<quotaPerUnit>30</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>PM</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_MealSurvivalPack</defName>
+		<label>survival meal</label>
+		<displayOrder>130</displayOrder>
+		<thingDef>MealSurvivalPack</thingDef>
+		<category>FoodAndDrug</category>
+		<quotaPerUnit>30</quotaPerUnit>
+		<maxPerOrder>12</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_None" />
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 原材料 displayOrder 200–299 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Steel</defName>
+		<label>steel</label>
+		<displayOrder>200</displayOrder>
+		<thingDef>Steel</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>2</quotaPerUnit>
+		<maxPerOrder>50</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Plasteel</defName>
+		<label>plasteel</label>
+		<displayOrder>210</displayOrder>
+		<thingDef>Plasteel</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>9</quotaPerUnit>
+		<maxPerOrder>20</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Uranium</defName>
+		<label>uranium</label>
+		<displayOrder>220</displayOrder>
+		<thingDef>Uranium</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>6</quotaPerUnit>
+		<maxPerOrder>30</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMSNF_Ceramet</defName>
+		<label>ceramet</label>
+		<displayOrder>230</displayOrder>
+		<thingDef>DMSNF_Ceramet</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>5</quotaPerUnit>
+		<maxPerOrder>20</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Tungsteel</defName>
+		<label>tungsteel</label>
+		<displayOrder>240</displayOrder>
+		<thingDef>Tungsteel</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>4</quotaPerUnit>
+		<maxPerOrder>25</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_Ceramics</defName>
+		<label>ceramics</label>
+		<displayOrder>250</displayOrder>
+		<thingDef>DMS_Ceramics</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>3</quotaPerUnit>
+		<maxPerOrder>30</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 织物 displayOrder 300–399 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Polyester</defName>
+		<label>polyester</label>
+		<displayOrder>300</displayOrder>
+		<thingDef>Polyester</thingDef>
+		<category>Fabric</category>
+		<quotaPerUnit>1</quotaPerUnit>
+		<maxPerOrder>80</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Plasfiber</defName>
+		<label>plasfiber</label>
+		<displayOrder>310</displayOrder>
+		<thingDef>Plasfiber</thingDef>
+		<category>Fabric</category>
+		<quotaPerUnit>3</quotaPerUnit>
+		<maxPerOrder>30</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DevilstrandCloth</defName>
+		<label>devilstrand</label>
+		<displayOrder>330</displayOrder>
+		<thingDef>DevilstrandCloth</thingDef>
+		<category>Fabric</category>
+		<quotaPerUnit>5</quotaPerUnit>
+		<maxPerOrder>15</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_WoolMuffalo</defName>
+		<label>muffalo wool</label>
+		<displayOrder>340</displayOrder>
+		<thingDef>WoolMuffalo</thingDef>
+		<category>Fabric</category>
+		<quotaPerUnit>3</quotaPerUnit>
+		<maxPerOrder>30</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Leather_Bluefur</defName>
+		<label>bluefur</label>
+		<displayOrder>350</displayOrder>
+		<thingDef>Leather_Bluefur</thingDef>
+		<category>Fabric</category>
+		<quotaPerUnit>3</quotaPerUnit>
+		<maxPerOrder>30</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 制造与工程 displayOrder 400–499 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentIndustrial</defName>
+		<label>component</label>
+		<displayOrder>400</displayOrder>
+		<thingDef>ComponentIndustrial</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>35</quotaPerUnit>
+		<maxPerOrder>6</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentSpacer</defName>
+		<label>advanced component</label>
+		<displayOrder>410</displayOrder>
+		<thingDef>ComponentSpacer</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>120</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>SE</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentFireControl</defName>
+		<label>fire control</label>
+		<displayOrder>420</displayOrder>
+		<thingDef>ComponentFireControl</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>72</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>SE</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Artifuscle</defName>
+		<label>artifuscle</label>
+		<displayOrder>430</displayOrder>
+		<thingDef>Artifuscle</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>48</quotaPerUnit>
+		<maxPerOrder>25</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>SE</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentStamped</defName>
+		<label>stamped component</label>
+		<displayOrder>440</displayOrder>
+		<thingDef>ComponentStamped</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>28</quotaPerUnit>
+		<maxPerOrder>3</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Neurocomputer</defName>
+		<label>neurocomputer</label>
+		<displayOrder>450</displayOrder>
+		<thingDef>Neurocomputer</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>90</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>SE</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentTransmitter</defName>
+		<label>transmitter</label>
+		<displayOrder>460</displayOrder>
+		<thingDef>ComponentTransmitter</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>240</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>SE</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_ComponentControlChip</defName>
+		<label>control chip</label>
+		<displayOrder>480</displayOrder>
+		<thingDef>ComponentControlChip</thingDef>
+		<category>ManufacturingEngineering</category>
+		<quotaPerUnit>180</quotaPerUnit>
+		<maxPerOrder>1</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AllOf">
+			<branches><li>MN</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 武器 displayOrder 500–549 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_TacticalPistol</defName>
+		<label>tactical pistol</label>
+		<displayOrder>500</displayOrder>
+		<thingDef>DMS_TacticalPistol</thingDef>
+		<category>Weapons</category>
+		<quotaPerUnit>390</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_PDW</defName>
+		<label>pdw</label>
+		<displayOrder>510</displayOrder>
+		<thingDef>DMS_PDW</thingDef>
+		<category>Weapons</category>
+		<quotaPerUnit>728</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_DMS_AssaultPiercer</defName>
+		<label>assault piercer</label>
+		<displayOrder>520</displayOrder>
+		<thingDef>DMS_AssaultPiercer</thingDef>
+		<category>Weapons</category>
+		<quotaPerUnit>1014</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>HighValue</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 弹药栏（category=Ammo）displayOrder 550–699：原版炮弹 550–599；CE 子弹见 DMSNF_MaterielCatalog_CE.xml 600+（不要求安装 CE） -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Shell_HighExplosive</defName>
+		<label>high-explosive shell</label>
+		<displayOrder>550</displayOrder>
+		<thingDef>Shell_HighExplosive</thingDef>
+		<category>Ammo</category><!-- 顶栏「弹药」；不要求 CE -->
+		<quotaPerUnit>55</quotaPerUnit>
+		<maxPerOrder>4</maxPerOrder>
+		<allowanceFormula>LargeCaliberShell</allowanceFormula><!-- ④ 公式：B=4，C=2 → ceil(4×2×0.5)=4 件/期 -->
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>WP</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Shell_BlasterSmoke</defName>
+		<label>blaster smoke shell</label>
+		<displayOrder>560</displayOrder>
+		<thingDef>Shell_BlasterSmoke</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>72</quotaPerUnit>
+		<maxPerOrder>2</maxPerOrder>
+		<allowanceFormula>LargeCaliberShell</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>WP</li><li>SE</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+</Defs>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_Retrofit_Gizmo_Label>Retrofit Components Management</DMSNF_Retrofit_Gizmo_Label>
+  <DMSNF_Retrofit_Gizmo_Desc>Install retrofit components to overhaul production facilities and work benches, provides better performance and extra functions.</DMSNF_Retrofit_Gizmo_Desc>
+  <DMSNF_Retrofit_Float_Menu_Empty>No retrofit available</DMSNF_Retrofit_Float_Menu_Empty>
+  <DMSNF_Retrofit_State_Installed>Installed (click to uninstall)</DMSNF_Retrofit_State_Installed>
+  <DMSNF_Retrofit_State_Install>Installing (click to cancel)</DMSNF_Retrofit_State_Install>
+  <DMSNF_Retrofit_State_Uninstall>Uninstalling (click to cancel)</DMSNF_Retrofit_State_Uninstall>
+  <DMSNF_Retrofit_State_None>Not installed (click to install)</DMSNF_Retrofit_State_None>
+  <DMSNF_Retrofit_Stats>Stats:</DMSNF_Retrofit_Stats>
+  <DMSNF_Retrofit_InspectLine>Retrofit: {0}</DMSNF_Retrofit_InspectLine>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- 将 VFE_TableMachiningLarge 交给 DMS_Operate -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/WorkGiverDef[defName="DMS_Operate" and not(fixedBillGiverDefs/li="VFE_TableMachiningLarge")]/fixedBillGiverDefs</xpath>
+        <value>
+            <li>VFE_TableMachiningLarge</li>
+        </value>
+    </Operation>
+
+</Patch>

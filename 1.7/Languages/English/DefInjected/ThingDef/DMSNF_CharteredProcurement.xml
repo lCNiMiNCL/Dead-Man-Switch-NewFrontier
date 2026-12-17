@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_CharteredProcurementPod.label>chartered procurement pod</DMSNF_CharteredProcurementPod.label>
+  <DMSNF_CharteredProcurementPod.description>A reusable heavy cargo lifter allocated separately by the fleet for a chartered procurement. It uses the standard cargo lifter chassis and flight assembly, but carries a sealed-manifest verification module. The exact items and quantities listed in the manifest must be delivered; similar goods cannot be substituted.</DMSNF_CharteredProcurementPod.description>
+</LanguageData>

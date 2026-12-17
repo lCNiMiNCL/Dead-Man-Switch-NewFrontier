@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_FoldSolar_Unfold>展开太阳能帆板</DMSNF_FoldSolar_Unfold>
+  <DMSNF_FoldSolar_Fold>收起太阳能帆板</DMSNF_FoldSolar_Fold>
+  <DMSNF_FoldSolar_UnfoldDesc>展开后开始发电。</DMSNF_FoldSolar_UnfoldDesc>
+  <DMSNF_FoldSolar_FoldDesc>收起后停止发电。</DMSNF_FoldSolar_FoldDesc>
+  <DMSNF_FoldSolar_NoWall>无法切换：未找到可挂载的墙体。</DMSNF_FoldSolar_NoWall>
+  <DMSNF_FoldSolar_CellBlocked>无法切换：目标占地不可用。</DMSNF_FoldSolar_CellBlocked>
+  <DMSNF_FoldSolar_RollbackFailed>无法切换：目标占地不可用，且回滚失败（请检查控制台）。</DMSNF_FoldSolar_RollbackFailed>
+
+  <DMSNF_BioInspect_TargetAll>目标：所有生物（含机械族）</DMSNF_BioInspect_TargetAll>
+  <DMSNF_BioInspect_TargetOrganic>目标：仅有机体</DMSNF_BioInspect_TargetOrganic>
+  <DMSNF_BioInspect_Range>范围：{0} 格</DMSNF_BioInspect_Range>
+  <DMSNF_BioInspect_Severity>强度：{0}/秒</DMSNF_BioInspect_Severity>
+  <DMSNF_BioInspect_Interval>间隔：{0} ticks（{1} 秒）</DMSNF_BioInspect_Interval>
+  <DMSNF_BioInspect_SameRoom>限制：同一房间内</DMSNF_BioInspect_SameRoom>
+  <DMSNF_BioInspect_MaxSeverity>最大严重度：{0}</DMSNF_BioInspect_MaxSeverity>
+  <DMSNF_BioInspect_SummaryAll>影响 {0} 格内所有目标</DMSNF_BioInspect_SummaryAll>
+  <DMSNF_BioInspect_SummaryOrganic>影响 {0} 格内有机生物</DMSNF_BioInspect_SummaryOrganic>
+
+  <DMSNF_MagneticTape_NoResearchBench>没有可用的研究台。</DMSNF_MagneticTape_NoResearchBench>
+  <DMSNF_MagneticTape_Used>磁带中的数据已被提取。“{0}”获得{1}点研究进度，{2}获得{3}点智识经验。</DMSNF_MagneticTape_Used>
+  <DMSNF_MagneticTape_UsedFallback>磁带中的数据已被提取。由于当前没有适用的研究项目，{0}仅获得{1}点智识经验。</DMSNF_MagneticTape_UsedFallback>
+
+  <DMSNF_FeedContainer_Bind>绑定工作台</DMSNF_FeedContainer_Bind>
+  <DMSNF_FeedContainer_BindDesc>选择半径 {0} 格内的一台工作台作为供料对象。绑定后，这台工作台会把仓内物品当作自己的配料。</DMSNF_FeedContainer_BindDesc>
+  <DMSNF_FeedContainer_Unbind>解除绑定</DMSNF_FeedContainer_Unbind>
+  <DMSNF_FeedContainer_UnbindDesc>取消与工作台的绑定关系。</DMSNF_FeedContainer_UnbindDesc>
+  <DMSNF_FeedContainer_UnbindOne>解除与 {0} 的绑定</DMSNF_FeedContainer_UnbindOne>
+  <DMSNF_FeedContainer_UnbindAll>解除全部绑定</DMSNF_FeedContainer_UnbindAll>
+  <DMSNF_FeedContainer_NoBench>半径 {0} 格内没有可绑定的工作台。</DMSNF_FeedContainer_NoBench>
+  <DMSNF_FeedContainer_None>未绑定</DMSNF_FeedContainer_None>
+  <DMSNF_FeedContainer_Inspect>绑定工作台：{0}\n已存料：{1}/{2}</DMSNF_FeedContainer_Inspect>
+
+  <DMSNF_RailWorker_Idle>干活地板：没找到活（{0}）</DMSNF_RailWorker_Idle>
+  <DMSNF_RailWorker_NoBench>附近没有工作台（干活地板只认上下左右四格，斜放着不算）</DMSNF_RailWorker_NoBench>
+  <DMSNF_RailWorker_NoBills>工作台没有清单</DMSNF_RailWorker_NoBills>
+  <DMSNF_RailWorker_NoDoable>清单当前不可执行（被暂停或条件不满足）</DMSNF_RailWorker_NoDoable>
+  <DMSNF_RailWorker_MissingMaterials>缺配料、技能不符，或被别人占用</DMSNF_RailWorker_MissingMaterials>
+  <DMSNF_RailWorker_NoContainer>这台工作台没有绑定收料仓</DMSNF_RailWorker_NoContainer>
+  <DMSNF_RailWorker_NeedAutomation>这台工作台还没有安装自动化改装</DMSNF_RailWorker_NeedAutomation>
+  <DMSNF_RailWorker_EmptyContainer>收料仓是空的</DMSNF_RailWorker_EmptyContainer>
+  <DMSNF_RailWorker_BenchBusy>{0} 正被别人占用</DMSNF_RailWorker_BenchBusy>
+  <DMSNF_RailWorker_FortifiedBusy>{0} 正跑着自己的一单，这次让路</DMSNF_RailWorker_FortifiedBusy>
+  <DMSNF_RailWorker_BenchNotUsable>{0} 当前不可用于做单（等收尾、没通电或被暂停）</DMSNF_RailWorker_BenchNotUsable>
+  <DMSNF_RailWorker_DispatchFailed>{0} 派单起来就结束，已暂时跳过（避免原地打转）</DMSNF_RailWorker_DispatchFailed>
+
+  <DMSNF_FeedFilter_Gizmo>设置进料过滤</DMSNF_FeedFilter_Gizmo>
+  <DMSNF_FeedFilter_GizmoDesc>白名单（物品种类 + 每种库存上限），可加多条。当前 {0} 条。</DMSNF_FeedFilter_GizmoDesc>
+  <DMSNF_FeedFilter_Title>进料过滤</DMSNF_FeedFilter_Title>
+  <DMSNF_FeedFilter_Hint>空列表 = 不过滤（什么都会收）。每一行的数值是"该物品在此仓的库存上限"，达到上限后机械体不再往里倒。</DMSNF_FeedFilter_Hint>
+  <DMSNF_FeedFilter_ColItem>物品</DMSNF_FeedFilter_ColItem>
+  <DMSNF_FeedFilter_ColStored>已存</DMSNF_FeedFilter_ColStored>
+  <DMSNF_FeedFilter_ColCap>上限</DMSNF_FeedFilter_ColCap>
+  <DMSNF_FeedFilter_Empty>尚未添加任何物品。</DMSNF_FeedFilter_Empty>
+  <DMSNF_FeedFilter_Add>添加物品…</DMSNF_FeedFilter_Add>
+  <DMSNF_FeedFilter_Clear>清空过滤</DMSNF_FeedFilter_Clear>
+  <DMSNF_FeedFilter_Remove>移除</DMSNF_FeedFilter_Remove>
+  <DMSNF_FeedFilter_Close>关闭</DMSNF_FeedFilter_Close>
+  <DMSNF_FeedFilter_Stored>现有 {0}</DMSNF_FeedFilter_Stored>
+  <DMSNF_FeedFilter_Unlimited>不限</DMSNF_FeedFilter_Unlimited>
+  <DMSNF_FeedFilter_NotInList>未列入</DMSNF_FeedFilter_NotInList>
+  <DMSNF_FeedFilter_NoCandidates>没有可添加的物品。</DMSNF_FeedFilter_NoCandidates>
+  <DMSNF_FeedFilter_Priority>卸货优先级</DMSNF_FeedFilter_Priority>
+  <DMSNF_FeedFilter_PriorityHint>数字越大越优先接收；同优先级按邻接顺序。</DMSNF_FeedFilter_PriorityHint>
+  <DMSNF_FeedContainer_PriorityInspect>卸货优先级：{0}</DMSNF_FeedContainer_PriorityInspect>
+  <DMSNF_RailFreight_Rejected>周围没有收料仓愿意收它（种类不在白名单里，或该种类已达上限）</DMSNF_RailFreight_Rejected>
+  <DMSNF_RailFreight_Holding>手上拿着 {0}：{1}</DMSNF_RailFreight_Holding>
+  <DMSNF_RailStation_LoadBuffer>相邻可捡物品：{0}。可在装货站旁放小型储物架 / stockpile 作为缓冲。</DMSNF_RailStation_LoadBuffer>
+  <DMSNF_RailLoadFilter_Gizmo>配置装货过滤</DMSNF_RailLoadFilter_Gizmo>
+  <DMSNF_RailLoadFilter_GizmoDesc>默认关闭（照单全收）；开启后只捡通过白名单的物品。</DMSNF_RailLoadFilter_GizmoDesc>
+  <DMSNF_RailLoadFilter_Title>装货过滤</DMSNF_RailLoadFilter_Title>
+  <DMSNF_RailLoadFilter_ToggleOn>装货过滤：开</DMSNF_RailLoadFilter_ToggleOn>
+  <DMSNF_RailLoadFilter_ToggleOff>装货过滤：关</DMSNF_RailLoadFilter_ToggleOff>
+  <DMSNF_RailLoadFilter_Hint>关闭时保持旧行为：装货站照单全收。开启后只有白名单里的物品会被捡起。</DMSNF_RailLoadFilter_Hint>
+  <DMSNF_RailLoadFilter_On>开（{0} 种）</DMSNF_RailLoadFilter_On>
+  <DMSNF_RailLoadFilter_Off>关</DMSNF_RailLoadFilter_Off>
+  <DMSNF_RailLoadFilter_Inspect>装货过滤：{0}</DMSNF_RailLoadFilter_Inspect>
+  <DMSNF_RailStation_WorkInspect>相邻工作台：{0}；有清单：{1}；已绑收料仓：{2}</DMSNF_RailStation_WorkInspect>
+  <DMSNF_RailStation_DirectionInspect>朝向：{0}</DMSNF_RailStation_DirectionInspect>
+  <DMSNF_RailStation_UnloadInspect>相邻收料仓：{0}</DMSNF_RailStation_UnloadInspect>
+
+  <!-- 道岔：按判据分流的三个出口节点 -->
+  <DMSNF_RailSwitch_Gizmo>配置道岔</DMSNF_RailSwitch_Gizmo>
+  <DMSNF_RailSwitch_GizmoDesc>设置判据参数与三个出口的方向。判据：{0}。</DMSNF_RailSwitch_GizmoDesc>
+  <DMSNF_RailSwitch_Title>道岔配置</DMSNF_RailSwitch_Title>
+  <DMSNF_RailSwitch_ConditionLabel>判据：{0}</DMSNF_RailSwitch_ConditionLabel>
+  <DMSNF_RailSwitch_Cond_MechEnergy>机体电量</DMSNF_RailSwitch_Cond_MechEnergy>
+  <DMSNF_RailSwitch_Cond_CarriedItem>手中货物清单</DMSNF_RailSwitch_Cond_CarriedItem>
+  <DMSNF_RailSwitch_Cond_UnitId>机体编号</DMSNF_RailSwitch_Cond_UnitId>
+  <DMSNF_RailSwitch_EnergyThreshold>设定值（电量）</DMSNF_RailSwitch_EnergyThreshold>
+  <DMSNF_RailSwitch_UnitIdThreshold>比较值（编号）</DMSNF_RailSwitch_UnitIdThreshold>
+  <DMSNF_RailSwitch_EditFilter>编辑清单（{0} 种）</DMSNF_RailSwitch_EditFilter>
+  <DMSNF_RailSwitch_FilterTitle>道岔货物清单</DMSNF_RailSwitch_FilterTitle>
+  <DMSNF_RailSwitch_FilterHint>空清单 = 什么货物都不算匹配。</DMSNF_RailSwitch_FilterHint>
+  <DMSNF_RailSwitch_Exits>出口</DMSNF_RailSwitch_Exits>
+  <DMSNF_RailSwitch_Preset>预设…</DMSNF_RailSwitch_Preset>
+  <DMSNF_RailSwitch_AllStraight>全部直行</DMSNF_RailSwitch_AllStraight>
+  <DMSNF_RailControl_Title>轨道控制中心</DMSNF_RailControl_Title>
+  <DMSNF_RailControl_Hint>集中管理道岔、收料仓与河姆渡编号。点击条目打开对应窗口。</DMSNF_RailControl_Hint>
+  <DMSNF_RailControl_Branches>道岔</DMSNF_RailControl_Branches>
+  <DMSNF_RailControl_Containers>收料仓</DMSNF_RailControl_Containers>
+  <DMSNF_RailControl_Mechs>河姆渡</DMSNF_RailControl_Mechs>
+  <DMSNF_RailControl_Refresh>刷新</DMSNF_RailControl_Refresh>
+  <DMSNF_RailControl_None>无</DMSNF_RailControl_None>
+  <DMSNF_RailControl_Overlay>{0}：轨道方向叠加层</DMSNF_RailControl_Overlay>
+  <DMSNF_RailControl_On>开</DMSNF_RailControl_On>
+  <DMSNF_RailControl_Off>关</DMSNF_RailControl_Off>
+  <DMSNF_RailControlTerminal_Gizmo>轨道操控</DMSNF_RailControlTerminal_Gizmo>
+  <DMSNF_RailControlTerminal_GizmoDesc>打开轨道控制中心，集中管理道岔、收料仓与河姆渡编号。</DMSNF_RailControlTerminal_GizmoDesc>
+  <DMSNF_RailControlTerminal_NoPower>控制终端未通电</DMSNF_RailControlTerminal_NoPower>
+  <DMSNF_RailDiag_Title>线路体检</DMSNF_RailDiag_Title>
+  <DMSNF_RailDiag_Hint>按需扫描当前地图的轨道指令与小范围邻接，列出常见配置问题。点击条目可跳转。</DMSNF_RailDiag_Hint>
+  <DMSNF_RailDiag_Refresh>重新体检</DMSNF_RailDiag_Refresh>
+  <DMSNF_RailDiag_NoIssues>未发现明显问题</DMSNF_RailDiag_NoIssues>
+  <DMSNF_RailDiag_DeadEnd>轨道指向空缺格或断头</DMSNF_RailDiag_DeadEnd>
+  <DMSNF_RailDiag_BranchEmptyExit>道岔出口 {0} 指向无轨道格</DMSNF_RailDiag_BranchEmptyExit>
+  <DMSNF_RailDiag_LoadNoItems>装货站四邻没有可捡物品或缓冲</DMSNF_RailDiag_LoadNoItems>
+  <DMSNF_RailDiag_LoadFilterEmpty>装货过滤已开启，但白名单为空</DMSNF_RailDiag_LoadFilterEmpty>
+  <DMSNF_RailDiag_UnloadNoContainer>卸货站四邻没有收料仓</DMSNF_RailDiag_UnloadNoContainer>
+  <DMSNF_RailDiag_UnloadSamePriority>卸货站多个收料仓优先级相同；建议设置主备优先级</DMSNF_RailDiag_UnloadSamePriority>
+  <DMSNF_RailDiag_WorkNoBench>干活地板四邻没有工作台</DMSNF_RailDiag_WorkNoBench>
+  <DMSNF_RailDiag_WorkNoBill>相邻工作台没有清单</DMSNF_RailDiag_WorkNoBill>
+  <DMSNF_RailDiag_WorkNoContainer>相邻工作台未绑定收料仓</DMSNF_RailDiag_WorkNoContainer>
+  <DMSNF_RailDiag_WorkNeedsAutomation>相邻工作台没有安装自动化改装（河姆渡不会替它推工作量）</DMSNF_RailDiag_WorkNeedsAutomation>
+  <DMSNF_RailDiag_WorkWaitingFinish>相邻半自动台已跑完一段，等待收尾（装载下一段或产出）</DMSNF_RailDiag_WorkWaitingFinish>
+  <DMSNF_RailDiag_WorkNotUsable>相邻工作台当前不可做单（断电、损坏或被暂停）</DMSNF_RailDiag_WorkNotUsable>
+  <DMSNF_RailDiag_BaseStationNoRail>基站停靠格没有轨道</DMSNF_RailDiag_BaseStationNoRail>
+  <DMSNF_RailDiag_BaseStationBadCost>基站制造材料配置无效</DMSNF_RailDiag_BaseStationBadCost>
+  <DMSNF_RailDiag_BaseStationNoPower>基站没有通电</DMSNF_RailDiag_BaseStationNoPower>
+  <DMSNF_RailDiag_BaseStationFull>基站容量已满</DMSNF_RailDiag_BaseStationFull>
+  <DMSNF_RailDiag_BaseStationAutoReleaseOff>基站关闭了自动放出，但仍有存放中的河姆渡</DMSNF_RailDiag_BaseStationAutoReleaseOff>
+  <DMSNF_RailSwitch_FallbackHint>出口留空 = 没有这条支线：机械体走到这一路时，按进入方向直行通过。</DMSNF_RailSwitch_FallbackHint>
+  <DMSNF_RailSwitch_Close>关闭</DMSNF_RailSwitch_Close>
+  <DMSNF_RailSwitch_Inspect>道岔（{0}）：{1}→{2}；{3}→{4}；{5}→{6}</DMSNF_RailSwitch_Inspect>
+  <DMSNF_RailSwitch_Out_Energy_Low>电量低于设定值</DMSNF_RailSwitch_Out_Energy_Low>
+  <DMSNF_RailSwitch_Out_Energy_Equal>电量恰好相等</DMSNF_RailSwitch_Out_Energy_Equal>
+  <DMSNF_RailSwitch_Out_Energy_High>电量高于设定值</DMSNF_RailSwitch_Out_Energy_High>
+  <DMSNF_RailSwitch_Out_ItemMatch>清单内</DMSNF_RailSwitch_Out_ItemMatch>
+  <DMSNF_RailSwitch_Out_ItemOther>清单外</DMSNF_RailSwitch_Out_ItemOther>
+  <DMSNF_RailSwitch_Out_ItemEmpty>空手</DMSNF_RailSwitch_Out_ItemEmpty>
+  <DMSNF_RailSwitch_Out_UnitId_Less>编号更小</DMSNF_RailSwitch_Out_UnitId_Less>
+  <DMSNF_RailSwitch_Out_UnitId_Equal>编号相等</DMSNF_RailSwitch_Out_UnitId_Equal>
+  <DMSNF_RailSwitch_Out_UnitId_Greater>编号更大</DMSNF_RailSwitch_Out_UnitId_Greater>
+  <DMSNF_RailSwitch_Dir_North>北</DMSNF_RailSwitch_Dir_North>
+  <DMSNF_RailSwitch_Dir_East>东</DMSNF_RailSwitch_Dir_East>
+  <DMSNF_RailSwitch_Dir_South>南</DMSNF_RailSwitch_Dir_South>
+  <DMSNF_RailSwitch_Dir_West>西</DMSNF_RailSwitch_Dir_West>
+  <DMSNF_RailSwitch_Dir_None>空</DMSNF_RailSwitch_Dir_None>
+
+  <!-- 机体编号：编号道岔的判据来源 -->
+  <DMSNF_RailUnitId_Gizmo>设置机体编号</DMSNF_RailUnitId_Gizmo>
+  <DMSNF_RailUnitId_GizmoDesc>当前编号 {0}。编号道岔会拿它做分流判据。</DMSNF_RailUnitId_GizmoDesc>
+  <DMSNF_RailUnitId_Title>机体编号</DMSNF_RailUnitId_Title>
+  <DMSNF_RailUnitId_Hint>整数，可正可负。同一条线上的机体给不同编号，就能按编号把货分到不同支线；默认 0。</DMSNF_RailUnitId_Hint>
+  <DMSNF_RailUnitId_Inspect>编号：{0}；归属：{1}</DMSNF_RailUnitId_Inspect>
+  <DMSNF_RailUnitId_Value>编号</DMSNF_RailUnitId_Value>
+
+  <!-- 充电节点：机械体停下补电 -->
+  <DMSNF_RailChargeNode_Inspect>充电节点：机械体在此停下补电（{0}/天）</DMSNF_RailChargeNode_Inspect>
+  <DMSNF_RailPowerCell_Charging>充电中：{0}%</DMSNF_RailPowerCell_Charging>
+  <DMSNF_RailPowerCell_Full>电量已满</DMSNF_RailPowerCell_Full>
+  <!-- 开发者菜单：轨道自动化演示 -->
+  <DMSNF_RailDemo_Spawned>已生成轨道自动化演示（工作台：{0}）：河姆渡会沿环线过滤装货 → 分流 → 卸料（优先主仓）→ 加工，并测试基站停靠、充电、维修、放出与制造。想看清每一步，可在模组设置里打开"轨道调试日志"。</DMSNF_RailDemo_Spawned>
+  <DMSNF_RailDemo_OutOfBounds>这里放不下整套演示（需要 11×5 格空地）。</DMSNF_RailDemo_OutOfBounds>
+  <DMSNF_RailDemo_MissingDef>缺少必需的 Def，无法生成演示（详情见日志）。</DMSNF_RailDemo_MissingDef>
+  <DMSNF_RailDemo_Failed>生成轨道自动化演示失败。</DMSNF_RailDemo_Failed>
+  <DMSNF_RailControl_BaseStations>基站</DMSNF_RailControl_BaseStations>
+  <DMSNF_RailControl_LoadStations>装货站</DMSNF_RailControl_LoadStations>
+  <DMSNF_RailControl_LoadStationRow>{0}  过滤：{1}</DMSNF_RailControl_LoadStationRow>
+  <DMSNF_RailControl_ContainerRow>{0}  {1}/{2}  优先级 {3}  绑定 {4}</DMSNF_RailControl_ContainerRow>
+  <DMSNF_RailControl_BaseStationRow>{0}  容量 {1}/{2}  {3}  {4}</DMSNF_RailControl_BaseStationRow>
+  <DMSNF_RailControl_BaseStationWorking>制造中</DMSNF_RailControl_BaseStationWorking>
+  <DMSNF_RailControl_BaseStationIdle>空闲</DMSNF_RailControl_BaseStationIdle>
+  <DMSNF_RailControl_MechRow>{0}  编号 {1}  归属 {2}  携带 {3}</DMSNF_RailControl_MechRow>
+  <!-- 河姆渡基站 -->
+  <DMSNF_RailBaseStation_None>无</DMSNF_RailBaseStation_None>
+  <DMSNF_RailBaseStation_Full>已满</DMSNF_RailBaseStation_Full>
+  <DMSNF_RailBaseStation_ClearHome>取消归属</DMSNF_RailBaseStation_ClearHome>
+  <DMSNF_RailBaseStation_NoStation>没有可用的基站</DMSNF_RailBaseStation_NoStation>
+  <DMSNF_RailBaseStation_SetHomeGizmo>设置归属基站</DMSNF_RailBaseStation_SetHomeGizmo>
+  <DMSNF_RailBaseStation_SetHomeGizmoDesc>选择一台基站作为这河姆渡的归属。归属只影响停靠、存放、充电与维修，不影响轨道行进。</DMSNF_RailBaseStation_SetHomeGizmoDesc>
+  <DMSNF_RailBaseStation_Gizmo>基站管理</DMSNF_RailBaseStation_Gizmo>
+  <DMSNF_RailBaseStation_GizmoDesc>打开基站管理窗口。</DMSNF_RailBaseStation_GizmoDesc>
+  <DMSNF_RailBaseStation_HaulMissingNone>没有可装填的 {0}（还差 {1}）</DMSNF_RailBaseStation_HaulMissingNone>
+  <DMSNF_RailBaseStation_HaulMissing>装填 {0}（还差 {1}）</DMSNF_RailBaseStation_HaulMissing>
+  <DMSNF_RailBaseStation_On>通电</DMSNF_RailBaseStation_On>
+  <DMSNF_RailBaseStation_Off>断电</DMSNF_RailBaseStation_Off>
+  <DMSNF_RailBaseStation_DockReady>停靠格有轨道</DMSNF_RailBaseStation_DockReady>
+  <DMSNF_RailBaseStation_DockMissingRail>停靠格没有轨道</DMSNF_RailBaseStation_DockMissingRail>
+  <DMSNF_RailBaseStation_Inspect>基站：容量 {0}/{1}；电力：{2}；存放：{3}；{4}</DMSNF_RailBaseStation_Inspect>
+  <DMSNF_RailBaseStation_Manufacturing>制造中：{0}/{1}</DMSNF_RailBaseStation_Manufacturing>
+  <DMSNF_RailBaseStation_AlreadyManufacturing>正在制造</DMSNF_RailBaseStation_AlreadyManufacturing>
+  <DMSNF_RailBaseStation_CapacityFull>容量已满</DMSNF_RailBaseStation_CapacityFull>
+  <DMSNF_RailBaseStation_NeedMaterials>材料不足</DMSNF_RailBaseStation_NeedMaterials>
+  <DMSNF_RailBaseStation_ConfigNoCost>制造材料配置无效，基站无法制造</DMSNF_RailBaseStation_ConfigNoCost>
+  <DMSNF_RailBaseStation_LoadHint>装填材料：选中殖民者右键基站。库存 {0}/{1}</DMSNF_RailBaseStation_LoadHint>
+  <DMSNF_RailBaseStation_NoPower>基站断电</DMSNF_RailBaseStation_NoPower>
+  <DMSNF_RailBaseStation_NotManufacturing>未在制造</DMSNF_RailBaseStation_NotManufacturing>
+  <DMSNF_RailBaseStation_InvalidPawn>目标无效</DMSNF_RailBaseStation_InvalidPawn>
+  <DMSNF_RailBaseStation_Unavailable>基站不可用</DMSNF_RailBaseStation_Unavailable>
+  <DMSNF_RailBaseStation_PawnNotSpawned>河姆渡不在地图上</DMSNF_RailBaseStation_PawnNotSpawned>
+  <DMSNF_RailBaseStation_NotAtDock>河姆渡不在停靠格</DMSNF_RailBaseStation_NotAtDock>
+  <DMSNF_RailBaseStation_PawnBusy>河姆渡有任务在身</DMSNF_RailBaseStation_PawnBusy>
+  <DMSNF_RailBaseStation_NotOwner>这不是本基站的归属河姆渡</DMSNF_RailBaseStation_NotOwner>
+  <DMSNF_RailBaseStation_DropCarriedFailed>手里货物放不下，无法入库</DMSNF_RailBaseStation_DropCarriedFailed>
+  <DMSNF_RailBaseStation_StoreFailed>入库失败</DMSNF_RailBaseStation_StoreFailed>
+  <DMSNF_RailBaseStation_NotStored>河姆渡不在基站存放中</DMSNF_RailBaseStation_NotStored>
+  <DMSNF_RailBaseStation_DockInvalid>停靠格无效</DMSNF_RailBaseStation_DockInvalid>
+  <DMSNF_RailBaseStation_DockOccupied>停靠格被占用</DMSNF_RailBaseStation_DockOccupied>
+  <DMSNF_RailBaseStation_MissingRider>河姆渡缺少轨道行进组件</DMSNF_RailBaseStation_MissingRider>
+  <DMSNF_RailBaseStation_DirectionUnknown>停靠格方向未知（inherit 轨道且没有历史朝向）</DMSNF_RailBaseStation_DirectionUnknown>
+  <DMSNF_RailBaseStation_DeployFailed>部署失败</DMSNF_RailBaseStation_DeployFailed>
+  <DMSNF_RailBaseStation_ManufactureComplete>制造完成：{0}</DMSNF_RailBaseStation_ManufactureComplete>
+  <DMSNF_RailBaseStation_DestroyedUnowned>基站被毁，{1} 台河姆渡失去归属；请重新指定基站。</DMSNF_RailBaseStation_DestroyedUnowned>
+  <DMSNF_RailBaseStation_Title>基站管理</DMSNF_RailBaseStation_Title>
+  <DMSNF_RailBaseStation_StatusLine>容量 {0}/{1}；电力：{2}</DMSNF_RailBaseStation_StatusLine>
+  <DMSNF_RailBaseStation_ManufacturingLine>制造中：{0}/{1}</DMSNF_RailBaseStation_ManufacturingLine>
+  <DMSNF_RailBaseStation_Idle>制造：空闲</DMSNF_RailBaseStation_Idle>
+  <DMSNF_RailBaseStation_OwnedHeader>归属河姆渡</DMSNF_RailBaseStation_OwnedHeader>
+  <DMSNF_RailBaseStation_NoOwned>暂无归属河姆渡</DMSNF_RailBaseStation_NoOwned>
+  <DMSNF_RailBaseStation_StatusStored>存放中</DMSNF_RailBaseStation_StatusStored>
+  <DMSNF_RailBaseStation_StatusDeployed>已部署</DMSNF_RailBaseStation_StatusDeployed>
+  <DMSNF_RailBaseStation_PawnRow>{0}  编号 {1}  {2}  电量 {3}  HP {4}</DMSNF_RailBaseStation_PawnRow>
+  <DMSNF_RailBaseStation_Deploy>部署</DMSNF_RailBaseStation_Deploy>
+  <DMSNF_RailBaseStation_Store>入库</DMSNF_RailBaseStation_Store>
+  <DMSNF_RailBaseStation_ManufactureHeader>制造</DMSNF_RailBaseStation_ManufactureHeader>
+  <DMSNF_RailBaseStation_CostRow>{0}：{1}/{2}</DMSNF_RailBaseStation_CostRow>
+  <DMSNF_RailBaseStation_StartManufacture>开始制造</DMSNF_RailBaseStation_StartManufacture>
+  <DMSNF_RailBaseStation_CancelManufacture>取消制造</DMSNF_RailBaseStation_CancelManufacture>
+  <DMSNF_RailBaseStation_AutoReleaseOn>自动放出：开</DMSNF_RailBaseStation_AutoReleaseOn>
+  <DMSNF_RailBaseStation_AutoReleaseOff>自动放出：关</DMSNF_RailBaseStation_AutoReleaseOff>
+  <DMSNF_RailBaseStation_ReleaseThreshold>放出电量</DMSNF_RailBaseStation_ReleaseThreshold>
+  <DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOn>维护时自动入库</DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOn>
+  <DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOff>始终自动入库</DMSNF_RailBaseStation_AutoDockOnlyWhenNeededOff>
+  <DMSNF_RailBaseStation_AutoDockThreshold>入库电量</DMSNF_RailBaseStation_AutoDockThreshold>
+  <DMSNF_RailBaseStation_NoMaintenanceNeeded>不需要维修或补电，路过基站</DMSNF_RailBaseStation_NoMaintenanceNeeded>
+  <DMSNF_RailBaseStation_AutoDockDisabledByRelease>自动放出已关闭，按需入库同步停用</DMSNF_RailBaseStation_AutoDockDisabledByRelease>
+  <DMSNF_AerospaceDataRequirement>航天数据：{0} / {1}</DMSNF_AerospaceDataRequirement>
+  <DMSNF_AerospaceTestRecordsHeader>试验记录</DMSNF_AerospaceTestRecordsHeader>
+  <DMSNF_AerospaceTestRecordsMissing>缺少试验记录：</DMSNF_AerospaceTestRecordsMissing>
+  <DMSNF_AerospaceResearchLocked>研究条件未满足</DMSNF_AerospaceResearchLocked>
+  <DMSNF_AerospaceRequirementsUnmet>研究条件未满足：{0}</DMSNF_AerospaceRequirementsUnmet>
+</LanguageData>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+    <BackstoryDef>
+    <defName>DMSNF_Pio0A</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道先遣队员</title>
+    <titleShort>先遣队员</titleShort>
+    <description>[PAWN_nameDef]曾服役于殖民舰队下属的轨道探索先遣队。[PAWN_pronoun]是首批进入本星系并对其中的小行星带和气态巨行星卫星进行侦察的成员之一。</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+        <li>Pioneer</li>
+    </spawnCategories>
+    <skillGains>
+        <Shooting>8</Shooting>
+        <Intellectual>8</Intellectual>
+        <Construction>6</Construction>
+    </skillGains>
+    <requiredWorkTags>
+        <li>ManualDumb</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+    <BackstoryDef>
+    <defName>DMSNF_Pio0B</defName>
+    <shuffleable>true</shuffleable>
+    <title>轨道拓荒者</title>
+    <titleShort>拓荒者</titleShort>
+    <description>[PAWN_nameDef]是职业拓荒者团队中的尖兵，专门负责初次进入未知轨道设施或小行星基地内部进行侦查。[PAWN_pronoun]习惯于在低光照和微重力的复杂环境中独自行动，依靠扫描仪和自身直觉评估威胁与资源。[PAWN_possessive]报告直接决定了后续队伍是需要带着工程工具还是提着武器进来。</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+        <li>DMSCommon</li>
+        <li>Pioneer</li>
+    </spawnCategories>
+    <skillGains>
+        <Shooting>10</Shooting>
+        <Melee>8</Melee>
+        <Intellectual>6</Intellectual>
+    </skillGains>
+    <requiredWorkTags>
+        <li>ManualDumb</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    </BackstoryDef>
+
+</Defs>

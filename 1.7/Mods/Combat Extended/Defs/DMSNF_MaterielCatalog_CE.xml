@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  物资配给 CE 专属条目；仅 Combat Extended 激活时由 LoadFolders 加载本文件夹。
+
+  内容分三类：
+  ① 弹药栏（category=Ammo）：CE 常规弹种（Ammo_*，CombatExtended.AmmoDef 物品，不含 Bullet_* 投射物）
+     与 CE 破片手榴弹（Weapon_GrenadeFrag，CE 下同为 AmmoDef）。
+     仅收录常规弹药（FMJ/AP 或对应基础型），不收录空尖、燃烧、高爆、脱壳等特殊弹种。
+     对应 DMS Core MiliGuns_CE.xml 武器弹种集：
+     - DMS_TacticalPistol / DMS_PDW → AmmoSet_50AE（600–610）
+     - DMS_AssaultPiercer → AmmoSet_338Lapua（630–640）
+     - DMS_AssaultShotgun → AmmoSet_12Gauge（鹿弹/EMP 弹，680/710）
+     - DMS_SemiAutoRifle / DMS_BattleRifle / DMS_AntiMaterialRifle / DMS_HeavyMachineGun → AmmoSet_50BMG（720–730）
+     - DMS_Autocannon → AmmoSet_20x102mmNATO（仅 AP，770）
+  ② 弹药栏：CE 破片手榴弹 Weapon_GrenadeFrag（810）。
+  ③ 原材料栏（category=RawMaterials）：Prometheum（苯基液体燃料）、FSX（含胺乳化燃料）——CE 爆炸物弹药的核心
+     生产原料，申领资格 AnyOf(五证)、Bulk 公式，初始（持 1 证）约 15 / 11 个。
+
+  配额单价 quotaPerUnit 可 <1（0.1 粒度）：按配方成本（原料价值/产量）估算，如 50AE≈0.1、338Lapua/12Gauge≈0.2、
+  50BMG≈0.5、20x102≈1.0、手榴弹≈11。
+  数量 maxPerOrder（B）：每次补货上限 = B × 持证数 × 1.5（SmallCaliberAmmo）——50AE/338 上限 150、
+  50BMG FMJ 90 / AP 60、20x102 上限 27、12Gauge 鹿弹 18 / EMP 弹 9、手榴弹 23。
+
+  qualificationRequirement：见主目录 DMSNF_MaterielCatalog.xml 文件头；CE 弹种默认 Single(WP)、
+  allowanceFormula=SmallCaliberAmmo；燃料 Bulk。
+  顶栏「弹药」栏常显；原版炮弹见主目录 550–599 段。
+  勿加入 USAC_Ammo_338Lapua_DU 等第三方补丁弹种。
+-->
+<Defs>
+
+	<!-- .50 AE（DMS_TacticalPistol / DMS_PDW）displayOrder 600–610 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_50AE_FMJ</defName>
+		<label>.50 AE FMJ</label>
+		<displayOrder>600</displayOrder>
+		<thingDef>Ammo_50AE_FMJ</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.1</quotaPerUnit>
+		<maxPerOrder>100</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_50AE_AP</defName>
+		<label>.50 AE AP</label>
+		<displayOrder>610</displayOrder>
+		<thingDef>Ammo_50AE_AP</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.1</quotaPerUnit>
+		<maxPerOrder>100</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- .338 Lapua Magnum（DMS_AssaultPiercer）displayOrder 630–640 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_338Lapua_FMJ</defName>
+		<label>.338 Lapua FMJ</label>
+		<displayOrder>630</displayOrder>
+		<thingDef>Ammo_338Lapua_FMJ</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.2</quotaPerUnit>
+		<maxPerOrder>100</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_338Lapua_AP</defName>
+		<label>.338 Lapua AP</label>
+		<displayOrder>640</displayOrder>
+		<thingDef>Ammo_338Lapua_AP</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.2</quotaPerUnit>
+		<maxPerOrder>100</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 12 Gauge（DMS_AssaultShotgun）：仅鹿弹 + EMP 弹，数量为原 4/5 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_12Gauge_Buck</defName>
+		<label>12 Gauge Buck</label>
+		<displayOrder>680</displayOrder>
+		<thingDef>Ammo_12Gauge_Buck</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.2</quotaPerUnit>
+		<maxPerOrder>12</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_12Gauge_ElectroSlug</defName>
+		<label>12 Gauge Electro-Slug</label>
+		<displayOrder>710</displayOrder>
+		<thingDef>Ammo_12Gauge_ElectroSlug</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>1.0</quotaPerUnit>
+		<maxPerOrder>6</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- .50 BMG（DMS_SemiAutoRifle / DMS_BattleRifle / DMS_AntiMaterialRifle / DMS_HeavyMachineGun）displayOrder 720–730 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_50BMG_FMJ</defName>
+		<label>.50 BMG FMJ</label>
+		<displayOrder>720</displayOrder>
+		<thingDef>Ammo_50BMG_FMJ</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.5</quotaPerUnit>
+		<maxPerOrder>60</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_50BMG_AP</defName>
+		<label>.50 BMG AP</label>
+		<displayOrder>730</displayOrder>
+		<thingDef>Ammo_50BMG_AP</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>0.5</quotaPerUnit>
+		<maxPerOrder>40</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 20x102mm NATO（DMS_Autocannon）：组内无 FMJ，仅 AP -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Ammo_20x102mmNATO_AP</defName>
+		<label>20x102mm NATO AP</label>
+		<displayOrder>770</displayOrder>
+		<thingDef>Ammo_20x102mmNATO_AP</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>1.0</quotaPerUnit>
+		<maxPerOrder>18</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- CE 破片手榴弹（Weapon_GrenadeFrag 在 CE 下为弹药，MV≈11.22）displayOrder 810 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_CE_FragGrenade</defName>
+		<label>frag grenade</label>
+		<displayOrder>810</displayOrder>
+		<thingDef>Weapon_GrenadeFrag</thingDef>
+		<category>Ammo</category>
+		<quotaPerUnit>11</quotaPerUnit>
+		<maxPerOrder>15</maxPerOrder>
+		<allowanceFormula>SmallCaliberAmmo</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_Single">
+			<branch>WP</branch>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<!-- 原材料栏（category=RawMaterials）：CE 爆炸物弹药生产原料；Bulk 公式，初始（持 1 证）约 15 / 11 个 -->
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_Prometheum</defName>
+		<label>prometheum</label>
+		<displayOrder>260</displayOrder>
+		<thingDef>Prometheum</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>6</quotaPerUnit>
+		<maxPerOrder>15</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+	<DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+		<defName>DMSNF_Materiel_FSX</defName>
+		<label>FSX</label>
+		<displayOrder>270</displayOrder>
+		<thingDef>FSX</thingDef>
+		<category>RawMaterials</category>
+		<quotaPerUnit>8</quotaPerUnit>
+		<maxPerOrder>11</maxPerOrder>
+		<allowanceFormula>Bulk</allowanceFormula>
+		<qualificationRequirement Class="DMSNF.ColonialOffice.QualRequirement_AnyOf">
+			<branches><li>BS</li><li>MN</li><li>SE</li><li>WP</li><li>PM</li></branches>
+		</qualificationRequirement>
+	</DMSNF.ColonialOffice.MaterielCatalogEntryDef>
+
+</Defs>

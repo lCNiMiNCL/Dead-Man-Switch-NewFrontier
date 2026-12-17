@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  特许采办套餐（ProcurementBundleDef）
+  ────────────────────────────────────
+  本文件决定「本季度特许采办要交哪些指定物品」，不决定每种交多少个。
+  具体数量由游戏内价值换算公式在生成草案时确定；草案一旦生成，物品与数量即固定为封缄清单。
+
+  【与 DMS 舰队补给的分工】
+  DMS 的补给合约按宽泛类别抽取通用物资；DMSNF 的特许采办只使用专项、认证、
+  不可替代的高价值物品。不要把口粮、普通药品、基础织物、石材或普通制造件放回本表。
+
+  【可制造织物】
+  本表不再使用普通织物；如未来需要，仅使用 DMSNF 专属认证材料并另做内容审查。
+
+  【CE 弹药套餐】
+  见 1.7/Mods/Combat Extended/Defs/DMSNF_ProcurementBundles_CE.xml（CE 未启用时自动跳过）。
+-->
+<Defs>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       BS · 档案与技术资料征调
+       ═══════════════════════════════════════════════════════════ -->
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_BS1</defName>
+    <label>sealed technical archive</label>
+    <requiredBranch>BS</requiredBranch>
+    <weight>10</weight>
+    <minTotalLines>1</minTotalLines>
+    <maxTotalLines>2</maxTotalLines>
+    <slots>
+      <li>
+        <label>technical record</label>
+        <minLines>1</minLines>
+        <maxLines>2</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_Schematic</li>
+          <li>DMSNF_Materiel_Schematic</li>
+          <li>DMSNF_Materiel_TextBook</li>
+          <li>DMSNF_Materiel_MagneticTape</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_BS2</defName>
+    <label>sealed archive and safeguarded sample</label>
+    <requiredBranch>BS</requiredBranch>
+    <weight>10</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>technical record</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_Schematic</li>
+          <li>DMSNF_Materiel_Schematic</li>
+          <li>DMSNF_Materiel_TextBook</li>
+          <li>DMSNF_Materiel_MagneticTape</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>safeguarded sample</label>
+        <minLines>1</minLines>
+        <maxLines>2</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Uranium</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MN · 特许机械件与认证材料
+       ═══════════════════════════════════════════════════════════ -->
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_MN1</defName>
+    <label>certified machine components</label>
+    <requiredBranch>MN</requiredBranch>
+    <weight>12</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>certified component</label>
+        <minLines>1</minLines>
+        <maxLines>2</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentIndustrial</li>
+          <li>DMSNF_Materiel_ComponentStamped</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>chartered alloy</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Tungsteel</li>
+          <li>DMSNF_Materiel_DMSNF_Ceramet</li>
+          <li>DMSNF_Materiel_DMS_Ceramics</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_MN2</defName>
+    <label>chartered fabrication lot</label>
+    <requiredBranch>MN</requiredBranch>
+    <weight>12</weight>
+    <minTotalLines>3</minTotalLines>
+    <maxTotalLines>4</maxTotalLines>
+    <slots>
+      <li>
+        <label>stamped component</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentStamped</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>chartered alloy</label>
+        <minLines>1</minLines>
+        <maxLines>2</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Tungsteel</li>
+          <li>DMSNF_Materiel_DMSNF_Ceramet</li>
+          <li>DMSNF_Materiel_DMS_Ceramics</li>
+          <li>DMSNF_Materiel_Plasteel</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>industrial component</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentIndustrial</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SE · 自动机、火控与湿件专项
+       ═══════════════════════════════════════════════════════════ -->
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_SE1</defName>
+    <label>fire-control and wetware lot</label>
+    <requiredBranch>SE</requiredBranch>
+    <weight>14</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>fire-control unit</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentFireControl</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>wetware unit</label>
+        <minLines>1</minLines>
+        <maxLines>2</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Neurocomputer</li>
+          <li>DMSNF_Materiel_Artifuscle</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_SE2</defName>
+    <label>control network and advanced assembly lot</label>
+    <requiredBranch>SE</requiredBranch>
+    <weight>14</weight>
+    <minTotalLines>3</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>transmitter</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentTransmitter</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>control chipset</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentControlChip</li>
+          <li>DMSNF_Materiel_ComponentSpacer</li>
+          <li>DMSNF_Materiel_Neurocomputer</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>advanced assembly</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_ComponentSpacer</li>
+          <li>DMSNF_Materiel_Artifuscle</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       WP · 特许军械与弹药
+       ═══════════════════════════════════════════════════════════ -->
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_WP1</defName>
+    <label>certified ordnance package</label>
+    <requiredBranch>WP</requiredBranch>
+    <weight>12</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>2</maxTotalLines>
+    <slots>
+      <li>
+        <label>chartered firearm</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_TacticalPistol</li>
+          <li>DMSNF_Materiel_DMS_PDW</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>certified shell</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Shell_HighExplosive</li>
+          <li>DMSNF_Materiel_Shell_BlasterSmoke</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_WP2</defName>
+    <label>special operations arms lot</label>
+    <requiredBranch>WP</requiredBranch>
+    <weight>12</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>assault weapon</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_AssaultPiercer</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>high-explosive shell</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Shell_HighExplosive</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>sidearm</label>
+        <minLines>0</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_TacticalPistol</li>
+          <li>DMSNF_Materiel_DMS_PDW</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PM · 特许医疗与战斗保障品
+       ═══════════════════════════════════════════════════════════ -->
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_PM1</defName>
+    <label>field medical and combat sustainment lot</label>
+    <requiredBranch>PM</requiredBranch>
+    <weight>10</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>2</maxTotalLines>
+    <slots>
+      <li>
+        <label>neuroglue</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Neuroglue</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>combat ration</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_CombatRation</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+  <DMSNF.ColonialOffice.ProcurementBundleDef>
+    <defName>DMSNF_ProcBundle_PM2</defName>
+    <label>emergency medical and stimulant lot</label>
+    <requiredBranch>PM</requiredBranch>
+    <weight>10</weight>
+    <minTotalLines>2</minTotalLines>
+    <maxTotalLines>3</maxTotalLines>
+    <slots>
+      <li>
+        <label>stimulant</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_WakeUp</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>neuroglue</label>
+        <minLines>1</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_Neuroglue</li>
+        </catalogEntries>
+      </li>
+      <li>
+        <label>combat ration</label>
+        <minLines>0</minLines>
+        <maxLines>1</maxLines>
+        <catalogEntries>
+          <li>DMSNF_Materiel_DMS_CombatRation</li>
+        </catalogEntries>
+      </li>
+    </slots>
+  </DMSNF.ColonialOffice.ProcurementBundleDef>
+
+</Defs>

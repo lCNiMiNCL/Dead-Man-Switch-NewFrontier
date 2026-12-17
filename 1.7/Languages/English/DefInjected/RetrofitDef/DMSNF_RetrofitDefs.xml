@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_RetrofitDefs.xml — English overrides (source defs in Chinese) -->
+
+  <DMSNF_Retrofit_Automation.label>Automation retrofit</DMSNF_Retrofit_Automation.label>
+  <DMSNF_Retrofit_Automation.description>Adds automation control modules so the workbench supports automated job queues and eliminates idle power draw. Work-mode power consumption is increased by 160%.</DMSNF_Retrofit_Automation.description>
+  <DMSNF_Retrofit_Automation.stats.0>Supports automated job queue</DMSNF_Retrofit_Automation.stats.0>
+  <DMSNF_Retrofit_Automation.stats.1>Idle power draw reduced to zero</DMSNF_Retrofit_Automation.stats.1>
+  <DMSNF_Retrofit_Automation.stats.2>+160% power while working</DMSNF_Retrofit_Automation.stats.2>
+
+  <DMSNF_Retrofit_Standard.label>Standardization retrofit</DMSNF_Retrofit_Standard.label>
+  <DMSNF_Retrofit_Standard.description>Improves the stability and efficiency of Nara Industrial equipment with precision calibration tools, metric fastener kits, and universal adapter plates.</DMSNF_Retrofit_Standard.description>
+  <DMSNF_Retrofit_Standard.stats.0>+25% work speed</DMSNF_Retrofit_Standard.stats.0>
+
+  <DMSNF_Retrofit_VFD.label>Variable-frequency drive system</DMSNF_Retrofit_VFD.label>
+  <DMSNF_Retrofit_VFD.description>Optimizes motor speed with variable-frequency drive technology for +50% work speed, at the cost of +250 W power draw.</DMSNF_Retrofit_VFD.description>
+  <DMSNF_Retrofit_VFD.stats.0>+50% work speed, +250 W power</DMSNF_Retrofit_VFD.stats.0>
+
+  <DMSNF_Retro_Tungsten_Cutting.label>Tungsten cutting system</DMSNF_Retro_Tungsten_Cutting.label>
+  <DMSNF_Retro_Tungsten_Cutting.description>Replaces conventional cutting tools with tungsten-alloy heads for +25% cutting efficiency.</DMSNF_Retro_Tungsten_Cutting.description>
+  <DMSNF_Retro_Tungsten_Cutting.stats.0>+25% work speed</DMSNF_Retro_Tungsten_Cutting.stats.0>
+
+  <DMSNF_Retro_HeatFuel_CombustionChamber.label>Combustion optimization system</DMSNF_Retro_HeatFuel_CombustionChamber.label>
+  <DMSNF_Retro_HeatFuel_CombustionChamber.description>Improves burner geometry and flue flow for +20% heating efficiency while reducing fuel consumption by 40%.</DMSNF_Retro_HeatFuel_CombustionChamber.description>
+  <DMSNF_Retro_HeatFuel_CombustionChamber.stats.0>+20% work speed</DMSNF_Retro_HeatFuel_CombustionChamber.stats.0>
+  <DMSNF_Retro_HeatFuel_CombustionChamber.stats.1>-40% fuel consumption</DMSNF_Retro_HeatFuel_CombustionChamber.stats.1>
+
+  <DMSNF_Retro_Chem_Catalyst.label>Catalytic reactor upgrade</DMSNF_Retro_Chem_Catalyst.label>
+  <DMSNF_Retro_Chem_Catalyst.description>Integrates high-efficiency catalysts into reaction paths for +25% chemical synthesis speed.</DMSNF_Retro_Chem_Catalyst.description>
+  <DMSNF_Retro_Chem_Catalyst.stats.0>+25% work speed</DMSNF_Retro_Chem_Catalyst.stats.0>
+
+  <DMSNF_Retro_HeatElec_PID.label>PID temperature control system</DMSNF_Retro_HeatElec_PID.label>
+  <DMSNF_Retro_HeatElec_PID.description>Industrial PID control improves heating stability and efficiency (+20%), with +20 W power draw.</DMSNF_Retro_HeatElec_PID.description>
+  <DMSNF_Retro_HeatElec_PID.stats.0>+20% work speed, +20 W power</DMSNF_Retro_HeatElec_PID.stats.0>
+
+  <DMSNF_Retro_CraftElec_ServoSewing.label>Servo-driven sewing system</DMSNF_Retro_CraftElec_ServoSewing.label>
+  <DMSNF_Retro_CraftElec_ServoSewing.description>Upgrades sewing drives to servo control for +30% tailoring speed, with +30 W power draw.</DMSNF_Retro_CraftElec_ServoSewing.description>
+  <DMSNF_Retro_CraftElec_ServoSewing.stats.0>+30% work speed, +30 W power</DMSNF_Retro_CraftElec_ServoSewing.stats.0>
+
+  <DMSNF_Retro_MechElec_ServoHammer.label>Electro-hydraulic servo hammer system</DMSNF_Retro_MechElec_ServoHammer.label>
+  <DMSNF_Retro_MechElec_ServoHammer.description>Electro-hydraulic servo control improves hammer precision and speed (+35%), with +40 W power draw.</DMSNF_Retro_MechElec_ServoHammer.description>
+  <DMSNF_Retro_MechElec_ServoHammer.stats.0>+35% work speed, +40 W power</DMSNF_Retro_MechElec_ServoHammer.stats.0>
+
+  <DMSNF_Retro_MeltElec_Induction.label>Induction melting control system</DMSNF_Retro_MeltElec_Induction.label>
+  <DMSNF_Retro_MeltElec_Induction.description>Improves induction melting control logic for +30% smelting speed, with +35 W power draw.</DMSNF_Retro_MeltElec_Induction.description>
+  <DMSNF_Retro_MeltElec_Induction.stats.0>+30% work speed, +35 W power</DMSNF_Retro_MeltElec_Induction.stats.0>
+
+  <DMSNF_Retro_Craft_Ergonomic.label>Ergonomic workstation</DMSNF_Retro_Craft_Ergonomic.label>
+  <DMSNF_Retro_Craft_Ergonomic.description>Optimizes work height and tool layout for +15% hand-crafting efficiency.</DMSNF_Retro_Craft_Ergonomic.description>
+  <DMSNF_Retro_Craft_Ergonomic.stats.0>+15% work speed</DMSNF_Retro_Craft_Ergonomic.stats.0>
+</LanguageData>

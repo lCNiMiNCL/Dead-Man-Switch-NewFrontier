@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+   
+    <!-- DMS_Operate：与 Defs/RetrofitDefs/DMSNF_AutomatableWorkbenchSettings.xml（+ 城塞工业补丁追加的 FT_TableConcreteMixer）保持一致 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/WorkGiverDef[defName="DMS_Operate" and not(fixedBillGiverDefs/li="DMSNF_Continuous_Sintering_Furnace" or fixedBillGiverDefs/li="DMSNF_Cleanbench" or fixedBillGiverDefs/li="DMSNF_Biochemical_Reactor" or fixedBillGiverDefs/li="TableMachining" or fixedBillGiverDefs/li="FabricationBench")]/fixedBillGiverDefs</xpath>
+        <value>
+            <li>DMSNF_Continuous_Sintering_Furnace</li>
+            <li>DMSNF_Cleanbench</li>
+            <li>DMSNF_Biochemical_Reactor</li>
+            <li>TableMachining</li>
+            <li>FabricationBench</li>
+        </value>
+    </Operation>
+
+    <!-- 让 DMSNF_ManualPress 使用 DMS_DoBill 工作 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/WorkGiverDef[defName="DMS_DoBill" and not(fixedBillGiverDefs/li="DMSNF_ManualPress")]/fixedBillGiverDefs</xpath>
+        <value>
+            <li>DMSNF_ManualPress</li>
+        </value>
+    </Operation>
+
+</Patch>

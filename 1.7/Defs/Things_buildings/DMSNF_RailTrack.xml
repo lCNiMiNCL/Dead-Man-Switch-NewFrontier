@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 轨道专用拖拽样式：只保留原版 DrawStyle_Line，玩家可以拖拽铺直线。
+       自动朝向由 HarmonyPatches_RailDesignator 的 Designator_Build Prefix 处理。 -->
+  <DrawStyleCategoryDef>
+    <defName>DMSNF_RailLine</defName>
+    <styles>
+      <li>Line</li>
+    </styles>
+  </DrawStyleCategoryDef>
+
+  <!-- 轨道建筑：一个 def 覆盖四个方向（可旋转），生成/销毁时往 MapComponent_RailCommands 写入/擦除指令。
+       机械体读的是地图指令网格，不认建筑本身；旧版地形轨道在同一条管道里兼容。
+       贴图暂用原版小货架（Graphic_Multi，四个朝向看得出差别），等有真美术资源再替换。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailTrack</defName>
+    <label>轨道</label>
+    <description>一段可旋转的四向轨道。无智机械体踩上去会按它的朝向被推着走；朝向由贴图方向体现，转过身就能改向，不需要为每个方向单独准备一种轨道。</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <rotatable>true</rotatable>
+    <drawStyleCategory>DMSNF_RailLine</drawStyleCategory>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <comps>
+      <li Class="DMSNF.CompProperties_RailCommandSource">
+        <kind>DirectionalRail</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

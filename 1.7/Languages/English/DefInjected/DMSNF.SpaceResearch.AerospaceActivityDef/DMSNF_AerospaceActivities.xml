@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSNF_Activity_AtmosphericFlightTest.label>Atmospheric Flight Test</DMSNF_Activity_AtmosphericFlightTest.label>
+  <DMSNF_Activity_ChemicalEngineTest.label>Chemical Engine Test</DMSNF_Activity_ChemicalEngineTest.label>
+  <DMSNF_Activity_SoundingRocketLaunch.label>Sounding Rocket Launch</DMSNF_Activity_SoundingRocketLaunch.label>
+  <DMSNF_Activity_OrbitalInsertionDeployment.label>Orbital Insertion and Deployment Test</DMSNF_Activity_OrbitalInsertionDeployment.label>
+  <DMSNF_Activity_OrbitalPayloadCalibration.label>Orbital Payload Calibration Test</DMSNF_Activity_OrbitalPayloadCalibration.label>
+  <DMSNF_Activity_ReentryThermalProtectionTest.label>Atmospheric Reentry and Thermal Protection Test</DMSNF_Activity_ReentryThermalProtectionTest.label>
+  <DMSNF_Activity_RendezvousDocking.label>Rendezvous and Docking Test</DMSNF_Activity_RendezvousDocking.label>
+  <DMSNF_Activity_ElectricPropulsionTest.label>Electric Propulsion Test</DMSNF_Activity_ElectricPropulsionTest.label>
+  <DMSNF_Activity_HeavyLift.label>Heavy-Lift Launch</DMSNF_Activity_HeavyLift.label>
+  <DMSNF_Activity_OrbitalAssembly.label>Orbital Assembly Test</DMSNF_Activity_OrbitalAssembly.label>
+  <DMSNF_Activity_NuclearThermalEngineTest.label>Nuclear Thermal Engine Test</DMSNF_Activity_NuclearThermalEngineTest.label>
+  <DMSNF_Activity_DeepSpaceMission.label>Deep Space Mission Test</DMSNF_Activity_DeepSpaceMission.label>
+  <DMSNF_Activity_RoutineSpaceOperation.label>Routine Space Operation</DMSNF_Activity_RoutineSpaceOperation.label>
+  <DMSNF_Activity_ShuttleFlight.label>Shuttle Flight</DMSNF_Activity_ShuttleFlight.label>
+
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 与 DMS_Operate 的 fixedBillGiverDefs 中自动化台一致 -->
+  <DMS.NF.Retrofit.AutomatableWorkbenchSettingsDef>
+    <defName>DMSNF_AutomatableWorkbenchSettings</defName>
+    <automatableBenches>
+      <li>TableMachining</li>
+      <li>FabricationBench</li>
+    </automatableBenches>
+  </DMS.NF.Retrofit.AutomatableWorkbenchSettingsDef>
+</Defs>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- B1′：殖民办公室专用编队，kindDef 与 Combat 袭击池隔离 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/FactionDef[defName="DMS_Army"]/pawnGroupMakers</xpath>
+    <value>
+
+      <!-- ========== 1. 线列分队：塔盾 + 獒犬 + 少量游隼（无人类）========== -->
+      <li>
+        <kindDef>DMS_SupportCombat_Line</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <DMS_Mech_Protector>14</DMS_Mech_Protector>
+          <DMS_Mech_Dogge>12</DMS_Mech_Dogge>
+          <DMS_Mech_Falcon>2</DMS_Mech_Falcon>
+        </options>
+      </li>
+
+      <!-- ========== 2. 突击分队：中坚机兵强攻（无人类）========== -->
+      <li>
+        <kindDef>DMS_SupportCombat_Assault</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <DMS_Mech_Soldat_B>10</DMS_Mech_Soldat_B>
+          <DMS_Mech_BattleFrame>6</DMS_Mech_BattleFrame>
+          <DMS_Mech_Grenadier>6</DMS_Mech_Grenadier>
+          <DMS_Mech_Ronin>4</DMS_Mech_Ronin>
+        </options>
+      </li>
+
+      <!-- ========== 3. 机动打击支队（主表，有 DMSMD 时用此 kind）========== -->
+      <!-- 獒犬/游隼为主；龙骑仅少量加特林菩萨 -->
+      <li>
+        <kindDef>DMS_SupportCombat_DragoonSweep</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <DMS_Mech_Dogge>16</DMS_Mech_Dogge>
+          <DMS_Mech_Falcon>10</DMS_Mech_Falcon>
+          <DMS_Squad_ArmyDragoon_Gatling MayRequire="Aoba.DeadManSwitch.MobileDragoon">3</DMS_Squad_ArmyDragoon_Gatling>
+        </options>
+      </li>
+
+      <!-- ========== 4. 机动打击支队（无 DMSMD Fallback）========== -->
+      <li>
+        <kindDef>DMS_SupportCombat_DragoonSweep_Fallback</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <DMS_Mech_Dogge>16</DMS_Mech_Dogge>
+          <DMS_Mech_Falcon>10</DMS_Mech_Falcon>
+          <DMS_Mech_Soldat_B>3</DMS_Mech_Soldat_B>
+          <DMS_Mech_BattleFrame>4</DMS_Mech_BattleFrame>
+        </options>
+      </li>
+
+      <!-- ========== 5. 特遣重装支队：骇蜥 + 龙骑 + 鬣蜥/壁虎（无人类）========== -->
+      <li>
+        <kindDef>DMS_SupportCombat_Heavy</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <DMS_Mech_Tarbosaurus>5</DMS_Mech_Tarbosaurus>
+          <DMS_Squad_ArmyDragoon MayRequire="Aoba.DeadManSwitch.MobileDragoon">6</DMS_Squad_ArmyDragoon>
+          <DMS_Squad_ArmyDragoon_Explosive MayRequire="Aoba.DeadManSwitch.MobileDragoon">2</DMS_Squad_ArmyDragoon_Explosive>
+          <DMS_Squad_ArmyDragoon_Gatling MayRequire="Aoba.DeadManSwitch.MobileDragoon">1</DMS_Squad_ArmyDragoon_Gatling>
+          <DMS_Mech_Iguana>3</DMS_Mech_Iguana>
+          <DMS_Mech_Gecko>3</DMS_Mech_Gecko>
+          <DMS_Mech_Falcon>0.5</DMS_Mech_Falcon>
+          <DMS_Mech_Dogge>0.5</DMS_Mech_Dogge>
+        </options>
+      </li>
+
+    </value>
+  </Operation>
+</Patch>

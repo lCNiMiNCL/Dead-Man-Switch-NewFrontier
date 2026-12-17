@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 改造建筑：安装改造组件 -->
+  <JobDef>
+    <defName>DMSNF_RetrofitBuilding</defName>
+    <driverClass>DMS.NF.Retrofit.JobDriver_RetrofitBuilding</driverClass>
+    <reportString>正在改造 TargetA。</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- 改造建筑：卸载改造组件 -->
+  <JobDef>
+    <defName>DMSNF_RetrofitUninstallBuilding</defName>
+    <driverClass>DMS.NF.Retrofit.JobDriver_RetrofitUninstallBuilding</driverClass>
+    <reportString>正在卸载改装组件。</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- 磁带：带到研究台上使用（复用原版 JobDriver_UseItemResearchBench，如 Biotech 数据核心） -->
+  <JobDef>
+    <defName>DMSNF_UseTapeAtResearchBench</defName>
+    <driverClass>JobDriver_UseItemResearchBench</driverClass>
+    <reportString>正在读取TargetA。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- 轨道自动化：用收料仓里已备好的配料做单（不搬运，直接进入"配料已就位"状态） -->
+  <JobDef>
+    <defName>DMSNF_DoStagedBill</defName>
+    <driverClass>DMSNF.JobDriver_DoStagedBill</driverClass>
+    <reportString>在 TargetA 上干活。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- 操作半自动台（Fortified 自动工作台）：喂料 → 启动它自己的 StartBill → 站着推进 → 逐段收尾 -->
+  <JobDef>
+    <defName>DMSNF_OperateAutonomousBench</defName>
+    <driverClass>DMSNF.JobDriver_OperateAutonomousBench</driverClass>
+    <reportString>正在操作 TargetA。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- 自动燃料钻井：输送钻探材料 -->
+  <JobDef>
+    <defName>DMSNF_DeliverDrillMaterial</defName>
+    <driverClass>DMSNF.JobDriver_DeliverDrillMaterial</driverClass>
+    <reportString>正在为 TargetA 输送钻探材料。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+</Defs>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- FT_TableChemistry：Retrofit comp + profile -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableChemistry" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableChemistry" and not(modExtensions)]</xpath>
+                <value><modExtensions /></value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableChemistry"]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>Chemical</li>
+                        </capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- FT_TableConcreteMixer：Retrofit + Fortified 自动台 + 电力 -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer" and not(modExtensions)]</xpath>
+                <value><modExtensions /></value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer"]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>Electric</li>
+                            <li>Automatable</li>
+                            <li>Nara</li>
+                        </capabilityTags>
+                    </li>
+                    <li Class="Fortified.ModExtension_AutoWorkTable">
+                        <workAmountPerStage>10000</workAmountPerStage>
+                        <phaseEffecter_north>ConstructMetal</phaseEffecter_north>
+                        <phaseEffecter_south>ConstructMetal</phaseEffecter_south>
+                        <phaseEffecter_east>ConstructMetal</phaseEffecter_east>
+                        <phaseEffecter_west>ConstructMetal</phaseEffecter_west>
+                        <doneEffecter_north>ConstructMetal</doneEffecter_north>
+                        <doneEffecter_south>ConstructMetal</doneEffecter_south>
+                        <doneEffecter_east>ConstructMetal</doneEffecter_east>
+                        <doneEffecter_west>ConstructMetal</doneEffecter_west>
+                        <skills>
+                            <li>
+                                <key>Crafting</key>
+                                <value>2</value>
+                            </li>
+                        </skills>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer" and not(tickerType)]</xpath>
+                <value>
+                    <tickerType>Normal</tickerType>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer" and not(thingClass)]</xpath>
+                <value>
+                    <thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_TableConcreteMixer"]/comps/li[@Class="CompProperties_Power" and not(idlePowerDraw)]</xpath>
+                <value>
+                    <idlePowerDraw>800</idlePowerDraw>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- 机械加工台与精密装配台：链接 FT_transformer -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="TableMachining"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[not(li="FT_transformer")]</xpath>
+                <value>
+                    <li>FT_transformer</li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FabricationBench"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[not(li="FT_transformer")]</xpath>
+                <value>
+                    <li>FT_transformer</li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+</Patch>

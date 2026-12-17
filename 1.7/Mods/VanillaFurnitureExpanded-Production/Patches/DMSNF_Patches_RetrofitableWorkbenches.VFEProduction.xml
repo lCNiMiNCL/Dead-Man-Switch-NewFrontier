@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- VFE_ComponentFabricationBench：Electric, Mechanical -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_ComponentFabricationBench" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_ComponentFabricationBench" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Electric</li><li>Mechanical</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableButcherElectric：Electric, Mechanical -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableButcherElectric" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableButcherElectric" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Electric</li><li>Mechanical</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableDrugLabElectric：Chemical, Electric -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableDrugLabElectric" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableDrugLabElectric" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Chemical</li><li>Electric</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_FueledSmelter：Melting, FuelDependent -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_FueledSmelter" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_FueledSmelter" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Melting</li><li>FuelDependent</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableStonecutterElectric：Mechanical, Electric -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableStonecutterElectric" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableStonecutterElectric" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Mechanical</li><li>Electric</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableMachiningLarge：Retrofit + 自动化（同一序列保证顺序） -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>Electric</li>
+                            <li>Mechanical</li>
+                            <li>Automatable</li>
+                        </capabilityTags>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge" and not(tickerType)]</xpath>
+                <value>
+                    <tickerType>Normal</tickerType>
+                </value>
+            </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge"]/tickerType</xpath>
+                <value>
+                    <tickerType>Normal</tickerType>
+                </value>
+            </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge" and modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"]]/thingClass</xpath>
+                <value>
+                    <thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge"]/modExtensions[not(li[@Class="Fortified.ModExtension_AutoWorkTable"])]</xpath>
+                <value>
+                    <li Class="Fortified.ModExtension_AutoWorkTable">
+                        <workAmountPerStage>10000</workAmountPerStage>
+                        <phaseEffecter_north>ConstructMetal</phaseEffecter_north>
+                        <phaseEffecter_south>ConstructMetal</phaseEffecter_south>
+                        <phaseEffecter_east>ConstructMetal</phaseEffecter_east>
+                        <phaseEffecter_west>ConstructMetal</phaseEffecter_west>
+                        <doneEffecter_north>ConstructMetal</doneEffecter_north>
+                        <doneEffecter_south>ConstructMetal</doneEffecter_south>
+                        <doneEffecter_east>ConstructMetal</doneEffecter_east>
+                        <doneEffecter_west>ConstructMetal</doneEffecter_west>
+                        <skills>
+                            <li>
+                                <key>Crafting</key>
+                                <value>8</value>
+                            </li>
+                        </skills>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge"]/comps/li[@Class="CompProperties_Power" and not(idlePowerDraw)]</xpath>
+                <value>
+                    <idlePowerDraw>600</idlePowerDraw>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableMachiningLarge"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[not(li="DMS_MachineCabinet")]</xpath>
+                <value>
+                    <li>DMS_MachineCabinet</li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableSmithyLarge：Forging, Electric -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableSmithyLarge" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableSmithyLarge" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Forging</li><li>Electric</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableStoveLarge：Heating, Electric -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableStoveLarge" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableStoveLarge" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Heating</li><li>Electric</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- VFE_TableTailorLarge：Crafting, Tailoring, Electric -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableTailorLarge" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_TableTailorLarge" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags><li>Crafting</li><li>Tailoring</li><li>Electric</li></capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+</Patch>

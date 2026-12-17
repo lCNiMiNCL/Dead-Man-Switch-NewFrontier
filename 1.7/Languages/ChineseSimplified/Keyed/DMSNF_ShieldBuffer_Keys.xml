@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_ShieldBuffer_GizmoLabel>护盾</DMSNF_ShieldBuffer_GizmoLabel>
+  <DMSNF_ShieldBuffer_GizmoDesc>启动波动护盾，生成动能排斥场。开启时持续消耗蓄能；耗尽后护盾关闭并由电网充电直至充满。</DMSNF_ShieldBuffer_GizmoDesc>
+  <DMSNF_ShieldBuffer_NoCharge>蓄能为空，请先充电再开启。</DMSNF_ShieldBuffer_NoCharge>
+  <DMSNF_ShieldBuffer_ChargePct>蓄能：{0}</DMSNF_ShieldBuffer_ChargePct>
+  <DMSNF_ShieldBuffer_StateOn>护盾：开启</DMSNF_ShieldBuffer_StateOn>
+  <DMSNF_ShieldBuffer_StateOff>护盾：关闭</DMSNF_ShieldBuffer_StateOff>
+  <DMSNF_ShieldBuffer_Charging>正在从电网充电。</DMSNF_ShieldBuffer_Charging>
+</LanguageData>

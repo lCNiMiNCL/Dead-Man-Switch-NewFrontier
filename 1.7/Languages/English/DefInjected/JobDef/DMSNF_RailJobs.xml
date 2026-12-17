@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Jobs.xml — rail automation job reports -->
+
+  <DMSNF_DoStagedBill.reportString>working at TargetA.</DMSNF_DoStagedBill.reportString>
+  <DMSNF_OperateAutonomousBench.reportString>operating TargetA.</DMSNF_OperateAutonomousBench.reportString>
+</LanguageData>

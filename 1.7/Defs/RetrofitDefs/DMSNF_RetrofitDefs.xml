@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 自动化改装：使工作台支持 Fortified.ModExtension_AutoWorkTable（自动任务队列） -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retrofit_Automation</defName>
+    <label>自动化改装</label>
+    <description>通过加装自动化控制组件，使工作台支持自动任务处理，并消除了空闲时的电力消耗；但将使工作时的电力消耗增加160%。</description>
+    <requiredPart>DMSNF_RetrofitPart_Automation</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Automation</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <powerConsumptionFactorWork>1.6</powerConsumptionFactorWork>
+    <powerConsumptionFactorIdle>-1</powerConsumptionFactorIdle>
+    <workAmount>1600</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Automatable</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>支持自动任务队列</li>
+      <li>空闲时耗电归零</li>
+      <li>工作时耗电 +160%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 标准化改装：泛用效率提升 -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retrofit_Standard</defName>
+    <label>标准化改装</label>
+    <description>通过精密校准工具、公制紧固件组与通用接口转换板提升奈良重工设备的运行稳定性和效率。</description>
+    <requiredPart>DMSNF_RetrofitPart_Standard</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Standard</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.25</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <powerConsumptionFactorWork>0</powerConsumptionFactorWork>
+    <powerConsumptionFactorIdle>0</powerConsumptionFactorIdle>
+    <workAmount>1000</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Nara</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +25%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 变频驱动系统：Electric, Mechanical -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retrofit_VFD</defName>
+    <label>变频驱动系统</label>
+    <description>通过变频驱动技术优化电机转速，提高工作效率（+50%），但同时也会增加电力消耗（+250W）。</description>
+    <requiredPart>DMSNF_RetrofitPart_VFD</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/VFD</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.50</workSpeedFactor>
+    <powerConsumptionOffset>250</powerConsumptionOffset>
+    <workAmount>1000</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Electric</li>
+        <li>Mechanical</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +50%，电力消耗 +250W</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 钨钢切割系统：Mechanical -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_Tungsten_Cutting</defName>
+    <label>钨钢切割系统</label>
+    <description>通过采用钨钢合金刀头替换传统刃具，提高切割效率（+25%）</description>
+    <requiredPart>DMSNF_RetrofitPart_Cutting</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Cutting</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.25</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <workAmount>1200</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Mechanical</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +25%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 燃烧优化系统：FuelDependent -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_HeatFuel_CombustionChamber</defName>
+    <label>燃烧优化系统</label>
+    <description>通过优化燃烧室结构与烟气流道，提高加热效率（+20%）并降低燃料消耗率（-40%）。</description>
+    <requiredPart>DMSNF_RetrofitPart_Combustion</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Combustion</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.20</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <workAmount>1000</workAmount>
+    <modExtensions>
+      <li Class="DMS.NF.Retrofit.ModExtension_FuelEfficiency">
+        <fuelConsumptionFactor>0.6</fuelConsumptionFactor>
+      </li>
+    </modExtensions>
+    <requiredTagGroups>
+      <li>
+        <li>FuelDependent</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +20%</li>
+      <li>燃料消耗率 -40%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 催化反应增强模块：Chemical -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_Chem_Catalyst</defName>
+    <label>催化反应增强模块</label>
+    <description>通过在反应通路中集成高效催化剂提高化学合成效率（+25%）</description>
+    <requiredPart>DMSNF_RetrofitPart_Chemical</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Chemical</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.25</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <workAmount>1000</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Chemical</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +25%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- PID温控系统：Heating, Electric -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_HeatElec_PID</defName>
+    <label>PID温控系统</label>
+    <description>通过引入工业PID算法提高加热稳定性与效率（+20%），但同时也会增加电力消耗（+20W）。</description>
+    <requiredPart>DMSNF_RetrofitPart_PID</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/PID</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.20</workSpeedFactor>
+    <powerConsumptionOffset>20</powerConsumptionOffset>
+    <workAmount>1200</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Heating</li>
+        <li>Electric</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +20%，电力消耗 +20W</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 伺服驱动缝纫系统：Crafting, Electric -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_CraftElec_ServoSewing</defName>
+    <label>伺服驱动缝纫系统</label>
+    <description>通过将缝纫传动升级为伺服驱动提高裁缝效率（+30%），但同时也会增加电力消耗（+30W）。</description>
+    <requiredPart>DMSNF_RetrofitPart_Sewing</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Sewing</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.30</workSpeedFactor>
+    <powerConsumptionOffset>30</powerConsumptionOffset>
+    <workAmount>1200</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Crafting</li>
+        <li>Electric</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +30%，电力消耗 +30W</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 电液伺服锤击系统：Forging, Electric -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_MechElec_ServoHammer</defName>
+    <label>电液伺服锤击系统</label>
+    <description>通过电液伺服控制提升锤击精度与速度（+35%），但同时也会增加电力消耗（+40W）。</description>
+    <requiredPart>DMSNF_RetrofitPart_ServoHammer</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/ServoHammer</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.35</workSpeedFactor>
+    <powerConsumptionOffset>40</powerConsumptionOffset>
+    <workAmount>1400</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Forging</li>
+        <li>Electric</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +35%，电力消耗 +40W</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 感应熔炼控制系统：Melting, Electric -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_MeltElec_Induction</defName>
+    <label>感应熔炼控制系统</label>
+    <description>通过优化感应熔炼控制逻辑提高熔炼效率（+30%），但同时也会增加电力消耗（+35W）。</description>
+    <requiredPart>DMSNF_RetrofitPart_Induction</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Induction</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.30</workSpeedFactor>
+    <powerConsumptionOffset>35</powerConsumptionOffset>
+    <workAmount>1300</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Melting</li>
+        <li>Electric</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +30%，电力消耗 +35W</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+  <!-- 人体工学工作站：Crafting -->
+  <DMS.NF.Retrofit.RetrofitDef>
+    <defName>DMSNF_Retro_Craft_Ergonomic</defName>
+    <label>人体工学工作站</label>
+    <description>通过优化工作台高度与工具布局提高手工效率（+15%）。</description>
+    <requiredPart>DMSNF_RetrofitPart_Ergonomic</requiredPart>
+    <uiIconPath>UI/DMSNF_RetrofitMenu/Ergonomic</uiIconPath>
+    <requiredCount>1</requiredCount>
+    <workSpeedFactor>0.15</workSpeedFactor>
+    <powerConsumptionOffset>0</powerConsumptionOffset>
+    <workAmount>900</workAmount>
+    <requiredTagGroups>
+      <li>
+        <li>Crafting</li>
+      </li>
+    </requiredTagGroups>
+    <stats>
+      <li>工作效率 +15%</li>
+    </stats>
+  </DMS.NF.Retrofit.RetrofitDef>
+
+</Defs>

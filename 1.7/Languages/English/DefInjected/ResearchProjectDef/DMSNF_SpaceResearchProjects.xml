@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSNF_ASP_AtmosphericTestFlight.label>Atmospheric Test Vehicle</DMSNF_ASP_AtmosphericTestFlight.label>
+  <DMSNF_ASP_AtmosphericTestFlight.description>First-generation reusable test vehicle: put the engine, structure, and control laws into one machine, and confirm that it can take off and return.</DMSNF_ASP_AtmosphericTestFlight.description>
+
+  <DMSNF_ASP_RocketPropulsion.label>Rocket Propulsion</DMSNF_ASP_RocketPropulsion.label>
+  <DMSNF_ASP_RocketPropulsion.description>Combustion chambers, nozzles, and propellant systems for chemical rockets. The foundation of every later launch architecture.</DMSNF_ASP_RocketPropulsion.description>
+
+  <DMSNF_ASP_SuborbitalSounding.label>Suborbital Sounding Technology</DMSNF_ASP_SuborbitalSounding.label>
+  <DMSNF_ASP_SuborbitalSounding.description>Send payloads above the atmosphere and back down to validate trajectory, separation, and recovery.</DMSNF_ASP_SuborbitalSounding.description>
+
+  <DMSNF_ASP_OrbitalLaunch.label>Orbital Launch</DMSNF_ASP_OrbitalLaunch.label>
+  <DMSNF_ASP_OrbitalLaunch.description>Reach orbit: stage separation, insertion accuracy, and payload fairing jettison.</DMSNF_ASP_OrbitalLaunch.description>
+
+  <DMSNF_ASP_ReentryThermalProtection.label>Atmospheric Reentry and Thermal Protection</DMSNF_ASP_ReentryThermalProtection.label>
+  <DMSNF_ASP_ReentryThermalProtection.description>Reentry corridors, ablative layers, and hot structures. Without it, orbit is only a one-way ticket.</DMSNF_ASP_ReentryThermalProtection.description>
+
+  <DMSNF_ASP_SatellitePlatform.label>Satellite Platform</DMSNF_ASP_SatellitePlatform.label>
+  <DMSNF_ASP_SatellitePlatform.description>Standardized satellite buses: attitude control, power, thermal management, and payload interfaces.</DMSNF_ASP_SatellitePlatform.description>
+
+  <DMSNF_ASP_OrbitalCommsNavigation.label>Communications and Navigation</DMSNF_ASP_OrbitalCommsNavigation.label>
+  <DMSNF_ASP_OrbitalCommsNavigation.description>Inter-satellite links and navigation constellations, so the ground knows where it is and satellites know where they are.</DMSNF_ASP_OrbitalCommsNavigation.description>
+
+  <DMSNF_ASP_OrbitalSensingScience.label>Sensing Science</DMSNF_ASP_OrbitalSensingScience.label>
+  <DMSNF_ASP_OrbitalSensingScience.description>Orbital observation platforms and remote-sensing data processing.</DMSNF_ASP_OrbitalSensingScience.description>
+
+  <DMSNF_ASP_OrbitalLogisticsHabitation.label>Logistics and Habitation</DMSNF_ASP_OrbitalLogisticsHabitation.label>
+  <DMSNF_ASP_OrbitalLogisticsHabitation.description>People and cargo in orbit over the long term: resupply, habitation modules, and crew rotation.</DMSNF_ASP_OrbitalLogisticsHabitation.description>
+
+  <DMSNF_ASP_ElectricPropulsion.label>Electric Propulsion</DMSNF_ASP_ElectricPropulsion.label>
+  <DMSNF_ASP_ElectricPropulsion.description>High-specific-impulse electric propulsion: slow but efficient, essential for deep-space missions.</DMSNF_ASP_ElectricPropulsion.description>
+
+  <DMSNF_ASP_HeavyLiftOrbitalAssembly.label>Heavy-Lift and Orbital Assembly</DMSNF_ASP_HeavyLiftOrbitalAssembly.label>
+  <DMSNF_ASP_HeavyLiftOrbitalAssembly.description>Lift hundreds of tonnes into orbit, then assemble them there.</DMSNF_ASP_HeavyLiftOrbitalAssembly.description>
+
+  <DMSNF_ASP_NuclearThermalPropulsion.label>Nuclear Thermal Propulsion</DMSNF_ASP_NuclearThermalPropulsion.label>
+  <DMSNF_ASP_NuclearThermalPropulsion.description>Put a reactor inside an engine. Extremely efficient; the price is written in another document.</DMSNF_ASP_NuclearThermalPropulsion.description>
+
+  <DMSNF_ASP_DeepSpaceOperations.label>Deep-Space Operations</DMSNF_ASP_DeepSpaceOperations.label>
+  <DMSNF_ASP_DeepSpaceOperations.description>Long-duration missions beyond the planetary sphere: navigation, life support, communications delay, and return windows.</DMSNF_ASP_DeepSpaceOperations.description>
+
+</LanguageData>

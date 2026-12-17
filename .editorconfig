@@ -1,0 +1,12 @@
+root = true
+
+[*]
+charset = utf-8
+
+# Test project is the initial dotnet format enforcement scope.
+# Main DMSNF sources still contain mixed legacy indentation; a full
+# repo-wide format pass should be done as a separate, reviewable PR.
+[Source/DMSNF.Tests/**/*.cs]
+indent_style = space
+indent_size = 4
+dotnet_sort_system_directives_first = true

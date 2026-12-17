@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- FT_CitadelGenerator：Retrofit comp + profile -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_CitadelGenerator" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationConditional">
+                <xpath>Defs/ThingDef[defName="FT_CitadelGenerator" and not(modExtensions)]</xpath>
+                <match Class="PatchOperationAdd">
+                    <xpath>Defs/ThingDef[defName="FT_CitadelGenerator"]</xpath>
+                    <value><modExtensions /></value>
+                </match>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_CitadelGenerator"]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>FuelDependent</li>
+                        </capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- FT_ArcFurnace -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_ArcFurnace" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationConditional">
+                <xpath>Defs/ThingDef[defName="FT_ArcFurnace" and not(modExtensions)]</xpath>
+                <match Class="PatchOperationAdd">
+                    <xpath>Defs/ThingDef[defName="FT_ArcFurnace"]</xpath>
+                    <value><modExtensions /></value>
+                </match>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_ArcFurnace" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>Melting</li>
+                            <li>Electric</li>
+                            <li>Nara</li>
+                        </capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- FT_HeavyChem -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_HeavyChem" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+                        <retrofits>
+                            <li>DMSNF_Retrofit_Automation</li>
+                            <li>DMSNF_Retrofit_Standard</li>
+                            <li>DMSNF_Retrofit_VFD</li>
+                            <li>DMSNF_Retro_Tungsten_Cutting</li>
+                            <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+                            <li>DMSNF_Retro_Chem_Catalyst</li>
+                            <li>DMSNF_Retro_HeatElec_PID</li>
+                            <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+                            <li>DMSNF_Retro_MechElec_ServoHammer</li>
+                            <li>DMSNF_Retro_MeltElec_Induction</li>
+                            <li>DMSNF_Retro_Craft_Ergonomic</li>
+                        </retrofits>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationConditional">
+                <xpath>Defs/ThingDef[defName="FT_HeavyChem" and not(modExtensions)]</xpath>
+                <match Class="PatchOperationAdd">
+                    <xpath>Defs/ThingDef[defName="FT_HeavyChem"]</xpath>
+                    <value><modExtensions /></value>
+                </match>
+            </li>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="FT_HeavyChem" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+                <value>
+                    <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+                        <capabilityTags>
+                            <li>Chemical</li>
+                            <li>Electric</li>
+                            <li>Heating</li>
+                            <li>Nara</li>
+                        </capabilityTags>
+                    </li>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+
+</Patch>

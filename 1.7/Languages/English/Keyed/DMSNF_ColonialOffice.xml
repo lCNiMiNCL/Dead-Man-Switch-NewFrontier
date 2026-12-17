@@ -1,0 +1,976 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LanguageData>
+
+  <!-- ══ Shell / global ══ -->
+  <DMSNF_ColonialOffice_WindowTitle>◈ Colonial Office Integrated Liaison Terminal</DMSNF_ColonialOffice_WindowTitle>
+
+  <!-- {0}=contact faction name -->
+  <DMSNF_ColonialOffice_Header_ContactLine>Colonial Army  {0}</DMSNF_ColonialOffice_Header_ContactLine>
+
+  <!-- Header third line: narrative only, no gameplay data. -->
+  <DMSNF_ColonialOffice_Header_StatusLine>Channel encrypted · Link nominal</DMSNF_ColonialOffice_Header_StatusLine>
+  <DMSNF_ColonialOffice_Header_AuditBaseSummary_Tip>Go to the Qualifications tab to view CPCB credentials.</DMSNF_ColonialOffice_Header_AuditBaseSummary_Tip>
+
+  <!-- ══ Footer marquee news (Pattern types, DMS portal voice) ══ -->
+  <!-- Legacy Pattern types: superseded by the NEWS system; the fixed opener and fallback now use Marquee_Opener / Marquee_Idle in the NEWS section.
+       1-1 to 3-14 and the old Marquee_Fallback are commented out as backup (uncomment to restore); template reference: NEWS template index -->
+  <!-- [Backup] 1-1 Plain text, no faction names (replaced by Marquee_Opener)
+       <DMSNF_ColonialOffice_Marquee_Pattern_1_1>The Armed Colonial Fleet conducts colonial construction affairs in this system under the Convention.</DMSNF_ColonialOffice_Marquee_Pattern_1_1> -->
+
+  <!-- [Backup] Old fallback key (replaced by Marquee_Idle)
+       <DMSNF_ColonialOffice_Marquee_Fallback>Armed Colonial Fleet colonial office portal on standby.</DMSNF_ColonialOffice_Marquee_Fallback> -->
+
+  <!-- [Backup] 2-1 Single faction, name at left; {0}=faction
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_1>{0} is engaged in in-depth discussions with the Colonial Fleet on industrial technology transfer.</DMSNF_ColonialOffice_Marquee_Pattern_2_1> -->
+
+  <!-- [Backup] 2-2 Single faction, name in middle; {0}=faction
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_2>The qualification application window is now open; {0} may submit an assessment request.</DMSNF_ColonialOffice_Marquee_Pattern_2_2> -->
+
+  <!-- [Backup] 2-3 Single faction, name at right; {0}=faction
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_3>{0} has been formally integrated into the Colonial Fleet-led regional cooperation framework.</DMSNF_ColonialOffice_Marquee_Pattern_2_3> -->
+
+  <!-- [Backup] 3-1 Dual factions, both at left (parallel); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_1>Under Colonial Fleet coordination, {0} and {1} have formally signed a regional cooperation agreement.</DMSNF_ColonialOffice_Marquee_Pattern_3_1> -->
+
+  <!-- [Backup] 3-2 Dual factions, both at left (connected); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_2>{0} encountered armed resistance from {1} during a defense deployment; a standoff has developed.</DMSNF_ColonialOffice_Marquee_Pattern_3_2> -->
+
+  <!-- [Backup] 3-3 Dual factions, A left B mid adjacent; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_3>{0} imposes non-contact trade restrictions on {1} under Convention provisions.</DMSNF_ColonialOffice_Marquee_Pattern_3_3> -->
+
+  <!-- [Backup] 3-4 Dual factions, A left B mid (Renegades-only, hidden); {0}=DMS, {1}=renegade faction
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_4>{0} surveillance network has detected {1} illicitly activating sealed technologies banned by the Convention; the Colonial Fleet has issued an arrest warrant.</DMSNF_ColonialOffice_Marquee_Pattern_3_4> -->
+
+  <!-- [Backup] 3-5 Dual factions, A left B right (service); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_5>{0} is providing {1} with infrastructure standards consultation and technical support in the region.</DMSNF_ColonialOffice_Marquee_Pattern_3_5> -->
+
+  <!-- [Backup] 3-6 Dual factions, A left B right (request); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_6>{0} has submitted a post-disaster reconstruction supply request to {1}.</DMSNF_ColonialOffice_Marquee_Pattern_3_6> -->
+
+  <!-- [Backup] 3-7 Dual factions, both in center (adjacent); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_7>Colonial Fleet bulletin: {0} is suspected of unauthorized heavy weapons deployment; the Fleet has sent a formal request for explanation.</DMSNF_ColonialOffice_Marquee_Pattern_3_7> -->
+
+  <!-- [Backup] 3-8 Dual factions, both in center (separated); {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_8>With Colonial Fleet assistance, {0} has incorporated {1}'s industrial system into the standardization upgrade program.</DMSNF_ColonialOffice_Marquee_Pattern_3_8> -->
+
+  <!-- [Backup] 3-9 Dual factions, both at right; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_9>{0} and {1} have reached a temporary ceasefire agreement regarding recent armed conflicts.</DMSNF_ColonialOffice_Marquee_Pattern_3_9> -->
+
+  <!-- [Backup] 3-10 Dual factions, A mid B right; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_10>Sector monitoring shows that {0} and {1} communication signals completed synchronization upgrade this cycle.</DMSNF_ColonialOffice_Marquee_Pattern_3_10> -->
+
+  <!-- [Backup] 3-11 Dual factions, B left A right; {0}=other faction, {1}=DMS
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_11>{0} has proactively assisted {1} in conducting surrender negotiations with regional illegal armed groups.</DMSNF_ColonialOffice_Marquee_Pattern_3_11> -->
+
+  <!-- [Backup] 3-12 Dual factions, B mid A right; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_12>Per Colonial Fleet maintenance logs, the collaboration communication node between {0} and {1} has completed routine upgrade.</DMSNF_ColonialOffice_Marquee_Pattern_3_12> -->
+
+  <!-- [Backup] 3-13 Dual factions, A left B as location modifier; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_13>{0} administrative liaison station near {1} has completed routine work coordination.</DMSNF_ColonialOffice_Marquee_Pattern_3_13> -->
+
+  <!-- [Backup] 3-14 Dual factions, A left B as ownership modifier; {0}=DMS, {1}=other
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_14>{0} has accepted {1}'s assistance application regarding industrial waste treatment technology.</DMSNF_ColonialOffice_Marquee_Pattern_3_14> -->
+
+  <DMSNF_ColonialOffice_Marquee_Idle>Regional activity is quiet; portal channel on standby.</DMSNF_ColonialOffice_Marquee_Idle>
+
+  <!-- ══ NEWS system (v4 Def-driven · grouped by pool category) ══ -->
+  <!-- Fixed structure keys: Opener leads every marquee; Idle is the no-news fallback -->
+  <DMSNF_ColonialOffice_Marquee_Opener>Welcome to the Colonial Fleet administrative portal. Here are this cycle's regional cooperation highlights.</DMSNF_ColonialOffice_Marquee_Opener>
+  <!-- Template index: A Both at left (parallel) | B A left B mid adjacent | C A left B right (service) | D A left B right (request) | E A mid B mid separated
+       F Both at right | G A mid B right | H B left A right | I B mid A right | J A left B as location modifier | K A left B as ownership modifier
+       Params: Fleet type only {0}=other faction; Army type {0}=DMS, {1}=other faction -->
+
+  <!-- ── Friendly pool (10) ── -->
+  <!-- [A | Fleet | Friendly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_01>Under Colonial Fleet coordination, the Colonial Fleet and {0} have formally signed a regional cooperation agreement.</DMSNF_ColonialOffice_Marquee_NEWS_A_01>
+  <!-- [A | Army | Friendly | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_02>Approved by Colonial General Staff, Colonial Army {0} and {1} have reached a regional stability cooperation agreement.</DMSNF_ColonialOffice_Marquee_NEWS_A_02>
+  <!-- [C | Fleet | Friendly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_C_01>The Colonial Fleet is providing {0} with infrastructure standards consultation and technical support in the region.</DMSNF_ColonialOffice_Marquee_NEWS_C_01>
+  <!-- [C | Army | Friendly | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_C_02>Colonial Army {0} is providing {1} with regional livelihood infrastructure construction support.</DMSNF_ColonialOffice_Marquee_NEWS_C_02>
+  <!-- [D | Fleet | Friendly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_D_01>The Colonial Fleet has responded to {0}'s request and is providing disaster relief supplies.</DMSNF_ColonialOffice_Marquee_NEWS_D_01>
+  <!-- [D | Army | Friendly | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_D_02>Colonial Army {0} has responded to {1}'s request and allocated medical supplies and daily necessities.</DMSNF_ColonialOffice_Marquee_NEWS_D_02>
+  <!-- [F | Fleet | Friendly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_F_01>The Colonial Fleet and {0} have reached a long-term collaborative framework on regional order maintenance.</DMSNF_ColonialOffice_Marquee_NEWS_F_01>
+  <!-- [F | Army | Friendly | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_F_02>Colonial Army {0} and {1} have reached a temporary cooperation agreement on border civilian safety.</DMSNF_ColonialOffice_Marquee_NEWS_F_02>
+  <!-- [H | Fleet | Friendly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_H_01>{0} has proactively assisted the Colonial Fleet in regional order reconstruction efforts.</DMSNF_ColonialOffice_Marquee_NEWS_H_01>
+  <!-- [H | Army | Friendly | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_H_02>{1} has proactively assisted Colonial Army {0} in post-disaster community reconstruction efforts.</DMSNF_ColonialOffice_Marquee_NEWS_H_02>
+
+  <!-- ── Neutral pool (11) ── -->
+  <!-- [B | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_04>Colonial Army {0} conducted a routine order patrol of {1}; no anomalies were detected.</DMSNF_ColonialOffice_Marquee_NEWS_B_04>
+  <!-- [E | Fleet | Neutral | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_E_01>The Colonial Fleet has incorporated {0}'s industrial system into the standardization upgrade program.</DMSNF_ColonialOffice_Marquee_NEWS_E_01>
+  <!-- [E | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_E_02>With Colonial Fleet assistance, Colonial Army {0} has integrated {1}'s local security forces into the collaborative system.</DMSNF_ColonialOffice_Marquee_NEWS_E_02>
+  <!-- [G | Fleet | Neutral | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_G_01>The civilian communication network between the Colonial Fleet and {0} completed synchronization upgrade this cycle.</DMSNF_ColonialOffice_Marquee_NEWS_G_01>
+  <!-- [G | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_G_02>Public service channel reports that the collaborative service hotline between Colonial Army {0} and {1} has completed upgrade.</DMSNF_ColonialOffice_Marquee_NEWS_G_02>
+  <!-- [I | Fleet | Neutral | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_I_01>The collaborative communication line between the Colonial Fleet and {0} has completed routine maintenance upgrade.</DMSNF_ColonialOffice_Marquee_NEWS_I_01>
+  <!-- [I | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_I_02>Frontline reports indicate that grassroots collaborative units of Colonial Army {0} and {1} have completed deployment testing.</DMSNF_ColonialOffice_Marquee_NEWS_I_02>
+  <!-- [J | Fleet | Neutral | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_J_01>The Colonial Fleet administrative liaison station near {0} has completed routine work coordination.</DMSNF_ColonialOffice_Marquee_NEWS_J_01>
+  <!-- [J | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_J_02>Colonial Army {0} livelihood service station near {1} has completed its quarterly inspection.</DMSNF_ColonialOffice_Marquee_NEWS_J_02>
+  <!-- [K | Fleet | Neutral | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_K_01>The Colonial Fleet has accepted {0}'s assistance application regarding industrial waste treatment technology.</DMSNF_ColonialOffice_Marquee_NEWS_K_01>
+  <!-- [K | Army | Neutral | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_K_02>Colonial Army {0} stability maintenance department has accepted {1}'s application for regional security cooperation.</DMSNF_ColonialOffice_Marquee_NEWS_K_02>
+
+  <!-- ── Hostile pool (3) ── -->
+  <!-- [B | Fleet | Hostile | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_01>The Colonial Fleet imposes non-contact trade restrictions on {0} under Convention provisions.</DMSNF_ColonialOffice_Marquee_NEWS_B_01>
+  <!-- [B | Fleet | Hostile | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_05>The Colonial Fleet issues a security bulletin, placing {0} on the regional cooperation restriction list.</DMSNF_ColonialOffice_Marquee_NEWS_B_05>
+  <!-- [B | Army | Hostile | {0}=DMS, {1}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_02>{0} encountered armed resistance from {1} during a defense deployment; a standoff has developed.</DMSNF_ColonialOffice_Marquee_NEWS_B_02>
+
+  <!-- ── PirateOnly pool (2) ── -->
+  <!-- [B | Fleet | PirateOnly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_03>Colonial Fleet bulletin: {0} is suspected of unauthorized deployment of main battle-grade heavy mech armaments; the Fleet has sent a formal request for explanation.</DMSNF_ColonialOffice_Marquee_NEWS_B_03>
+  <!-- [B | Fleet | PirateOnly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_06>Colonial Fleet bulletin: {0} has recently conducted armed raiding activities across multiple regions; settlements should remain vigilant.</DMSNF_ColonialOffice_Marquee_NEWS_B_06>
+
+  <!-- ── RenegadesOnly pool (2, RenegadeClan integration) ── -->
+  <!-- [A | Fleet | RenegadesOnly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_03>Colonial Fleet surveillance network has detected {0} illicitly activating sealed technologies banned by the Convention; the Colonial Fleet has issued an arrest warrant.</DMSNF_ColonialOffice_Marquee_NEWS_A_03>
+  <!-- [A | Fleet | RenegadesOnly | {0}=other faction] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_04>The Colonial Fleet security division confirms that {0}'s illicit technology proliferation has posed a substantial threat to regional stability; the Fleet will take further measures.</DMSNF_ColonialOffice_Marquee_NEWS_A_04>
+
+  <DMSNF_ColonialOffice_UrlBar_Back>&lt; Back</DMSNF_ColonialOffice_UrlBar_Back>
+
+  <DMSNF_ColonialOffice_UrlBar_BackTip>Go back to the previous view (tabs and home landing/duty officer)</DMSNF_ColonialOffice_UrlBar_BackTip>
+
+  <DMSNF_ColonialOffice_UrlBar_Home>⌂ Home</DMSNF_ColonialOffice_UrlBar_Home>
+
+  <DMSNF_ColonialOffice_UrlBar_HomeTip>Go home and clear browsing history</DMSNF_ColonialOffice_UrlBar_HomeTip>
+
+  <DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>Already on the home landing view</DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>
+
+  <DMSNF_ColonialOffice_UrlBar_Close>Close</DMSNF_ColonialOffice_UrlBar_Close>
+
+  <DMSNF_ColonialOffice_UrlBar_CloseTip>Close the colonial office</DMSNF_ColonialOffice_UrlBar_CloseTip>
+
+  <!-- ══ Main navigation tabs ══ -->
+  <DMSNF_ColonialOffice_Nav_Home>Home</DMSNF_ColonialOffice_Nav_Home>
+
+  <DMSNF_ColonialOffice_Nav_QualificationLicense>Qualifications</DMSNF_ColonialOffice_Nav_QualificationLicense>
+
+  <DMSNF_ColonialOffice_Nav_MaterialAllocation>Materiel ration</DMSNF_ColonialOffice_Nav_MaterialAllocation>
+
+  <DMSNF_ColonialOffice_Nav_TaskUndertaking>Contracts</DMSNF_ColonialOffice_Nav_TaskUndertaking>
+
+  <DMSNF_ColonialOffice_Nav_PeriodicProcurement>Chartered procurement</DMSNF_ColonialOffice_Nav_PeriodicProcurement>
+
+  <DMSNF_ColonialOffice_Nav_FleetSupport>Fleet support</DMSNF_ColonialOffice_Nav_FleetSupport>
+
+  <DMSNF_ColonialOffice_Materiel_Cat_TechnicalDocuments>Technical documents</DMSNF_ColonialOffice_Materiel_Cat_TechnicalDocuments>
+  <DMSNF_ColonialOffice_Materiel_Cat_FoodAndDrug>Food &amp; medicine</DMSNF_ColonialOffice_Materiel_Cat_FoodAndDrug>
+  <DMSNF_ColonialOffice_Materiel_Cat_RawMaterials>Raw materials</DMSNF_ColonialOffice_Materiel_Cat_RawMaterials>
+  <DMSNF_ColonialOffice_Materiel_Cat_Fabric>Textiles</DMSNF_ColonialOffice_Materiel_Cat_Fabric>
+  <DMSNF_ColonialOffice_Materiel_Cat_ManufacturingEngineering>Manufacturing &amp; engineering</DMSNF_ColonialOffice_Materiel_Cat_ManufacturingEngineering>
+  <DMSNF_ColonialOffice_Materiel_Cat_WeaponsAndAmmo>Weapons &amp; ammunition</DMSNF_ColonialOffice_Materiel_Cat_WeaponsAndAmmo>
+  <DMSNF_ColonialOffice_Materiel_Cat_Weapons>Weapons</DMSNF_ColonialOffice_Materiel_Cat_Weapons>
+  <DMSNF_ColonialOffice_Materiel_Cat_Ammo>Ammunition</DMSNF_ColonialOffice_Materiel_Cat_Ammo>
+
+  <DMSNF_ColonialOffice_Materiel_Catalog_Empty>No materiel available in this category</DMSNF_ColonialOffice_Materiel_Catalog_Empty>
+  <DMSNF_ColonialOffice_Materiel_Catalog_EmptyHint>Stock levels may refresh with fleet supply cycles.</DMSNF_ColonialOffice_Materiel_Catalog_EmptyHint>
+  <DMSNF_ColonialOffice_Materiel_QuotaPerPiece>quota/unit</DMSNF_ColonialOffice_Materiel_QuotaPerPiece>
+  <DMSNF_ColonialOffice_Materiel_QuotaShortfall>Insufficient quota</DMSNF_ColonialOffice_Materiel_QuotaShortfall>
+  <DMSNF_ColonialOffice_Materiel_RemainingAllowance>Cycle remaining: {0} / {1}</DMSNF_ColonialOffice_Materiel_RemainingAllowance>
+  <DMSNF_ColonialOffice_Materiel_NextRestock>Next restock: {0}</DMSNF_ColonialOffice_Materiel_NextRestock>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockPeriodic>Colonial fleet logistics has completed the periodic materiel restock.</DMSNF_ColonialOffice_Materiel_Msg_RestockPeriodic>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockCertGrant>Qualification granted; materiel allowance restocked to the new cap.</DMSNF_ColonialOffice_Materiel_Msg_RestockCertGrant>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockDev>[Dev] Forced materiel allowance restock.</DMSNF_ColonialOffice_Materiel_Msg_RestockDev>
+  <DMSNF_ColonialOffice_Materiel_Msg_AllowanceMismatch>Insufficient cycle allowance; order cancelled.</DMSNF_ColonialOffice_Materiel_Msg_AllowanceMismatch>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_Single>Requires CPCB credential: {0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_Single>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AnyOf>Requires one of these CPCB credentials: {0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AnyOf>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AllOf>Requires all of these CPCB credentials: {0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AllOf>
+  <DMSNF_ColonialOffice_Materiel_Category_AllLockedHint>Nothing in this category can be requested with your current CPCB credentials.</DMSNF_ColonialOffice_Materiel_Category_AllLockedHint>
+  <DMSNF_ColonialOffice_Materiel_Btn_Add>Add</DMSNF_ColonialOffice_Materiel_Btn_Add>
+  <DMSNF_ColonialOffice_Materiel_Btn_Submit>Submit request</DMSNF_ColonialOffice_Materiel_Btn_Submit>
+
+  <DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Title>Bulk quantity</DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Title>
+  <DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Body>Hold Shift or Ctrl while clicking ± to adjust quantity in bulk.</DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Body>
+
+  <DMSNF_ColonialOffice_Materiel_Cart_Title>Requisition slip</DMSNF_ColonialOffice_Materiel_Cart_Title>
+  <DMSNF_ColonialOffice_Materiel_Cart_QuotaLabel>Quota balance:</DMSNF_ColonialOffice_Materiel_Cart_QuotaLabel>
+  <DMSNF_ColonialOffice_Materiel_Cart_Empty>Requisition list is empty</DMSNF_ColonialOffice_Materiel_Cart_Empty>
+  <DMSNF_ColonialOffice_Materiel_Cart_EmptyHint>Select items from the catalogue on the left.</DMSNF_ColonialOffice_Materiel_Cart_EmptyHint>
+  <DMSNF_ColonialOffice_Materiel_Cart_LineSubtotal>= {0} quota</DMSNF_ColonialOffice_Materiel_Cart_LineSubtotal>
+  <DMSNF_ColonialOffice_Materiel_Cart_TotalLine>Total quota cost: {0}</DMSNF_ColonialOffice_Materiel_Cart_TotalLine>
+  <DMSNF_ColonialOffice_Materiel_Cart_RemainingPreview>Balance after request: {0}</DMSNF_ColonialOffice_Materiel_Cart_RemainingPreview>
+
+  <DMSNF_ColonialOffice_Materiel_Msg_SelectDropSite>Choose where incoming supply pods should land on the map.</DMSNF_ColonialOffice_Materiel_Msg_SelectDropSite>
+  <DMSNF_ColonialOffice_Materiel_Msg_DropDispatched>Supply pods dispatched.</DMSNF_ColonialOffice_Materiel_Msg_DropDispatched>
+  <DMSNF_ColonialOffice_Materiel_Msg_NoMap>No map available; cannot fulfill request.</DMSNF_ColonialOffice_Materiel_Msg_NoMap>
+  <DMSNF_ColonialOffice_Materiel_Msg_InvalidDropSite>The landing map or location is no longer valid. Submit the order again and choose a landing site.</DMSNF_ColonialOffice_Materiel_Msg_InvalidDropSite>
+  <DMSNF_ColonialOffice_Materiel_Msg_QuotaMismatch>Quota state mismatch; order cancelled.</DMSNF_ColonialOffice_Materiel_Msg_QuotaMismatch>
+  <DMSNF_ColonialOffice_Materiel_Msg_NoThingsResolved>No items could be generated; order cancelled.</DMSNF_ColonialOffice_Materiel_Msg_NoThingsResolved>
+  <DMSNF_ColonialOffice_Materiel_Msg_ThickRoof>Cannot land under thick overhead mountain.</DMSNF_ColonialOffice_Materiel_Msg_ThickRoof>
+  <DMSNF_ColonialOffice_Materiel_Designator_Label>Fleet supply drop</DMSNF_ColonialOffice_Materiel_Designator_Label>
+  <DMSNF_ColonialOffice_Materiel_Designator_Desc>Choose a cell where colonial fleet supply pods will touch down.</DMSNF_ColonialOffice_Materiel_Designator_Desc>
+
+  <DMSNF_ColonialOffice_Materiel_Confirm_Title>Confirm materiel request</DMSNF_ColonialOffice_Materiel_Confirm_Title>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Line>{0} ×{1} — +{2} quota</DMSNF_ColonialOffice_Materiel_Confirm_Line>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Total>Total quota cost: {0}</DMSNF_ColonialOffice_Materiel_Confirm_Total>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Outro>Materiel will be delivered to the colony immediately. Submit?</DMSNF_ColonialOffice_Materiel_Confirm_Outro>
+  <DMSNF_ColonialOffice_Materiel_ConfirmBtn_OK>Confirm</DMSNF_ColonialOffice_Materiel_ConfirmBtn_OK>
+  <DMSNF_ColonialOffice_Materiel_ConfirmBtn_Cancel>Cancel</DMSNF_ColonialOffice_Materiel_ConfirmBtn_Cancel>
+
+  <!-- ══ Task undertaking · board UI ══ -->
+  <DMSNF_ColonialOffice_Tasks_BoardHeader>› Job board</DMSNF_ColonialOffice_Tasks_BoardHeader>
+  <DMSNF_ColonialOffice_Tasks_NextRefresh>Next postings: {0}</DMSNF_ColonialOffice_Tasks_NextRefresh>
+  <DMSNF_ColonialOffice_Tasks_EmptyTitle>› No postings available</DMSNF_ColonialOffice_Tasks_EmptyTitle>
+  <DMSNF_ColonialOffice_Tasks_EmptyDesc>Wait for the next fleet dispatch cycle.</DMSNF_ColonialOffice_Tasks_EmptyDesc>
+  <DMSNF_ColonialOffice_Tasks_NoBoard>Commission board failed to load.</DMSNF_ColonialOffice_Tasks_NoBoard>
+  <DMSNF_ColonialOffice_Tasks_DraftLabel>DRAFT-ORDER #{0}</DMSNF_ColonialOffice_Tasks_DraftLabel>
+  <DMSNF_ColonialOffice_Tasks_SummaryHeader>── Dispatch summary ──</DMSNF_ColonialOffice_Tasks_SummaryHeader>
+  <DMSNF_ColonialOffice_Tasks_EstReward>› Estimated base payout</DMSNF_ColonialOffice_Tasks_EstReward>
+  <DMSNF_ColonialOffice_Tasks_PublishBtn>› Publish to operations net</DMSNF_ColonialOffice_Tasks_PublishBtn>
+  <DMSNF_ColonialOffice_Tasks_Disclaimer>After publishing, open the Quests tab to review and formally accept.</DMSNF_ColonialOffice_Tasks_Disclaimer>
+  <DMSNF_ColonialOffice_Tasks_PublishNoSelection>Select a posting first.</DMSNF_ColonialOffice_Tasks_PublishNoSelection>
+  <DMSNF_ColonialOffice_Tasks_PublishMissingDef>Quest script {0} is missing; cannot publish.</DMSNF_ColonialOffice_Tasks_PublishMissingDef>
+  <DMSNF_ColonialOffice_Tasks_PublishFailed>Quest publication failed. Automatic attempts have stopped. Check the error log; after resolving the issue, you can click publish again.</DMSNF_ColonialOffice_Tasks_PublishFailed>
+  <DMSNF_ColonialOffice_Tasks_PublishRegisteredWithError>The quest was registered, but subsequent initialization, faction linking, or notification failed. This commission will not be published again. Check the quest list and error log.</DMSNF_ColonialOffice_Tasks_PublishRegisteredWithError>
+  <DMSNF_ColonialOffice_Tasks_PublishMapUnavailable>The original map for this commission cannot be confirmed (it was removed or the old record has no map identity). Please wait for the commission board to refresh and select a new commission.</DMSNF_ColonialOffice_Tasks_PublishMapUnavailable>
+
+  <!-- Task undertaking · DMS mod -->
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowTitle>Fleet paperwork detail</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowTitle>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowType>clerical / paperwork</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowType>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowDifficulty>Threat points {0}</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_SummaryBody>Fleet logistics issues a paperwork and registry duty. The colonial army is short-handed; this detail is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_EstReward>Quota settled per quest</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_EstReward>
+
+  <!-- Task undertaking · combat / expedition -->
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowTitle>Sweep: bandit camp</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowTitle>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowType>expedition / opportunity site</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowType>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowDifficulty>Threat points {0}</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_SummaryBody>A caller requests clearance of a bandit camp. Army patrols cannot cover the area; the posting is forwarded to your colony for a volunteer expedition. Reference: {0} pts.</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_EstReward>Combat pay, settled per quest</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_EstReward>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowTitle>Bandit camp clearance</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowType>combat / site clearance</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowType>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_SummaryBody>A caller reports an active bandit camp within combat radius. The colonial army is stretched thin; this clearance task is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_EstReward>Combat pay; salvage is yours</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_EstReward>
+
+  <!-- Task undertaking · rescue -->
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowTitle>Shuttle crash rescue</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowType>rescue / recovery</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowType>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_SummaryBody>A fleet auxiliary shuttle has crashed in your sector; survivors broadcast an emergency distress. Army rescue cannot respond; the signal is forwarded to your colony for a volunteer rescue. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_EstReward>Gratuity and medical stipend</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_EstReward>
+
+  <!-- Task undertaking · logistics -->
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowTitle>Personnel secondment</DMSNF_ColonialOffice_Commission_PawnLend_RowTitle>
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowType>personnel / temporary secondment</DMSNF_ColonialOffice_Commission_PawnLend_RowType>
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_PawnLend_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_PawnLend_SummaryBody>Fleet Command requests temporary secondment of colonists for support duties. The colonial army cannot refuse the task; the request is forwarded to your colony to accept or decline. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_PawnLend_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_PawnLend_EstReward>Honors and material thanks</DMSNF_ColonialOffice_Commission_PawnLend_EstReward>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowTitle>Pollution drop — wastepacks</DMSNF_ColonialOffice_Commission_PollutionDump_RowTitle>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowType>logistics / hazardous transfer</DMSNF_ColonialOffice_Commission_PollutionDump_RowType>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_PollutionDump_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_SummaryBody>The DMS_Army faction leader needs to offload toxic wastepacks; fleet storage is full and requests a transport-pod drop to your colony for refrigerated handling. Unfrozen wastepacks dissolve over time and pollute terrain. Reference: {0} pts.</DMSNF_ColonialOffice_Commission_PollutionDump_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_EstReward>Item payout scaled from threat points after the drop</DMSNF_ColonialOffice_Commission_PollutionDump_EstReward>
+
+  <!-- Task undertaking · hospitality -->
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowTitle>Temporary animal holding</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowType>animal care / custody</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_SummaryBody>A fleet-affiliated unit asks to board animals during redeployment. The army has no suitable holding; the request is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_Hospitality_Animals_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_EstReward>Custody stipend; bonus if all survive</DMSNF_ColonialOffice_Commission_Hospitality_Animals_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowTitle>Transient lodging</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowType>welfare / hosting</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_SummaryBody>Fleet-affiliated travelers need short-term lodging. Army camp capacity is full; the hosting request is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_EstReward>Hosting stipend; some may stay</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowTitle>Prisoner custody transfer</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowType>security / detention</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_SummaryBody>Fleet MPs need cells for prisoners awaiting tribunal. Army brigs are full; the request is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_EstReward>Security pay per head</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowTitle>Refugee relief</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowType>humanitarian / asylum</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_SummaryBody>The Bureau authorizes temporary asylum for displaced persons. Army refugee sites are over capacity; the request is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_EstReward>Humanitarian stipend; some may settle</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_EstReward>
+
+  <!-- Task undertaking · threat reward (ThreatReward) -->
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowTitle>Environmental anomaly — supply drop</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowType>containment / anomaly response</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_SummaryBody>A caller in the area claims they will activate an environmental hazard device against a threat. The colonial army cannot respond; the distress signal is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_EstReward>Supplies scaled to severity</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowTitle>Environmental Anomaly — Personnel Reinforcement</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowType>Containment / Anomaly Response</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_SummaryBody>A caller in the area requests aid, claiming they will activate an "environmental hazard" device. Colonial army assets are stretched too thin to respond. This distress call is forwarded to your colony for voluntary action. Reference difficulty: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_EstReward>Caller requests to join your colony</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowTitle>Manhunter swarm — supply drop</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowType>defense / manhunter clearance</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_SummaryBody>A caller claims they are being hunted by enraged animals. The colonial army cannot respond; the distress signal is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_EstReward>Supplies scaled to swarm size</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowTitle>Manhunter Swarm — Personnel Reinforcement</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowType>Defense / Swarm Clearance</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_SummaryBody>A caller in the area requests aid, claiming they are being hunted by a group of animals. Colonial army assets are stretched too thin to respond. This distress call is forwarded to your colony for voluntary action. Reference difficulty: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_EstReward>Caller requests to join your colony</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowTitle>Mechanoid drop pods — standard pay</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowType>defense / mech interdiction</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_SummaryBody>The fleet early-warning net detects incoming mechanoid drop pods. Intercept capacity is insufficient; this task is forwarded to your colony for volunteer defense. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_EstReward>Standard combat compensation</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowTitle>Unidentified Threat — Personnel Reinforcement</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowType>Defense / Unknown Contact</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_SummaryBody>A caller in the area requests aid and shelter but refuses to explain why. Our assessment: the risk is real though its nature is unclear. The distress call is forwarded to the colony for discretionary intervention. Reference difficulty: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_EstReward>Caller requests to join your colony</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowTitle>Hostile raid — standard pay</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowType>defense / raid response</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_SummaryBody>A caller claims they are under an organized hostile raid. The colonial army cannot spare forces; the distress signal is forwarded to your colony for volunteer defense. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_EstReward>Standard combat compensation</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowTitle>Multi-Faction Raid — Personnel Reinforcement</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowType>Defense / Multi-Vector Raid</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_SummaryBody>A caller in the area requests aid, claiming they are being hunted by two hostile groups at once. After a comprehensive assessment, the distress call is forwarded to your colony for discretionary intervention. Reference difficulty: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_EstReward>Caller requests to join your colony</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowTitle>Hostile site threat — supply drop</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowType>expedition / site clearance</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_SummaryBody>A caller claims they are fleeing a hostile site and need aid. The colonial army cannot respond; the signal is forwarded to your colony for a volunteer expedition. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_EstReward>Supplies scaled to site threat</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowTitle>External Site Threat — Personnel Reinforcement</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowType>Expedition / Site Neutralization</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_SummaryBody>A caller in the area requests aid, claiming they are escaping from a hostile faction site and seeking asylum. Colonial army assets are stretched too thin to respond. This distress call is forwarded to your colony for voluntary action. Reference difficulty: {0} pts.</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_EstReward>Caller requests to join your colony</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_EstReward>
+
+  <!-- Task undertaking · monuments (Royalty) -->
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowTitle>Fleet monument construction</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowTitle>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowType>construction / monument</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowType>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_SummaryBody>The Bureau commissions a monument. Army engineers are committed elsewhere; the build order is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_EstReward>Construction stipend; bonus on completion</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_EstReward>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowTitle>Fleet monument — timed guard</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowTitle>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowType>construction / monument defense</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowType>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowDifficulty>Threat: {0} pts</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_SummaryBody>The Bureau commissions a monument that must be defended from interference. Army guard rotations are full; the build-and-hold order is forwarded to your colony for volunteers. Quota reference: {0} pts.</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_EstReward>Construction stipend; bonus if held</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_EstReward>
+  <DMSNF_ColonialOffice_Tasks_DetailSelectPrompt>Select a dispatch on the left to preview the brief.</DMSNF_ColonialOffice_Tasks_DetailSelectPrompt>
+  <DMSNF_ColonialOffice_Tasks_DetailSelectHint>Use the quests tab for full objectives and accepted quests.</DMSNF_ColonialOffice_Tasks_DetailSelectHint>
+
+  <DMSNF_ColonialOffice_Contract_ExpectedHeader>Expected entitlements</DMSNF_ColonialOffice_Contract_ExpectedHeader>
+
+  <DMSNF_ColonialOffice_Contract_SilverGain>Silver yield:</DMSNF_ColonialOffice_Contract_SilverGain>
+
+  <DMSNF_ColonialOffice_Contract_QuotaGain>Quota points:</DMSNF_ColonialOffice_Contract_QuotaGain>
+
+  <DMSNF_ColonialOffice_Contract_MilitaryGain>Military support points:</DMSNF_ColonialOffice_Contract_MilitaryGain>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Label>Military support recipient</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Label>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Unassigned>Unassigned</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Unassigned>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_DefaultSuffix>(default)</DMSNF_ColonialOffice_Contract_MilitaryRecipient_DefaultSuffix>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Tip>Assign the colonist who receives military support points (honor) for this chartered procurement. Selection saves immediately; if unassigned, payout uses the negotiator, then faction leader, then the first eligible colonist.</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Tip>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_NoEligible>No available colonist with the Royalty component</DMSNF_ColonialOffice_Contract_MilitaryRecipient_NoEligible>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Invalid>{0} no longer qualifies as the chartered procurement military support recipient. Please assign a new recipient.</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Invalid>
+
+  <DMSNF_ColonialOffice_Contract_MonitorTitle>Procurement status</DMSNF_ColonialOffice_Contract_MonitorTitle>
+
+  <DMSNF_ColonialOffice_Contract_PreviewRowSilver>Silver</DMSNF_ColonialOffice_Contract_PreviewRowSilver>
+  <DMSNF_ColonialOffice_Contract_PreviewRowQuota>Quota points</DMSNF_ColonialOffice_Contract_PreviewRowQuota>
+
+  <DMSNF_ColonialOffice_Contract_SplitPanelTitle>Procurement entitlements</DMSNF_ColonialOffice_Contract_SplitPanelTitle>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplit>Confirm entitlement split</DMSNF_ColonialOffice_Contract_ConfirmSplit>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitTitle>Confirm procurement entitlement split</DMSNF_ColonialOffice_Contract_ConfirmSplitTitle>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitBody>Save this entitlement split as silver {0}% · quota {1}% · honor {2}%?</DMSNF_ColonialOffice_Contract_ConfirmSplitBody>
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitBody_TwoWay>Save this entitlement split as silver {0}% · quota {1}%?</DMSNF_ColonialOffice_Contract_ConfirmSplitBody_TwoWay>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitOK>Confirm</DMSNF_ColonialOffice_Contract_ConfirmSplitOK>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitCancel>Cancel</DMSNF_ColonialOffice_Contract_ConfirmSplitCancel>
+
+  <!-- ══ Qualifications page · shared UI ══ -->
+  <DMSNF_ColonialOffice_Qualification_NoGameState>Cannot read save components (unexpected).</DMSNF_ColonialOffice_Qualification_NoGameState>
+  <DMSNF_ColonialOffice_Qualification_RecordsHeader>› Assessment log</DMSNF_ColonialOffice_Qualification_RecordsHeader>
+  <DMSNF_ColonialOffice_Qualification_Section_Description>── Assessment brief ──</DMSNF_ColonialOffice_Qualification_Section_Description>
+  <DMSNF_ColonialOffice_Qualification_Section_Requirements>── Requirements ──</DMSNF_ColonialOffice_Qualification_Section_Requirements>
+  <DMSNF_ColonialOffice_Qualification_Section_Benefits>── Unlocks when granted ──</DMSNF_ColonialOffice_Qualification_Section_Benefits>
+  <DMSNF_ColonialOffice_Qualification_Status_Certified>● Certified</DMSNF_ColonialOffice_Qualification_Status_Certified>
+  <DMSNF_ColonialOffice_Qualification_Status_PendingReview>● Ready to apply</DMSNF_ColonialOffice_Qualification_Status_PendingReview>
+  <DMSNF_ColonialOffice_Qualification_Status_NotMet>● Requirements not met</DMSNF_ColonialOffice_Qualification_Status_NotMet>
+  <DMSNF_ColonialOffice_Qualification_GrantedNotice>This credential was already recorded by the fleet.</DMSNF_ColonialOffice_Qualification_GrantedNotice>
+  <DMSNF_ColonialOffice_Qualification_ApplyHint_NotMet>Meet all requirements before applying.</DMSNF_ColonialOffice_Qualification_ApplyHint_NotMet>
+  <DMSNF_ColonialOffice_Qualification_NoAuditScope>No valid audit scope found (missing player settlement map).</DMSNF_ColonialOffice_Qualification_NoAuditScope>
+  <DMSNF_ColonialOffice_Qualification_ApplyButton>› Request assessment</DMSNF_ColonialOffice_Qualification_ApplyButton>
+  <DMSNF_ColonialOffice_Qualification_ApplyButton_Blocked>› Requirements not met</DMSNF_ColonialOffice_Qualification_ApplyButton_Blocked>
+  <DMSNF_ColonialOffice_Qualification_ConfirmApply_Title>Confirm assessment request</DMSNF_ColonialOffice_Qualification_ConfirmApply_Title>
+  <DMSNF_ColonialOffice_Qualification_ConfirmApply_Body>The fleet will add {0} to your colony faction CPCB record (shared on every map). Continue?</DMSNF_ColonialOffice_Qualification_ConfirmApply_Body>
+  <DMSNF_ColonialOffice_Qualification_Msg_Applied>Added to faction record: {0}</DMSNF_ColonialOffice_Qualification_Msg_Applied>
+  <DMSNF_ColonialOffice_Qualification_ExpandRequirements>[Show all requirements]</DMSNF_ColonialOffice_Qualification_ExpandRequirements>
+  <DMSNF_ColonialOffice_Qualification_CollapseRequirements>[Collapse]</DMSNF_ColonialOffice_Qualification_CollapseRequirements>
+
+  <!-- Qualifications · industrial audit base (intro only; no in-page panel) -->
+  <DMSNF_ColonialOffice_AuditBase_Intro_Title>Multiple settlements</DMSNF_ColonialOffice_AuditBase_Intro_Title>
+  <DMSNF_ColonialOffice_AuditBase_Intro_Body>You have more than one player settlement. The industrial audit primary base defines on-site check scope (see the header chip for the current name). CPCB credentials are faction-global and shared on every map; the primary base and annex maps only affect whether on-site requirements are met.</DMSNF_ColonialOffice_AuditBase_Intro_Body>
+  <DMSNF_ColonialOffice_AnnexMaps_Title>Annex maps</DMSNF_ColonialOffice_AnnexMaps_Title>
+  <DMSNF_ColonialOffice_AnnexMaps_Hint>The industrial audit primary base is stored in your save. Here you only tick extra maps that count as part of the same base. Buildings and colonists on ticked maps are merged into CPCB on-site checks.</DMSNF_ColonialOffice_AnnexMaps_Hint>
+  <DMSNF_ColonialOffice_AnnexMaps_ListHeader>── Available annex maps ──</DMSNF_ColonialOffice_AnnexMaps_ListHeader>
+  <DMSNF_ColonialOffice_AnnexMaps_Empty>No annex maps are available yet. Place colonist buildings or pawns on a separate map to list it here.</DMSNF_ColonialOffice_AnnexMaps_Empty>
+  <DMSNF_ColonialOffice_AnnexMaps_PocketTag>pocket map</DMSNF_ColonialOffice_AnnexMaps_PocketTag>
+
+  <!-- Qualifications · CPCB-BS -->
+  <DMSNF_ColonialOffice_Qualification_BS_LeftRowTitle>CPCB-BS self-sufficiency credential</DMSNF_ColonialOffice_Qualification_BS_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_MN_LeftRowTitle>CPCB-MN manufacturing credential</DMSNF_ColonialOffice_Qualification_MN_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_SE_LeftRowTitle>CPCB-SE special engineering credential</DMSNF_ColonialOffice_Qualification_SE_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_WP_LeftRowTitle>CPCB-WP arms production credential</DMSNF_ColonialOffice_Qualification_WP_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_PM_LeftRowTitle>CPCB-PM medical &amp; pharmaceutical credential</DMSNF_ColonialOffice_Qualification_PM_LeftRowTitle>
+
+  <DMSNF_ColonialOffice_Qualification_BS_Name>CPCB-BS · Self-sufficiency</DMSNF_ColonialOffice_Qualification_BS_Name>
+  <DMSNF_ColonialOffice_Qualification_BS_Description>Self-sufficiency (BS) certifies that the colony operates under conditions suitable for routine self-sustaining settlement. The fleet reviews the biome, operating duration, and total wealth of the primary settlement and any annexes under audit. The check passes if at least one settlement lies in an approved natural surface biome (sea ice, underground, and anomalous pocket biomes excluded), has been operating for at least 30 days, and holds total wealth exceeding 30,000 silver.</DMSNF_ColonialOffice_Qualification_BS_Description>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01>At least one settlement under audit must lie in a natural surface environment suitable for self-sufficiency (sea ice, underground, and anomalous pocket biomes are excluded)</DMSNF_ColonialOffice_Qualification_BS_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeHeader>Settlements currently under audit:</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeHeader>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeLine>› {0}: {1}</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeLine>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeEmpty>Could not read biome data for settlements under audit.</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeEmpty>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_02>Settlements under audit have been operating for at least 30 days (currently {0} days)</DMSNF_ColonialOffice_Qualification_BS_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_03>Total wealth of settlements under audit exceeds 30,000 silver (currently {0})</DMSNF_ColonialOffice_Qualification_BS_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_01>Unlocks basic raw materials and fabrics that require BS or any CPCB credential</DMSNF_ColonialOffice_Qualification_BS_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_02>+500 quota points on your first CPCB grant from Colonial Fleet Logistics (once per save)</DMSNF_ColonialOffice_Qualification_BS_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_03>+500 quota points per held CPCB branch on each season&apos;s first day (stacks with all five)</DMSNF_ColonialOffice_Qualification_BS_Benefit_03>
+
+  <!-- Qualifications · CPCB-MN -->
+  <DMSNF_ColonialOffice_Qualification_MN_Name>CPCB-MN · Manufacturing</DMSNF_ColonialOffice_Qualification_MN_Name>
+  <DMSNF_ColonialOffice_Qualification_MN_Description>Manufacturing (MN) certifies the colony's technical capabilities in electricity applications, machining, and metal forging, as well as its experience in intermediate parts production. The colony must have completed Electricity, Machining, and Smithing research, and produced at least 12 Stamponents. Passing this assessment certifies the industrial foundation for controlled metalworking and intermediate parts production, unlocking manufacturing-class materiel catalog entries.</DMSNF_ColonialOffice_Qualification_MN_Description>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_01>Research completed: Electricity</DMSNF_ColonialOffice_Qualification_MN_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_02>Research completed: Machining</DMSNF_ColonialOffice_Qualification_MN_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_03>Research completed: Smithing</DMSNF_ColonialOffice_Qualification_MN_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04>Stamponents crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_MN_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04_CE>Frag grenades crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_MN_Requirement_04_CE>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04_UnqualifiedNote>({0} below normal quality)</DMSNF_ColonialOffice_Qualification_MN_Requirement_04_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_01>Unlocks machining materiel catalog entries</DMSNF_ColonialOffice_Qualification_MN_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_02>+500 quota points on your first CPCB grant from Colonial Fleet Logistics (once per save)</DMSNF_ColonialOffice_Qualification_MN_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_03>+500 quota points per held CPCB branch on each season&apos;s first day (stacks with all five)</DMSNF_ColonialOffice_Qualification_MN_Benefit_03>
+
+  <!-- Qualifications · CPCB-SE -->
+  <DMSNF_ColonialOffice_Qualification_SE_Name>CPCB-SE · Special engineering</DMSNF_ColonialOffice_Qualification_SE_Name>
+  <DMSNF_ColonialOffice_Qualification_SE_Description>Special engineering (SE) certifies the colony's technical capabilities in precision assembly and wetware engineering. The colony must have completed Fabrication and Wetware Hypothesis research, produced at least 20 components, and crafted 500 Tungsteel. Passing this assessment certifies the capability for precision component manufacturing and wetware support work, unlocking special-engineering materiel catalog entries.</DMSNF_ColonialOffice_Qualification_SE_Description>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_01>Research completed: Fabrication</DMSNF_ColonialOffice_Qualification_SE_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_02>Research completed: Wetware Hypothesis</DMSNF_ColonialOffice_Qualification_SE_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_03>Components crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_SE_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_04>Tungsteel crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_SE_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_01>Unlocks special-engineering materiel catalog entries</DMSNF_ColonialOffice_Qualification_SE_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_02>+500 quota points on your first CPCB grant from Colonial Fleet Logistics (once per save)</DMSNF_ColonialOffice_Qualification_SE_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_03>+500 quota points per held CPCB branch on each season&apos;s first day (stacks with all five)</DMSNF_ColonialOffice_Qualification_SE_Benefit_03>
+
+  <!-- Qualifications · CPCB-WP -->
+  <DMSNF_ColonialOffice_Qualification_WP_Name>CPCB-WP · Arms production</DMSNF_ColonialOffice_Qualification_WP_Name>
+  <DMSNF_ColonialOffice_Qualification_WP_Description>Arms production (WP) certifies the colony's capabilities in pioneer, defense, and military equipment design, as well as standardized weapon production. The colony must have completed Pioneer Equipment, Defense Equipment, and Military Equipment research, and produced at least 2 Riot LMGs. Passing this assessment certifies the industrial conditions for standard weapon and ammunition sustainment, unlocking arms-class materiel catalog entries.</DMSNF_ColonialOffice_Qualification_WP_Description>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_01>Research completed: Pioneer Equipment</DMSNF_ColonialOffice_Qualification_WP_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_02>Research completed: Defense Equipment</DMSNF_ColonialOffice_Qualification_WP_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_03>Research completed: Military Equipment</DMSNF_ColonialOffice_Qualification_WP_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_03_UnqualifiedNote>({0} below normal quality)</DMSNF_ColonialOffice_Qualification_WP_Requirement_03_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_04>Riot LMGs crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_WP_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_01>Research completed: Gunsmithing</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_02>Research completed: Smithing</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03>Bolt-action rifles crafted (normal quality or better): {0}/{1}</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03_UnqualifiedNote>({0} below normal quality)</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_04>.303 British ammunition crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_01>Unlocks arms and ammunition materiel catalog entries</DMSNF_ColonialOffice_Qualification_WP_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_02>+500 quota points on your first CPCB grant from Colonial Fleet Logistics (once per save)</DMSNF_ColonialOffice_Qualification_WP_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_03>+500 quota points per held CPCB branch on each season&apos;s first day (stacks with all five)</DMSNF_ColonialOffice_Qualification_WP_Benefit_03>
+
+  <!-- Qualifications · CPCB-PM -->
+  <DMSNF_ColonialOffice_Qualification_PM_Name>CPCB-PM · Medical &amp; pharma</DMSNF_ColonialOffice_Qualification_PM_Name>
+  <DMSNF_ColonialOffice_Qualification_PM_Description>Medical and pharmaceutical (PM) certifies the colony's capabilities in artificial fiber and drug synthesis, as well as Petri dish preparation. The colony must have completed Artificial Fiber and Drug Production research, and crafted at least 500 Petri dishes. Passing this assessment certifies the industrial conditions for pharmaceutical preparation and medical consumable supply, unlocking pharmaceutical-class materiel catalog entries.</DMSNF_ColonialOffice_Qualification_PM_Description>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_01>Research completed: Artificial Fiber</DMSNF_ColonialOffice_Qualification_PM_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_02>Research completed: Drug Production</DMSNF_ColonialOffice_Qualification_PM_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_03>Petri dishes crafted: {0}/{1}</DMSNF_ColonialOffice_Qualification_PM_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_01>Unlocks pharmaceutical and medical consumable catalog entries</DMSNF_ColonialOffice_Qualification_PM_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_02>+500 quota points on your first CPCB grant from Colonial Fleet Logistics (once per save)</DMSNF_ColonialOffice_Qualification_PM_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_03>+500 quota points per held CPCB branch on each season&apos;s first day (stacks with all five)</DMSNF_ColonialOffice_Qualification_PM_Benefit_03>
+
+  <DMSNF_ColonialOffice_Support_Channel_Trade>Trade liaison</DMSNF_ColonialOffice_Support_Channel_Trade>
+  <DMSNF_ColonialOffice_Support_Channel_Military>Military support</DMSNF_ColonialOffice_Support_Channel_Military>
+  <DMSNF_ColonialOffice_Support_Channel_Logistics>Logistics services</DMSNF_ColonialOffice_Support_Channel_Logistics>
+  <DMSNF_ColonialOffice_Support_Channel_External>External hire</DMSNF_ColonialOffice_Support_Channel_External>
+  <DMSNF_ColonialOffice_Trade_Title>› Issue trader caravan pass ({0})</DMSNF_ColonialOffice_Trade_Title>
+  <DMSNF_ColonialOffice_Support_Section_Combat>Combat reinforcement</DMSNF_ColonialOffice_Support_Section_Combat>
+  <DMSNF_ColonialOffice_Support_Section_FireSupport>Fire support</DMSNF_ColonialOffice_Support_Section_FireSupport>
+  <DMSNF_ColonialOffice_Support_Section_Logistics>Engineering labor</DMSNF_ColonialOffice_Support_Section_Logistics>
+  <DMSNF_ColonialOffice_Support_Combat_Title>Combat reinforcement</DMSNF_ColonialOffice_Support_Combat_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Cost>Goodwill -25</DMSNF_ColonialOffice_Support_Combat_Cost>
+  <DMSNF_ColonialOffice_Support_CombatPermit_NeedLevel>Requires support permit level {0} (current {1})</DMSNF_ColonialOffice_Support_CombatPermit_NeedLevel>
+  <DMSNF_ColonialOffice_Support_CombatPermit_InvalidCombo>This formation does not support this reinforcement scale</DMSNF_ColonialOffice_Support_CombatPermit_InvalidCombo>
+  <DMSNF_ColonialOffice_Support_Combat_Desc>Dispatch a ground combat detachment to the designated area. Composition and scale can be specified in the options below.</DMSNF_ColonialOffice_Support_Combat_Desc>
+  <DMSNF_ColonialOffice_Support_CompGroup_PickerLabel>› Combat group</DMSNF_ColonialOffice_Support_CompGroup_PickerLabel>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Short>Line</DMSNF_ColonialOffice_Support_CompGroup_Line_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Short>Assault</DMSNF_ColonialOffice_Support_CompGroup_Assault_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep_Short>Mobile</DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Short>Heavy</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line>Line detachment</DMSNF_ColonialOffice_Support_CompGroup_Line>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault>Assault detachment</DMSNF_ColonialOffice_Support_CompGroup_Assault>
+  <DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep>Mobile strike detachment</DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy>Heavy task detachment</DMSNF_ColonialOffice_Support_CompGroup_Heavy>
+  <DMSNF_ColonialOffice_Support_Tier_PickerLabel>› Reinforcement scale</DMSNF_ColonialOffice_Support_Tier_PickerLabel>
+  <DMSNF_ColonialOffice_Support_Tier_Light>Light 1200</DMSNF_ColonialOffice_Support_Tier_Light>
+  <DMSNF_ColonialOffice_Support_Tier_Standard>Standard 4000</DMSNF_ColonialOffice_Support_Tier_Standard>
+  <DMSNF_ColonialOffice_Support_Tier_Heavy>Heavy 8000</DMSNF_ColonialOffice_Support_Tier_Heavy>
+  <DMSNF_ColonialOffice_Support_CurrentSelection_Label>Selected: {0}</DMSNF_ColonialOffice_Support_CurrentSelection_Label>
+  <DMSNF_ColonialOffice_Support_CompGroup_SummaryLabel>Composition summary</DMSNF_ColonialOffice_Support_CompGroup_SummaryLabel>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Name>Name</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Name>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Role>Role</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Count>Count</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Count>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableEmpty>No roster entries at this scale</DMSNF_ColonialOffice_Support_CompGroup_TableEmpty>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_0_Role>Shield wall</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_1_Role>Line filler</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_2_Role>Recon</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_0_Role>Core firepower</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_1_Role>Assault platform</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_2_Role>Area suppression</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_3_Role>Assault</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_0_Role>Security</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_1_Role>Recon</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_2_Role>Suppression</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_0_Role>Security</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_1_Role>Recon</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_2_Role>Mobile firepower</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_3_Role>Assault platform</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_0_Role>Strategic assault</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_1_Role>Assault dragoon</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_2_Role>Heavy breaching</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_3_Role>Fire support</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_4_Role>Heavy IFV</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_4_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_5_Role>Heavy armor</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_5_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_6_Role>UAV</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_6_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_7_Role>Screening</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_7_Role>
+  <DMSNF_ColonialOffice_Support_FireSupport_Title>Fire support</DMSNF_ColonialOffice_Support_FireSupport_Title>
+  <DMSNF_ColonialOffice_Support_FireSupport_Cost>Quota -{0} quota points</DMSNF_ColonialOffice_Support_FireSupport_Cost>
+  <DMSNF_ColonialOffice_Support_FireSupport_Desc>Call fleet remote fire on a designated coordinate. Effects and coverage depend on the selected fire type.</DMSNF_ColonialOffice_Support_FireSupport_Desc>
+  <DMSNF_ColonialOffice_Support_FireSupport_PickerLabel>› Fire type</DMSNF_ColonialOffice_Support_FireSupport_PickerLabel>
+  <DMSNF_ColonialOffice_Support_FireSupport_Mortar>81mm mortar</DMSNF_ColonialOffice_Support_FireSupport_Mortar>
+  <DMSNF_ColonialOffice_Support_FireSupport_Artillery>155mm howitzer</DMSNF_ColonialOffice_Support_FireSupport_Artillery>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Label>› Shell type</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Label>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_HighExplosive>High-explosive</DMSNF_ColonialOffice_Support_FireSupport_Ammo_HighExplosive>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Incendiary>Incendiary</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Incendiary>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_EMP>EMP</DMSNF_ColonialOffice_Support_FireSupport_Ammo_EMP>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Smoke>Smoke</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Smoke>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Firefoam>Firefoam</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Firefoam>
+  <DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Mortar>Selected: 81mm mortar bombardment</DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Mortar>
+  <DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Artillery>Selected: 155mm howitzer bombardment</DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Artillery>
+  <DMSNF_ColonialOffice_Support_FireSupport_EffectLabel>Effect summary</DMSNF_ColonialOffice_Support_FireSupport_EffectLabel>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Spread>Spread radius</DMSNF_ColonialOffice_Support_FireSupport_Effect_Spread>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_SpreadValue>~{0} cells</DMSNF_ColonialOffice_Support_FireSupport_Effect_SpreadValue>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Burst>Burst count</DMSNF_ColonialOffice_Support_FireSupport_Effect_Burst>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_BurstValue>{0}–{1} rounds</DMSNF_ColonialOffice_Support_FireSupport_Effect_BurstValue>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_DamageType>Damage type</DMSNF_ColonialOffice_Support_FireSupport_Effect_DamageType>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Incendiary>Incendiary</DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Incendiary>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Explosive>High explosive</DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Explosive>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Duration>Duration</DMSNF_ColonialOffice_Support_FireSupport_Effect_Duration>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_DurationValue>~{0}–{1} s</DMSNF_ColonialOffice_Support_FireSupport_Effect_DurationValue>
+  <DMSNF_ColonialOffice_Support_Btn_RequestFire>Request fire mission</DMSNF_ColonialOffice_Support_Btn_RequestFire>
+  <DMSNF_ColonialOffice_Support_FireSupport_TargetingHint>Click a target location to confirm the fire mission</DMSNF_ColonialOffice_Support_FireSupport_TargetingHint>
+  <DMSNF_ColonialOffice_Support_Combat_Standard_Title>Standard tactical reinforcement</DMSNF_ColonialOffice_Support_Combat_Standard_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Standard_Cost>Goodwill -25</DMSNF_ColonialOffice_Support_Combat_Standard_Cost>
+  <DMSNF_ColonialOffice_Support_Combat_Reinforced_Title>Reinforced tactical reinforcement</DMSNF_ColonialOffice_Support_Combat_Reinforced_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Reinforced_Cost>Goodwill -25</DMSNF_ColonialOffice_Support_Combat_Reinforced_Cost>
+  <DMSNF_ColonialOffice_Support_Combat_Desc_Standard>Dispatch a standard combat detachment to the designated area in a coordinated-assault arrival. About 800–1000 combat points; composition depends on selected doctrine.</DMSNF_ColonialOffice_Support_Combat_Desc_Standard>
+  <DMSNF_ColonialOffice_Support_Combat_Desc_Reinforced>Additional strength beyond standard reinforcement, about 1200–1600 combat points. Currently fixed to heavy breakthrough doctrine (C), suited for frontal assault and high-intensity engagements.</DMSNF_ColonialOffice_Support_Combat_Desc_Reinforced>
+  <DMSNF_ColonialOffice_Support_Mortar_Desc>Call fleet mortar fire on a designated coordinate. Coverage and duration follow the active fire-support permit.</DMSNF_ColonialOffice_Support_Mortar_Desc>
+  <DMSNF_ColonialOffice_Support_Mortar_TargetingHint>Select strike coordinates on the map after requesting</DMSNF_ColonialOffice_Support_Mortar_TargetingHint>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A_Label>A Balanced</DMSNF_ColonialOffice_Support_CombatGroup_A_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A_Desc>Infantry · Support</DMSNF_ColonialOffice_Support_CombatGroup_A_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B_Label>B Recon</DMSNF_ColonialOffice_Support_CombatGroup_B_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B_Desc>Marksman · Infiltration</DMSNF_ColonialOffice_Support_CombatGroup_B_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C_Label>C Heavy</DMSNF_ColonialOffice_Support_CombatGroup_C_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C_Desc>Heavy armor · Breakthrough</DMSNF_ColonialOffice_Support_CombatGroup_C_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D_Label>D Assault</DMSNF_ColonialOffice_Support_CombatGroup_D_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D_Desc>Grenadier · Firepower</DMSNF_ColonialOffice_Support_CombatGroup_D_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard_Label>Standard</DMSNF_ColonialOffice_Support_CombatGroup_Standard_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard_Desc>Random pool</DMSNF_ColonialOffice_Support_CombatGroup_Standard_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_PickerLabel>› Doctrine selection</DMSNF_ColonialOffice_Support_CombatGroup_PickerLabel>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Fixed>Fixed doctrine</DMSNF_ColonialOffice_Support_CombatGroup_Fixed>
+  <DMSNF_ColonialOffice_Support_CombatGroup_DisabledTip>Cannot generate this detachment at current combat scale</DMSNF_ColonialOffice_Support_CombatGroup_DisabledTip>
+  <DMSNF_ColonialOffice_Support_Conditions_Header>› Current conditions</DMSNF_ColonialOffice_Support_Conditions_Header>
+  <DMSNF_ColonialOffice_Support_Cond_Ally_Ok>Allied</DMSNF_ColonialOffice_Support_Cond_Ally_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Ally_Fail>Not allied</DMSNF_ColonialOffice_Support_Cond_Ally_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Map_Ok>Map available</DMSNF_ColonialOffice_Support_Cond_Map_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Services_Ok>Logistics services available</DMSNF_ColonialOffice_Support_Cond_Services_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Map_Fail>No valid map</DMSNF_ColonialOffice_Support_Cond_Map_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Temp_Ok>Temperature acceptable</DMSNF_ColonialOffice_Support_Cond_Temp_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Temp_Fail>Temperature out of range</DMSNF_ColonialOffice_Support_Cond_Temp_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Cooldown_Ok>Cooldown clear</DMSNF_ColonialOffice_Support_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Cooldown_Fail>Cooldown remaining: {0}</DMSNF_ColonialOffice_Support_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Visitors_Ok>No threatening visitors</DMSNF_ColonialOffice_Support_Cond_Visitors_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Visitors_Fail>Hostile visitors present</DMSNF_ColonialOffice_Support_Cond_Visitors_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Faction_Ok>Fleet link online</DMSNF_ColonialOffice_Support_Cond_Faction_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Faction_Fail>Fleet link offline</DMSNF_ColonialOffice_Support_Cond_Faction_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Ok>Permit file loaded</DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Fail>Permit file missing</DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Ok>Title met ({0})</DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Fail>Title required: {0}</DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Ok>Quota sufficient</DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Fail>Insufficient quota (need {0} quota points, have {1} quota points)</DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Ok>Permit ready</DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Fail>Permit unavailable</DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Ok>Mortar cooldown clear</DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Fail>Mortar cooldown remaining: {0}</DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Ok>Howitzer permit file loaded</DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Fail>Howitzer permit file missing</DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Ok>Howitzer title met ({0})</DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Fail>Howitzer title required: {0}</DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Ok>Howitzer quota sufficient</DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Fail>Insufficient howitzer quota (need {0} quota points, have {1} quota points)</DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Ok>Howitzer permit ready</DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Fail>Howitzer permit unavailable</DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Ok>Howitzer cooldown clear</DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Fail>Howitzer cooldown remaining: {0}</DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_FireSupport_InvalidTarget>Cannot request fire mission there</DMSNF_ColonialOffice_Support_FireSupport_InvalidTarget>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A>A</DMSNF_ColonialOffice_Support_CombatGroup_A>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B>B</DMSNF_ColonialOffice_Support_CombatGroup_B>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C>C</DMSNF_ColonialOffice_Support_CombatGroup_C>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D>D</DMSNF_ColonialOffice_Support_CombatGroup_D>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard>Standard</DMSNF_ColonialOffice_Support_CombatGroup_Standard>
+  <DMSNF_ColonialOffice_Support_Mortar_Title>81mm mortar bombardment</DMSNF_ColonialOffice_Support_Mortar_Title>
+  <DMSNF_ColonialOffice_Support_Mortar_Cost>Quota -{0} quota points</DMSNF_ColonialOffice_Support_Mortar_Cost>
+  <DMSNF_ColonialOffice_Support_Worker_Title>Worker team (4 · 6 days)</DMSNF_ColonialOffice_Support_Worker_Title>
+  <DMSNF_ColonialOffice_Support_Worker_Cost>Quota {0} quota points</DMSNF_ColonialOffice_Support_Worker_Cost>
+  <DMSNF_ColonialOffice_Support_Worker_RemainingDays>{0} days remaining</DMSNF_ColonialOffice_Support_Worker_RemainingDays>
+  <DMSNF_ColonialOffice_Support_Trade_Empty>No trade caravan available for dispatch</DMSNF_ColonialOffice_Support_Trade_Empty>
+  <DMSNF_ColonialOffice_Support_Logistics_Empty>Worker team permit definition not loaded</DMSNF_ColonialOffice_Support_Logistics_Empty>
+  <DMSNF_ColonialOffice_Support_External_Empty>External hiring contract interface unresponsive</DMSNF_ColonialOffice_Support_External_Empty>
+  <DMSNF_ColonialOffice_Support_External_Title>External hiring contracts</DMSNF_ColonialOffice_Support_External_Title>
+  <DMSNF_ColonialOffice_Support_External_Desc>Hire additional armed personnel through fleet-certified third-party contractors. Contract terms, fees, and personnel management are handled independently by external brokers; the fleet does not intervene in contract execution.</DMSNF_ColonialOffice_Support_External_Desc>
+  <DMSNF_ColonialOffice_Support_External_Services_Label>› Available services</DMSNF_ColonialOffice_Support_External_Services_Label>
+  <DMSNF_ColonialOffice_Support_External_Service_Hire>Hire armed squad</DMSNF_ColonialOffice_Support_External_Service_Hire>
+  <DMSNF_ColonialOffice_Support_External_Service_HireDesc>Browse and sign a new hiring contract</DMSNF_ColonialOffice_Support_External_Service_HireDesc>
+  <DMSNF_ColonialOffice_Support_External_Service_Manage>Manage existing contracts</DMSNF_ColonialOffice_Support_External_Service_Manage>
+  <DMSNF_ColonialOffice_Support_External_Service_ManageDesc>View, renew, or terminate signed contracts</DMSNF_ColonialOffice_Support_External_Service_ManageDesc>
+  <DMSNF_ColonialOffice_Support_NoFaction>No contact faction.</DMSNF_ColonialOffice_Support_NoFaction>
+  <DMSNF_ColonialOffice_Support_NoMap>No valid map selected.</DMSNF_ColonialOffice_Support_NoMap>
+  <DMSNF_ColonialOffice_Support_MapMismatch>Support can only be sent to the caller's map. Select that colony in the office and choose a target on the same map.</DMSNF_ColonialOffice_Support_MapMismatch>
+  <DMSNF_ColonialOffice_Support_FactionHostile>Faction is hostile.</DMSNF_ColonialOffice_Support_FactionHostile>
+  <DMSNF_ColonialOffice_Support_Worker_AlreadyActive>A worker team is already active.</DMSNF_ColonialOffice_Support_Worker_AlreadyActive>
+  <DMSNF_ColonialOffice_Support_PermitMissing>Missing permit def: {0}</DMSNF_ColonialOffice_Support_PermitMissing>
+  <DMSNF_ColonialOffice_Support_TitleRequired>Title required: {0}</DMSNF_ColonialOffice_Support_TitleRequired>
+  <DMSNF_ColonialOffice_Support_InsufficientQuota>Insufficient quota (need {0} quota points).</DMSNF_ColonialOffice_Support_InsufficientQuota>
+  <DMSNF_ColonialOffice_Support_Btn_Request>Request support</DMSNF_ColonialOffice_Support_Btn_Request>
+  <DMSNF_ColonialOffice_Support_Btn_RequestReinforced>Request reinforced support</DMSNF_ColonialOffice_Support_Btn_RequestReinforced>
+  <DMSNF_ColonialOffice_Support_Btn_RequestMortar>Request bombardment</DMSNF_ColonialOffice_Support_Btn_RequestMortar>
+  <DMSNF_ColonialOffice_Support_BlockingHeader>Cannot request right now</DMSNF_ColonialOffice_Support_BlockingHeader>
+  <DMSNF_ColonialOffice_Support_Confirm_Title>Confirm support request</DMSNF_ColonialOffice_Support_Confirm_Title>
+  <DMSNF_ColonialOffice_Support_Confirm_Reinforced_Title>Confirm reinforced reinforcement</DMSNF_ColonialOffice_Support_Confirm_Reinforced_Title>
+  <DMSNF_ColonialOffice_Support_VefSectionCaption>External hire · Vanilla Factions Expanded</DMSNF_ColonialOffice_Support_VefSectionCaption>
+
+  <DMSNF_ColonialOffice_Logistics_Title>› Request trader caravan ({0})</DMSNF_ColonialOffice_Logistics_Title>
+  <DMSNF_ColonialOffice_Logistics_Check_Ally>Alliance confirmed</DMSNF_ColonialOffice_Logistics_Check_Ally>
+  <DMSNF_ColonialOffice_Logistics_Check_CooldownReady>Caravan request cooldown clear</DMSNF_ColonialOffice_Logistics_Check_CooldownReady>
+  <DMSNF_ColonialOffice_Logistics_Check_CooldownLine>Caravan on cooldown. Remaining: {0}</DMSNF_ColonialOffice_Logistics_Check_CooldownLine>
+  <DMSNF_ColonialOffice_Logistics_Check_Temperature>Map temperature acceptable for caravan arrival</DMSNF_ColonialOffice_Logistics_Check_Temperature>
+  <DMSNF_ColonialOffice_Logistics_NoFaction>No contact faction.</DMSNF_ColonialOffice_Logistics_NoFaction>
+  <DMSNF_ColonialOffice_Logistics_CannotRequestTraders>This faction cannot receive caravan requests.</DMSNF_ColonialOffice_Logistics_CannotRequestTraders>
+  <DMSNF_ColonialOffice_Logistics_NoRequestableKinds>No requestable caravan profiles configured.</DMSNF_ColonialOffice_Logistics_NoRequestableKinds>
+  <DMSNF_ColonialOffice_Logistics_SelectTraderKind>Select a caravan profile.</DMSNF_ColonialOffice_Logistics_SelectTraderKind>
+  <DMSNF_ColonialOffice_Logistics_BtnIssuePass>› Issue caravan pass</DMSNF_ColonialOffice_Logistics_BtnIssuePass>
+  <DMSNF_ColonialOffice_Logistics_BtnConditionsNotMet>› Conditions not met</DMSNF_ColonialOffice_Logistics_BtnConditionsNotMet>
+
+  <DMSNF_ColonialOffice_Btn_NewHire>New contract hire</DMSNF_ColonialOffice_Btn_NewHire>
+
+  <DMSNF_ColonialOffice_Btn_Contracts>Contract management</DMSNF_ColonialOffice_Btn_Contracts>
+
+  <DMSNF_ColonialOffice_Msg_HireUnavailable>Could not open the hire dialog (no usable colonial hire entry detected).</DMSNF_ColonialOffice_Msg_HireUnavailable>
+
+  <DMSNF_ColonialOffice_Msg_NoActiveContracts>There is no active mercenary contract in force.</DMSNF_ColonialOffice_Msg_NoActiveContracts>
+
+  <DMSNF_ColonialOffice_VefNotLoaded>Vanilla Factions Expanded - Core is not enabled: hire and contract actions are unavailable.</DMSNF_ColonialOffice_VefNotLoaded>
+
+  <DMSNF_ColonialOffice_Home_LearnMore>[+ Learn more]</DMSNF_ColonialOffice_Home_LearnMore>
+
+  <DMSNF_ColonialOffice_Home_ShowcaseTitle>Armed Colonial Fleet</DMSNF_ColonialOffice_Home_ShowcaseTitle>
+
+  <DMSNF_ColonialOffice_Home_ShowcaseWelcome>Welcome to the Colonial Office integrated liaison portal</DMSNF_ColonialOffice_Home_ShowcaseWelcome>
+
+  <DMSNF_ColonialOffice_Home_About_Page1_Title>The Armed Colonial Fleet</DMSNF_ColonialOffice_Home_About_Page1_Title>
+
+  <DMSNF_ColonialOffice_Home_About_Page1_Body>The Armed Colonial Fleet is an organized interstellar colonization flotilla group, consisting of multiple independently operating sub-fleets. Each sub-fleet carries a unique numerical designation and callsign, and all operate under a unified set of technical standards, administrative structures, and organizational principles.\n\nThe Fleet traces its lineage to the earliest waves of human interstellar colonization. Across the long span of its voyage, the Fleet&apos;s organizational forms and technical systems have undergone continuous evolution, eventually giving rise to the organized flotilla structure known today.\n\nThe Fleet&apos;s core mission is to establish standardized industrial systems on habitable planets and assist local populations in developing sustainable production capacity. Upon mission completion, all infrastructure is transferred to local administration, and the Fleet departs for its next destination.\n\nDuring the period of colonial residence, all Fleet operations are conducted in accordance with the principles established by the Accord. The Colonial Office serves as the Fleet&apos;s external affairs agency on the ground, representing the Fleet in all collaborative matters with the colony.</DMSNF_ColonialOffice_Home_About_Page1_Body>
+
+  <DMSNF_ColonialOffice_Home_About_Page2_Title>The Colonial Office</DMSNF_ColonialOffice_Home_About_Page2_Title>
+
+  <DMSNF_ColonialOffice_Home_About_Page2_Body>The Colonial Office is the external affairs agency assigned by the Armed Colonial Fleet to each colony, responsible for coordinating collaborative matters between the Fleet and the colony.\n\nPrimary functions include:\n\nQualification Assessment — Conducting tiered evaluations of a colony&apos;s existing production facilities, technical reserves, and safety management capabilities. The assessment results determine the colony&apos;s material access levels and collaboration privileges.\nMaterial Allocation — Supplying standardized goods from the Fleet catalog based on qualification tier, including raw materials, manufactured components, weapons, and ammunition.\nChartered Procurement — Signing special procurement contracts with licensed colonies. Colonies deliver the exact items and quantities on the sealed manifest in exchange for silver, quota points, and military honors.\nTask Commissioning — Accepting commissioned tasks published by the Fleet based on current operational needs. Rewards are granted upon completion.\nSupport Services — Providing military reinforcements, specialized labor teams, and trade caravans based on qualification tier and operational requirements.\n\nAll services are provided based on field verification results and are conducted under the Fleet Accord. The Office withdraws alongside the Fleet upon completion of the system&apos;s construction mission.</DMSNF_ColonialOffice_Home_About_Page2_Body>
+
+  <DMSNF_ColonialOffice_Home_ConsultTitle>Common Inquiries</DMSNF_ColonialOffice_Home_ConsultTitle>
+
+  <DMSNF_ColonialOffice_Home_FaqHeader>Common Inquiries · {0}</DMSNF_ColonialOffice_Home_FaqHeader>
+
+  <DMSNF_ColonialOffice_Home_FaqArchiveRef>[ Ref: CPCB-FAQ-QB-{0} ]</DMSNF_ColonialOffice_Home_FaqArchiveRef>
+
+  <DMSNF_ColonialOffice_Home_FaqLink>[Go to related tab]</DMSNF_ColonialOffice_Home_FaqLink>
+
+  <DMSNF_ColonialOffice_Home_Card0_Title>Qualifications &amp; Licensing</DMSNF_ColonialOffice_Home_Card0_Title>
+
+  <DMSNF_ColonialOffice_Home_Card1_Title>Procurement &amp; charters</DMSNF_ColonialOffice_Home_Card1_Title>
+
+  <DMSNF_ColonialOffice_Home_Card2_Title>Support &amp; Liaison</DMSNF_ColonialOffice_Home_Card2_Title>
+
+  <DMSNF_ColonialOffice_Home_BtnDutyOfficer>[ Need help? Contact duty officer ]</DMSNF_ColonialOffice_Home_BtnDutyOfficer>
+
+  <DMSNF_ColonialOffice_DeveloperEntry>· Developer ·</DMSNF_ColonialOffice_DeveloperEntry>
+
+  <DMSNF_ColonialOffice_Home_SwitchVanillaComms>· Switch to vanilla comms ·</DMSNF_ColonialOffice_Home_SwitchVanillaComms>
+  <DMSNF_ColonialOffice_Home_SwitchVanillaCommsTip>Close this terminal and open the stock faction negotiation dialog (same as the vanilla comms console), including trader requests and other options.</DMSNF_ColonialOffice_Home_SwitchVanillaCommsTip>
+
+  <!-- ══ Developer tools ══ -->
+  <DMSNF_ColonialOffice_DevTools_Title>Developer tools</DMSNF_ColonialOffice_DevTools_Title>
+  <DMSNF_ColonialOffice_DevTools_Body>Contact faction (facade): {0}. Goodwill actions affect only the in-game DMS_Army faction instance (same API as vanilla comms (Debug) Goodwill ±10). Quota actions write to the Colonial Office materiel component.</DMSNF_ColonialOffice_DevTools_Body>
+  <DMSNF_ColonialOffice_DevTools_SectionGoodwill>Goodwill (DMS_Army)</DMSNF_ColonialOffice_DevTools_SectionGoodwill>
+  <DMSNF_ColonialOffice_DevTools_GoodwillPlusDms>(Debug) Goodwill +10 (DMS_Army)</DMSNF_ColonialOffice_DevTools_GoodwillPlusDms>
+  <DMSNF_ColonialOffice_DevTools_GoodwillMinusDms>(Debug) Goodwill -10 (DMS_Army)</DMSNF_ColonialOffice_DevTools_GoodwillMinusDms>
+  <DMSNF_ColonialOffice_DevTools_NoDmsArmyFaction>No DMS_Army faction instance exists in this save.</DMSNF_ColonialOffice_DevTools_NoDmsArmyFaction>
+  <DMSNF_ColonialOffice_DevTools_GoodwillDisabledTip>Goodwill cannot be adjusted for this faction right now (no goodwill system, player faction, or rules block changes).</DMSNF_ColonialOffice_DevTools_GoodwillDisabledTip>
+  <DMSNF_ColonialOffice_DevTools_SectionQuota>Materiel quota</DMSNF_ColonialOffice_DevTools_SectionQuota>
+  <DMSNF_ColonialOffice_DevTools_QuotaPlus2000>Quota +2000</DMSNF_ColonialOffice_DevTools_QuotaPlus2000>
+  <DMSNF_ColonialOffice_DevTools_QuotaMinus2000>Quota −2000</DMSNF_ColonialOffice_DevTools_QuotaMinus2000>
+  <DMSNF_ColonialOffice_DevTools_QuotaClear>Clear quota (0)</DMSNF_ColonialOffice_DevTools_QuotaClear>
+  <DMSNF_ColonialOffice_DevTools_QuotaSeasonalPayout>Force seasonal quota payout</DMSNF_ColonialOffice_DevTools_QuotaSeasonalPayout>
+  <DMSNF_ColonialOffice_DevTools_MaterielRestock>Force materiel restock</DMSNF_ColonialOffice_DevTools_MaterielRestock>
+  <DMSNF_ColonialOffice_DevTools_QuotaAfterMsg>Materiel quota balance: {0}</DMSNF_ColonialOffice_DevTools_QuotaAfterMsg>
+  <DMSNF_ColonialOffice_DevTools_QuotaNoComponent>Materiel GameComponent not present (cannot adjust quota).</DMSNF_ColonialOffice_DevTools_QuotaNoComponent>
+  <DMSNF_ColonialOffice_DevTools_SectionQuest>Quest spawn</DMSNF_ColonialOffice_DevTools_SectionQuest>
+  <DMSNF_ColonialOffice_DevTools_SpawnFleetPublishedQuest>Add posting to Task Undertaking board…</DMSNF_ColonialOffice_DevTools_SpawnFleetPublishedQuest>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListTitle>Fleet postings (Task Undertaking)</DMSNF_ColonialOffice_DevTools_DevQuestListTitle>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListHint>Choose a quest script, then a threat point preset. A draft posting is added to the left list on the Task Undertaking tab; publish it there to create the vanilla available quest.</DMSNF_ColonialOffice_DevTools_DevQuestListHint>
+  <DMSNF_ColonialOffice_DevTools_CommissionEntryAdded>Added to commission board: {0} @ {1} pts</DMSNF_ColonialOffice_DevTools_CommissionEntryAdded>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListPickPoints>Threat points for: {0}</DMSNF_ColonialOffice_DevTools_DevQuestListPickPoints>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListBack>Back</DMSNF_ColonialOffice_DevTools_DevQuestListBack>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListUnavailable>Unavailable (missing def or requirements).</DMSNF_ColonialOffice_DevTools_DevQuestListUnavailable>
+  <DMSNF_ColonialOffice_DevTools_QuestMissingDef>Quest script def not found: {0}</DMSNF_ColonialOffice_DevTools_QuestMissingDef>
+  <DMSNF_ColonialOffice_DevTools_QuestCanRunFalse>Cannot generate quest right now (CanRun failed): {0}</DMSNF_ColonialOffice_DevTools_QuestCanRunFalse>
+  <DMSNF_ColonialOffice_DevTools_QuestListedInOfficeYes>Quest spawned; it should appear in the Colonial Office task list: {0}</DMSNF_ColonialOffice_DevTools_QuestListedInOfficeYes>
+  <DMSNF_ColonialOffice_DevTools_QuestListedInOfficeNo>Quest spawned; InvolvedFactions does not include DMS_Army, so it will not appear in the Colonial Office list: {0}</DMSNF_ColonialOffice_DevTools_QuestListedInOfficeNo>
+  <DMSNF_ColonialOffice_DevTools_RefreshCommissionBoard>Refresh commission board postings</DMSNF_ColonialOffice_DevTools_RefreshCommissionBoard>
+  <DMSNF_ColonialOffice_DevTools_CommissionBoardRefreshed>Commission board postings refreshed.</DMSNF_ColonialOffice_DevTools_CommissionBoardRefreshed>
+  <DMSNF_ColonialOffice_DevTools_SectionQual>Faction CPCB record (debug)</DMSNF_ColonialOffice_DevTools_SectionQual>
+  <DMSNF_ColonialOffice_DevTools_OpenQualDebug>Open faction CPCB record debug…</DMSNF_ColonialOffice_DevTools_OpenQualDebug>
+  <DMSNF_ColonialOffice_DevTools_ManageAuditBase>Manage industrial audit base (annex maps)…</DMSNF_ColonialOffice_DevTools_ManageAuditBase>
+  <DMSNF_ColonialOffice_DevTools_Qual_Title>Faction CPCB record (debug)</DMSNF_ColonialOffice_DevTools_Qual_Title>
+  <DMSNF_ColonialOffice_DevTools_Qual_GlobalBanner>Credentials are stored in the player-faction global record and are shared by every settlement and map. The buttons below do not affect only one colony.</DMSNF_ColonialOffice_DevTools_Qual_GlobalBanner>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantSection>── Write to faction record ──</DMSNF_ColonialOffice_DevTools_Qual_GrantSection>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantRow>Grant · {0}</DMSNF_ColonialOffice_DevTools_Qual_GrantRow>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokeSection>── Revoke from faction record ──</DMSNF_ColonialOffice_DevTools_Qual_RevokeSection>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokeRow>Revoke · {0}</DMSNF_ColonialOffice_DevTools_Qual_RevokeRow>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantedMsg>[Debug] Faction record updated: {0}</DMSNF_ColonialOffice_DevTools_Qual_GrantedMsg>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokedMsg>[Debug] Faction record revoked: {0}</DMSNF_ColonialOffice_DevTools_Qual_RevokedMsg>
+  <DMSNF_ColonialOffice_DevTools_Qual_AlreadyHas>Already held in the global record.</DMSNF_ColonialOffice_DevTools_Qual_AlreadyHas>
+  <DMSNF_ColonialOffice_DevTools_Qual_NotHeld>Not currently held.</DMSNF_ColonialOffice_DevTools_Qual_NotHeld>
+  <DMSNF_ColonialOffice_ArmyOffered_FactionInvalid>DMS_Army cannot act as a quest patron right now (defeated, hidden, or not a humanlike faction).</DMSNF_ColonialOffice_ArmyOffered_FactionInvalid>
+  <DMSNF_ColonialOffice_ArmyOffered_NoFactionLeader>DMS_Army has no usable faction leader (cannot preset asker).</DMSNF_ColonialOffice_ArmyOffered_NoFactionLeader>
+  <DMSNF_ColonialOffice_ArmyOffered_LeaderPrisoner>DMS_Army leader is a prisoner and cannot act as patron.</DMSNF_ColonialOffice_ArmyOffered_LeaderPrisoner>
+
+  <DMSNF_ColonialOffice_FAQ0_Q1>› What is CPCB qualification?</DMSNF_ColonialOffice_FAQ0_Q1>
+
+  <DMSNF_ColonialOffice_FAQ0_A1>CPCB (Colonial Production &amp; Construction Bureau) qualification is the fleet&apos;s standardized tier certification of your colony&apos;s production and construction capacity. Holding the appropriate tier is the primary prerequisite for advanced equipment, technology, and services.</DMSNF_ColonialOffice_FAQ0_A1>
+
+  <DMSNF_ColonialOffice_FAQ0_Q2>› How do I apply for or upgrade qualification?</DMSNF_ColonialOffice_FAQ0_Q2>
+
+  <DMSNF_ColonialOffice_FAQ0_A2>Submit an application on the Qualifications &amp; Licensing tab. The fleet will dispatch auditors to verify production facilities, technical level, and safety records at your primary settlement and any annex settlements you declare. Once approved, the qualification takes effect immediately and is recorded in this archive.</DMSNF_ColonialOffice_FAQ0_A2>
+
+  <DMSNF_ColonialOffice_FAQ0_Q3>› When can qualification be downgraded or revoked?</DMSNF_ColonialOffice_FAQ0_Q3>
+
+  <DMSNF_ColonialOffice_FAQ0_A3>If critical facilities are destroyed, technology is lost, or a serious safety incident occurs, the fleet may freeze or downgrade related qualifications. Periodic audits that fail will also void certificates. Stable colony development is the only way to maintain qualification.</DMSNF_ColonialOffice_FAQ0_A3>
+
+  <DMSNF_ColonialOffice_FAQ1_Q1>› What is chartered procurement?</DMSNF_ColonialOffice_FAQ1_Q1>
+
+  <DMSNF_ColonialOffice_FAQ1_A1>Chartered procurement is a special acquisition contract issued by the Colonial Office to a licensed colony. The Fleet allocates a separate cargo lifter and attaches a sealed manifest; the colony must deliver the exact listed items and quantities, with no substitution by category.</DMSNF_ColonialOffice_FAQ1_A1>
+
+  <DMSNF_ColonialOffice_FAQ1_Q2>› Cycle and default terms?</DMSNF_ColonialOffice_FAQ1_Q2>
+
+  <DMSNF_ColonialOffice_FAQ1_A2>The standard procurement cycle is 15 days. Failure to deliver the full sealed manifest within the cycle constitutes default. Default terminates the contract, deducts a fixed quota penalty, and reduces fleet goodwill. Assess your production capacity before signing.</DMSNF_ColonialOffice_FAQ1_A2>
+
+  <DMSNF_ColonialOffice_FAQ1_Q3>› How are procurement goods delivered?</DMSNF_ColonialOffice_FAQ1_Q3>
+
+  <DMSNF_ColonialOffice_FAQ1_A3>After signing, the Colonial Office allocates a chartered procurement pod to the primary settlement. Colonists load the exact manifest items; once every line is satisfied and delivery is confirmed, the Fleet settles the agreed procurement entitlements.</DMSNF_ColonialOffice_FAQ1_A3>
+
+  <DMSNF_ColonialOffice_FAQ2_Q1>› What support does the fleet provide?</DMSNF_ColonialOffice_FAQ2_Q1>
+
+  <DMSNF_ColonialOffice_FAQ2_A1>The fleet offers military, trade, and logistics support—including combat detachments, light fire support, emergency supply drops, specialist labor teams, and caravan formation. Support tiers are tied directly to your CPCB qualification level.</DMSNF_ColonialOffice_FAQ2_A1>
+
+  <DMSNF_ColonialOffice_FAQ2_Q2>› How do I request military support?</DMSNF_ColonialOffice_FAQ2_Q2>
+
+  <DMSNF_ColonialOffice_FAQ2_A2>On the Fleet Support tab, combat formations unlock by CPCB tier. Select the formation and size you need, confirm the goodwill cost, and submit the request. The detachment will reach your colony boundary as soon as possible.</DMSNF_ColonialOffice_FAQ2_A2>
+
+  <DMSNF_ColonialOffice_FAQ2_Q3>› How are support services paid for?</DMSNF_ColonialOffice_FAQ2_Q3>
+
+  <DMSNF_ColonialOffice_FAQ2_A3>Costs vary by service type. Military support consumes fleet goodwill; logistics services consume quota points; trade liaison may require both. All costs are listed before you confirm a request.</DMSNF_ColonialOffice_FAQ2_A3>
+
+  <!-- ══ Duty officer dialogue ══ -->
+  <DMSNF_ColonialOffice_Duty_BackLink>&lt;- Back to home</DMSNF_ColonialOffice_Duty_BackLink>
+
+  <DMSNF_ColonialOffice_Duty_Welcome>Hello—I'm the duty officer for external liaison. What do you need?</DMSNF_ColonialOffice_Duty_Welcome>
+
+  <DMSNF_ColonialOffice_Duty_PortraitCaption>Lin Youning · External liaison</DMSNF_ColonialOffice_Duty_PortraitCaption>
+
+  <DMSNF_ColonialOffice_Duty_BottomStatus>&gt;&gt;&gt; COMMS LOG · SESSION ENCRYPTED</DMSNF_ColonialOffice_Duty_BottomStatus>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_Label>How do I apply for production qualifications?</DMSNF_ColonialOffice_Duty_Opt0_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_PlayerBubble>How do I apply for production qualifications?</DMSNF_ColonialOffice_Duty_Opt0_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_Reply>Open the Qualifications tab for the tier ladder, application shell, and granted-record placeholders. Encrypted uploads will be wired later.</DMSNF_ColonialOffice_Duty_Opt0_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_Label>Apply for a higher qualification tier</DMSNF_ColonialOffice_Duty_Opt1_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_PlayerBubble>We want to apply for a higher CPCB tier. What should we prepare?</DMSNF_ColonialOffice_Duty_Opt1_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_Reply>Before applying, ensure your primary settlement and any annex settlements you declare have the required key facilities—for example, advanced machining and assembly benches for manufacturing tiers. When ready, submit on the Qualifications &amp; Licensing tab and I will schedule an audit.</DMSNF_ColonialOffice_Duty_Opt1_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_Label>Ask about contract deadline flexibility</DMSNF_ColonialOffice_Duty_Opt2_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_PlayerBubble>Can we get any flexibility on delivery timing for our latest chartered procurement?</DMSNF_ColonialOffice_Duty_Opt2_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_Reply>Unfortunately, no. Once signed, deadline terms are frozen and enter automated oversight. The system cannot be overridden manually. Complete the sealed manifest and confirm delivery before the cycle countdown reaches zero, or default clauses will trigger automatically.</DMSNF_ColonialOffice_Duty_Opt2_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_Label>I need something else...</DMSNF_ColonialOffice_Duty_Opt3_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_PlayerBubble>I need something else...</DMSNF_ColonialOffice_Duty_Opt3_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_Reply>Understood. Please stand by—manual escalation will be added in a later build.</DMSNF_ColonialOffice_Duty_Opt3_Reply>
+
+  <DMSNF_Mod_SettingsCategory>New Frontier</DMSNF_Mod_SettingsCategory>
+  <DMSNF_ColonialOffice_Procurement_SettingsScale>Chartered procurement scale (0.5–3.0, applies on quadrum day 1)</DMSNF_ColonialOffice_Procurement_SettingsScale>
+  <DMSNF_ColonialOffice_Procurement_SettingsScaleValue>Current: {0}</DMSNF_ColonialOffice_Procurement_SettingsScaleValue>
+  <DMSNF_ColonialOffice_Materiel_SettingsRestockInterval>Materiel restock interval (1–30 days, applies on next restock)</DMSNF_ColonialOffice_Materiel_SettingsRestockInterval>
+  <DMSNF_ColonialOffice_Materiel_SettingsRestockIntervalValue>Current: {0} days</DMSNF_ColonialOffice_Materiel_SettingsRestockIntervalValue>
+  <DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplier>Materiel allowance multiplier (0.5–10.0, step 0.5, applies on next restock)</DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplier>
+  <DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplierValue>Current multiplier: {0}</DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplierValue>
+  <DMSNF_Mod_Settings_ResetDefaults>Restore defaults</DMSNF_Mod_Settings_ResetDefaults>
+  <DMSNF_Mod_Settings_ColonialOfficeMarquee>Enable colonial office footer marquee news (in development, on by default)</DMSNF_Mod_Settings_ColonialOfficeMarquee>
+  <DMSNF_Mod_Settings_UseDynamicDiplomaticRelations>Enable dynamic diplomatic relations detection (for compatibility with mods that alter AI faction goodwill)</DMSNF_Mod_Settings_UseDynamicDiplomaticRelations>
+  <DMSNF_Mod_Settings_RailDebugLogging>Rail debug log (enable when diagnosing mechanoid load/unload or work issues)</DMSNF_Mod_Settings_RailDebugLogging>
+
+  <DMSNF_ColonialOffice_Blocked_Title>Access restricted</DMSNF_ColonialOffice_Blocked_Title>
+  <DMSNF_ColonialOffice_Blocked_Reason>Your access request was denied by the fleet logistics information system. This colony is hostile to the Armed Colonial Fleet; all portal services are suspended.</DMSNF_ColonialOffice_Blocked_Reason>
+  <DMSNF_ColonialOffice_Blocked_ContactBtn>Contact fleet liaison</DMSNF_ColonialOffice_Blocked_ContactBtn>
+  <DMSNF_ColonialOffice_Blocked_SwitchVanilla>Switch to vanilla comms</DMSNF_ColonialOffice_Blocked_SwitchVanilla>
+  <DMSNF_ColonialOffice_Blocked_DevMode>Developer mode</DMSNF_ColonialOffice_Blocked_DevMode>
+  <DMSNF_ColonialOffice_Blocked_Footer>This page was generated automatically by the fleet logistics information system.</DMSNF_ColonialOffice_Blocked_Footer>
+  <DMSNF_ColonialOffice_Blocked_Info_LockdownID>Lockdown ID</DMSNF_ColonialOffice_Blocked_Info_LockdownID>
+  <DMSNF_ColonialOffice_Blocked_Info_EffectiveTime>Effective time</DMSNF_ColonialOffice_Blocked_Info_EffectiveTime>
+  <DMSNF_ColonialOffice_Blocked_Info_Recovery>Recovery</DMSNF_ColonialOffice_Blocked_Info_Recovery>
+  <DMSNF_ColonialOffice_Blocked_Recovery_Body>Improve relations with the Armed Colonial Fleet to non-hostile through diplomacy. Once relations improve, portal access will be restored immediately.</DMSNF_ColonialOffice_Blocked_Recovery_Body>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Title>Fleet liaison · auto-reply</DMSNF_ColonialOffice_Blocked_AutoReply_Title>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Body>Your colony is currently hostile; comms access is restricted.\nRestore non-hostile relations by:\n\n· Sending trade caravans and gifts\n· Releasing prisoners to fleet-controlled areas\n· Negotiating via vanilla comms\n\nOnce relations are restored, this portal will reopen immediately.</DMSNF_ColonialOffice_Blocked_AutoReply_Body>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Footer>This is an automated reply; no response is required.</DMSNF_ColonialOffice_Blocked_AutoReply_Footer>
+
+  <DMSNF_ColonialOffice_Procurement_DefaultPenalty_Short>Chartered procurement default: logistics services suspended.</DMSNF_ColonialOffice_Procurement_DefaultPenalty_Short>
+  <DMSNF_ColonialOffice_Procurement_DefaultReason_Hostile>Hostile relations defaulted this quadrum&apos;s chartered procurement. {0} quota deducted; goodwill reduced.</DMSNF_ColonialOffice_Procurement_DefaultReason_Hostile>
+  <DMSNF_ColonialOffice_Procurement_DefaultReason_Time>The chartered procurement was not fulfilled this quadrum. Defaulted; {0} quota deducted; goodwill reduced.</DMSNF_ColonialOffice_Procurement_DefaultReason_Time>
+  <DMSNF_ColonialOffice_Procurement_NoComponent>Chartered procurement component not ready.</DMSNF_ColonialOffice_Procurement_NoComponent>
+  <DMSNF_ColonialOffice_Procurement_DaysRemaining>{0} days remaining</DMSNF_ColonialOffice_Procurement_DaysRemaining>
+  <DMSNF_ColonialOffice_Procurement_StatusPending>Pending signature</DMSNF_ColonialOffice_Procurement_StatusPending>
+  <DMSNF_ColonialOffice_Procurement_StatusActive>In progress</DMSNF_ColonialOffice_Procurement_StatusActive>
+  <DMSNF_ColonialOffice_Procurement_StatusCompleted>Fulfilled</DMSNF_ColonialOffice_Procurement_StatusCompleted>
+  <DMSNF_ColonialOffice_Procurement_ItemFormat>× {0}</DMSNF_ColonialOffice_Procurement_ItemFormat>
+  <DMSNF_ColonialOffice_Procurement_ItemProgress>Delivered {0}/{1}</DMSNF_ColonialOffice_Procurement_ItemProgress>
+  <DMSNF_ColonialOffice_Procurement_NoCpcb>No CPCB qualification held; cannot sign a chartered procurement contract.</DMSNF_ColonialOffice_Procurement_NoCpcb>
+  <DMSNF_ColonialOffice_Procurement_EmptyDraft_NoQual>No chartered procurement manifest for this quadrum.</DMSNF_ColonialOffice_Procurement_EmptyDraft_NoQual>
+  <DMSNF_ColonialOffice_Procurement_EmptyDraft_Failed>No chartered procurement manifest for this quadrum. Wait for the next quadrum&apos;s procurement notice.</DMSNF_ColonialOffice_Procurement_EmptyDraft_Failed>
+  <DMSNF_ColonialOffice_Procurement_ContractAgUnset>Procurement value: —</DMSNF_ColonialOffice_Procurement_ContractAgUnset>
+  <DMSNF_ColonialOffice_Procurement_CallShuttleBtn>Allocate chartered procurement pod</DMSNF_ColonialOffice_Procurement_CallShuttleBtn>
+  <DMSNF_ColonialOffice_Procurement_State_Draft>Draft (unsigned)</DMSNF_ColonialOffice_Procurement_State_Draft>
+  <DMSNF_ColonialOffice_Procurement_State_Active>Active</DMSNF_ColonialOffice_Procurement_State_Active>
+  <DMSNF_ColonialOffice_Procurement_State_Loading>Loading (colonists hauling procurement goods)</DMSNF_ColonialOffice_Procurement_State_Loading>
+  <DMSNF_ColonialOffice_Procurement_State_Departing>Awaiting procurement verification and settlement</DMSNF_ColonialOffice_Procurement_State_Departing>
+  <DMSNF_ColonialOffice_Procurement_State_Completed>Chartered procurement fulfilled this quadrum</DMSNF_ColonialOffice_Procurement_State_Completed>
+  <DMSNF_ColonialOffice_Procurement_State_Defaulted>Defaulted</DMSNF_ColonialOffice_Procurement_State_Defaulted>
+  <DMSNF_ColonialOffice_Procurement_ContractAg>Procurement value: {0} silver</DMSNF_ColonialOffice_Procurement_ContractAg>
+  <DMSNF_ColonialOffice_Procurement_SignBtn>Sign procurement contract</DMSNF_ColonialOffice_Procurement_SignBtn>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmTitle>Confirm procurement contract</DMSNF_ColonialOffice_Procurement_SignConfirmTitle>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmBody>Sign this quadrum&apos;s chartered procurement contract?\n\nYou must deliver the exact items and quantities on the sealed manifest. If delivery is not completed before the quadrum ends, {0} quota will be deducted, materiel and support services suspended, and fleet goodwill reduced ({1}).</DMSNF_ColonialOffice_Procurement_SignConfirmBody>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmOK>Sign</DMSNF_ColonialOffice_Procurement_SignConfirmOK>
+  <DMSNF_ColonialOffice_Procurement_Msg_Signed>Chartered procurement contract signed (value {0} silver).</DMSNF_ColonialOffice_Procurement_Msg_Signed>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Call>Allocate chartered procurement pod</DMSNF_ColonialOffice_Procurement_Shuttle_Call>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Called>Chartered procurement pod already allocated this quadrum</DMSNF_ColonialOffice_Procurement_Shuttle_Called>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_AlreadyCalled>Only one chartered procurement pod may be allocated per quadrum.</DMSNF_ColonialOffice_Procurement_Shuttle_AlreadyCalled>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientStock>Insufficient colony stock:\n{0}</DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientStock>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientLandingStock>Insufficient stock on the target map. Move all sealed-manifest goods to that map first:\n{0}</DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientLandingStock>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_SelectLanding>The chartered procurement pod will be dropped automatically at the primary settlement. Ensure the sealed-manifest goods are present on that map.</DMSNF_ColonialOffice_Procurement_Shuttle_SelectLanding>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Arrived>A chartered procurement pod is inbound; colonists will begin loading the sealed manifest after landing.</DMSNF_ColonialOffice_Procurement_Shuttle_Arrived>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_DefMissing>Missing chartered procurement pod def: {0}</DMSNF_ColonialOffice_Procurement_Shuttle_DefMissing>
+  <DMSNF_ColonialOffice_Procurement_Designator_Label>Chartered procurement pod drop site</DMSNF_ColonialOffice_Procurement_Designator_Label>
+  <DMSNF_ColonialOffice_Procurement_Designator_Desc>Chartered procurement pods drop automatically and no longer require a manual landing site.</DMSNF_ColonialOffice_Procurement_Designator_Desc>
+  <DMSNF_ColonialOffice_Procurement_SettlementRules>Verification and settlement rules:\n· Full sealed manifest: one-time entitlement payout\n· Partial load: not considered delivered\n· Default: delivered goods are not returned</DMSNF_ColonialOffice_Procurement_SettlementRules>
+  <DMSNF_ColonialOffice_Procurement_Payout_Quota>Procurement entitlement: +{0} quota</DMSNF_ColonialOffice_Procurement_Payout_Quota>
+  <DMSNF_ColonialOffice_Procurement_Payout_Silver>Procurement entitlement: +{0} silver</DMSNF_ColonialOffice_Procurement_Payout_Silver>
+  <DMSNF_ColonialOffice_Procurement_Payout_Military>Procurement entitlement: +{0} military support ({1})</DMSNF_ColonialOffice_Procurement_Payout_Military>
+  <DMSNF_ColonialOffice_Procurement_Payout_MilitarySkipped>Procurement military support was not paid: Royalty DLC must be active and a colonist with the Royalty component is required. Silver and quota were paid as usual.</DMSNF_ColonialOffice_Procurement_Payout_MilitarySkipped>
+  <DMSNF_ColonialOffice_Contract_PreviewRowMilitary>Military support</DMSNF_ColonialOffice_Contract_PreviewRowMilitary>
+
+  <DMSNF_ColonialOffice_DevTools_SectionProcurement>Chartered procurement</DMSNF_ColonialOffice_DevTools_SectionProcurement>
+  <DMSNF_ColonialOffice_DevTools_ProcDraft>Force refresh chartered procurement draft</DMSNF_ColonialOffice_DevTools_ProcDraft>
+  <DMSNF_ColonialOffice_DevTools_ProcDefault>Force chartered procurement default</DMSNF_ColonialOffice_DevTools_ProcDefault>
+  <DMSNF_ColonialOffice_DevTools_ProcSettle>Simulate procurement settlement</DMSNF_ColonialOffice_DevTools_ProcSettle>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_NeedSign>Sign this quadrum&apos;s chartered procurement contract first.</DMSNF_ColonialOffice_DevTools_ProcSettleTip_NeedSign>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_Completed>This quadrum&apos;s chartered procurement is fulfilled; force-refresh the draft first.</DMSNF_ColonialOffice_DevTools_ProcSettleTip_Completed>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_Defaulted>This quadrum&apos;s chartered procurement defaulted; force-refresh the draft or force default before retrying.</DMSNF_ColonialOffice_DevTools_ProcSettleTip_Defaulted>
+
+  <!-- Settlement declaration / annex management UI -->
+  <DMSNF_ColonialOffice_AuditBase_PrimaryLabel>Primary settlement</DMSNF_ColonialOffice_AuditBase_PrimaryLabel>
+  <DMSNF_ColonialOffice_AuditBase_AnnexLabel>Annex settlement</DMSNF_ColonialOffice_AuditBase_AnnexLabel>
+  <DMSNF_ColonialOffice_AuditBase_PrimaryLine>Primary settlement: {0}</DMSNF_ColonialOffice_AuditBase_PrimaryLine>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimary>Change declaration ▼</DMSNF_ColonialOffice_AuditBase_SwitchPrimary>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimaryLink>[ Change declaration ]</DMSNF_ColonialOffice_AuditBase_SwitchPrimaryLink>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimary_Tip>› Declare a new primary settlement to the fleet.&#10;Existing CPCB credentials are faction-wide and unaffected by this change.</DMSNF_ColonialOffice_AuditBase_SwitchPrimary_Tip>
+  <DMSNF_ColonialOffice_AuditBase_AnnexSummary>Annex settlements: {0}</DMSNF_ColonialOffice_AuditBase_AnnexSummary>
+  <DMSNF_ColonialOffice_AuditBase_AnnexSummaryNone>Annex settlements: none</DMSNF_ColonialOffice_AuditBase_AnnexSummaryNone>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnex>[ Manage ]</DMSNF_ColonialOffice_AuditBase_ManageAnnex>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader>Manage annex settlements</DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnex_Tip>› Check settlements to include in qualification evaluation (for example pocket maps and basements).&#10;Change the primary settlement via "Change declaration" in the top bar.</DMSNF_ColonialOffice_AuditBase_ManageAnnex_Tip>
+
+  <!-- Quota payout messages -->
+  <DMSNF_ColonialOffice_Quota_Msg_CpcbFirstGrant>The Colonial Fleet Logistics Department has awarded {0} a first-assessment bonus: {1} quota points.</DMSNF_ColonialOffice_Quota_Msg_CpcbFirstGrant>
+  <DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout>The Colonial Fleet Logistics Department has distributed this quadrum's quota points: {0} (license tier {1} × {2}).</DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout>
+  <DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout_Dev>[DEV] Forced seasonal quota payout: {0} (license tier {1} × {2}).</DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout_Dev>
+
+  <!-- Scenario part initial quota -->
+  <DMSNF_ColonialOffice_ScenPart_InitialQuota_Summary>Initial colonial office quota points</DMSNF_ColonialOffice_ScenPart_InitialQuota_Summary>
+  <DMSNF_ColonialOffice_ScenPart_InitialQuota_ListEntry>Initial quota points: {0}</DMSNF_ColonialOffice_ScenPart_InitialQuota_ListEntry>
+
+  <DMSNF_ColonialOffice_Support_DispatchUnavailable>A required support interface or configuration is unavailable. No quota was charged for this request.</DMSNF_ColonialOffice_Support_DispatchUnavailable>
+  <DMSNF_ColonialOffice_Support_DispatchIncomplete>Support dispatch could not be confirmed complete and may have taken partial effect. The quota charge has been retained and no automatic retry will occur to avoid duplicate support. See the log for details.</DMSNF_ColonialOffice_Support_DispatchIncomplete>
+  <DMSNF_ColonialOffice_CharteredProcurement_Notice>Special allocation: this chartered procurement is outside the Fleet&apos;s regular supply sequence. Deliver the exact items and quantities on the sealed manifest; substitutions are not accepted.</DMSNF_ColonialOffice_CharteredProcurement_Notice>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Inspect>Special allocation · sealed manifest</DMSNF_ColonialOffice_CharteredProcurement_Pod_Inspect>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoad>Load chartered procurement manifest</DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoad>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoadDesc>Automatically designate only the exact items on the sealed manifest until every required quantity is satisfied.</DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoadDesc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyPlanned>Procurement goods are already queued for loading. Complete or cancel the current load first.</DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyPlanned>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Deliver>Confirm chartered procurement delivery</DMSNF_ColonialOffice_CharteredProcurement_Pod_Deliver>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_DeliverDesc>Verify and deliver the sealed-manifest goods. Confirmation is available only when every required item quantity is satisfied.</DMSNF_ColonialOffice_CharteredProcurement_Pod_DeliverDesc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NotEnough>The sealed manifest is not yet satisfied.</DMSNF_ColonialOffice_CharteredProcurement_Pod_NotEnough>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NoneFound>No reachable goods matching the sealed manifest were found on this map.</DMSNF_ColonialOffice_CharteredProcurement_Pod_NoneFound>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designated>Chartered procurement goods have been designated for loading.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designated>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NotActive>This pod does not belong to the current valid chartered procurement contract.</DMSNF_ColonialOffice_CharteredProcurement_Pod_NotActive>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_DefMissing>Missing chartered procurement pod def: {0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_DefMissing>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_ComponentMissing>Chartered procurement pod is missing its manifest verification component: {0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_ComponentMissing>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Arrived>A chartered procurement pod is inbound.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Arrived>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyDeployed>Chartered procurement pod already allocated this quadrum</DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyDeployed>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientStock>Insufficient colony stock:\n{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientStock>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientLandingStock>Insufficient stock on the target map. Move all sealed-manifest goods to that map first:\n{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientLandingStock>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NoMap>No valid map is available for pod deployment.</DMSNF_ColonialOffice_CharteredProcurement_Pod_NoMap>
+  <DMSNF_ColonialOffice_CharteredProcurement_DefaultReason_PodLost>The chartered procurement pod was lost in transit. This procurement defaulted; {0} quota deducted and goodwill reduced.</DMSNF_ColonialOffice_CharteredProcurement_DefaultReason_PodLost>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Label>Select chartered procurement pod drop site</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Label>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Desc>Choose a safe 3×3 drop area on the target colony map.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Desc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_SelectCell>Select a drop site for the chartered procurement pod on the map.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_SelectCell>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_WrongMap>A chartered procurement pod can only be dropped on the colony map designated by the Colonial Office.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_WrongMap>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_InvalidCell>The chartered procurement pod cannot safely land at this location.</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_InvalidCell>
+</LanguageData>

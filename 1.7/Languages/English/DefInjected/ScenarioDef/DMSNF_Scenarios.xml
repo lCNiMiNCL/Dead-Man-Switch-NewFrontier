@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Scenarios.xml — English overrides (source defs in Chinese; keep in sync with 1.6/Defs/Scenario/DMSNF_Scenarios.xml) -->
+
+  <DMSNF_Scenario_SentryPost.label>New Frontier: sentry post</DMSNF_Scenario_SentryPost.label>
+  <DMSNF_Scenario_SentryPost.description>Your squad reaches the coordinates of a prefabricated fleet sentry post. The structure is still standing—it will become the seed of your colony.</DMSNF_Scenario_SentryPost.description>
+
+  <DMSNF_Scenario_SentryPost.scenario.name>Sentry post</DMSNF_Scenario_SentryPost.scenario.name>
+  <DMSNF_Scenario_SentryPost.scenario.summary>Three colonists and a complete DMS sentry layout at the center of the map.</DMSNF_Scenario_SentryPost.scenario.summary>
+  <DMSNF_Scenario_SentryPost.scenario.description>You arrive at a standardized sentry post: power trunk lines, cover, and the outline of a small hangar are still clearly visible.\n\nYou land here, hold the ground, and rebuild from what remains of the facilities.</DMSNF_Scenario_SentryPost.scenario.description>
+
+  <DMSNF_Scenario_SentryPost.scenario.parts.FFF_AddStartingStructure.structureLabel>Fleet sentry post</DMSNF_Scenario_SentryPost.scenario.parts.FFF_AddStartingStructure.structureLabel>
+  <DMSNF_Scenario_SentryPost.scenario.parts.GameStartDialog.text>The post layout matches the diagrams in the fleet handbook—berths, power trunking, and a small mechanitor nook. Whatever unit was last stationed here is gone, but the shell is yours.\n\nNew Frontier begins at this coordinate.</DMSNF_Scenario_SentryPost.scenario.parts.GameStartDialog.text>
+</LanguageData>

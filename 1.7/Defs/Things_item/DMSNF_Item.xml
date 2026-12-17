@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_Ceramet</defName>
+    <label>金属陶瓷</label>
+    <description>“金属陶瓷”是一种兼具金属与陶瓷双重特性的复合材料。因其高硬度、高耐磨性和良好的韧性，它被广泛用于制造耐磨零件、防护装甲以及高端精密设备。</description>
+    <descriptionHyperlinks>
+      <ThingDef>DMS_Furnace</ThingDef>
+      <ThingDef>DMS_LabFurnace</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Resource/Ceramet</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>6</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <StuffPower_Armor_Sharp>1.25</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.4</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.2</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>0</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>1.4</SharpDamageMultiplier>
+      <BluntDamageMultiplier>0.55</BluntDamageMultiplier>
+    </statBases>
+    <generateCommonality>0.2</generateCommonality>
+    <burnableByRecipe>false</burnableByRecipe>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <minRewardCount>75</minRewardCount>
+    <smeltable>true</smeltable>
+    <stuffProps>
+      <categories>
+        <li>Metallic</li>
+      </categories>
+      <appearance>Metal</appearance>
+      <commonality>0.05</commonality>
+      <constructEffect>ConstructMetal</constructEffect>
+      <isAirtight>true</isAirtight>
+      <color>(63,63,63)</color>
+      <soundImpactBullet>BulletImpact_Ground</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <statFactors>
+        <MaxHitPoints>0.35</MaxHitPoints>
+        <Beauty>0.85</Beauty>
+        <Mass>0.75</Mass>
+        <Flammability>0</Flammability>
+        <MeleeWeapon_CooldownMultiplier>1</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+    </stuffProps>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+  </ThingDef>
+
+
+  <!-- 生物化学物品-->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_Petridish</defName>
+    <label>培养皿</label>
+    <description>一种浅底圆形容器，用于培育细菌、真菌或细胞。</description>
+    <graphicData>
+      <texPath>Things/Resource/Petridish_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.5</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_NeutroamineBacteria</defName>
+    <label>中性胺生产菌</label>
+    <description>经过基因工程改造的细菌菌株，能够高效合成中性胺。</description>
+    <graphicData>
+      <texPath>Things/Resource/Neuroamine_Producing_Bacteria_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.1</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_DevilMycelium</defName>
+    <label>魔菇菌丝</label>
+    <description>恶魔菇的纯培养菌丝体,能在适宜环境下大量繁殖以制作魔菇布。</description>
+    <graphicData>
+      <texPath>Things/Resource/Devilstrand_Mycelium_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.1</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_DegradingBacteria</defName>
+    <label>有毒垃圾降解菌</label>
+    <description>专门用于分解有毒废弃物的工程菌群，能够将危险废物转化为无害物质。</description>
+    <graphicData>
+      <texPath>Things/Resource/ToxicWaste_Degrading_Bacteria_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.1</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_ChemfuelCells</defName>
+    <label>化合燃料分泌腺细胞</label>
+    <description>能够分泌化合燃料的细胞,取样自爆炸羊或爆炸鼠的分泌腺。</description>
+    <graphicData>
+      <texPath>Things/Resource/Chemfuel_Secreting_GlandCells_icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>500</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.1</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+  </ThingDef>
+
+  <!-- 技术资料物品：磁带 -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>DMSNF_MagneticTape</defName>
+    <label>磁带</label>
+    <description>一盒储存着约1GB图片与文字资料的磁带。被使用时，磁带中的数据会被读取，并整理成可用的太空时代及以下技术知识。需要在基础研究台或高级研究台上使用。</description>
+    <graphicData>
+      <texPath>Things/Misc/MagneticTape</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <alwaysHaulable>true</alwaysHaulable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>400</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <allowedArchonexusCount>-1</allowedArchonexusCount>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <compClass>DMSNF.CompUsableMagneticTape</compClass>
+        <useJob>DMSNF_UseTapeAtResearchBench</useJob>
+        <useLabel>使用{0_label}</useLabel>
+        <useDuration>240</useDuration>
+      </li>
+      <li Class="DMSNF.CompProperties_MagneticTape">
+        <researchPoints>2000</researchPoints>
+        <intellectualXp>2000</intellectualXp>
+        <fallbackIntellectualXp>2500</fallbackIntellectualXp>
+        <maxTechLevel>Spacer</maxTechLevel>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+      <li Class="CompProperties_InspectString">
+        <inspectString>需在基础研究台或高级研究台上使用。选中殖民者并右键此物品即可使用。</inspectString>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

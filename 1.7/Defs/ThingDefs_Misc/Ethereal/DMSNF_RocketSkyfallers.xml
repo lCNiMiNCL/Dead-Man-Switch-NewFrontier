@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ======================================================================
+       飞离（离港）
+       升空阶段的 Skyfaller；建筑上通过 dropPodLeaving / 离港逻辑引用 DMSNF_FlyShipLeaving_*。
+       ====================================================================== -->
+
+  <!-- 抽象父类：离港轨迹、尾焰等 -->
+  <ThingDef Name="DMSNF_RocketLeavingBase" ParentName="DropPodLeaving" Abstract="True">
+    <skyfaller>
+      <!-- 运动学：沿用原版 DropPodLeaving 的反向离图时间轴 -->
+      <movementType>Decelerate</movementType>
+      <reversed>true</reversed>
+      <!-- 贴图朝飞行切线方向旋转；子 Def 里 drawRotated=false 与此配合 -->
+      <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+      <!-- 从 t=0 开始整段离港动画，便于用曲线统一调参 -->
+      <ticksToImpactRange>
+        <min>0</min>
+        <max>0</max>
+      </ticksToImpactRange>
+      <!-- reversed 模式下的离图总时长（tick） -->
+      <ticksToDiscardInReverse>640~640</ticksToDiscardInReverse>
+      <!-- 起飞预热音效 -->
+      <anticipationSound>DropPod_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <!-- 阴影贴图与尺寸 -->
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(5, 6)</shadowSize>
+      <!-- 基础速度倍率；当前偏慢，体现火箭飞离时的重量感 -->
+      <speed>0.1</speed>
+      <!-- 前段近乎静止点火，随后从 0.1 逐步拉升到高加速离图 -->
+      <speedCurve>
+        <points>
+          <li>(0, 0.02)</li>
+          <li>(0.08, 0.03)</li>
+          <li>(0.15, 0.10)</li>
+          <li>(0.22, 0.22)</li>
+          <li>(0.30, 0.45)</li>
+          <li>(0.40, 0.85)</li>
+          <li>(0.55, 1.45)</li>
+          <li>(0.72, 2.05)</li>
+          <li>(0.88, 2.65)</li>
+          <li>(1, 3.20)</li>
+        </points>
+      </speedCurve>
+      <!-- 当前为常量角度：全程竖直离港，不做俯仰过渡 -->
+      <angleCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(1, 0)</li>
+        </points>
+      </angleCurve>
+    </skyfaller>
+    <comps>
+      <!-- 让箭体贴图与切线方向绘制更稳定 -->
+      <li Class="DMSNF.SpaceLaunch.CompProperties_RocketTangentGraphic" />
+      <li Class="DMSNF.SpaceLaunch.CompProperties_RocketExhaustTrail">
+        <!-- 尾焰延迟：发射后多少 tick 开始喷流 -->
+        <delayTicks>5</delayTicks>
+        <!-- 常规/扩展阶段的尾流锚点偏移 -->
+        <offsetY>-2.2</offsetY>
+        <extendedOffsetY>-0.9</extendedOffsetY>
+        <!-- 从箭体中心回推到发动机喷口的距离 -->
+        <centerToEngineBackset>1.8</centerToEngineBackset>
+        <extendedCenterToEngineBackset>0.8</extendedCenterToEngineBackset>
+        <!-- 进入扩展尾迹形态的延迟 -->
+        <trailExtendDelayTicks>30</trailExtendDelayTicks>
+        <!-- 尾羽额外分段数与段缩放 -->
+        <plumeExtraSegments>5</plumeExtraSegments>
+        <extendedPlumeExtraSegments>6</extendedPlumeExtraSegments>
+        <plumeSegmentScale>0.55</plumeSegmentScale>
+        <!-- 尾焰最低密度与横向宽度倍率 -->
+        <minDensity>0.2</minDensity>
+        <flameWidthMultiplier>1.2</flameWidthMultiplier>
+        <initialLateralPhasePct>0.234375</initialLateralPhasePct>
+        <secondStageFlameRampPct>0.1875</secondStageFlameRampPct>
+        <!-- 第二阶段火焰由小到大 -->
+        <secondStageFlameMinScaleMultiplier>0.5</secondStageFlameMinScaleMultiplier>
+        <secondStageFlameMinLengthMultiplier>0.5</secondStageFlameMinLengthMultiplier>
+        <highSpeedTaperStartPct>0.7</highSpeedTaperStartPct>
+        <highSpeedTaperEndPct>1</highSpeedTaperEndPct>
+        <highSpeedFlameLifetimeMultiplier>0.5</highSpeedFlameLifetimeMultiplier>
+        <highSpeedSmokeLifetimeMultiplier>0.1</highSpeedSmokeLifetimeMultiplier>
+        <highSpeedLengthMultiplier>0.78</highSpeedLengthMultiplier>
+        <speedCompStart>0.16</speedCompStart>
+        <speedCompEnd>0.27</speedCompEnd>
+        <highSpeedFlameSpawnChance>0.45</highSpeedFlameSpawnChance>
+        <highSpeedSmokeSpawnChance>0</highSpeedSmokeSpawnChance>
+        <highSpeedFlameSizeMultiplier>0.62</highSpeedFlameSizeMultiplier>
+        <enableContinuousFlame>true</enableContinuousFlame>
+        <continuousFlameStartComp01>0.5</continuousFlameStartComp01>
+        <continuousFlameLength>2.8</continuousFlameLength>
+        <continuousFlameWidth>0.75</continuousFlameWidth>
+        <continuousFlameMinAlpha>0.36</continuousFlameMinAlpha>
+        <continuousFlameMaxAlpha>0.62</continuousFlameMaxAlpha>
+        <!-- 第一阶段无火焰；第二阶段前 2 秒火焰由无到有并增大，随后保持最大 -->
+        <exhaustFleck>DMS_Fleck_RocketFlame</exhaustFleck>
+        <exhaustCurve>
+          <points>
+            <li>(0, 0)</li>
+            <li>(0.28125, 0)</li>
+            <li>(0.30, 8)</li>
+            <li>(1, 8)</li>
+          </points>
+        </exhaustCurve>
+        <!-- 点火期小烟，抬升后增大，再随离图逐步衰减 -->
+        <smokeFleck>Smoke</smokeFleck>
+        <smokeCurve>
+          <points>
+            <li>(0, 1.8)</li>
+            <li>(0.12, 2.6)</li>
+            <li>(0.30, 8.5)</li>
+            <li>(0.55, 7.2)</li>
+            <li>(0.82, 4.4)</li>
+            <li>(1, 2.2)</li>
+          </points>
+        </smokeCurve>
+        <!-- 每次喷流的批次数；越高体积感越强，性能开销也越高 -->
+        <exhaustBatches>2</exhaustBatches>
+        <!-- 只在当前玩家所见地图上生成特效 -->
+        <onlyOnCurrentMap>true</onlyOnCurrentMap>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 各型号离港（仅 graphicData 不同） -->
+
+
+
+
+
+
+  <ThingDef ParentName="DMSNF_RocketLeavingBase">
+    <defName>DMSNF_FlyShipLeaving_CV3R</defName>
+    <label>rocket (leaving)</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/ZQ_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(10, 10)</drawSize>
+      <drawOffset>(0, 0, 4)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSNF_RocketLeavingBase">
+    <defName>DMSNF_FlyShipLeaving_CV1R</defName>
+    <label>rocket (leaving)</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/R7_Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(10, 10)</drawSize>
+      <drawOffset>(0, 0, 4)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ======================================================================
+       下落中（再入 / 返回）
+       下落阶段的 Skyfaller（DropPodIncoming）；建筑 dropPodFaller 引用 DMSNF_DropPodIncoming_*。
+       ====================================================================== -->
+
+  <!-- 抽象父类：入轨曲线、着陆前点火等 -->
+  <ThingDef Name="DMSNF_RocketIncomingBase" ParentName="DropPodIncoming" Abstract="True">
+    <skyfaller>
+      <!-- 入轨阶段：使用 Decelerate，体现“快速接近后减速着陆” -->
+      <movementType>Decelerate</movementType>
+      <!-- 贴图朝飞行切线方向旋转；与子 Def 的 drawRotated=false 配合 -->
+      <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+      <!-- 入轨总时长（tick）；与离港段时长建议保持可镜像关系 -->
+      <ticksToImpactRange>
+        <min>320</min>
+        <max>320</max>
+      </ticksToImpactRange>
+      <!-- 阴影贴图与尺寸 -->
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(5, 6)</shadowSize>
+      <!-- 下落预告音与着陆冲击音 -->
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <anticipationSoundTicks>100</anticipationSoundTicks>
+      <impactSound>DropPod_Impact</impactSound>
+      <!-- 禁用默认 motes，由自定义着陆点火 Comp 接管视觉 -->
+      <motesPerCell>0</motesPerCell>
+      <!-- 入轨基础速度倍率 -->
+      <speed>1.05</speed>
+      <!-- 速度曲线：前快后慢，末端接近 0 实现软着陆观感 -->
+      <speedCurve>
+        <points>
+          <li>(0, 1.22)</li>
+          <li>(0.18, 1.05)</li>
+          <li>(0.35, 0.88)</li>
+          <li>(0.52, 0.68)</li>
+          <li>(0.68, 0.48)</li>
+          <li>(0.78, 0.36)</li>
+          <li>(0.88, 0.26)</li>
+          <li>(0.906, 0.20)</li>
+          <li>(0.94, 0.075)</li>
+          <li>(0.97, 0.028)</li>
+          <li>(1, 0.01)</li>
+        </points>
+      </speedCurve>
+      <!-- 角度曲线：先保持 -33.7° 斜切入，再逐步拉回 0° 竖直着陆 -->
+      <angleCurve>
+        <points>
+          <li>(0, -33.7)</li>
+          <li>(0.32, -33.7)</li>
+          <li>(0.42, -28)</li>
+          <li>(0.52, -18)</li>
+          <li>(0.62, -8)</li>
+          <li>(0.72, 0)</li>
+          <li>(1, 0)</li>
+        </points>
+      </angleCurve>
+      <!-- 旋转曲线固定 180：使贴图在入轨阶段保持预期朝向 -->
+      <rotationCurve>
+        <points>
+          <li>(0, 180)</li>
+          <li>(1, 180)</li>
+        </points>
+      </rotationCurve>
+    </skyfaller>
+    <comps>
+      <!-- 保证箭体贴图与切线方向绘制一致 -->
+      <li Class="DMSNF.SpaceLaunch.CompProperties_RocketTangentGraphic" />
+      <li Class="DMSNF.SpaceLaunch.CompProperties_RocketLandingBurn">
+        <!-- 着陆反推火焰持续时长（秒） -->
+        <burnDurationSeconds>3.5</burnDurationSeconds>
+        <!-- 发动机喷口相对箭体中心后移量 -->
+        <engineBackset>1.1</engineBackset>
+        <!-- 发动机锚点高度偏移，避免火焰贴地或穿模 -->
+        <engineAnchorAltitudeOffset>0.3</engineAnchorAltitudeOffset>
+        <!-- 反推火焰使用的 fleck -->
+        <flameFleck>DMS_Fleck_RocketFlame</flameFleck>
+        <!-- 每 tick 烟/火生成量；当前偏向“干净火焰反推” -->
+        <smokePuffsPerTick>0</smokePuffsPerTick>
+        <flameBurstsPerTick>1</flameBurstsPerTick>
+        <!-- 烟雾与火焰尺寸倍率 -->
+        <smokeScale>2.2</smokeScale>
+        <flameScale>1.35</flameScale>
+        <!-- 生成随机抖动，避免粒子过于规则 -->
+        <spawnJitter>0.35</spawnJitter>
+        <!-- 是否额外生成尘土；当前关闭以减少地面扰动 -->
+        <spawnDustPuffs>false</spawnDustPuffs>
+        <!-- 仅在当前玩家所见地图上生成特效 -->
+        <onlyOnCurrentMap>true</onlyOnCurrentMap>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 各型号再入下落（仅 graphicData 不同） -->
+
+
+
+
+
+
+
+  <ThingDef ParentName="DMSNF_RocketIncomingBase">
+    <defName>DMSNF_DropPodIncoming_CV3R</defName>
+    <label>CV-3的返回舱</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/ZQReturnCarbin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(3, 3)</drawSize>
+      <drawOffset>(0, 0, 0.5)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSNF_RocketIncomingBase">
+    <defName>DMSNF_DropPodIncoming_CV1R</defName>
+    <label>CV-1的返回舱</label>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/R7ReturnCarbin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawRotated>false</drawRotated>
+      <drawSize>(3, 3)</drawSize>
+      <drawOffset>(0, 0, 0.5)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ======================================================================
+       着陆后（地面未开舱）
+       已落地、等待搬运/开启的实体（ActiveDropPod）；建筑 dropPodActive 引用 DMSNF_ActivePod_*。
+       ====================================================================== -->
+
+  <!-- 各型号地面返回舱（statBases / graphicData 按型别） -->
+
+
+
+
+
+
+
+  <ThingDef ParentName="ActiveDropPod">
+    <defName>DMSNF_ActivePod_CV3R</defName>
+  <label>CV-3的返回舱</label>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/ZQReturnCarbin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3, 3)</drawSize>
+      <drawOffset>(0, 0, 0.5)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="ActiveDropPod">
+    <defName>DMSNF_ActivePod_CV1R</defName>
+  <label>CV-1的返回舱</label>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/SpaceLaunchTechnology/R7ReturnCarbin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3, 3)</drawSize>
+      <drawOffset>(0, 0, 0.5)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.302
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build DMSNF (Release)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/release_out -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Verify committed DLL consistency
+        shell: pwsh
+        run: |
+          $committed = (Get-FileHash "Assemblies/DMSNF.dll").Hash
+          $built = (Get-FileHash "$env:RUNNER_TEMP/release_out/DMSNF.dll").Hash
+          if ($committed -ne $built) {
+            throw "Committed Assemblies/DMSNF.dll differs from release build. Run tools/rebuild-dll.ps1 and commit the DLL."
+          }
+
+      - name: Run unit tests
+        run: dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj --configuration Debug -v:minimal
+
+      - name: Validate XML / DefOf / localization
+        run: python tools/validate_config.py
+
+      - name: Stage mod files
+        shell: pwsh
+        run: |
+          $stage = "$env:RUNNER_TEMP/dmsnf_package"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "About" $stage -Recurse
+          Copy-Item "1.7" $stage -Recurse
+          Copy-Item "Assemblies" $stage -Recurse
+          Copy-Item "Textures" $stage -Recurse
+          Copy-Item "LoadFolders.xml" $stage
+          Copy-Item "Retrofit_Compatibility_Whitelist.txt" $stage
+          Copy-Item "README.md" $stage
+          Copy-Item "LICENSE" $stage
+          Write-Host "Staged files:"
+          Get-ChildItem $stage | Select-Object Name
+
+      - name: Create release archive
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'nightly' }
+          $stage = "$env:RUNNER_TEMP/dmsnf_package"
+          $archive = "$env:RUNNER_TEMP/DMSNF-$tag.zip"
+          Compress-Archive -Path "$stage\*" -DestinationPath $archive -CompressionLevel Optimal
+          Write-Host "archive=$archive"
+          Get-Item $archive | Select-Object FullName,Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmsnf-release
+          path: ${{ runner.temp }}/DMSNF-*.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ runner.temp }}/DMSNF-*.zip
+          generate_release_notes: true

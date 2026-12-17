@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 阉割AI机械体：以原版工艺机（Mech_Fabricor）为基础，摘除自主智能。
+       游戏内名称是"河姆渡"（英文 Hemudu），defName 沿用 DMSNF_Mech_RailDrone 未改。
+       注意 ParentName 只能指向用 Name 声明的抽象 def（GetBestParentFor 只查 Name 注册表），
+       所以这里继承 LightMechanoid（工艺机的抽象基类），并把工艺机自己声明的
+       描述与 lifeStageAges 内联过来。
+       思考树换成不含任何 JobGiver 的空树，因此不工作、不巡逻、不战斗、不自己充电；
+       只保留轨道带动逻辑（CompRailRider），自己不会离开轨道。
+       电量：不覆盖 MechEnergyUsageFactor / MechEnergyLossPerHP，即沿用 LightMechanoid 的原版值
+       （电量消耗系数 1、维修耗电 0.66/百点）——耗电是刻意的，补电靠"充电节点"（CompRailPowerCell）。 -->
+  <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>DMSNF_Mech_RailDrone</defName>
+    <label>河姆渡</label>
+    <description>一台被摘除了自主智能的工艺机。它的决策核心已被拆除，只剩下最基本的肢体控制回路，因此不会自己找活干、不会战斗，也不会自己去找充电站——只会停在原地等待外部指令，或者在轨道上被带着走。它照常耗电，电量不满时路过"充电节点"会自动停下补满再走；可以被玩家手动指挥。</description>
+    <statBases>
+      <MoveSpeed>5.5</MoveSpeed>
+      <FoodPoisonChance>0.001</FoodPoisonChance>
+      <MarketValue>500</MarketValue>
+      <BandwidthCost>0</BandwidthCost>
+    </statBases>
+    <race>
+      <thinkTreeMain>DMSNF_EmptyThinkTree</thinkTreeMain>
+      <thinkTreeConstant>DMSNF_EmptyThinkTree</thinkTreeConstant>
+      <!-- 机械体的"固定技能等级"：原版默认 10 且没有任何 def 改过它。
+           它决定两件事：①配方的技能要求（原版只认被机械师控着的机械体 + 工作类型表，
+           我们改了判定，见 HarmonyPatches_RailMechSkillGate）；②机械体做出的东西的**品质**
+           （QualityUtility 直接拿它当技能等级）——所以这里 20 = 20 级工匠的品质曲线。 -->
+      <mechFixedSkillLevel>20</mechFixedSkillLevel>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <!-- 重写 comps 列表以剔除继承来的 CompProperties_OverseerSubject（机械师管控/失控/带宽），
+         其余原版机械体 comp 保持不变，只额外挂上轨道带动逻辑。 -->
+    <comps Inherit="False">
+      <li>
+        <compClass>CompAttachBase</compClass>
+      </li>
+      <li Class="CompProperties_CanBeDormant">
+        <compClass>CompMechanoid</compClass>
+      </li>
+      <li Class="CompProperties_WakeUpDormant">
+        <wakeUpOnDamage>true</wakeUpOnDamage>
+        <wakeUpCheckRadius>30</wakeUpCheckRadius>
+        <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+      </li>
+      <li Class="CompProperties_MechRepairable"></li>
+      <li Class="DMSNF.CompProperties_RailFreight">
+        <enablePickup>true</enablePickup>
+        <enableDelivery>true</enableDelivery>
+      </li>
+      <li Class="DMSNF.CompProperties_RailWorker"></li>
+      <li Class="DMSNF.CompProperties_RailPowerCell"></li>
+      <li Class="DMSNF.CompProperties_RailRider"></li>
+      <li Class="DMSNF.CompProperties_RailUnitId"></li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>DMSNF_Mech_RailDrone</defName>
+    <label>河姆渡</label>
+    <race>DMSNF_Mech_RailDrone</race>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <lifeStages Inherit="False">
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Automatroid/Hemudu</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.4</drawSize>
+          <drawOffset>0,0,0.5</drawOffset>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Automatroid/Hemudu</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.4</drawSize>
+          <drawOffset>0,0,1.8</drawOffset>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

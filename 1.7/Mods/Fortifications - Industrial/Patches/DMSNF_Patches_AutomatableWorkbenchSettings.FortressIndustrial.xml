@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/DMS.NF.Retrofit.AutomatableWorkbenchSettingsDef[defName="DMSNF_AutomatableWorkbenchSettings"]/automatableBenches[not(li="FT_TableConcreteMixer")]</xpath>
+        <value>
+            <li>FT_TableConcreteMixer</li>
+        </value>
+    </Operation>
+
+</Patch>

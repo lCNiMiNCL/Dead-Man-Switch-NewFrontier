@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  物资配给周期上限 band 系数（策划 / 第三方补丁）。
+  玩家滑条：模组设置中的刷新周期与数目倍率；改后于下次补货生效。
+  maxPerOrder（目录 XML）× allowanceFormula 公式 × Mod 倍率 = 周期库存上限。
+-->
+<Defs>
+	<DMSNF.ColonialOffice.MaterielAllowanceTuningDef>
+		<defName>DMSNF_MaterielAllowanceTuning</defName>
+		<label>materiel allowance tuning</label>
+		<!-- HighValue：1 + (持证数−1) × 本值 -->
+		<highValueCertStep>0.5</highValueCertStep>
+		<!-- 小口径 CE 弹：在 base×cert 上再乘 -->
+		<smallCaliberAllowanceFactor>1.5</smallCaliberAllowanceFactor>
+		<!-- 大口径炮弹 Shell_*：在 base×cert 上再乘 -->
+		<largeCaliberShellAllowanceFactor>0.5</largeCaliberShellAllowanceFactor>
+		<!-- Mod 设置「恢复默认」时的刷新周期（天） -->
+		<defaultRestockIntervalDays>7</defaultRestockIntervalDays>
+	</DMSNF.ColonialOffice.MaterielAllowanceTuningDef>
+</Defs>

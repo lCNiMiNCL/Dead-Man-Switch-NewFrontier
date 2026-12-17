@@ -1,0 +1,5 @@
+# Compiled binary artifacts must not be treated as text by Git.
+# This prevents text-oriented diffs/merge drivers from processing them.
+# It does NOT make concurrent edits to the same DLL safe or mergeable.
+*.dll binary
+*.pdb binary

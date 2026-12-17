@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  跑马灯新闻语料注册表（Def 驱动，运行时唯一语料来源）
+
+  第三方维护：追加 <DMSNF.ColonialOffice.NewsEntryDef> 节点即可，RimWorld 自动合并，无需改代码/重编译。
+  同时需在语言文件（中英 DMSNF_ColonialOffice.xml）添加对应 Keyed 文案键（key 字段指向它）。
+
+  排序：按池类别分组（Friendly → Neutral → Hostile → PirateOnly → RenegadesOnly），
+        组内按场景（Fleet → Army）再按 key 排序，与语言文件分组顺序一致，便于对照调试。
+
+  字段说明：
+    scene    新闻主语形态：Fleet（文案硬编码「殖民舰队」，{0}=他派系）
+                        / Army（文案硬编码「殖民地陆军 {0}」，{0}=DMS，{1}=他派系）
+    category 新闻池类别：Friendly（友好）/ Neutral（中立）/ Hostile（敌对）
+                        / PirateOnly（海盗专属）/ RenegadesOnly（脱序者专属，RenegadeClan 集成）
+    key      指向中英 Keyed 键（DMSNF_ColonialOffice_Marquee_NEWS_*）
+-->
+<Defs>
+
+	<!-- ── Friendly 池（10 条）── -->
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_A_01</defName>
+		<scene>Fleet</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_A_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_C_01</defName>
+		<scene>Fleet</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_C_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_D_01</defName>
+		<scene>Fleet</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_D_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_F_01</defName>
+		<scene>Fleet</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_F_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_H_01</defName>
+		<scene>Fleet</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_H_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_A_02</defName>
+		<scene>Army</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_A_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_C_02</defName>
+		<scene>Army</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_C_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_D_02</defName>
+		<scene>Army</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_D_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_F_02</defName>
+		<scene>Army</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_F_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_H_02</defName>
+		<scene>Army</scene>
+		<category>Friendly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_H_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+
+	<!-- ── Neutral 池（11 条）── -->
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_E_01</defName>
+		<scene>Fleet</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_E_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_G_01</defName>
+		<scene>Fleet</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_G_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_I_01</defName>
+		<scene>Fleet</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_I_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_J_01</defName>
+		<scene>Fleet</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_J_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_K_01</defName>
+		<scene>Fleet</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_K_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_04</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_04</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_E_02</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_E_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_G_02</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_G_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_I_02</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_I_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_J_02</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_J_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_K_02</defName>
+		<scene>Army</scene>
+		<category>Neutral</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_K_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+
+	<!-- ── Hostile 池（3 条）── -->
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_01</defName>
+		<scene>Fleet</scene>
+		<category>Hostile</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_01</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_05</defName>
+		<scene>Fleet</scene>
+		<category>Hostile</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_05</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_02</defName>
+		<scene>Army</scene>
+		<category>Hostile</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_02</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+
+	<!-- ── PirateOnly 池（2 条）── -->
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_03</defName>
+		<scene>Fleet</scene>
+		<category>PirateOnly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_03</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_B_06</defName>
+		<scene>Fleet</scene>
+		<category>PirateOnly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_B_06</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+
+	<!-- ── RenegadesOnly 池（2 条，RenegadeClan 集成）── -->
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_A_03</defName>
+		<scene>Fleet</scene>
+		<category>RenegadesOnly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_A_03</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+	<DMSNF.ColonialOffice.NewsEntryDef>
+		<defName>DMSNF_News_A_04</defName>
+		<scene>Fleet</scene>
+		<category>RenegadesOnly</category>
+		<key>DMSNF_ColonialOffice_Marquee_NEWS_A_04</key>
+	</DMSNF.ColonialOffice.NewsEntryDef>
+
+</Defs>

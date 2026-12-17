@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- DMS_TableAmmoPrinter Ammunition stamping machine：Mechanical, Electric, Nara -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMS_TableAmmoPrinter" and comps and not(comps/li[@Class="DMS.NF.Retrofit.CompProperties_Retrofittable"])]/comps</xpath>
+    <value>
+      <li Class="DMS.NF.Retrofit.CompProperties_Retrofittable">
+          <retrofits>
+              <li>DMSNF_Retrofit_Automation</li>
+              <li>DMSNF_Retrofit_Standard</li>
+              <li>DMSNF_Retrofit_VFD</li>
+              <li>DMSNF_Retro_Tungsten_Cutting</li>
+              <li>DMSNF_Retro_HeatFuel_CombustionChamber</li>
+              <li>DMSNF_Retro_Chem_Catalyst</li>
+              <li>DMSNF_Retro_HeatElec_PID</li>
+              <li>DMSNF_Retro_CraftElec_ServoSewing</li>
+              <li>DMSNF_Retro_MechElec_ServoHammer</li>
+              <li>DMSNF_Retro_MeltElec_Induction</li>
+              <li>DMSNF_Retro_Craft_Ergonomic</li>
+          </retrofits>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMS_TableAmmoPrinter" and modExtensions and not(modExtensions/li[@Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF"])]/modExtensions</xpath>
+    <value>
+      <li Class="DMS.NF.Retrofit.RetrofitWorkbenchProfile, DMSNF">
+        <capabilityTags>
+          <li>Mechanical</li>
+          <li>Electric</li>
+          <li>Nara</li>
+        </capabilityTags>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_AutoFacility_BufferDuration>蓄能预计可用时长：{0}</DMSNF_AutoFacility_BufferDuration>
+  <DMSNF_AutoFacility_BufferLocked>蓄能已耗尽；需电网上有蓄电池储电或正在发电后方可重新充电。</DMSNF_AutoFacility_BufferLocked>
+  <DMSNF_AutoFacility_IdleNoBuffer>待机中：蓄能不足</DMSNF_AutoFacility_IdleNoBuffer>
+  <DMSNF_AutoFacility_IdleNoFuel>待机中：缺少燃料</DMSNF_AutoFacility_IdleNoFuel>
+  <DMSNF_AutoFacility_IdleNoBufferAndFuel>待机中：蓄能不足且缺少燃料</DMSNF_AutoFacility_IdleNoBufferAndFuel>
+  <DMSNF_AutoFacility_Running>运转中</DMSNF_AutoFacility_Running>
+  <DMSNF_AutoFacility_ToggleRun>运作开关</DMSNF_AutoFacility_ToggleRun>
+  <DMSNF_AutoFacility_ToggleRunDesc>手动控制该蓄能设施是否允许运作。关闭后停止工作与耗能消耗。</DMSNF_AutoFacility_ToggleRunDesc>
+  <DMSNF_AutoFacility_GodSetChargeFull>DEV：设置蓄能为满</DMSNF_AutoFacility_GodSetChargeFull>
+  <DMSNF_AutoFacility_GodSetChargeZero>DEV：设置蓄能为0</DMSNF_AutoFacility_GodSetChargeZero>
+  <DMSNF_AutoFacility_StoppedByPlayer>已手动停机</DMSNF_AutoFacility_StoppedByPlayer>
+  <DMSNF_AutoFacility_DevLogSnapshot>DEV：记录设施快照</DMSNF_AutoFacility_DevLogSnapshot>
+  <DMSNF_AutoMiner_DevForceWork>DEV：强制工作 +60</DMSNF_AutoMiner_DevForceWork>
+  <DMSNF_AutoMiner_DevCompleteBatch>DEV：立即完成批次</DMSNF_AutoMiner_DevCompleteBatch>
+  <DMSNF_AutoMiner_ScanRadius>扫描半径9格</DMSNF_AutoMiner_ScanRadius>
+  <DMSNF_AutoMiner_Idle>待机中</DMSNF_AutoMiner_Idle>
+  <DMSNF_AutoMiner_DrillingOre>开采矿物中</DMSNF_AutoMiner_DrillingOre>
+  <DMSNF_AutoMiner_DrillingRock>开采基岩中</DMSNF_AutoMiner_DrillingRock>
+  <DMSNF_AutoMiner_Infinite>无限</DMSNF_AutoMiner_Infinite>
+  <DMSNF_AutoMiner_ResourceParen>{0}（{1}）</DMSNF_AutoMiner_ResourceParen>
+  <DMSNF_AutoMiner_TargetLine>目标：{0}</DMSNF_AutoMiner_TargetLine>
+  <DMSNF_AutoMiner_ScanLine>扫描：{0}</DMSNF_AutoMiner_ScanLine>
+  <DMSNF_AutoMiner_NoMineable>无可开采资源</DMSNF_AutoMiner_NoMineable>
+  <DMSNF_AutoMiner_Progress>进度：{0}</DMSNF_AutoMiner_Progress>
+  <DMSNF_FuelSpawner_DevForceTickStep>DEV：强制推进一步</DMSNF_FuelSpawner_DevForceTickStep>
+  <DMSNF_FuelSpawner_DevCompleteBatch>DEV：立即完成批次</DMSNF_FuelSpawner_DevCompleteBatch>
+  <DMSNF_FuelSpawner_DevPrecise>DEV：剩余Tick={0}，倍率={1}，每步推进={2}</DMSNF_FuelSpawner_DevPrecise>
+  <DMSNF_DrillCommission_NeedsMaterial>钻探材料：{0} / {1} 钢铁</DMSNF_DrillCommission_NeedsMaterial>
+  <DMSNF_DrillCommission_Drilling>钻探中：剩余 {0}（{1}%）</DMSNF_DrillCommission_Drilling>
+  <DMSNF_DrillCommission_NoPower>钻探暂停：蓄能不足</DMSNF_DrillCommission_NoPower>
+  <DMSNF_DrillCommission_Complete>钻探工作完成，钻井开始抽取原油并裂解为化合燃料</DMSNF_DrillCommission_Complete>
+  <DMSNF_NoSteelToDeliver>缺少钢铁</DMSNF_NoSteelToDeliver>
+  <DMSNF_DrillCommission_DevAdvanceDay>DEV：推进钻探 1 天</DMSNF_DrillCommission_DevAdvanceDay>
+  <DMSNF_DrillCommission_DevComplete>DEV：完成钻探</DMSNF_DrillCommission_DevComplete>
+  <DMSNF_DrillCommission_DevFillMaterial>DEV：补满钻探材料</DMSNF_DrillCommission_DevFillMaterial>
+</LanguageData>

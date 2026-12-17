@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 专项试验：首次完成生成试验记录；重复完成只获得递减航天数据。 -->
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_AtmosphericFlightTest</defName>
+    <label>大气层试飞</label>
+    <trigger>LaunchSuccess</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>60</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_ChemicalEngineTest</defName>
+    <label>化学发动机试车</label>
+    <trigger>EngineTestComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>60</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_SoundingRocketLaunch</defName>
+    <label>探空火箭试射</label>
+    <trigger>LaunchSuccess</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>150</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_OrbitalInsertionDeployment</defName>
+    <label>入轨与部署试验</label>
+    <trigger>OrbitInsertion</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>100</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_OrbitalPayloadCalibration</defName>
+    <label>在轨载荷标定试验</label>
+    <trigger>OrbitInsertion</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>100</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_ReentryThermalProtectionTest</defName>
+    <label>大气再入与热防护试验</label>
+    <trigger>ReentrySuccess</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>180</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_RendezvousDocking</defName>
+    <label>交会对接试验</label>
+    <trigger>RendezvousDockingComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>120</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_ElectricPropulsionTest</defName>
+    <label>电推进试车</label>
+    <trigger>EngineTestComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>180</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_HeavyLift</defName>
+    <label>重型发射</label>
+    <trigger>LaunchSuccess</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>250</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_OrbitalAssembly</defName>
+    <label>轨道组装试验</label>
+    <trigger>RendezvousDockingComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>150</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_NuclearThermalEngineTest</defName>
+    <label>热核发动机试车</label>
+    <trigger>EngineTestComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>350</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_DeepSpaceMission</defName>
+    <label>深空任务试验</label>
+    <trigger>DeepSpaceMissionComplete</trigger>
+    <grantsTestRecord>true</grantsTestRecord>
+    <firstCompletionData>500</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <!-- 常规数据来源：不生成试验记录。 -->
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_RoutineSpaceOperation</defName>
+    <label>常规航天任务</label>
+    <trigger>RoutineSpaceOperation</trigger>
+    <grantsTestRecord>false</grantsTestRecord>
+    <firstCompletionData>20</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+  <DMSNF.SpaceResearch.AerospaceActivityDef>
+    <defName>DMSNF_Activity_ShuttleFlight</defName>
+    <label>穿梭机飞行</label>
+    <trigger>ShuttleFlight</trigger>
+    <grantsTestRecord>false</grantsTestRecord>
+    <firstCompletionData>30</firstCompletionData>
+    <repeatDataMultiplier>0.5</repeatDataMultiplier>
+  </DMSNF.SpaceResearch.AerospaceActivityDef>
+
+</Defs>

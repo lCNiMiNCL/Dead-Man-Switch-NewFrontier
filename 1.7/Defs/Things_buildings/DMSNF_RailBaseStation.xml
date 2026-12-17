@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 河姆渡基站：管理归属、停靠入库、存放、充电、维修、自动放出和制造。
+       停靠格固定为 InteractionCell；建筑可旋转，玩家用旋转决定停靠格朝哪边。
+       基站本身不写轨道指令网格，只负责个体管理；轨道行进仍由玩家铺设的轨道和道岔决定。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_RailBaseStation</defName>
+    <label>河姆渡基站</label>
+    <description>一座管理河姆渡个体的基站。把基站的停靠格对着一格轨道，归属这台基站的河姆渡默认只在需要维修或补电时自动入库；基站会为存放中的河姆渡充电、免费维修，并在修好且电量达到设定阈值后自动放回轨道。基站也可以消耗材料制造新的河姆渡。基站只管理个体，不管理轨道网络，也不会召回或自动寻路。</description>
+    <graphicData>
+      <texPath>Things/Building/RailBaseStation/BaseStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <designationCategory>DMS_Category</designationCategory>
+    <researchPrerequisites>
+      <li>DMS_UAVBasis</li>
+    </researchPrerequisites>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <size>(1,1)</size>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
+    <passability>PassThroughOnly</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+      </li>
+      <li Class="DMSNF.CompProperties_RailBaseStation">
+        <capacity>2</capacity>
+        <inputCapacity>500</inputCapacity>
+        <manufactureWork>10000</manufactureWork>
+        <idlePower>250</idlePower>
+        <workPower>250</workPower>
+        <chargePerDay>50</chargePerDay>
+        <autoReleaseThreshold>0.8</autoReleaseThreshold>
+        <autoReleaseDefault>true</autoReleaseDefault>
+        <autoDockOnlyWhenNeeded>true</autoDockOnlyWhenNeeded>
+        <autoDockEnergyThreshold>0.7</autoDockEnergyThreshold>
+        <maintenanceIntervalTicks>60</maintenanceIntervalTicks>
+        <spawnPawnKind>DMSNF_Mech_RailDrone</spawnPawnKind>
+        <manufactureCost>
+          <Tungsteel>75</Tungsteel>
+          <ComponentIndustrial>1</ComponentIndustrial>
+        </manufactureCost>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

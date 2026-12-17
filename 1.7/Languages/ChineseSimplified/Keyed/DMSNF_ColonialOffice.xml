@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LanguageData>
+
+  <!-- ══ 壳层 / 全局 ══ -->
+  <DMSNF_ColonialOffice_WindowTitle>殖民办公室一体化联络平台</DMSNF_ColonialOffice_WindowTitle>
+
+  <!-- {0}=联络派系名 -->
+  <DMSNF_ColonialOffice_Header_ContactLine>殖民地陆军  {0}</DMSNF_ColonialOffice_Header_ContactLine>
+
+  <!-- 顶栏第三行：纯叙事，不含游戏数据。 -->
+  <DMSNF_ColonialOffice_Header_StatusLine>通讯已加密 · 信道畅通</DMSNF_ColonialOffice_Header_StatusLine>
+  <DMSNF_ColonialOffice_Header_AuditBaseSummary_Tip>› 当前申报的主要定居点，CPCB资质评定条件将以此处及附属定居点为统计范围。</DMSNF_ColonialOffice_Header_AuditBaseSummary_Tip>
+
+  <!-- ══ 底栏跑马灯新闻（Pattern 句型，DMS 官网门户口径）══ -->
+  <!-- 旧 Pattern 句型：已由 NEWS 体系取代；固定开头与兜底改用 NEWS 区的 Marquee_Opener / Marquee_Idle。
+       1-1～3-14 与旧 Marquee_Fallback 已逐键注释作备份（可取消注释随时恢复）；位形对照见 NEWS 位形索引表 -->
+  <!-- [备份] 1-1 纯文本，无派系名（已由 Marquee_Opener 取代）
+       <DMSNF_ColonialOffice_Marquee_Pattern_1_1>武装殖民舰队依《公约》在本星系开展殖民建设事务。</DMSNF_ColonialOffice_Marquee_Pattern_1_1> -->
+
+  <!-- [备份] 旧兜底键（已由 Marquee_Idle 取代）
+       <DMSNF_ColonialOffice_Marquee_Fallback>武装殖民舰队殖民办公室门户待机中。</DMSNF_ColonialOffice_Marquee_Fallback> -->
+
+  <!-- [备份] 2-1 单派系·左端；{0}=派系名
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_1>{0} 与殖民舰队就工业技术引进事宜进行深度交流。</DMSNF_ColonialOffice_Marquee_Pattern_2_1> -->
+
+  <!-- [备份] 2-2 单派系·中间；{0}=派系名
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_2>资质申报窗口已开启，可向 {0} 提交资格评定申请。</DMSNF_ColonialOffice_Marquee_Pattern_2_2> -->
+
+  <!-- [备份] 2-3 单派系·右端；{0}=派系名
+       <DMSNF_ColonialOffice_Marquee_Pattern_2_3>{0} 已正式纳入殖民舰队主导的区域协作体系。</DMSNF_ColonialOffice_Marquee_Pattern_2_3> -->
+
+  <!-- [备份] 3-1 双派系·双双左端并列；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_1>经殖民舰队协调，{0} 与 {1} 正式签署区域协作协议。</DMSNF_ColonialOffice_Marquee_Pattern_3_1> -->
+
+  <!-- [备份] 3-2 双派系·双双左端连写；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_2>{0} 在防务部署上遭到了 {1} 的抵抗拒止，已经构成了对峙态势。</DMSNF_ColonialOffice_Marquee_Pattern_3_2> -->
+
+  <!-- [备份] 3-3 双派系·甲左乙中紧邻；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_3>{0} 依《公约》规定，对 {1} 实施非接触式贸易限制措施。</DMSNF_ColonialOffice_Marquee_Pattern_3_3> -->
+
+  <!-- [备份] 3-4 双派系·甲左乙中间隔（Renegades专属，暂隐藏）；{0}=DMS，{1}=脱序者派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_4>{0} 监测网络侦测到，{1} 私自启用被公约禁止的封存科技，殖民舰队已发出逮捕令。</DMSNF_ColonialOffice_Marquee_Pattern_3_4> -->
+
+  <!-- [备份] 3-5 双派系·甲左乙右（服务）；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_5>{0} 正为 {1} 提供区域内基建标准咨询与技术支持。</DMSNF_ColonialOffice_Marquee_Pattern_3_5> -->
+
+  <!-- [备份] 3-6 双派系·甲左乙右（申请）；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_6>{0} 已向 {1} 提交灾后重建物资申请。</DMSNF_ColonialOffice_Marquee_Pattern_3_6> -->
+
+  <!-- [备份] 3-7 双派系·双双居中紧邻；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_7>殖民舰队通报，{0} 涉嫌未经授权部署重型武装，已发函要求说明。</DMSNF_ColonialOffice_Marquee_Pattern_3_7> -->
+
+  <!-- [备份] 3-8 双派系·甲中乙中分隔；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_8>在殖民舰队协助下，{0} 已将 {1} 的工业体系纳入标准化改造计划。</DMSNF_ColonialOffice_Marquee_Pattern_3_8> -->
+
+  <!-- [备份] 3-9 双派系·双双右端紧邻；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_9>{0} 与 {1} 就近期武装冲突达成临时停火协议。</DMSNF_ColonialOffice_Marquee_Pattern_3_9> -->
+
+  <!-- [备份] 3-10 双派系·甲中乙右；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_10>星区监测显示，{0} 与 {1} 的通讯信号于本季度完成同步升级。</DMSNF_ColonialOffice_Marquee_Pattern_3_10> -->
+
+  <!-- [备份] 3-11 双派系·乙左甲右；{0}=他派系，{1}=DMS
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_11>{0} 主动协助 {1} 开展对区域非法武装的劝降工作。</DMSNF_ColonialOffice_Marquee_Pattern_3_11> -->
+
+  <!-- [备份] 3-12 双派系·乙中甲右；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_12>据殖民舰队维护日志，{0} 与 {1} 的协作通讯节点已完成例行升级。</DMSNF_ColonialOffice_Marquee_Pattern_3_12> -->
+
+  <!-- [备份] 3-13 双派系·甲左乙作地域修饰；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_13>{0} 驻 {1} 周边的行政联络站完成例行工作对接。</DMSNF_ColonialOffice_Marquee_Pattern_3_13> -->
+
+  <!-- [备份] 3-14 双派系·甲左乙作归属修饰；{0}=DMS，{1}=他派系
+       <DMSNF_ColonialOffice_Marquee_Pattern_3_14>{0} 受理了 {1} 关于工业废料处理技术的援助申请。</DMSNF_ColonialOffice_Marquee_Pattern_3_14> -->
+
+  <!-- ══ NEWS 体系（v4 Def 驱动 · 按池类别分组）══ -->
+  <!-- 固定结构键：Opener 每条跑马灯固定开头；Idle 无语料时兜底 -->
+  <DMSNF_ColonialOffice_Marquee_Opener>欢迎接入殖民舰队政务门户，以下播报本季度区域协作要闻。</DMSNF_ColonialOffice_Marquee_Opener>
+  <!-- 位形索引：A 双双左端并列 | B 甲左乙中紧邻 | C 甲左乙右(服务) | D 甲左乙右(请求) | E 甲中乙中分隔
+       F 双双右端紧邻 | G 甲中乙右 | H 乙左甲右 | I 乙中甲右 | J 甲左乙作地域修饰 | K 甲左乙作归属修饰
+       参数形状：Fleet 型仅 {0}=他派系；Army 型 {0}=DMS，{1}=他派系 -->
+
+  <!-- ── Friendly 池（10 条）── -->
+  <!-- [A | Fleet | Friendly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_01>经殖民舰队协调，殖民舰队与 {0} 正式签署区域协作协议。</DMSNF_ColonialOffice_Marquee_NEWS_A_01>
+  <!-- [A | Army | Friendly | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_02>经殖民参谋部批准，殖民地陆军 {0} 与 {1} 达成区域维稳协作协议。</DMSNF_ColonialOffice_Marquee_NEWS_A_02>
+  <!-- [C | Fleet | Friendly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_C_01>殖民舰队正为 {0} 提供区域内基建标准咨询与技术支持。</DMSNF_ColonialOffice_Marquee_NEWS_C_01>
+  <!-- [C | Army | Friendly | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_C_02>殖民地陆军 {0} 正为 {1} 提供区域内民生工程建设支持。</DMSNF_ColonialOffice_Marquee_NEWS_C_02>
+  <!-- [D | Fleet | Friendly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_D_01>殖民舰队已响应 {0} 的请求，提供赈灾物资援助。</DMSNF_ColonialOffice_Marquee_NEWS_D_01>
+  <!-- [D | Army | Friendly | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_D_02>殖民地陆军 {0} 已响应 {1} 的请求，调拨医疗物资与生活补给。</DMSNF_ColonialOffice_Marquee_NEWS_D_02>
+  <!-- [F | Fleet | Friendly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_F_01>殖民舰队与 {0} 就区域秩序维护达成长期协作框架。</DMSNF_ColonialOffice_Marquee_NEWS_F_01>
+  <!-- [F | Army | Friendly | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_F_02>殖民地陆军 {0} 与 {1} 就边境民生安全达成临时协作协议。</DMSNF_ColonialOffice_Marquee_NEWS_F_02>
+  <!-- [H | Fleet | Friendly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_H_01>{0} 主动协助殖民舰队开展区域秩序重建工作。</DMSNF_ColonialOffice_Marquee_NEWS_H_01>
+  <!-- [H | Army | Friendly | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_H_02>{1} 主动协助殖民地陆军 {0} 开展灾后社区重建工作。</DMSNF_ColonialOffice_Marquee_NEWS_H_02>
+
+  <!-- ── Neutral 池（11 条）── -->
+  <!-- [B | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_04>殖民地陆军 {0} 对 {1} 实施例行秩序巡查，期间未发现异常情况。</DMSNF_ColonialOffice_Marquee_NEWS_B_04>
+  <!-- [E | Fleet | Neutral | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_E_01>殖民舰队已将 {0} 的工业体系纳入标准化改造计划。</DMSNF_ColonialOffice_Marquee_NEWS_E_01>
+  <!-- [E | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_E_02>在殖民舰队协助下，殖民地陆军 {0} 已将 {1} 的地方治安力量纳入协同体系。</DMSNF_ColonialOffice_Marquee_NEWS_E_02>
+  <!-- [G | Fleet | Neutral | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_G_01>殖民舰队与 {0} 的民用通讯网络于本季度完成同步升级。</DMSNF_ColonialOffice_Marquee_NEWS_G_01>
+  <!-- [G | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_G_02>便民服务频道显示，殖民地陆军 {0} 与 {1} 的协同服务热线已完成升级。</DMSNF_ColonialOffice_Marquee_NEWS_G_02>
+  <!-- [I | Fleet | Neutral | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_I_01>殖民舰队与 {0} 的协作通讯线路已完成例行维护升级。</DMSNF_ColonialOffice_Marquee_NEWS_I_01>
+  <!-- [I | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_I_02>据前方报道，殖民地陆军 {0} 与 {1} 的基层协作单位已完成部署测试。</DMSNF_ColonialOffice_Marquee_NEWS_I_02>
+  <!-- [J | Fleet | Neutral | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_J_01>殖民舰队驻 {0} 周边的行政联络站完成例行工作对接。</DMSNF_ColonialOffice_Marquee_NEWS_J_01>
+  <!-- [J | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_J_02>殖民地陆军 {0} 驻 {1} 的民生服务站已完成季度巡检。</DMSNF_ColonialOffice_Marquee_NEWS_J_02>
+  <!-- [K | Fleet | Neutral | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_K_01>殖民舰队受理了 {0} 关于工业废料处理技术的援助申请。</DMSNF_ColonialOffice_Marquee_NEWS_K_01>
+  <!-- [K | Army | Neutral | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_K_02>殖民地陆军 {0} 维稳部门受理了 {1} 关于区域治安协作的申请。</DMSNF_ColonialOffice_Marquee_NEWS_K_02>
+
+  <!-- ── Hostile 池（3 条）── -->
+  <!-- [B | Fleet | Hostile | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_01>殖民舰队依《公约》规定，对 {0} 实施非接触式贸易限制措施。</DMSNF_ColonialOffice_Marquee_NEWS_B_01>
+  <!-- [B | Fleet | Hostile | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_05>殖民舰队发布安全通报，将 {0} 列入区域协作受限名单。</DMSNF_ColonialOffice_Marquee_NEWS_B_05>
+  <!-- [B | Army | Hostile | {0}=DMS，{1}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_02>{0} 在防务部署上遭到了 {1} 的抵抗拒止，已经构成了对峙态势。</DMSNF_ColonialOffice_Marquee_NEWS_B_02>
+
+  <!-- ── PirateOnly 池（2 条）── -->
+  <!-- [B | Fleet | PirateOnly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_03>殖民舰队通报，{0} 涉嫌未经授权部署主战规格重型机兵武装，舰队已发函要求说明。</DMSNF_ColonialOffice_Marquee_NEWS_B_03>
+  <!-- [B | Fleet | PirateOnly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_B_06>殖民舰队通报，{0} 近期在多个区域实施武装劫掠活动，各定居点应注意安防。</DMSNF_ColonialOffice_Marquee_NEWS_B_06>
+
+  <!-- ── RenegadesOnly 池（2 条，RenegadeClan 集成）── -->
+  <!-- [A | Fleet | RenegadesOnly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_03>殖民舰队监测网络侦测到，{0} 私自启用被公约禁止的封存科技，殖民舰队已发出逮捕令。</DMSNF_ColonialOffice_Marquee_NEWS_A_03>
+  <!-- [A | Fleet | RenegadesOnly | {0}=他派系] -->
+  <DMSNF_ColonialOffice_Marquee_NEWS_A_04>殖民舰队安全部门确认，{0} 的非法技术扩散已对区域稳定构成实质威胁，舰队将采取进一步措施。</DMSNF_ColonialOffice_Marquee_NEWS_A_04>
+
+  <DMSNF_ColonialOffice_Marquee_Idle>区域动态静默中，门户频道待机。</DMSNF_ColonialOffice_Marquee_Idle>
+
+  <DMSNF_ColonialOffice_UrlBar_Back>◂ 上一页</DMSNF_ColonialOffice_UrlBar_Back>
+
+  <DMSNF_ColonialOffice_UrlBar_BackTip>返回上一视图（含业务 Tab 与主页门面/值班官）</DMSNF_ColonialOffice_UrlBar_BackTip>
+
+  <DMSNF_ColonialOffice_UrlBar_Home>⌂ 主页</DMSNF_ColonialOffice_UrlBar_Home>
+
+  <DMSNF_ColonialOffice_UrlBar_HomeTip>回到主页并清空浏览历史</DMSNF_ColonialOffice_UrlBar_HomeTip>
+
+  <DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>已在主页门面</DMSNF_ColonialOffice_UrlBar_HomeTipOnHome>
+
+  <DMSNF_ColonialOffice_UrlBar_Close>✕ 关闭</DMSNF_ColonialOffice_UrlBar_Close>
+
+  <DMSNF_ColonialOffice_UrlBar_CloseTip>关闭殖民办公室</DMSNF_ColonialOffice_UrlBar_CloseTip>
+
+  <!-- ══ 主导航 Tab ══ -->
+  <DMSNF_ColonialOffice_Nav_Home>主页</DMSNF_ColonialOffice_Nav_Home>
+
+  <DMSNF_ColonialOffice_Nav_QualificationLicense>资质许可</DMSNF_ColonialOffice_Nav_QualificationLicense>
+
+  <DMSNF_ColonialOffice_Nav_MaterialAllocation>物资配给</DMSNF_ColonialOffice_Nav_MaterialAllocation>
+
+  <DMSNF_ColonialOffice_Nav_TaskUndertaking>任务承接</DMSNF_ColonialOffice_Nav_TaskUndertaking>
+
+  <DMSNF_ColonialOffice_Nav_PeriodicProcurement>特许采办</DMSNF_ColonialOffice_Nav_PeriodicProcurement>
+
+  <DMSNF_ColonialOffice_Nav_FleetSupport>支援服务</DMSNF_ColonialOffice_Nav_FleetSupport>
+
+  <!-- 物资配给：顶栏分类 -->
+  <DMSNF_ColonialOffice_Materiel_Cat_TechnicalDocuments>技术资料</DMSNF_ColonialOffice_Materiel_Cat_TechnicalDocuments>
+  <DMSNF_ColonialOffice_Materiel_Cat_FoodAndDrug>食品与药品</DMSNF_ColonialOffice_Materiel_Cat_FoodAndDrug>
+  <DMSNF_ColonialOffice_Materiel_Cat_RawMaterials>原材料</DMSNF_ColonialOffice_Materiel_Cat_RawMaterials>
+  <DMSNF_ColonialOffice_Materiel_Cat_Fabric>织物</DMSNF_ColonialOffice_Materiel_Cat_Fabric>
+  <DMSNF_ColonialOffice_Materiel_Cat_ManufacturingEngineering>制造与工程</DMSNF_ColonialOffice_Materiel_Cat_ManufacturingEngineering>
+  <DMSNF_ColonialOffice_Materiel_Cat_WeaponsAndAmmo>武器与弹药</DMSNF_ColonialOffice_Materiel_Cat_WeaponsAndAmmo>
+  <DMSNF_ColonialOffice_Materiel_Cat_Weapons>武器</DMSNF_ColonialOffice_Materiel_Cat_Weapons>
+  <DMSNF_ColonialOffice_Materiel_Cat_Ammo>弹药</DMSNF_ColonialOffice_Materiel_Cat_Ammo>
+
+  <DMSNF_ColonialOffice_Materiel_Catalog_Empty>此类别暂无可用物资</DMSNF_ColonialOffice_Materiel_Catalog_Empty>
+  <DMSNF_ColonialOffice_Materiel_Catalog_EmptyHint>物资库存可能随舰队供应周期更新</DMSNF_ColonialOffice_Materiel_Catalog_EmptyHint>
+  <DMSNF_ColonialOffice_Materiel_QuotaPerPiece>配额/件</DMSNF_ColonialOffice_Materiel_QuotaPerPiece>
+  <DMSNF_ColonialOffice_Materiel_QuotaShortfall>配额不足</DMSNF_ColonialOffice_Materiel_QuotaShortfall>
+  <DMSNF_ColonialOffice_Materiel_RemainingAllowance>本季度可申领：{0} / {1}</DMSNF_ColonialOffice_Materiel_RemainingAllowance>
+  <DMSNF_ColonialOffice_Materiel_NextRestock>下次补货：{0}</DMSNF_ColonialOffice_Materiel_NextRestock>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockPeriodic>殖民舰队后勤部已完成本季度物资补货。</DMSNF_ColonialOffice_Materiel_Msg_RestockPeriodic>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockCertGrant>资质评定通过，物资配给已补货至新上限。</DMSNF_ColonialOffice_Materiel_Msg_RestockCertGrant>
+  <DMSNF_ColonialOffice_Materiel_Msg_RestockDev>【开发者】已强制物资配给补货。</DMSNF_ColonialOffice_Materiel_Msg_RestockDev>
+  <DMSNF_ColonialOffice_Materiel_Msg_AllowanceMismatch>本季度可申领数量不足，订单已取消。</DMSNF_ColonialOffice_Materiel_Msg_AllowanceMismatch>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_Single>需要 CPCB 资质：{0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_Single>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AnyOf>需要以下 CPCB 资质之一：{0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AnyOf>
+  <DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AllOf>需要同时具备以下 CPCB 资质：{0}</DMSNF_ColonialOffice_Materiel_QualRequirement_Locked_AllOf>
+  <DMSNF_ColonialOffice_Materiel_Category_AllLockedHint>本类别物资在当前 CPCB 资质条件下均不可申领。</DMSNF_ColonialOffice_Materiel_Category_AllLockedHint>
+  <DMSNF_ColonialOffice_Materiel_Btn_Add>添加</DMSNF_ColonialOffice_Materiel_Btn_Add>
+  <DMSNF_ColonialOffice_Materiel_Btn_Submit>提交申领</DMSNF_ColonialOffice_Materiel_Btn_Submit>
+
+  <DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Title>批量操作提示</DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Title>
+  <DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Body>按住 Shift 或 Ctrl 点击 ± 按钮可批量调整数量。</DMSNF_ColonialOffice_Materiel_Tip_BulkStep_Body>
+
+  <DMSNF_ColonialOffice_Materiel_Cart_Title>申领清单</DMSNF_ColonialOffice_Materiel_Cart_Title>
+  <DMSNF_ColonialOffice_Materiel_Cart_QuotaLabel>当前配额结余：</DMSNF_ColonialOffice_Materiel_Cart_QuotaLabel>
+  <DMSNF_ColonialOffice_Materiel_Cart_Empty>申领清单为空</DMSNF_ColonialOffice_Materiel_Cart_Empty>
+  <DMSNF_ColonialOffice_Materiel_Cart_EmptyHint>从左侧目录中选择物品并添加</DMSNF_ColonialOffice_Materiel_Cart_EmptyHint>
+  <DMSNF_ColonialOffice_Materiel_Cart_LineSubtotal>= {0} 配额点数</DMSNF_ColonialOffice_Materiel_Cart_LineSubtotal>
+  <DMSNF_ColonialOffice_Materiel_Cart_TotalLine>合计配额消耗：{0}</DMSNF_ColonialOffice_Materiel_Cart_TotalLine>
+  <DMSNF_ColonialOffice_Materiel_Cart_RemainingPreview>申领后结余：{0}</DMSNF_ColonialOffice_Materiel_Cart_RemainingPreview>
+
+  <DMSNF_ColonialOffice_Materiel_Msg_SelectDropSite>请在地图上选择空投舱着陆位置。</DMSNF_ColonialOffice_Materiel_Msg_SelectDropSite>
+  <DMSNF_ColonialOffice_Materiel_Msg_DropDispatched>物资空投舱已派出。</DMSNF_ColonialOffice_Materiel_Msg_DropDispatched>
+  <DMSNF_ColonialOffice_Materiel_Msg_NoMap>当前无可用地图，无法申领。</DMSNF_ColonialOffice_Materiel_Msg_NoMap>
+  <DMSNF_ColonialOffice_Materiel_Msg_InvalidDropSite>着陆地图或位置已失效，请重新提交订单并选择着陆位置。</DMSNF_ColonialOffice_Materiel_Msg_InvalidDropSite>
+  <DMSNF_ColonialOffice_Materiel_Msg_QuotaMismatch>配额数据不一致，订单已取消。</DMSNF_ColonialOffice_Materiel_Msg_QuotaMismatch>
+  <DMSNF_ColonialOffice_Materiel_Msg_NoThingsResolved>没有可生成的物品，订单已取消。</DMSNF_ColonialOffice_Materiel_Msg_NoThingsResolved>
+  <DMSNF_ColonialOffice_Materiel_Msg_ThickRoof>厚岩顶下方无法着陆。</DMSNF_ColonialOffice_Materiel_Msg_ThickRoof>
+  <DMSNF_ColonialOffice_Materiel_Designator_Label>舰队物资空投</DMSNF_ColonialOffice_Materiel_Designator_Label>
+  <DMSNF_ColonialOffice_Materiel_Designator_Desc>选择一格作为殖民舰队物资空投舱的着陆点。</DMSNF_ColonialOffice_Materiel_Designator_Desc>
+
+  <DMSNF_ColonialOffice_Materiel_Confirm_Title>确认物资申领</DMSNF_ColonialOffice_Materiel_Confirm_Title>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Line>{0} ×{1} — +{2} 配额点数</DMSNF_ColonialOffice_Materiel_Confirm_Line>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Total>合计配额消耗：{0}</DMSNF_ColonialOffice_Materiel_Confirm_Total>
+  <DMSNF_ColonialOffice_Materiel_Confirm_Outro>物资将立即送达殖民地。确认提交？</DMSNF_ColonialOffice_Materiel_Confirm_Outro>
+  <DMSNF_ColonialOffice_Materiel_ConfirmBtn_OK>确认</DMSNF_ColonialOffice_Materiel_ConfirmBtn_OK>
+  <DMSNF_ColonialOffice_Materiel_ConfirmBtn_Cancel>取消</DMSNF_ColonialOffice_Materiel_ConfirmBtn_Cancel>
+
+  <!-- ══ 任务承接 · 委托板通用 UI ══ -->
+  <DMSNF_ColonialOffice_Tasks_BoardHeader>› 委托板</DMSNF_ColonialOffice_Tasks_BoardHeader>
+  <DMSNF_ColonialOffice_Tasks_NextRefresh>下一批委托：{0}</DMSNF_ColonialOffice_Tasks_NextRefresh>
+  <DMSNF_ColonialOffice_Tasks_EmptyTitle>› 暂无可用委托</DMSNF_ColonialOffice_Tasks_EmptyTitle>
+  <DMSNF_ColonialOffice_Tasks_EmptyDesc>请等待下一批舰队指令下发。</DMSNF_ColonialOffice_Tasks_EmptyDesc>
+  <DMSNF_ColonialOffice_Tasks_NoBoard>委托板组件未加载。</DMSNF_ColonialOffice_Tasks_NoBoard>
+  <DMSNF_ColonialOffice_Tasks_DraftLabel>DRAFT-ORDER #{0}</DMSNF_ColonialOffice_Tasks_DraftLabel>
+  <DMSNF_ColonialOffice_Tasks_SummaryHeader>── 调度指令摘要 ──</DMSNF_ColonialOffice_Tasks_SummaryHeader>
+  <DMSNF_ColonialOffice_Tasks_EstReward>› 预估基础奖励</DMSNF_ColonialOffice_Tasks_EstReward>
+  <DMSNF_ColonialOffice_Tasks_PublishBtn>› 发布任务至调度网络</DMSNF_ColonialOffice_Tasks_PublishBtn>
+  <DMSNF_ColonialOffice_Tasks_Disclaimer>任务发布后，请至任务日志查看并正式接受。</DMSNF_ColonialOffice_Tasks_Disclaimer>
+  <DMSNF_ColonialOffice_Tasks_PublishNoSelection>请先选择一条委托。</DMSNF_ColonialOffice_Tasks_PublishNoSelection>
+  <DMSNF_ColonialOffice_Tasks_PublishMissingDef>任务脚本 {0} 已缺失，无法发布。</DMSNF_ColonialOffice_Tasks_PublishMissingDef>
+  <DMSNF_ColonialOffice_Tasks_PublishFailed>任务发布失败，已停止自动尝试。请查看错误日志，处理后可再次点击发布。</DMSNF_ColonialOffice_Tasks_PublishFailed>
+  <DMSNF_ColonialOffice_Tasks_PublishRegisteredWithError>任务已登记，但后续初始化、派系关联或通知发生异常。此委托不会重复发布；请查看任务列表和错误日志。</DMSNF_ColonialOffice_Tasks_PublishRegisteredWithError>
+  <DMSNF_ColonialOffice_Tasks_PublishMapUnavailable>无法确认此委托的原地图（地图已移除或旧记录缺少地图身份）。请等待委托板刷新后重新选择。</DMSNF_ColonialOffice_Tasks_PublishMapUnavailable>
+
+  <!-- 任务承接 · DMS 模组任务 -->
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowTitle>舰队文书勤务</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowTitle>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowType>内勤 / 文书处理</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowType>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowDifficulty>威胁点数 {0}</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_SummaryBody>舰队后勤处下发文书处理勤务，但目前文职部门人手紧张，现将该文书勤务转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_EstReward>按任务结算配额</DMSNF_ColonialOffice_Commission_DMS_ProcessDocumentQuest_EstReward>
+
+  <!-- 任务承接 · 战斗 / 远征 -->
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowTitle>清剿土匪营地</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowTitle>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowType>远征 / 据点清除</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowType>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowDifficulty>威胁点数 {0}</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_SummaryBody>殖民舰队在附近发现一处土匪营地，但维和部队目前无法覆盖该区域，现将此委托转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_OpportunitySite_BanditCamp_EstReward>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowTitle>清剿土匪营地</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowType>远征 / 据点清除</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowType>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_SummaryBody>殖民舰队在附近发现一处土匪营地，但维和部队目前没有足够兵力，现将此委托转发至你殖民地，殖民舰队将提供穿梭机运输。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Mission_BanditCamp_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_Mission_BanditCamp_EstReward>
+
+  <!-- 任务承接 · 救援 -->
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowTitle>穿梭机坠毁救援</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowType>防御/ 救援</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowType>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_SummaryBody>一艘穿梭机发生故障，需要紧急迫降。殖民地陆军救援力量暂时无法响应。现将此求援信号转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ShuttleCrash_Rescue_EstReward>
+
+  <!-- 任务承接 · 后勤 -->
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowTitle>人员借调请求</DMSNF_ColonialOffice_Commission_PawnLend_RowTitle>
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowType>后勤 / 人员借调</DMSNF_ColonialOffice_Commission_PawnLend_RowType>
+  <DMSNF_ColonialOffice_Commission_PawnLend_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_PawnLend_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_PawnLend_SummaryBody>由于人手不足，殖民舰队请求临时借调人员执行辅助任务，现将此借调请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_PawnLend_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_PawnLend_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_PawnLend_EstReward>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowTitle>有毒垃圾处理</DMSNF_ColonialOffice_Commission_PollutionDump_RowTitle>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowType>后勤 / 危废处置</DMSNF_ColonialOffice_Commission_PollutionDump_RowType>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_PollutionDump_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_SummaryBody>现殖民地陆军危废处理仓堆积一批有毒垃圾，但处理仓已满，请求向你的殖民地空投转运并由你方妥善冷藏处置。未冷冻时垃圾包会逐渐溶解释放污染。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_PollutionDump_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_PollutionDump_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_PollutionDump_EstReward>
+
+  <!-- 任务承接 · 接待 / 托管（Hospitality） -->
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowTitle>动物临时收容</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowType>防御 / 临时托管</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Animals_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_SummaryBody>殖民舰队人员请求托管一批动物，殖民地陆军目前无合适收容设施可供调拨。现将此托管请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_Hospitality_Animals_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Animals_EstReward>托管补贴</DMSNF_ColonialOffice_Commission_Hospitality_Animals_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowTitle>流动人员住宿</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowType>临时接待</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_SummaryBody>一批与舰队有关联的流动人员需临时落脚。殖民地陆军营地容量已满。现将此接待请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Joiners_EstReward>接待补贴，或有人留下</DMSNF_ColonialOffice_Commission_Hospitality_Joiners_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowTitle>囚犯羁押转移</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowType>防御 / 羁押</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_SummaryBody>维和部队请求临时羁押候审囚犯，但目前地面站点收容所已无空位，现将此羁押请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_Hospitality_Prisoners_EstReward>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowTitle>难民收容行动</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowTitle>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowType>人道主义 / 庇护</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowType>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_SummaryBody>殖民生产建设局授权对流离失所者提供临时庇护。殖民地陆军难民营已超负荷运转。现将此庇护请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_Hospitality_Refugee_EstReward>慈善行动</DMSNF_ColonialOffice_Commission_Hospitality_Refugee_EstReward>
+
+  <!-- 任务承接 · 威胁救援（ThreatReward） -->
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowType>环境危害应对</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_SummaryBody>我方人员在该区域遭遇威胁，将启动一种环境危害型装置以应对威胁。殖民地陆军目前救援力量不足，无力响应。现将此求援信号转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowType>防御 / 环境危害应对</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_SummaryBody>该区域内有一名求援者请求援助，声称“将启动一种环境危害型装置”。殖民地陆军目前资源吃紧，无力响应。现将此求救请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_EstReward>求援者申请加入你的殖民地</DMSNF_ColonialOffice_Commission_ThreatReward_GameCondition_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowType>防御</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_SummaryBody>我方人员在该区域遭遇猎杀动物群的威胁，殖民地陆军目前救援力量不足，无力响应。现将此求援信号转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowType>防御 / 庇护</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_SummaryBody>该区域内有一名求援者请求援助，声称“正在被一群动物追杀”。殖民地陆军目前资源吃紧，无力响应。现将此求救请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_EstReward>求援者申请加入你的殖民地</DMSNF_ColonialOffice_Commission_ThreatReward_Manhunters_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowType>防御 / 机械体拦截</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_SummaryBody>我方人员在该区域遭遇机械族的机械集群威胁，殖民地陆军目前无力拦截，现将此拦截任务转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ThreatReward_MechPods_MiscReward_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowType>防御 / 庇护</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_SummaryBody>该区域内有一名求援者请求援助，请求庇护但拒绝透露缘由。我方评估认为其风险类型不明但切实存在。现将求救请求转发至殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_EstReward>求援者申请加入你的殖民地</DMSNF_ColonialOffice_Commission_ThreatReward_MysteryThreat_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowType>防御</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_SummaryBody>我方人员在该区域正遭到一次有组织的敌对袭击。殖民地陆军目前资源吃紧，无力分兵。现将此求援信号转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ThreatReward_Raid_MiscReward_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowType>防御 / 庇护</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_SummaryBody>该区域内有一名求援者请求援助，声称“正在被两股势力同时追杀”。经综合评估，现将求救请求转发至殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_EstReward>求援者申请加入你的殖民地</DMSNF_ColonialOffice_Commission_ThreatReward_RaidMultiFaction_Joiner_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowType>远征 / 环境危害应对</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_SummaryBody>我方人员在该区域正遭到敌对势力的威胁，请求派出武装部队对敌对据点进行清剿。该敌对势力将将启动一种环境危害型装置并持续袭扰。殖民地陆军目前资源吃紧，无力响应。现将此求援信号转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_EstReward>荣誉及物资酬谢</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_ItemPod_EstReward>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowTitle>救援请求</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowTitle>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowType>远征 / 庇护</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowType>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_SummaryBody>该区域内有一名求援者请求援助，声称“正在从敌对势力据点中逃脱，申请庇护”。但殖民地陆军目前资源吃紧，无力响应。现将此求救请求转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_EstReward>求援者申请加入你的殖民地</DMSNF_ColonialOffice_Commission_ThreatReward_SiteThreat_Joiner_EstReward>
+
+  <!-- 任务承接 · 纪念碑（Royalty） -->
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowTitle>纪念碑建造</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowTitle>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowType>后勤 / 纪念碑  </DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowType>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_SummaryBody>生产建设局委托建造一座纪念碑，但当前建设人力与物资不足，现将此建造委托转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_Basic_EstReward>建造补贴，完工有奖</DMSNF_ColonialOffice_Commission_BuildMonument_Basic_EstReward>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowTitle>纪念碑建造与防卫</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowTitle>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowType>后勤 / 纪念碑</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowType>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowDifficulty>威胁：{0} pts</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_RowDifficulty>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_SummaryBody>生产建设局委托建造一座需要妥善防御与维护的纪念碑，但当前建设人力与物资不足，现将此建造与防护委托转发至你殖民地。难度参考：{0} pts。</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_SummaryBody>
+  <DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_EstReward>建造补贴，维护有奖</DMSNF_ColonialOffice_Commission_BuildMonument_TimeProtect_EstReward>
+  <DMSNF_ColonialOffice_Tasks_DetailSelectPrompt>选择左侧文书以预览简报</DMSNF_ColonialOffice_Tasks_DetailSelectPrompt>
+  <DMSNF_ColonialOffice_Tasks_DetailSelectHint>完整目标与已签收任务请在任务标签页查看。</DMSNF_ColonialOffice_Tasks_DetailSelectHint>
+
+  <DMSNF_ColonialOffice_Contract_ExpectedHeader>预期采办权益</DMSNF_ColonialOffice_Contract_ExpectedHeader>
+
+  <DMSNF_ColonialOffice_Contract_SilverGain>白银收益：</DMSNF_ColonialOffice_Contract_SilverGain>
+
+  <DMSNF_ColonialOffice_Contract_QuotaGain>配额点数：</DMSNF_ColonialOffice_Contract_QuotaGain>
+
+  <DMSNF_ColonialOffice_Contract_MilitaryGain>军事支援点数：</DMSNF_ColonialOffice_Contract_MilitaryGain>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Label>军事支援接收人</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Label>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Unassigned>未指定</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Unassigned>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_DefaultSuffix>（默认）</DMSNF_ColonialOffice_Contract_MilitaryRecipient_DefaultSuffix>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Tip>指定本季度特许采办军事支援点数（荣誉点）的接收殖民者。点击立即保存；未指定时结算按联络员→领袖→首个可用殖民者顺序发放。</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Tip>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_NoEligible>无具备皇权组件的可用殖民者</DMSNF_ColonialOffice_Contract_MilitaryRecipient_NoEligible>
+  <DMSNF_ColonialOffice_Contract_MilitaryRecipient_Invalid>{0} 已不满足特许采办军事支援点接收者条件，请及时更改接收者。</DMSNF_ColonialOffice_Contract_MilitaryRecipient_Invalid>
+
+  <DMSNF_ColonialOffice_Contract_MonitorTitle>采办状态追踪</DMSNF_ColonialOffice_Contract_MonitorTitle>
+
+  <DMSNF_ColonialOffice_Contract_PreviewRowSilver>白银</DMSNF_ColonialOffice_Contract_PreviewRowSilver>
+  <DMSNF_ColonialOffice_Contract_PreviewRowQuota>配额点数</DMSNF_ColonialOffice_Contract_PreviewRowQuota>
+
+  <DMSNF_ColonialOffice_Contract_SplitPanelTitle>采办权益分配</DMSNF_ColonialOffice_Contract_SplitPanelTitle>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplit>确认权益分配方案</DMSNF_ColonialOffice_Contract_ConfirmSplit>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitTitle>确认采办权益分配</DMSNF_ColonialOffice_Contract_ConfirmSplitTitle>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitBody>将采办权益分配保存为：白银 {0}% · 配额 {1}% · 荣誉点 {2}% ？</DMSNF_ColonialOffice_Contract_ConfirmSplitBody>
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitBody_TwoWay>将采办权益分配保存为：白银 {0}% · 配额 {1}% ？</DMSNF_ColonialOffice_Contract_ConfirmSplitBody_TwoWay>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitOK>确认</DMSNF_ColonialOffice_Contract_ConfirmSplitOK>
+
+  <DMSNF_ColonialOffice_Contract_ConfirmSplitCancel>取消</DMSNF_ColonialOffice_Contract_ConfirmSplitCancel>
+
+  <!-- ══ 资质许可页 · 通用 UI ══ -->
+  <DMSNF_ColonialOffice_Qualification_NoGameState>无法读取存档组件（异常状态）。</DMSNF_ColonialOffice_Qualification_NoGameState>
+  <DMSNF_ColonialOffice_Qualification_RecordsHeader>› 评定记录</DMSNF_ColonialOffice_Qualification_RecordsHeader>
+  <DMSNF_ColonialOffice_Qualification_Section_Description>── 评定说明 ──</DMSNF_ColonialOffice_Qualification_Section_Description>
+  <DMSNF_ColonialOffice_Qualification_Section_Requirements>── 评定条件 ──</DMSNF_ColonialOffice_Qualification_Section_Requirements>
+  <DMSNF_ColonialOffice_Qualification_Section_Benefits>── 获得后解锁 ──</DMSNF_ColonialOffice_Qualification_Section_Benefits>
+  <DMSNF_ColonialOffice_Qualification_Status_Certified>● 已认证</DMSNF_ColonialOffice_Qualification_Status_Certified>
+  <DMSNF_ColonialOffice_Qualification_Status_PendingReview>● 待审核</DMSNF_ColonialOffice_Qualification_Status_PendingReview>
+  <DMSNF_ColonialOffice_Qualification_Status_NotMet>● 条件未达</DMSNF_ColonialOffice_Qualification_Status_NotMet>
+  <DMSNF_ColonialOffice_Qualification_GrantedNotice>本资质已于此前获得舰队认定</DMSNF_ColonialOffice_Qualification_GrantedNotice>
+  <DMSNF_ColonialOffice_Qualification_ApplyHint_NotMet>请满足全部评定条件后申请</DMSNF_ColonialOffice_Qualification_ApplyHint_NotMet>
+  <DMSNF_ColonialOffice_Qualification_NoAuditScope>没有有效的评定范围（缺少玩家定居点地图）。</DMSNF_ColonialOffice_Qualification_NoAuditScope>
+  <DMSNF_ColonialOffice_Qualification_ApplyButton>› 申请评定</DMSNF_ColonialOffice_Qualification_ApplyButton>
+  <DMSNF_ColonialOffice_Qualification_ApplyButton_Blocked>› 条件未满足</DMSNF_ColonialOffice_Qualification_ApplyButton_Blocked>
+  <DMSNF_ColonialOffice_Qualification_ConfirmApply_Title>确认申请评定</DMSNF_ColonialOffice_Qualification_ConfirmApply_Title>
+  <DMSNF_ColonialOffice_Qualification_ConfirmApply_Body>舰队将把 {0} 记入你的殖民地派系 CPCB 档案（全图共享）。确认继续？</DMSNF_ColonialOffice_Qualification_ConfirmApply_Body>
+  <DMSNF_ColonialOffice_Qualification_Msg_Applied>已写入派系档案：{0}</DMSNF_ColonialOffice_Qualification_Msg_Applied>
+
+  <!-- 配额点数 · CPCB 经济 -->
+  <DMSNF_ColonialOffice_Quota_Msg_CpcbFirstGrant>殖民舰队后勤部已授予 {0} 首次评定奖励：{1} 配额点数。</DMSNF_ColonialOffice_Quota_Msg_CpcbFirstGrant>
+  <DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout>殖民舰队后勤部已发放本季度配额点数：{0}（持证 {1} 档 × {2}）。</DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout>
+  <DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout_Dev>【开发者】已强制发放季度配额点数：{0}（持证 {1} 档 × {2}）。</DMSNF_ColonialOffice_Quota_Msg_SeasonalPayout_Dev>
+  <DMSNF_ColonialOffice_ScenPart_InitialQuota_Summary>殖民办公室初始配额点数</DMSNF_ColonialOffice_ScenPart_InitialQuota_Summary>
+  <DMSNF_ColonialOffice_ScenPart_InitialQuota_ListEntry>初始配额点数：{0}</DMSNF_ColonialOffice_ScenPart_InitialQuota_ListEntry>
+  <DMSNF_ColonialOffice_Qualification_ExpandRequirements>[展开全部条件]</DMSNF_ColonialOffice_Qualification_ExpandRequirements>
+  <DMSNF_ColonialOffice_Qualification_CollapseRequirements>[收起]</DMSNF_ColonialOffice_Qualification_CollapseRequirements>
+
+  <!-- 资质许可 · 主要定居点 / 附属定居点 -->
+  <DMSNF_ColonialOffice_AuditBase_PrimaryLabel>主要定居点</DMSNF_ColonialOffice_AuditBase_PrimaryLabel>
+  <DMSNF_ColonialOffice_AuditBase_AnnexLabel>附属定居点</DMSNF_ColonialOffice_AuditBase_AnnexLabel>
+  <DMSNF_ColonialOffice_AuditBase_PrimaryLine>主要定居点：{0}</DMSNF_ColonialOffice_AuditBase_PrimaryLine>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimary>变更申报 ▼</DMSNF_ColonialOffice_AuditBase_SwitchPrimary>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimaryLink>[ 变更申报 ]</DMSNF_ColonialOffice_AuditBase_SwitchPrimaryLink>
+  <DMSNF_ColonialOffice_AuditBase_SwitchPrimary_Tip>› 向舰队申报主要定居点变更。
+已获CPCB证照为派系全局资格，不受变更影响。</DMSNF_ColonialOffice_AuditBase_SwitchPrimary_Tip>
+  <DMSNF_ColonialOffice_AuditBase_AnnexSummary>附属定居点：{0} 张</DMSNF_ColonialOffice_AuditBase_AnnexSummary>
+  <DMSNF_ColonialOffice_AuditBase_AnnexSummaryNone>附属定居点：未纳入</DMSNF_ColonialOffice_AuditBase_AnnexSummaryNone>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnex>[ 管理 ]</DMSNF_ColonialOffice_AuditBase_ManageAnnex>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader>管理附属定居点</DMSNF_ColonialOffice_AuditBase_ManageAnnexHeader>
+  <DMSNF_ColonialOffice_AuditBase_ManageAnnex_Tip>› 勾选需合并纳入评定条件的附属定居点（如口袋图、地下室）。
+主要定居点在顶栏「变更申报」处进行变更申报。</DMSNF_ColonialOffice_AuditBase_ManageAnnex_Tip>
+  <DMSNF_ColonialOffice_AuditBase_Intro_Title>多处定居点管理</DMSNF_ColonialOffice_AuditBase_Intro_Title>
+  <DMSNF_ColonialOffice_AuditBase_Intro_Body>检测到殖民地存在多处定居点。CPCB资质为派系全局认定，不会因变更申报而撤销。
+
+您可以向舰队申报一处定居点为「主要定居点」，其余定居点可作为「附属定居点」纳入评定范围。评定条件将仅统计主要定居点及已勾选的附属定居点。
+
+主要定居点可在顶栏「变更申报」处进行变更申报，附属定居点可在顶栏「管理附属定居点」处进行管理。</DMSNF_ColonialOffice_AuditBase_Intro_Body>
+  <DMSNF_ColonialOffice_AnnexMaps_Title>管理附属定居点</DMSNF_ColonialOffice_AnnexMaps_Title>
+  <DMSNF_ColonialOffice_AnnexMaps_Hint>主要定居点在顶栏「变更申报」处进行变更申报。此处仅勾选需纳入评定范围的附属定居点。</DMSNF_ColonialOffice_AnnexMaps_Hint>
+  <DMSNF_ColonialOffice_AnnexMaps_ListHeader>── 可纳入的附属定居点 ──</DMSNF_ColonialOffice_AnnexMaps_ListHeader>
+  <DMSNF_ColonialOffice_AnnexMaps_Empty>当前没有可勾选的附属定居点。在独立地图放置玩家建筑或殖民者后，会出现在此列表。</DMSNF_ColonialOffice_AnnexMaps_Empty>
+  <DMSNF_ColonialOffice_AnnexMaps_PocketTag>口袋地图</DMSNF_ColonialOffice_AnnexMaps_PocketTag>
+
+  <!-- 资质许可 · CPCB-BS -->
+  <DMSNF_ColonialOffice_Qualification_BS_LeftRowTitle>CPCB-BS 自持经营资质</DMSNF_ColonialOffice_Qualification_BS_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_BS_Name>CPCB-BS · 自持经营</DMSNF_ColonialOffice_Qualification_BS_Name>
+  <DMSNF_ColonialOffice_Qualification_BS_Description>对纳入评定的定居点所处自然环境、经营时长及资产规模进行综合审核。凡主要定居点或任一附属定居点位于具备常规自持条件的地表环境（海洋冰盖、地下空间及各类异常空间除外）、已稳定运营30天以上且财富值超过30 000白银，即予以认定。</DMSNF_ColonialOffice_Qualification_BS_Description>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01>纳入评定的定居点中，至少有一处位于可自持经营的自然地表环境（海洋冰盖、地下空间及其它异常空间不在此列）</DMSNF_ColonialOffice_Qualification_BS_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeHeader>当前纳入评定的定居点环境：</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeHeader>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeLine>› {0}：{1}</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeLine>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeEmpty>未能读取纳入评定的地图环境。</DMSNF_ColonialOffice_Qualification_BS_Requirement_01_ScopeEmpty>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_02>纳入评定的定居点已运营 30 天以上（当前 {0} 天）</DMSNF_ColonialOffice_Qualification_BS_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_BS_Requirement_03>纳入评定的定居点财富值大于 30 000 白银（当前 {0}）</DMSNF_ColonialOffice_Qualification_BS_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_01>解锁生产原料等基础物品的申领</DMSNF_ColonialOffice_Qualification_BS_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_02>首次获得任一 CPCB 资质时，殖民舰队后勤部即时授予 500 配额点数</DMSNF_ColonialOffice_Qualification_BS_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_BS_Benefit_03>每季度首日按持证总数发放 500 配额点数（多证合计）</DMSNF_ColonialOffice_Qualification_BS_Benefit_03>
+
+  <!-- 资质许可 · CPCB-MN -->
+  <DMSNF_ColonialOffice_Qualification_MN_LeftRowTitle>CPCB-MN 加工制造资质</DMSNF_ColonialOffice_Qualification_MN_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_MN_Name>CPCB-MN · 加工制造</DMSNF_ColonialOffice_Qualification_MN_Name>
+  <DMSNF_ColonialOffice_Qualification_MN_Description>对殖民地在电力应用、机械加工、金属锻造方面的技术能力及中间件生产经验进行综合评定。通过本档评定的殖民地，须完成电力、机械加工与锻造三项基础研究，并具备累计生产12件冲压零件的制造能力，视为拥有受控金属加工与中间件生产的工业基础，可解锁加工制造类物资申领条目。</DMSNF_ColonialOffice_Qualification_MN_Description>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_01>已研究：电力</DMSNF_ColonialOffice_Qualification_MN_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_02>已研究：机械加工</DMSNF_ColonialOffice_Qualification_MN_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_03>已研究：锻造</DMSNF_ColonialOffice_Qualification_MN_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04>累计制作冲压零件：{0}/{1} 件</DMSNF_ColonialOffice_Qualification_MN_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04_CE>累计制作破片手榴弹：{0}/{1} 个</DMSNF_ColonialOffice_Qualification_MN_Requirement_04_CE>
+  <DMSNF_ColonialOffice_Qualification_MN_Requirement_04_UnqualifiedNote>（其中 {0} 件未达标）</DMSNF_ColonialOffice_Qualification_MN_Requirement_04_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_01>解锁加工类物资申领条目</DMSNF_ColonialOffice_Qualification_MN_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_02>首次获得任一 CPCB 资质时，殖民舰队后勤部即时授予 500 配额点数（终生一次）</DMSNF_ColonialOffice_Qualification_MN_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_MN_Benefit_03>每季度首日按持证总数发放配额点数（每档 500，与五证合计）</DMSNF_ColonialOffice_Qualification_MN_Benefit_03>
+
+  <!-- 资质许可 · CPCB-SE -->
+  <DMSNF_ColonialOffice_Qualification_SE_LeftRowTitle>CPCB-SE 特种工程资质</DMSNF_ColonialOffice_Qualification_SE_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_SE_Name>CPCB-SE · 特种工程</DMSNF_ColonialOffice_Qualification_SE_Name>
+  <DMSNF_ColonialOffice_Qualification_SE_Description>对殖民地在精密装配与生物湿件领域的工程实践能力进行综合评定。通过本档评定的殖民地，须完成精密装配与简言之假说两项研究，累计生产20件零部件与500单位钨钢。通过认定后视为具备承接精密部件制造与生体工程配套的能力，可解锁特种工程类物资申领条目。</DMSNF_ColonialOffice_Qualification_SE_Description>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_01>已研究：精密装配</DMSNF_ColonialOffice_Qualification_SE_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_02>已研究：简言之假说</DMSNF_ColonialOffice_Qualification_SE_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_03>累计制作零部件：{0}/{1} 件</DMSNF_ColonialOffice_Qualification_SE_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_SE_Requirement_04>累计制作钨钢：{0}/{1}</DMSNF_ColonialOffice_Qualification_SE_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_01>解锁特种工程类物资申领条目</DMSNF_ColonialOffice_Qualification_SE_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_02>首次获得任一 CPCB 资质时，殖民舰队后勤部即时授予 500 配额点数（终生一次）</DMSNF_ColonialOffice_Qualification_SE_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_SE_Benefit_03>每季度首日按持证总数发放配额点数（每档 500，与五证合计）</DMSNF_ColonialOffice_Qualification_SE_Benefit_03>
+
+  <!-- 资质许可 · CPCB-WP -->
+  <DMSNF_ColonialOffice_Qualification_WP_LeftRowTitle>CPCB-WP 军火制造资质</DMSNF_ColonialOffice_Qualification_WP_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_WP_Name>CPCB-WP · 军火制造</DMSNF_ColonialOffice_Qualification_WP_Name>
+  <DMSNF_ColonialOffice_Qualification_WP_Description>对殖民地在警用、开拓与军用装备方面的技术能力及制式武器生产经验进行综合评定。通过本档评定的殖民地，须完成警用装备、开拓装备与军用装备三项研究，并具备累计生产2挺镇暴轻机枪的制造能力，视为拥有制式武器与弹药保障的工业条件，可解锁军火制造类物资申领条目。</DMSNF_ColonialOffice_Qualification_WP_Description>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_01>已研究：警用装备</DMSNF_ColonialOffice_Qualification_WP_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_02>已研究：开拓装备</DMSNF_ColonialOffice_Qualification_WP_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_03>已研究：军用装备</DMSNF_ColonialOffice_Qualification_WP_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_03_UnqualifiedNote>（其中 {0} 件未达标）</DMSNF_ColonialOffice_Qualification_WP_Requirement_03_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_WP_Requirement_04>累计制作镇暴轻机枪：{0}/{1} 挺</DMSNF_ColonialOffice_Qualification_WP_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_01>已研究：枪械制作</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_02>已研究：锻造</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03>累计制作栓动步枪（一般品质及以上）：{0}/{1} 件</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03_UnqualifiedNote>（其中 {0} 件未达标）</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_03_UnqualifiedNote>
+  <DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_04>累计制作 .303 British 弹药：{0}/{1} 发</DMSNF_ColonialOffice_Qualification_WP_Legacy_Requirement_04>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_01>解锁军火与弹药相关物资申领条目</DMSNF_ColonialOffice_Qualification_WP_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_02>首次获得任一 CPCB 资质时，殖民舰队后勤部即时授予 500 配额点数（终生一次）</DMSNF_ColonialOffice_Qualification_WP_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_WP_Benefit_03>每季度首日按持证总数发放配额点数（每档 500，与五证合计）</DMSNF_ColonialOffice_Qualification_WP_Benefit_03>
+
+  <!-- 资质许可 · CPCB-PM -->
+  <DMSNF_ColonialOffice_Qualification_PM_LeftRowTitle>CPCB-PM 医疗制药资质</DMSNF_ColonialOffice_Qualification_PM_LeftRowTitle>
+  <DMSNF_ColonialOffice_Qualification_PM_Name>CPCB-PM · 医疗制药</DMSNF_ColonialOffice_Qualification_PM_Name>
+  <DMSNF_ColonialOffice_Qualification_PM_Description>对殖民地在人工纤维与药品合成方面的技术能力及培养皿制备经验进行综合评定。通过本档评定的殖民地，须完成人工纤维与成瘾品生产两项研究，并具备累计生产500个培养皿的制造能力，视为拥有成药制备与医疗耗材保障的工业条件，可解锁医疗制药类物资申领条目。</DMSNF_ColonialOffice_Qualification_PM_Description>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_01>已研究：人工纤维</DMSNF_ColonialOffice_Qualification_PM_Requirement_01>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_02>已研究：成瘾品生产</DMSNF_ColonialOffice_Qualification_PM_Requirement_02>
+  <DMSNF_ColonialOffice_Qualification_PM_Requirement_03>累计制作培养皿：{0}/{1} 个</DMSNF_ColonialOffice_Qualification_PM_Requirement_03>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_01>解锁制药与医疗耗材申领条目</DMSNF_ColonialOffice_Qualification_PM_Benefit_01>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_02>首次获得任一 CPCB 资质时，殖民舰队后勤部即时授予 500 配额点数（终生一次）</DMSNF_ColonialOffice_Qualification_PM_Benefit_02>
+  <DMSNF_ColonialOffice_Qualification_PM_Benefit_03>每季度首日按持证总数发放配额点数（每档 500，与五证合计）</DMSNF_ColonialOffice_Qualification_PM_Benefit_03>
+
+  <DMSNF_ColonialOffice_Support_Channel_Trade>商贸联络</DMSNF_ColonialOffice_Support_Channel_Trade>
+  <DMSNF_ColonialOffice_Support_Channel_Military>军事支援</DMSNF_ColonialOffice_Support_Channel_Military>
+  <DMSNF_ColonialOffice_Support_Channel_Logistics>后勤服务</DMSNF_ColonialOffice_Support_Channel_Logistics>
+  <DMSNF_ColonialOffice_Support_Channel_External>外部雇佣</DMSNF_ColonialOffice_Support_Channel_External>
+  <DMSNF_ColonialOffice_Trade_Title>› 向 {0} 签发贸易商队通行证</DMSNF_ColonialOffice_Trade_Title>
+  <DMSNF_ColonialOffice_Support_Section_Combat>战斗增援</DMSNF_ColonialOffice_Support_Section_Combat>
+  <DMSNF_ColonialOffice_Support_Section_FireSupport>火力支援</DMSNF_ColonialOffice_Support_Section_FireSupport>
+  <DMSNF_ColonialOffice_Support_Section_Logistics>工程劳工</DMSNF_ColonialOffice_Support_Section_Logistics>
+  <DMSNF_ColonialOffice_Support_Combat_Title>战斗增援</DMSNF_ColonialOffice_Support_Combat_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Cost>好感 -25</DMSNF_ColonialOffice_Support_Combat_Cost>
+  <DMSNF_ColonialOffice_Support_CombatPermit_NeedLevel>需要支援许可等级 {0}（当前 {1}）</DMSNF_ColonialOffice_Support_CombatPermit_NeedLevel>
+  <DMSNF_ColonialOffice_Support_CombatPermit_InvalidCombo>该编队不支持此增援规模</DMSNF_ColonialOffice_Support_CombatPermit_InvalidCombo>
+  <DMSNF_ColonialOffice_Support_Combat_Desc>向指定区域派遣一支地面战斗编队。编队构成与规模可在下文选项中指定。</DMSNF_ColonialOffice_Support_Combat_Desc>
+  <DMSNF_ColonialOffice_Support_CompGroup_PickerLabel>› 作战编群</DMSNF_ColonialOffice_Support_CompGroup_PickerLabel>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Short>线列</DMSNF_ColonialOffice_Support_CompGroup_Line_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Short>突击</DMSNF_ColonialOffice_Support_CompGroup_Assault_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep_Short>机动</DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Short>特遣</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Short>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line>线列分队</DMSNF_ColonialOffice_Support_CompGroup_Line>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault>突击分队</DMSNF_ColonialOffice_Support_CompGroup_Assault>
+  <DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep>机动打击支队</DMSNF_ColonialOffice_Support_CompGroup_DragoonSweep>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy>特遣重装支队</DMSNF_ColonialOffice_Support_CompGroup_Heavy>
+  <DMSNF_ColonialOffice_Support_Tier_PickerLabel>› 增援规模</DMSNF_ColonialOffice_Support_Tier_PickerLabel>
+  <DMSNF_ColonialOffice_Support_Tier_Light>轻量 1200</DMSNF_ColonialOffice_Support_Tier_Light>
+  <DMSNF_ColonialOffice_Support_Tier_Standard>标准 4000</DMSNF_ColonialOffice_Support_Tier_Standard>
+  <DMSNF_ColonialOffice_Support_Tier_Heavy>加强 8000</DMSNF_ColonialOffice_Support_Tier_Heavy>
+  <DMSNF_ColonialOffice_Support_CurrentSelection_Label>当前选定：{0}</DMSNF_ColonialOffice_Support_CurrentSelection_Label>
+  <DMSNF_ColonialOffice_Support_CompGroup_SummaryLabel>编成概要</DMSNF_ColonialOffice_Support_CompGroup_SummaryLabel>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Name>名称</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Name>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Role>定位</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Count>数量</DMSNF_ColonialOffice_Support_CompGroup_TableHeader_Count>
+  <DMSNF_ColonialOffice_Support_CompGroup_TableEmpty>当前规模下无可用编制条目</DMSNF_ColonialOffice_Support_CompGroup_TableEmpty>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_0_Role>盾墙</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_1_Role>维持战线</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_2_Role>侦察</DMSNF_ColonialOffice_Support_CompGroup_Line_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_0_Role>中坚火力</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_1_Role>突击平台</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_2_Role>面杀伤</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_3_Role>突击</DMSNF_ColonialOffice_Support_CompGroup_Assault_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_0_Role>警戒</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_1_Role>侦察</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_2_Role>压制</DMSNF_ColonialOffice_Support_CompGroup_Mobile_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_0_Role>警戒</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_1_Role>侦察</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_2_Role>机动火力</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_3_Role>突击平台</DMSNF_ColonialOffice_Support_CompGroup_MobileFb_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_0_Role>战略突击</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_0_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_1_Role>突击龙骑</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_1_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_2_Role>重爆破</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_2_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_3_Role>火力支援</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_3_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_4_Role>重装甲</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_4_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_5_Role>重装甲</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_5_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_6_Role>无人机</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_6_Role>
+  <DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_7_Role>掩护</DMSNF_ColonialOffice_Support_CompGroup_Heavy_Entry_7_Role>
+  <DMSNF_ColonialOffice_Support_FireSupport_Title>火力支援</DMSNF_ColonialOffice_Support_FireSupport_Title>
+  <DMSNF_ColonialOffice_Support_FireSupport_Cost>配额点数 -{0}</DMSNF_ColonialOffice_Support_FireSupport_Cost>
+  <DMSNF_ColonialOffice_Support_FireSupport_Desc>呼叫舰队对指定坐标实施远程火力打击。具体效果与覆盖范围依所选火力类型而定。</DMSNF_ColonialOffice_Support_FireSupport_Desc>
+  <DMSNF_ColonialOffice_Support_FireSupport_PickerLabel>› 火力类型</DMSNF_ColonialOffice_Support_FireSupport_PickerLabel>
+  <DMSNF_ColonialOffice_Support_FireSupport_Mortar>81mm 迫击炮</DMSNF_ColonialOffice_Support_FireSupport_Mortar>
+  <DMSNF_ColonialOffice_Support_FireSupport_Artillery>155mm 榴弹炮</DMSNF_ColonialOffice_Support_FireSupport_Artillery>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Label>› 弹种</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Label>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_HighExplosive>高爆弹</DMSNF_ColonialOffice_Support_FireSupport_Ammo_HighExplosive>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Incendiary>燃烧弹</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Incendiary>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_EMP>EMP弹</DMSNF_ColonialOffice_Support_FireSupport_Ammo_EMP>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Smoke>烟雾弹</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Smoke>
+  <DMSNF_ColonialOffice_Support_FireSupport_Ammo_Firefoam>灭火泡沫弹</DMSNF_ColonialOffice_Support_FireSupport_Ammo_Firefoam>
+  <DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Mortar>当前选定：81mm 迫击炮轰炸</DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Mortar>
+  <DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Artillery>当前选定：155mm 榴弹炮轰炸</DMSNF_ColonialOffice_Support_FireSupport_CurrentSelection_Artillery>
+  <DMSNF_ColonialOffice_Support_FireSupport_EffectLabel>效果概要</DMSNF_ColonialOffice_Support_FireSupport_EffectLabel>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Spread>覆盖半径</DMSNF_ColonialOffice_Support_FireSupport_Effect_Spread>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_SpreadValue>约 {0} 格</DMSNF_ColonialOffice_Support_FireSupport_Effect_SpreadValue>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Burst>齐射发数</DMSNF_ColonialOffice_Support_FireSupport_Effect_Burst>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_BurstValue>{0}~{1} 发</DMSNF_ColonialOffice_Support_FireSupport_Effect_BurstValue>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_DamageType>伤害类型</DMSNF_ColonialOffice_Support_FireSupport_Effect_DamageType>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Incendiary>燃烧弹</DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Incendiary>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Explosive>高爆炸药</DMSNF_ColonialOffice_Support_FireSupport_Effect_Damage_Explosive>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_Duration>持续时间</DMSNF_ColonialOffice_Support_FireSupport_Effect_Duration>
+  <DMSNF_ColonialOffice_Support_FireSupport_Effect_DurationValue>约 {0}–{1} 秒</DMSNF_ColonialOffice_Support_FireSupport_Effect_DurationValue>
+  <DMSNF_ColonialOffice_Support_Btn_RequestFire>请求炮击</DMSNF_ColonialOffice_Support_Btn_RequestFire>
+  <DMSNF_ColonialOffice_Support_FireSupport_TargetingHint>请在目标位置点击以确认炮击</DMSNF_ColonialOffice_Support_FireSupport_TargetingHint>
+  <DMSNF_ColonialOffice_Support_Combat_Standard_Title>标准战术增援</DMSNF_ColonialOffice_Support_Combat_Standard_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Standard_Cost>好感 -25</DMSNF_ColonialOffice_Support_Combat_Standard_Cost>
+  <DMSNF_ColonialOffice_Support_Combat_Reinforced_Title>加强战术增援</DMSNF_ColonialOffice_Support_Combat_Reinforced_Title>
+  <DMSNF_ColonialOffice_Support_Combat_Reinforced_Cost>好感 -25</DMSNF_ColonialOffice_Support_Combat_Reinforced_Cost>
+  <DMSNF_ColonialOffice_Support_Combat_Desc_Standard>舰队向指定区域派遣一支标准战斗编队，以协同作战形式抵达战场。编队规模约 800–1000 点战力，构成视谱系选择而异。</DMSNF_ColonialOffice_Support_Combat_Desc_Standard>
+  <DMSNF_ColonialOffice_Support_Combat_Desc_Reinforced>在标准增援基础上额外加强兵力，规模约 1200–1600 点战力。当前固定编成为重型突破谱系（C），适合正面强攻与高烈度交火。</DMSNF_ColonialOffice_Support_Combat_Desc_Reinforced>
+  <DMSNF_ColonialOffice_Support_Mortar_Desc>呼叫舰队对指定坐标实施一轮迫击炮火力覆盖。具体覆盖范围与持续时间依现行火力支援许可而定。</DMSNF_ColonialOffice_Support_Mortar_Desc>
+  <DMSNF_ColonialOffice_Support_Mortar_TargetingHint>请求后需在地图上选定打击坐标</DMSNF_ColonialOffice_Support_Mortar_TargetingHint>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A_Label>A 均衡</DMSNF_ColonialOffice_Support_CombatGroup_A_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A_Desc>步兵·支援</DMSNF_ColonialOffice_Support_CombatGroup_A_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B_Label>B 侦察</DMSNF_ColonialOffice_Support_CombatGroup_B_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B_Desc>射手·渗透</DMSNF_ColonialOffice_Support_CombatGroup_B_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C_Label>C 重型</DMSNF_ColonialOffice_Support_CombatGroup_C_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C_Desc>重甲·突破</DMSNF_ColonialOffice_Support_CombatGroup_C_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D_Label>D 攻坚</DMSNF_ColonialOffice_Support_CombatGroup_D_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D_Desc>掷弹·火力</DMSNF_ColonialOffice_Support_CombatGroup_D_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard_Label>标准</DMSNF_ColonialOffice_Support_CombatGroup_Standard_Label>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard_Desc>随机池</DMSNF_ColonialOffice_Support_CombatGroup_Standard_Desc>
+  <DMSNF_ColonialOffice_Support_CombatGroup_PickerLabel>› 编队谱系选择</DMSNF_ColonialOffice_Support_CombatGroup_PickerLabel>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Fixed>固定编队</DMSNF_ColonialOffice_Support_CombatGroup_Fixed>
+  <DMSNF_ColonialOffice_Support_CombatGroup_DisabledTip>当前战力规模下无法生成该编队</DMSNF_ColonialOffice_Support_CombatGroup_DisabledTip>
+  <DMSNF_ColonialOffice_Support_Conditions_Header>› 当前条件</DMSNF_ColonialOffice_Support_Conditions_Header>
+  <DMSNF_ColonialOffice_Support_Cond_Ally_Ok>盟友关系</DMSNF_ColonialOffice_Support_Cond_Ally_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Ally_Fail>未结盟</DMSNF_ColonialOffice_Support_Cond_Ally_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Map_Ok>地图可用</DMSNF_ColonialOffice_Support_Cond_Map_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Services_Ok>后勤服务可用</DMSNF_ColonialOffice_Support_Cond_Services_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Map_Fail>无有效地图</DMSNF_ColonialOffice_Support_Cond_Map_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Temp_Ok>温度适宜</DMSNF_ColonialOffice_Support_Cond_Temp_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Temp_Fail>温度超出范围</DMSNF_ColonialOffice_Support_Cond_Temp_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Cooldown_Ok>冷却已结束</DMSNF_ColonialOffice_Support_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Cooldown_Fail>冷却剩余 {0}</DMSNF_ColonialOffice_Support_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Visitors_Ok>无威胁访客</DMSNF_ColonialOffice_Support_Cond_Visitors_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Visitors_Fail>存在敌对访客</DMSNF_ColonialOffice_Support_Cond_Visitors_Fail>
+  <DMSNF_ColonialOffice_Support_Cond_Faction_Ok>舰队通讯已接通</DMSNF_ColonialOffice_Support_Cond_Faction_Ok>
+  <DMSNF_ColonialOffice_Support_Cond_Faction_Fail>舰队通讯中断</DMSNF_ColonialOffice_Support_Cond_Faction_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Ok>许可档案已载入</DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Fail>许可档案缺失</DMSNF_ColonialOffice_Support_Mortar_Cond_Permit_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Ok>头衔满足（{0}）</DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Fail>需要头衔 {0}</DMSNF_ColonialOffice_Support_Mortar_Cond_Title_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Ok>配额充足</DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Fail>配额点数不足（需要 {0}，当前 {1}）</DMSNF_ColonialOffice_Support_Mortar_Cond_Quota_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Ok>许可状态正常</DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Fail>许可暂不可用</DMSNF_ColonialOffice_Support_Mortar_Cond_Aid_Fail>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Ok>迫击炮冷却已结束</DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Fail>迫击炮冷却剩余 {0}</DMSNF_ColonialOffice_Support_Mortar_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Ok>榴弹炮许可档案已载入</DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Fail>榴弹炮许可档案缺失</DMSNF_ColonialOffice_Support_Artillery_Cond_Permit_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Ok>榴弹炮头衔满足（{0}）</DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Fail>需要榴弹炮头衔 {0}</DMSNF_ColonialOffice_Support_Artillery_Cond_Title_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Ok>榴弹炮配额充足</DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Fail>榴弹炮配额点数不足（需要 {0}，当前 {1}）</DMSNF_ColonialOffice_Support_Artillery_Cond_Quota_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Ok>榴弹炮许可状态正常</DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Fail>榴弹炮许可暂不可用</DMSNF_ColonialOffice_Support_Artillery_Cond_Aid_Fail>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Ok>榴弹炮冷却已结束</DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Ok>
+  <DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Fail>榴弹炮冷却剩余 {0}</DMSNF_ColonialOffice_Support_Artillery_Cond_Cooldown_Fail>
+  <DMSNF_ColonialOffice_Support_FireSupport_InvalidTarget>无法在此处请求炮击</DMSNF_ColonialOffice_Support_FireSupport_InvalidTarget>
+  <DMSNF_ColonialOffice_Support_CombatGroup_A>A</DMSNF_ColonialOffice_Support_CombatGroup_A>
+  <DMSNF_ColonialOffice_Support_CombatGroup_B>B</DMSNF_ColonialOffice_Support_CombatGroup_B>
+  <DMSNF_ColonialOffice_Support_CombatGroup_C>C</DMSNF_ColonialOffice_Support_CombatGroup_C>
+  <DMSNF_ColonialOffice_Support_CombatGroup_D>D</DMSNF_ColonialOffice_Support_CombatGroup_D>
+  <DMSNF_ColonialOffice_Support_CombatGroup_Standard>标准</DMSNF_ColonialOffice_Support_CombatGroup_Standard>
+  <DMSNF_ColonialOffice_Support_Mortar_Title>81mm 迫击炮轰炸</DMSNF_ColonialOffice_Support_Mortar_Title>
+  <DMSNF_ColonialOffice_Support_Mortar_Cost>配额点数 -{0}</DMSNF_ColonialOffice_Support_Mortar_Cost>
+  <DMSNF_ColonialOffice_Support_Worker_Title>工人队（4人·6天）</DMSNF_ColonialOffice_Support_Worker_Title>
+  <DMSNF_ColonialOffice_Support_Worker_Cost>配额点数 {0}</DMSNF_ColonialOffice_Support_Worker_Cost>
+  <DMSNF_ColonialOffice_Support_Worker_RemainingDays>剩余 {0} 天</DMSNF_ColonialOffice_Support_Worker_RemainingDays>
+  <DMSNF_ColonialOffice_Support_Trade_Empty>当前无可调度的贸易商队</DMSNF_ColonialOffice_Support_Trade_Empty>
+  <DMSNF_ColonialOffice_Support_Logistics_Empty>工人队许可档案未载入</DMSNF_ColonialOffice_Support_Logistics_Empty>
+  <DMSNF_ColonialOffice_Support_External_Empty>外部雇佣合约接口无响应</DMSNF_ColonialOffice_Support_External_Empty>
+  <DMSNF_ColonialOffice_Support_External_Title>外部雇佣合约</DMSNF_ColonialOffice_Support_External_Title>
+  <DMSNF_ColonialOffice_Support_External_Desc>通过舰队认证的第三方承包商雇佣额外武装力量。合约条款、费用及人员管理由外部中介独立处理，舰队不介入具体合同执行。</DMSNF_ColonialOffice_Support_External_Desc>
+  <DMSNF_ColonialOffice_Support_External_Services_Label>› 可用服务</DMSNF_ColonialOffice_Support_External_Services_Label>
+  <DMSNF_ColonialOffice_Support_External_Service_Hire>雇佣武装小队</DMSNF_ColonialOffice_Support_External_Service_Hire>
+  <DMSNF_ColonialOffice_Support_External_Service_HireDesc>浏览并签订新的雇佣合同</DMSNF_ColonialOffice_Support_External_Service_HireDesc>
+  <DMSNF_ColonialOffice_Support_External_Service_Manage>管理现有合同</DMSNF_ColonialOffice_Support_External_Service_Manage>
+  <DMSNF_ColonialOffice_Support_External_Service_ManageDesc>查看、续约或终止已签订的雇佣合同</DMSNF_ColonialOffice_Support_External_Service_ManageDesc>
+  <DMSNF_ColonialOffice_Support_NoFaction>未接通派系。</DMSNF_ColonialOffice_Support_NoFaction>
+  <DMSNF_ColonialOffice_Support_NoMap>未选择有效地图。</DMSNF_ColonialOffice_Support_NoMap>
+  <DMSNF_ColonialOffice_Support_MapMismatch>支援只能派往请求者所在地图。请在办公室选择该殖民地，并在同一地图上选点。</DMSNF_ColonialOffice_Support_MapMismatch>
+  <DMSNF_ColonialOffice_Support_FactionHostile>派系处于敌对状态。</DMSNF_ColonialOffice_Support_FactionHostile>
+  <DMSNF_ColonialOffice_Support_Worker_AlreadyActive>已有工人队在驻。</DMSNF_ColonialOffice_Support_Worker_AlreadyActive>
+  <DMSNF_ColonialOffice_Support_PermitMissing>缺少许可定义：{0}</DMSNF_ColonialOffice_Support_PermitMissing>
+  <DMSNF_ColonialOffice_Support_TitleRequired>需要头衔：{0}</DMSNF_ColonialOffice_Support_TitleRequired>
+  <DMSNF_ColonialOffice_Support_InsufficientQuota>配额点数不足（需要 {0}）。</DMSNF_ColonialOffice_Support_InsufficientQuota>
+  <DMSNF_ColonialOffice_Support_Btn_Request>请求支援</DMSNF_ColonialOffice_Support_Btn_Request>
+  <DMSNF_ColonialOffice_Support_Btn_RequestReinforced>请求加强支援</DMSNF_ColonialOffice_Support_Btn_RequestReinforced>
+  <DMSNF_ColonialOffice_Support_Btn_RequestMortar>请求炮击</DMSNF_ColonialOffice_Support_Btn_RequestMortar>
+  <DMSNF_ColonialOffice_Support_BlockingHeader>当前无法请求</DMSNF_ColonialOffice_Support_BlockingHeader>
+  <DMSNF_ColonialOffice_Support_Confirm_Title>确认支援请求</DMSNF_ColonialOffice_Support_Confirm_Title>
+  <DMSNF_ColonialOffice_Support_Confirm_Reinforced_Title>确认加强增援请求</DMSNF_ColonialOffice_Support_Confirm_Reinforced_Title>
+  <DMSNF_ColonialOffice_Support_VefSectionCaption>外部雇佣 · Vanilla Factions Expanded</DMSNF_ColonialOffice_Support_VefSectionCaption>
+
+  <DMSNF_ColonialOffice_Logistics_Title>› 向 {0} 申请贸易商队</DMSNF_ColonialOffice_Logistics_Title>
+  <DMSNF_ColonialOffice_Logistics_Check_Ally>盟友关系已确认</DMSNF_ColonialOffice_Logistics_Check_Ally>
+  <DMSNF_ColonialOffice_Logistics_Check_CooldownReady>商队申请冷却已结束</DMSNF_ColonialOffice_Logistics_Check_CooldownReady>
+  <DMSNF_ColonialOffice_Logistics_Check_CooldownLine>商队冷却中。剩余时间：{0}</DMSNF_ColonialOffice_Logistics_Check_CooldownLine>
+  <DMSNF_ColonialOffice_Logistics_Check_Temperature>地图温度适宜商队抵达</DMSNF_ColonialOffice_Logistics_Check_Temperature>
+  <DMSNF_ColonialOffice_Logistics_NoFaction>未接通派系。</DMSNF_ColonialOffice_Logistics_NoFaction>
+  <DMSNF_ColonialOffice_Logistics_CannotRequestTraders>该派系不支持申请贸易商队。</DMSNF_ColonialOffice_Logistics_CannotRequestTraders>
+  <DMSNF_ColonialOffice_Logistics_NoRequestableKinds>未配置可申请的商队档案。</DMSNF_ColonialOffice_Logistics_NoRequestableKinds>
+  <DMSNF_ColonialOffice_Logistics_SelectTraderKind>请选择一种商队档案。</DMSNF_ColonialOffice_Logistics_SelectTraderKind>
+  <DMSNF_ColonialOffice_Logistics_BtnIssuePass>› 签发此商队通行证</DMSNF_ColonialOffice_Logistics_BtnIssuePass>
+  <DMSNF_ColonialOffice_Logistics_BtnConditionsNotMet>› 条件未满足</DMSNF_ColonialOffice_Logistics_BtnConditionsNotMet>
+
+  <DMSNF_ColonialOffice_Btn_NewHire>新订雇佣</DMSNF_ColonialOffice_Btn_NewHire>
+
+  <DMSNF_ColonialOffice_Btn_Contracts>合同管理</DMSNF_ColonialOffice_Btn_Contracts>
+
+  <DMSNF_ColonialOffice_Msg_HireUnavailable>当前无法打开雇佣界面（未检测到可用的殖民舰队雇佣条目）。</DMSNF_ColonialOffice_Msg_HireUnavailable>
+
+  <DMSNF_ColonialOffice_Msg_NoActiveContracts>当前没有在履约的雇佣合同。</DMSNF_ColonialOffice_Msg_NoActiveContracts>
+
+  <DMSNF_ColonialOffice_VefNotLoaded>未启用 Vanilla Factions Expanded - Core：雇佣与合同功能不可用。</DMSNF_ColonialOffice_VefNotLoaded>
+
+  <DMSNF_ColonialOffice_Home_LearnMore>[+ 了解更多]</DMSNF_ColonialOffice_Home_LearnMore>
+
+  <DMSNF_ColonialOffice_Home_ShowcaseTitle>武装殖民舰队</DMSNF_ColonialOffice_Home_ShowcaseTitle>
+
+  <DMSNF_ColonialOffice_Home_ShowcaseWelcome>欢迎使用殖民办公室一体化联络平台</DMSNF_ColonialOffice_Home_ShowcaseWelcome>
+
+  <DMSNF_ColonialOffice_Home_About_Page1_Title>武装殖民舰队</DMSNF_ColonialOffice_Home_About_Page1_Title>
+
+  <DMSNF_ColonialOffice_Home_About_Page1_Body>武装殖民舰队是一支建制化的恒星际移民舰队群，由多支具备独立运作能力的分舰队组成。各分舰队拥有独立编号与呼号，采用统一的技术标准、行政体系与组织原则。\n\n舰队的前身可追溯至人类最早期的星际移民浪潮。在漫长的航行中，舰队的组织形式与技术体系不断演进，最终形成今日的建制化舰队群。\n\n舰队的核心使命是在适宜居住的星球上建立标准化工业体系，协助当地形成可持续的生产能力。任务完成后，舰队将全部基础设施移交当地管理，随后启航前往下一目标星系。\n\n在殖民地驻留期间，舰队的行动严格遵循《公约》所确立的原则。殖民办公室作为舰队派驻当地的对外事务机构，代表舰队处理与殖民地之间的各项协作事务。</DMSNF_ColonialOffice_Home_About_Page1_Body>
+
+  <DMSNF_ColonialOffice_Home_About_Page2_Title>殖民办公室</DMSNF_ColonialOffice_Home_About_Page2_Title>
+
+  <DMSNF_ColonialOffice_Home_About_Page2_Body>殖民办公室是武装殖民舰队派驻各殖民地的对外事务机构，负责协调舰队与殖民地之间的各项协作事务。\n\n主要职能包括：\n\n资质评定——对殖民地现有生产设施、技术储备与安全管理能力进行分级评估。评定结果决定该殖民地可获取的物资等级与协作权限。\n物资配给——依据资质等级，向殖民地提供舰队目录内的标准化物资，包括原材料、制造件、武器与弹药。\n特许采办——与持证殖民地签署专项采办合约。殖民地按封缄清单交付指定物品与数量，舰队以白银、配额点数与军事荣誉点支付报酬。\n任务委托——承接舰队根据当前需求发布的委托任务，完成后获得对应报酬。\n支援服务——根据资质等级与实际需求，提供军事增援、专业劳工队与商贸商队等支持。\n\n以上业务均基于实地核验结果，遵循舰队公约。舰队完成该星系的建设任务后，办公室随舰队一同撤离。</DMSNF_ColonialOffice_Home_About_Page2_Body>
+
+  <DMSNF_ColonialOffice_Home_ConsultTitle>常见咨询</DMSNF_ColonialOffice_Home_ConsultTitle>
+
+  <DMSNF_ColonialOffice_Home_FaqHeader>常见咨询 · {0}</DMSNF_ColonialOffice_Home_FaqHeader>
+
+  <DMSNF_ColonialOffice_Home_FaqArchiveRef>[ 档号: CPCB-FAQ-QB-{0} ]</DMSNF_ColonialOffice_Home_FaqArchiveRef>
+
+  <DMSNF_ColonialOffice_Home_FaqLink>[前往相关页面]</DMSNF_ColonialOffice_Home_FaqLink>
+
+  <DMSNF_ColonialOffice_Home_Card0_Title>资质与许可</DMSNF_ColonialOffice_Home_Card0_Title>
+
+  <DMSNF_ColonialOffice_Home_Card1_Title>采办与特许合约</DMSNF_ColonialOffice_Home_Card1_Title>
+
+  <DMSNF_ColonialOffice_Home_Card2_Title>支援与联络</DMSNF_ColonialOffice_Home_Card2_Title>
+
+  <DMSNF_ColonialOffice_Home_BtnDutyOfficer>[ 需要帮助？联络值班官 ]</DMSNF_ColonialOffice_Home_BtnDutyOfficer>
+
+  <DMSNF_ColonialOffice_DeveloperEntry>· 开发者 ·</DMSNF_ColonialOffice_DeveloperEntry>
+
+  <DMSNF_ColonialOffice_Home_SwitchVanillaComms>· 切换原版通讯 ·</DMSNF_ColonialOffice_Home_SwitchVanillaComms>
+  <DMSNF_ColonialOffice_Home_SwitchVanillaCommsTip>关闭本终端并打开与原版通讯台相同的谈判界面，便于使用请求商队等全部选项。</DMSNF_ColonialOffice_Home_SwitchVanillaCommsTip>
+
+  <!-- ══ 开发者工具 ══ -->
+  <DMSNF_ColonialOffice_DevTools_Title>开发者工具</DMSNF_ColonialOffice_DevTools_Title>
+  <DMSNF_ColonialOffice_DevTools_Body>当前联络派系（门面）：{0}。好感仅作用于局内 DMS_Army 派系实例（与原版通讯中 (Debug) Goodwill ±10 同源）。物资配额写入殖民办公室物资组件。</DMSNF_ColonialOffice_DevTools_Body>
+  <DMSNF_ColonialOffice_DevTools_SectionGoodwill>好感（DMS_Army）</DMSNF_ColonialOffice_DevTools_SectionGoodwill>
+  <DMSNF_ColonialOffice_DevTools_GoodwillPlusDms>(Debug) DMS_Army 好感 +10</DMSNF_ColonialOffice_DevTools_GoodwillPlusDms>
+  <DMSNF_ColonialOffice_DevTools_GoodwillMinusDms>(Debug) DMS_Army 好感 -10</DMSNF_ColonialOffice_DevTools_GoodwillMinusDms>
+  <DMSNF_ColonialOffice_DevTools_NoDmsArmyFaction>当前存档没有 DMS_Army 派系实例。</DMSNF_ColonialOffice_DevTools_NoDmsArmyFaction>
+  <DMSNF_ColonialOffice_DevTools_GoodwillDisabledTip>当前无法调整与该派系的好感（无好感机制、已是玩家派系，或规则禁止）。</DMSNF_ColonialOffice_DevTools_GoodwillDisabledTip>
+  <DMSNF_ColonialOffice_DevTools_SectionQuota>物资配额</DMSNF_ColonialOffice_DevTools_SectionQuota>
+  <DMSNF_ColonialOffice_DevTools_QuotaPlus2000>配额点数 +2000</DMSNF_ColonialOffice_DevTools_QuotaPlus2000>
+  <DMSNF_ColonialOffice_DevTools_QuotaMinus2000>配额点数 −2000</DMSNF_ColonialOffice_DevTools_QuotaMinus2000>
+  <DMSNF_ColonialOffice_DevTools_QuotaClear>配额点数清零</DMSNF_ColonialOffice_DevTools_QuotaClear>
+  <DMSNF_ColonialOffice_DevTools_QuotaSeasonalPayout>强制季度配额发放</DMSNF_ColonialOffice_DevTools_QuotaSeasonalPayout>
+  <DMSNF_ColonialOffice_DevTools_MaterielRestock>强制物资配给补货</DMSNF_ColonialOffice_DevTools_MaterielRestock>
+  <DMSNF_ColonialOffice_DevTools_QuotaAfterMsg>当前配额点数结余：{0}</DMSNF_ColonialOffice_DevTools_QuotaAfterMsg>
+  <DMSNF_ColonialOffice_DevTools_QuotaNoComponent>未挂载物资配给组件（无法调整配额）。</DMSNF_ColonialOffice_DevTools_QuotaNoComponent>
+  <DMSNF_ColonialOffice_DevTools_SectionQuest>任务生成</DMSNF_ColonialOffice_DevTools_SectionQuest>
+  <DMSNF_ColonialOffice_DevTools_SpawnFleetPublishedQuest>在「任务承接」委托板追加条目…</DMSNF_ColonialOffice_DevTools_SpawnFleetPublishedQuest>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListTitle>任务承接 · 委托板追加</DMSNF_ColonialOffice_DevTools_DevQuestListTitle>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListHint>先选择任务剧本，再选择威胁点数档位。条目会出现在「任务承接」页左侧委托板列表中；在板内点击发布后再进入原版任务标签页。</DMSNF_ColonialOffice_DevTools_DevQuestListHint>
+  <DMSNF_ColonialOffice_DevTools_CommissionEntryAdded>已加入委托板：{0}，{1} pts</DMSNF_ColonialOffice_DevTools_CommissionEntryAdded>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListPickPoints>威胁点数档位：{0}</DMSNF_ColonialOffice_DevTools_DevQuestListPickPoints>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListBack>返回</DMSNF_ColonialOffice_DevTools_DevQuestListBack>
+  <DMSNF_ColonialOffice_DevTools_DevQuestListUnavailable>当前不可用（缺少定义或条件不满足）。</DMSNF_ColonialOffice_DevTools_DevQuestListUnavailable>
+  <DMSNF_ColonialOffice_DevTools_QuestMissingDef>缺少任务剧本定义：{0}</DMSNF_ColonialOffice_DevTools_QuestMissingDef>
+  <DMSNF_ColonialOffice_DevTools_QuestCanRunFalse>当前无法生成任务（CanRun 未通过）：{0}</DMSNF_ColonialOffice_DevTools_QuestCanRunFalse>
+  <DMSNF_ColonialOffice_DevTools_QuestListedInOfficeYes>任务已生成；满足殖民办公室任务承接列表条件：{0}</DMSNF_ColonialOffice_DevTools_QuestListedInOfficeYes>
+  <DMSNF_ColonialOffice_DevTools_QuestListedInOfficeNo>任务已生成；InvolvedFactions 不含 DMS_Army，不会出现在殖民办公室列表：{0}</DMSNF_ColonialOffice_DevTools_QuestListedInOfficeNo>
+  <DMSNF_ColonialOffice_DevTools_RefreshCommissionBoard>刷新委托板条目</DMSNF_ColonialOffice_DevTools_RefreshCommissionBoard>
+  <DMSNF_ColonialOffice_DevTools_CommissionBoardRefreshed>委托板已刷新。</DMSNF_ColonialOffice_DevTools_CommissionBoardRefreshed>
+  <DMSNF_ColonialOffice_DevTools_SectionQual>派系 CPCB 档案（调试）</DMSNF_ColonialOffice_DevTools_SectionQual>
+  <DMSNF_ColonialOffice_DevTools_OpenQualDebug>打开派系 CPCB 档案调试…</DMSNF_ColonialOffice_DevTools_OpenQualDebug>
+  <DMSNF_ColonialOffice_DevTools_ManageAuditBase>管理工业认定基地（附加地图）…</DMSNF_ColonialOffice_DevTools_ManageAuditBase>
+  <DMSNF_ColonialOffice_DevTools_Qual_Title>派系 CPCB 档案（调试）</DMSNF_ColonialOffice_DevTools_Qual_Title>
+  <DMSNF_ColonialOffice_DevTools_Qual_GlobalBanner>证照保存在玩家派系全局档案中，所有定居点与地图共享。下列按钮不会只影响某一处殖民地。</DMSNF_ColonialOffice_DevTools_Qual_GlobalBanner>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantSection>── 写入派系档案 ──</DMSNF_ColonialOffice_DevTools_Qual_GrantSection>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantRow>认证 · {0}</DMSNF_ColonialOffice_DevTools_Qual_GrantRow>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokeSection>── 从派系档案撤除 ──</DMSNF_ColonialOffice_DevTools_Qual_RevokeSection>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokeRow>撤除 · {0}</DMSNF_ColonialOffice_DevTools_Qual_RevokeRow>
+  <DMSNF_ColonialOffice_DevTools_Qual_GrantedMsg>[调试] 派系档案已写入：{0}</DMSNF_ColonialOffice_DevTools_Qual_GrantedMsg>
+  <DMSNF_ColonialOffice_DevTools_Qual_RevokedMsg>[调试] 派系档案已撤除：{0}</DMSNF_ColonialOffice_DevTools_Qual_RevokedMsg>
+  <DMSNF_ColonialOffice_DevTools_Qual_AlreadyHas>该资质已在全局档案中。</DMSNF_ColonialOffice_DevTools_Qual_AlreadyHas>
+  <DMSNF_ColonialOffice_DevTools_Qual_NotHeld>当前未持有该资质。</DMSNF_ColonialOffice_DevTools_Qual_NotHeld>
+  <DMSNF_ColonialOffice_ArmyOffered_FactionInvalid>DMS_Army 派系当前状态不适合作为任务委托方（已消灭、隐藏或非类人派系等）。</DMSNF_ColonialOffice_ArmyOffered_FactionInvalid>
+  <DMSNF_ColonialOffice_ArmyOffered_NoFactionLeader>DMS_Army 没有可用的派系领袖（无法预填 asker）。</DMSNF_ColonialOffice_ArmyOffered_NoFactionLeader>
+  <DMSNF_ColonialOffice_ArmyOffered_LeaderPrisoner>DMS_Army 领袖处于囚犯状态，无法作为任务委托方。</DMSNF_ColonialOffice_ArmyOffered_LeaderPrisoner>
+
+  <DMSNF_ColonialOffice_FAQ0_Q1>› 什么是CPCB资质？</DMSNF_ColonialOffice_FAQ0_Q1>
+
+  <DMSNF_ColonialOffice_FAQ0_A1>殖民生产建设局 (CPCB) 资质是舰队对殖民地的生产与建设能力进行的标准化分级认证。持有相应资质，是解锁高阶设备、技术与服务的首要前提。</DMSNF_ColonialOffice_FAQ0_A1>
+
+  <DMSNF_ColonialOffice_FAQ0_Q2>› 如何申请与升级资质？</DMSNF_ColonialOffice_FAQ0_Q2>
+
+  <DMSNF_ColonialOffice_FAQ0_A2>你可在本门户的“资质许可”页面提交申请。舰队将派员核验你主要定居点及附属定居点的生产设施、技术水平与安全记录。核验通过后，资质即时生效并录入本档案。</DMSNF_ColonialOffice_FAQ0_A2>
+
+  <DMSNF_ColonialOffice_FAQ0_Q3>› 资质降级或失效的条件？</DMSNF_ColonialOffice_FAQ0_Q3>
+
+  <DMSNF_ColonialOffice_FAQ0_A3>若关键设施损毁、技术遗失，或发生严重安全事故，舰队有权冻结或降级相关资质。定期核查不通过，证书亦将失效。保持殖民地稳定发展是维持资质的唯一途径。</DMSNF_ColonialOffice_FAQ0_A3>
+
+  <DMSNF_ColonialOffice_FAQ1_Q1>› 什么是特许采办？</DMSNF_ColonialOffice_FAQ1_Q1>
+
+  <DMSNF_ColonialOffice_FAQ1_A1>特许采办是殖民办公室向持证殖民地签发的专项采办合约。舰队为特定项目单独调拨货运载具，并附上封缄清单；殖民地必须按清单交付指定物品与数量，不能以同类物资替代。</DMSNF_ColonialOffice_FAQ1_A1>
+
+  <DMSNF_ColonialOffice_FAQ1_Q2>› 采办周期与违约后果？</DMSNF_ColonialOffice_FAQ1_Q2>
+
+  <DMSNF_ColonialOffice_FAQ1_A2>标准采办周期为15天。若未能在周期内按封缄清单足额交付，即构成违约。违约将导致合约中止、扣除定额配额点数及舰队好感度惩罚。请谨慎评估生产力后签约。</DMSNF_ColonialOffice_FAQ1_A2>
+
+  <DMSNF_ColonialOffice_FAQ1_Q3>› 如何交付采办物资？</DMSNF_ColonialOffice_FAQ1_Q3>
+
+  <DMSNF_ColonialOffice_FAQ1_A3>合约签署后，殖民办公室会向主要定居点调拨特许采办货柜。殖民者会按封缄清单装填指定物品；清单全部满足并确认交付后，舰队将按既定方案结算采办权益。</DMSNF_ColonialOffice_FAQ1_A3>
+
+  <DMSNF_ColonialOffice_FAQ2_Q1>› 舰队提供哪些支援？</DMSNF_ColonialOffice_FAQ2_Q1>
+
+  <DMSNF_ColonialOffice_FAQ2_A1>舰队提供军事、商贸与后勤三大类支援。包括但不限于：派遣战斗分队、轻型火力支援、紧急物资空投、专业劳工队及组建商队等。支援等级与你的CPCB资质等级直接挂钩。</DMSNF_ColonialOffice_FAQ2_A1>
+
+  <DMSNF_ColonialOffice_FAQ2_Q2>› 如何请求军事支援？</DMSNF_ColonialOffice_FAQ2_Q2>
+
+  <DMSNF_ColonialOffice_FAQ2_A2>在“支援服务”页面，根据你的CPCB等级，会解锁不同规模的战斗编队。选择所需编队与规模，确认消耗的舰队好感度后即可发出请求。支援分队将尽快抵达你的殖民地边界。</DMSNF_ColonialOffice_FAQ2_A2>
+
+  <DMSNF_ColonialOffice_FAQ2_Q3>› 支援服务的费用如何支付？</DMSNF_ColonialOffice_FAQ2_Q3>
+
+  <DMSNF_ColonialOffice_FAQ2_A3>各项支援的“费用”不同。军事支援消耗舰队好感度，后勤服务消耗配额点数，商贸联络则可能两者兼有。所有成本均会在你确认请求前明确列出。</DMSNF_ColonialOffice_FAQ2_A3>
+
+  <!-- ══ 值班官对话 ══ -->
+  <DMSNF_ColonialOffice_Duty_BackLink>← 返回主页</DMSNF_ColonialOffice_Duty_BackLink>
+
+  <DMSNF_ColonialOffice_Duty_Welcome>您好，我是外联办公室的值班官林攸宁。需要我帮您对接哪一类事务？</DMSNF_ColonialOffice_Duty_Welcome>
+
+  <DMSNF_ColonialOffice_Duty_PortraitCaption>林攸宁 · 外联办公室</DMSNF_ColonialOffice_Duty_PortraitCaption>
+
+  <DMSNF_ColonialOffice_Duty_BottomStatus>&gt;&gt;&gt; COMMS LOG · SESSION ENCRYPTED</DMSNF_ColonialOffice_Duty_BottomStatus>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_Label>如何申请生产资质？</DMSNF_ColonialOffice_Duty_Opt0_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_PlayerBubble>我想了解：如何申请生产资质？</DMSNF_ColonialOffice_Duty_Opt0_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt0_Reply>请打开「资质许可」分区查看阶梯说明、申请入口与授权档案占位；加密上传通道将在后续版本接入。</DMSNF_ColonialOffice_Duty_Opt0_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_Label>申请更高级别的资质</DMSNF_ColonialOffice_Duty_Opt1_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_PlayerBubble>我们想申请更高级别的CPCB资质，需要做什么准备？</DMSNF_ColonialOffice_Duty_Opt1_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt1_Reply>申请前，请确保主要定居点及申报的附属定居点已建成对应的关键设施。比如，申请制造业资质，先进加工与装配台是硬性要求。准备好后，直接在“资质许可”页面提交，我会尽快为你安排核验。</DMSNF_ColonialOffice_Duty_Opt1_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_Label>询问合约期限弹性</DMSNF_ColonialOffice_Duty_Opt2_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_PlayerBubble>最近的特许采办合约，在交付时间上我们能有一些弹性吗？</DMSNF_ColonialOffice_Duty_Opt2_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt2_Reply>恐怕不行。合约一经签署，期限条款便即刻冻结并进入自动监督流程。系统无法手动干预。请务必在周期倒计时归零前按封缄清单完成装载与交付，否则会自动触发违约条款。</DMSNF_ColonialOffice_Duty_Opt2_Reply>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_Label>我想咨询其他问题……</DMSNF_ColonialOffice_Duty_Opt3_Label>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_PlayerBubble>我还有其他问题想咨询。</DMSNF_ColonialOffice_Duty_Opt3_PlayerBubble>
+
+  <DMSNF_ColonialOffice_Duty_Opt3_Reply>好的，请稍等。人工升级与转接流程将在后续版本提供。</DMSNF_ColonialOffice_Duty_Opt3_Reply>
+
+  <DMSNF_Mod_SettingsCategory>新边疆</DMSNF_Mod_SettingsCategory>
+  <DMSNF_ColonialOffice_Procurement_SettingsScale>特许采办规模系数（0.5–3.0，下季度首日生效）</DMSNF_ColonialOffice_Procurement_SettingsScale>
+  <DMSNF_ColonialOffice_Procurement_SettingsScaleValue>当前档位：{0}</DMSNF_ColonialOffice_Procurement_SettingsScaleValue>
+  <DMSNF_ColonialOffice_Materiel_SettingsRestockInterval>物资配给刷新周期（1–30 天，下次补货生效）</DMSNF_ColonialOffice_Materiel_SettingsRestockInterval>
+  <DMSNF_ColonialOffice_Materiel_SettingsRestockIntervalValue>当前：{0} 天</DMSNF_ColonialOffice_Materiel_SettingsRestockIntervalValue>
+  <DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplier>物资配给数目倍率（0.5–10.0，步进 0.5，下次补货生效）</DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplier>
+  <DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplierValue>当前倍率：{0}</DMSNF_ColonialOffice_Materiel_SettingsAllowanceMultiplierValue>
+  <DMSNF_Mod_Settings_ResetDefaults>恢复默认</DMSNF_Mod_Settings_ResetDefaults>
+  <DMSNF_Mod_Settings_ColonialOfficeMarquee>启用殖民办公室底栏跑马灯新闻（开发中，默认开启）</DMSNF_Mod_Settings_ColonialOfficeMarquee>
+  <DMSNF_Mod_Settings_UseDynamicDiplomaticRelations>启用动态外交关系检测（适配修改 AI 派系好感度的模组）</DMSNF_Mod_Settings_UseDynamicDiplomaticRelations>
+  <DMSNF_Mod_Settings_RailDebugLogging>轨道调试日志（排查机械体不装卸/不干活时开启）</DMSNF_Mod_Settings_RailDebugLogging>
+
+  <DMSNF_ColonialOffice_Blocked_Title>访问受限</DMSNF_ColonialOffice_Blocked_Title>
+  <DMSNF_ColonialOffice_Blocked_Reason>您的访问请求已被舰队后勤信息管理系统拒绝。当前殖民地与武装殖民舰队处于敌对关系，门户网站全部事务已暂停。</DMSNF_ColonialOffice_Blocked_Reason>
+  <DMSNF_ColonialOffice_Blocked_ContactBtn>联系舰队联络官</DMSNF_ColonialOffice_Blocked_ContactBtn>
+  <DMSNF_ColonialOffice_Blocked_SwitchVanilla>切换原版通讯</DMSNF_ColonialOffice_Blocked_SwitchVanilla>
+  <DMSNF_ColonialOffice_Blocked_DevMode>开发者模式</DMSNF_ColonialOffice_Blocked_DevMode>
+  <DMSNF_ColonialOffice_Blocked_Footer>此页面由舰队后勤信息管理系统自动生成。</DMSNF_ColonialOffice_Blocked_Footer>
+  <DMSNF_ColonialOffice_Blocked_Info_LockdownID>封锁编号</DMSNF_ColonialOffice_Blocked_Info_LockdownID>
+  <DMSNF_ColonialOffice_Blocked_Info_EffectiveTime>生效时间</DMSNF_ColonialOffice_Blocked_Info_EffectiveTime>
+  <DMSNF_ColonialOffice_Blocked_Info_Recovery>恢复方法</DMSNF_ColonialOffice_Blocked_Info_Recovery>
+  <DMSNF_ColonialOffice_Blocked_Recovery_Body>通过外交途径改善与武装殖民舰队的关系至非敌对状态。关系改善后，门户网站将立即恢复访问。</DMSNF_ColonialOffice_Blocked_Recovery_Body>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Title>舰队联络官 · 自动应答</DMSNF_ColonialOffice_Blocked_AutoReply_Title>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Body>您的殖民地目前处于敌对状态，通讯权限已受限。\n请通过以下外交途径恢复非敌对关系：\n\n· 派遣贸易商队并赠送礼物以提高好感度\n· 释放俘虏至舰队控制区域\n· 通过原版通讯界面进行谈判\n\n外交关系一旦恢复，本门户网站将立即重新开放。</DMSNF_ColonialOffice_Blocked_AutoReply_Body>
+  <DMSNF_ColonialOffice_Blocked_AutoReply_Footer>此回复为系统自动生成，无需回复。</DMSNF_ColonialOffice_Blocked_AutoReply_Footer>
+
+  <DMSNF_ColonialOffice_Procurement_DefaultPenalty_Short>特许采办违约，后勤服务已暂停。</DMSNF_ColonialOffice_Procurement_DefaultPenalty_Short>
+  <DMSNF_ColonialOffice_Procurement_DefaultReason_Hostile>因与舰队敌对，本季度采办合约已违约。已扣除 {0} 配额点数，好感下降。</DMSNF_ColonialOffice_Procurement_DefaultReason_Hostile>
+  <DMSNF_ColonialOffice_Procurement_DefaultReason_Time>本季度采办合约未在期限内完成交付，已违约。已扣除 {0} 配额点数，好感下降。</DMSNF_ColonialOffice_Procurement_DefaultReason_Time>
+  <DMSNF_ColonialOffice_Procurement_NoComponent>特许采办组件未就绪。</DMSNF_ColonialOffice_Procurement_NoComponent>
+  <DMSNF_ColonialOffice_Procurement_DaysRemaining>剩余 {0} 天</DMSNF_ColonialOffice_Procurement_DaysRemaining>
+  <DMSNF_ColonialOffice_Procurement_StatusPending>待签署</DMSNF_ColonialOffice_Procurement_StatusPending>
+  <DMSNF_ColonialOffice_Procurement_StatusActive>执行中</DMSNF_ColonialOffice_Procurement_StatusActive>
+  <DMSNF_ColonialOffice_Procurement_StatusCompleted>已履行</DMSNF_ColonialOffice_Procurement_StatusCompleted>
+  <DMSNF_ColonialOffice_Procurement_ItemFormat>× {0}</DMSNF_ColonialOffice_Procurement_ItemFormat>
+  <DMSNF_ColonialOffice_Procurement_ItemProgress>已交付 {0}/{1}</DMSNF_ColonialOffice_Procurement_ItemProgress>
+  <DMSNF_ColonialOffice_Procurement_NoCpcb>尚未持有任何 CPCB 资质，无法签署采办合约。</DMSNF_ColonialOffice_Procurement_NoCpcb>
+  <DMSNF_ColonialOffice_Procurement_EmptyDraft_NoQual>本季度暂无特许采办清单。</DMSNF_ColonialOffice_Procurement_EmptyDraft_NoQual>
+  <DMSNF_ColonialOffice_Procurement_EmptyDraft_Failed>本季度暂无特许采办清单。请等待下季度首日发布最新采办通知。</DMSNF_ColonialOffice_Procurement_EmptyDraft_Failed>
+  <DMSNF_ColonialOffice_Procurement_ContractAgUnset>采办价值：—</DMSNF_ColonialOffice_Procurement_ContractAgUnset>
+  <DMSNF_ColonialOffice_Procurement_CallShuttleBtn>调拨特许采办货柜</DMSNF_ColonialOffice_Procurement_CallShuttleBtn>
+  <DMSNF_ColonialOffice_Procurement_State_Draft>草案（待签署）</DMSNF_ColonialOffice_Procurement_State_Draft>
+  <DMSNF_ColonialOffice_Procurement_State_Active>执行中</DMSNF_ColonialOffice_Procurement_State_Active>
+  <DMSNF_ColonialOffice_Procurement_State_Loading>装载中（殖民者正在搬运特许采办物资）</DMSNF_ColonialOffice_Procurement_State_Loading>
+  <DMSNF_ColonialOffice_Procurement_State_Departing>等待采办核验与结算</DMSNF_ColonialOffice_Procurement_State_Departing>
+  <DMSNF_ColonialOffice_Procurement_State_Completed>本季度采办合约已履行</DMSNF_ColonialOffice_Procurement_State_Completed>
+  <DMSNF_ColonialOffice_Procurement_State_Defaulted>已违约</DMSNF_ColonialOffice_Procurement_State_Defaulted>
+  <DMSNF_ColonialOffice_Procurement_ContractAg>采办价值：{0} 银</DMSNF_ColonialOffice_Procurement_ContractAg>
+  <DMSNF_ColonialOffice_Procurement_SignBtn>签署采办合约</DMSNF_ColonialOffice_Procurement_SignBtn>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmTitle>确认签署采办合约</DMSNF_ColonialOffice_Procurement_SignConfirmTitle>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmBody>确认签署本季度特许采办合约？\n\n合约要求按封缄清单足额交付指定物品与数量。若未在季度末前完成交付，将扣除 {0} 配额点数，暂停物资与支援服务，并降低舰队好感（{1}）。</DMSNF_ColonialOffice_Procurement_SignConfirmBody>
+  <DMSNF_ColonialOffice_Procurement_SignConfirmOK>签署</DMSNF_ColonialOffice_Procurement_SignConfirmOK>
+  <DMSNF_ColonialOffice_Procurement_Msg_Signed>本季度特许采办合约已签署（采办价值 白银 {0}）。</DMSNF_ColonialOffice_Procurement_Msg_Signed>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Call>调拨特许采办货柜</DMSNF_ColonialOffice_Procurement_Shuttle_Call>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Called>本季度已调拨特许采办货柜</DMSNF_ColonialOffice_Procurement_Shuttle_Called>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_AlreadyCalled>本季度仅可调拨一次特许采办货柜。</DMSNF_ColonialOffice_Procurement_Shuttle_AlreadyCalled>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientStock>殖民地库存不足：\n{0}</DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientStock>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientLandingStock>目标地图库存不足，请先将封缄清单所需物资运至该地图：\n{0}</DMSNF_ColonialOffice_Procurement_Shuttle_InsufficientLandingStock>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_SelectLanding>特许采办货柜将在主要定居点自动空投。请确保该地图备齐封缄清单物资。</DMSNF_ColonialOffice_Procurement_Shuttle_SelectLanding>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_Arrived>特许采办货柜正在空投，着陆后将自动装填封缄清单物资。</DMSNF_ColonialOffice_Procurement_Shuttle_Arrived>
+  <DMSNF_ColonialOffice_Procurement_Shuttle_DefMissing>缺少特许采办货柜定义：{0}</DMSNF_ColonialOffice_Procurement_Shuttle_DefMissing>
+  <DMSNF_ColonialOffice_Procurement_Designator_Label>特许采办货柜投放点</DMSNF_ColonialOffice_Procurement_Designator_Label>
+  <DMSNF_ColonialOffice_Procurement_Designator_Desc>特许采办货柜使用自动空投，不再需要手动选取着陆点。</DMSNF_ColonialOffice_Procurement_Designator_Desc>
+  <DMSNF_ColonialOffice_Procurement_SettlementRules>核验与结算规则：\n· 封缄清单全部满足后一次性发放\n· 部分装载不视为交付\n· 违约已交物资不退</DMSNF_ColonialOffice_Procurement_SettlementRules>
+  <DMSNF_ColonialOffice_Procurement_Payout_Quota>采办权益：+{0} 配额点数</DMSNF_ColonialOffice_Procurement_Payout_Quota>
+  <DMSNF_ColonialOffice_Procurement_Payout_Silver>采办权益：+{0} 白银</DMSNF_ColonialOffice_Procurement_Payout_Silver>
+  <DMSNF_ColonialOffice_Procurement_Payout_Military>采办权益：+{0} 军事支援（{1}）</DMSNF_ColonialOffice_Procurement_Payout_Military>
+  <DMSNF_ColonialOffice_Procurement_Payout_MilitarySkipped>采办军事支援未能发放：需要启用皇权 DLC 且存在带皇权组件的殖民者。白银与配额点数已照常结算。</DMSNF_ColonialOffice_Procurement_Payout_MilitarySkipped>
+  <DMSNF_ColonialOffice_Contract_PreviewRowMilitary>军事支援</DMSNF_ColonialOffice_Contract_PreviewRowMilitary>
+
+  <DMSNF_ColonialOffice_DevTools_SectionProcurement>特许采办</DMSNF_ColonialOffice_DevTools_SectionProcurement>
+  <DMSNF_ColonialOffice_DevTools_ProcDraft>强制刷新本季度采办草案</DMSNF_ColonialOffice_DevTools_ProcDraft>
+  <DMSNF_ColonialOffice_DevTools_ProcDefault>强制采办违约</DMSNF_ColonialOffice_DevTools_ProcDefault>
+  <DMSNF_ColonialOffice_DevTools_ProcSettle>模拟一次性采办结算</DMSNF_ColonialOffice_DevTools_ProcSettle>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_NeedSign>需先签署本季度采办合约。</DMSNF_ColonialOffice_DevTools_ProcSettleTip_NeedSign>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_Completed>本季度采办已履行；请先强制刷新草案。</DMSNF_ColonialOffice_DevTools_ProcSettleTip_Completed>
+  <DMSNF_ColonialOffice_DevTools_ProcSettleTip_Defaulted>本季度采办已违约暂停；请先强制刷新草案或强制违约后重试。</DMSNF_ColonialOffice_DevTools_ProcSettleTip_Defaulted>
+
+  <DMSNF_ColonialOffice_Support_DispatchUnavailable>支援接口或必要配置不可用，本次请求未扣除配额。</DMSNF_ColonialOffice_Support_DispatchUnavailable>
+  <DMSNF_ColonialOffice_Support_DispatchIncomplete>支援派发未能确认完成，可能已有部分效果。为避免重复支援，已保留本次配额扣除且不会自动重试；详情请查看日志。</DMSNF_ColonialOffice_Support_DispatchIncomplete>
+  <DMSNF_ColonialOffice_CharteredProcurement_Notice>特别调拨：本次特许采办不属于舰队常规补给序列；必须按封缄清单足额交付，指定物品不可替代。</DMSNF_ColonialOffice_CharteredProcurement_Notice>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Inspect>特别调拨 · 封缄清单</DMSNF_ColonialOffice_CharteredProcurement_Pod_Inspect>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoad>装填特许采办清单</DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoad>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoadDesc>只自动指派封缄清单内的指定物品，直到满足每项数量。</DMSNF_ColonialOffice_CharteredProcurement_Pod_AutoLoadDesc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyPlanned>已有待搬运的采办物资，请先完成或取消当前装载。</DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyPlanned>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Deliver>确认特许采办交付</DMSNF_ColonialOffice_CharteredProcurement_Pod_Deliver>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_DeliverDesc>核验并交付封缄清单物资。所有指定物品数量满足后才能确认。</DMSNF_ColonialOffice_CharteredProcurement_Pod_DeliverDesc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NotEnough>封缄清单尚未满足。</DMSNF_ColonialOffice_CharteredProcurement_Pod_NotEnough>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NoneFound>地图上找不到封缄清单所需且可搬运的物资。</DMSNF_ColonialOffice_CharteredProcurement_Pod_NoneFound>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designated>已指派特许采办物资待搬运。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designated>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NotActive>该货柜不属于当前有效的特许采办合约。</DMSNF_ColonialOffice_CharteredProcurement_Pod_NotActive>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_DefMissing>缺少特许采办货柜定义：{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_DefMissing>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_ComponentMissing>特许采办货柜缺少清单核验组件：{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_ComponentMissing>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Arrived>特许采办货柜正在空投。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Arrived>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyDeployed>本季度已调拨特许采办货柜</DMSNF_ColonialOffice_CharteredProcurement_Pod_AlreadyDeployed>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientStock>殖民地库存不足：\n{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientStock>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientLandingStock>目标地图库存不足，请先将封缄清单所需物资运至该地图：\n{0}</DMSNF_ColonialOffice_CharteredProcurement_Pod_InsufficientLandingStock>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_NoMap>没有可用的货柜投放地图。</DMSNF_ColonialOffice_CharteredProcurement_Pod_NoMap>
+  <DMSNF_ColonialOffice_CharteredProcurement_DefaultReason_PodLost>特许采办货柜在执行途中损失，本次采办已违约。已扣除 {0} 配额点数，好感下降。</DMSNF_ColonialOffice_CharteredProcurement_DefaultReason_PodLost>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Label>选择特许采办货柜投放点</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Label>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Desc>在目标殖民地地图上选择一处 3×3 安全空投区域。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_Desc>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_SelectCell>请在地图上选择特许采办货柜的投放点。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_SelectCell>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_WrongMap>特许采办货柜只能投放在殖民办公室指定的殖民地地图。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_WrongMap>
+  <DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_InvalidCell>该位置无法安全投放特许采办货柜。</DMSNF_ColonialOffice_CharteredProcurement_Pod_Designator_InvalidCell>
+</LanguageData>

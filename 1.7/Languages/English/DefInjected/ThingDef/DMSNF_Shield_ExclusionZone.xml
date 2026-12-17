@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DMSNF_Security.xml — DMSNF_Shield_ExclusionZone (source label/description 为中文) -->
+  <DMSNF_Shield_ExclusionZone.label>PIS-12 “Exclusion Zone” ground shield</DMSNF_Shield_ExclusionZone.label>
+  <DMSNF_Shield_ExclusionZone.description>PIS-12 “Exclusion Zone” is a shield generator that creates a fluctuating shield within a 25-cell radius, intercepting both near-ground and high-angle projectiles.\n\nIts built-in energy buffer draws high power from the grid while not full, and draws no power once fully charged. The fluctuating shield must be activated manually; while active, it consumes only buffered energy. From full charge, it provides about 6 hours of continuous coverage before depletion. After depletion, it takes about 12 hours to fully recharge.\n\nWhen the grid is down or during a solar flare, it cannot recharge. EMP can only briefly disable the projector or the field.</DMSNF_Shield_ExclusionZone.description>
+</LanguageData>

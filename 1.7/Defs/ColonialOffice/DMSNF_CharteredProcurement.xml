@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    特许采办货柜
+    ─────────────────────────────────────
+    复用 DMS 补给货柜的贴图、空投/离场 skyfaller 与升降底座。
+    与 DMS 补给货柜的区别：
+      1. 只接受当前采办合约的封缄清单；
+      2. 按 ThingDef + 数量逐项核验，不允许同类替代；
+      3. 不参与 DMS 的 QuestPart 与原生任务池。
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSNF_CharteredProcurementPod</defName>
+    <label>特许采办货柜</label>
+    <description>舰队为特许采办单独调拨的可回收重型机动货柜。它沿用标准货运升降舱的底盘与飞行组件，但搭载封缄清单核验模块。必须按清单交付指定物品与数量；同类物资不能替代。</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Skyfaller/MobileCargoLifter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,6)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <destroyable>true</destroyable>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="DMSNF.ColonialOffice.CompProperties_CharteredProcurementPod">
+        <massCapacity>6000</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <showMassInInspectString>true</showMassInInspectString>
+        <incomingSkyfaller>DMS_SupplyPodIncoming</incomingSkyfaller>
+        <leavingSkyfaller>DMS_SupplyPodLeaving</leavingSkyfaller>
+        <platformDef>DMS_LifterPlatform</platformDef>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSNF_AutoFacility_BufferDuration>Estimated buffer duration: {0}</DMSNF_AutoFacility_BufferDuration>
+  <DMSNF_AutoFacility_BufferLocked>Buffer depleted; recharge requires stored energy or active generation on the power grid.</DMSNF_AutoFacility_BufferLocked>
+  <DMSNF_AutoFacility_IdleNoBuffer>Idle: buffer depleted</DMSNF_AutoFacility_IdleNoBuffer>
+  <DMSNF_AutoFacility_IdleNoFuel>Idle: no fuel</DMSNF_AutoFacility_IdleNoFuel>
+  <DMSNF_AutoFacility_IdleNoBufferAndFuel>Idle: buffer depleted and no fuel</DMSNF_AutoFacility_IdleNoBufferAndFuel>
+  <DMSNF_AutoFacility_Running>Running</DMSNF_AutoFacility_Running>
+  <DMSNF_AutoFacility_ToggleRun>Manual run toggle</DMSNF_AutoFacility_ToggleRun>
+  <DMSNF_AutoFacility_ToggleRunDesc>Manually controls whether this buffered facility is allowed to run. Off stops workload progression and fuel consumption.</DMSNF_AutoFacility_ToggleRunDesc>
+  <DMSNF_AutoFacility_GodSetChargeFull>DEV: Set charge to full</DMSNF_AutoFacility_GodSetChargeFull>
+  <DMSNF_AutoFacility_GodSetChargeZero>DEV: Set charge to 0</DMSNF_AutoFacility_GodSetChargeZero>
+  <DMSNF_AutoFacility_StoppedByPlayer>Stopped by player</DMSNF_AutoFacility_StoppedByPlayer>
+  <DMSNF_AutoFacility_DevLogSnapshot>DEV: Log facility snapshot</DMSNF_AutoFacility_DevLogSnapshot>
+  <DMSNF_AutoMiner_DevForceWork>DEV: Force work +60</DMSNF_AutoMiner_DevForceWork>
+  <DMSNF_AutoMiner_DevCompleteBatch>DEV: Complete batch now</DMSNF_AutoMiner_DevCompleteBatch>
+  <DMSNF_AutoMiner_ScanRadius>Scans within radius 9</DMSNF_AutoMiner_ScanRadius>
+  <DMSNF_AutoMiner_Idle>Idle</DMSNF_AutoMiner_Idle>
+  <DMSNF_AutoMiner_DrillingOre>Drilling deep ore</DMSNF_AutoMiner_DrillingOre>
+  <DMSNF_AutoMiner_DrillingRock>Drilling subrock</DMSNF_AutoMiner_DrillingRock>
+  <DMSNF_AutoMiner_Infinite>infinite</DMSNF_AutoMiner_Infinite>
+  <DMSNF_AutoMiner_ResourceParen>{0} ({1})</DMSNF_AutoMiner_ResourceParen>
+  <DMSNF_AutoMiner_TargetLine>Target: {0}</DMSNF_AutoMiner_TargetLine>
+  <DMSNF_AutoMiner_ScanLine>Scan: {0}</DMSNF_AutoMiner_ScanLine>
+  <DMSNF_AutoMiner_NoMineable>No mineable resources</DMSNF_AutoMiner_NoMineable>
+  <DMSNF_AutoMiner_Progress>Progress: {0}</DMSNF_AutoMiner_Progress>
+  <DMSNF_FuelSpawner_DevForceTickStep>DEV: Force tick step</DMSNF_FuelSpawner_DevForceTickStep>
+  <DMSNF_FuelSpawner_DevCompleteBatch>DEV: Complete batch now</DMSNF_FuelSpawner_DevCompleteBatch>
+  <DMSNF_FuelSpawner_DevPrecise>DEV: rawTicks={0}, mult={1}, delta={2}</DMSNF_FuelSpawner_DevPrecise>
+  <DMSNF_DrillCommission_NeedsMaterial>Drilling material: {0} / {1} steel</DMSNF_DrillCommission_NeedsMaterial>
+  <DMSNF_DrillCommission_Drilling>Drilling: {0} remaining ({1}%)</DMSNF_DrillCommission_Drilling>
+  <DMSNF_DrillCommission_NoPower>Drilling paused: insufficient buffer charge</DMSNF_DrillCommission_NoPower>
+  <DMSNF_DrillCommission_Complete>Drilling complete; the rig begins extracting crude oil and cracking it into chemfuel.</DMSNF_DrillCommission_Complete>
+  <DMSNF_NoSteelToDeliver>No steel available</DMSNF_NoSteelToDeliver>
+  <DMSNF_DrillCommission_DevAdvanceDay>DEV: Advance drilling 1 day</DMSNF_DrillCommission_DevAdvanceDay>
+  <DMSNF_DrillCommission_DevComplete>DEV: Complete drilling</DMSNF_DrillCommission_DevComplete>
+  <DMSNF_DrillCommission_DevFillMaterial>DEV: Fill drilling materials</DMSNF_DrillCommission_DevFillMaterial>
+</LanguageData>
