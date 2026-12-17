@@ -22,7 +22,7 @@
 ## 已废弃
 
 - ⚪ `PR-002`（T2）— 可折叠太阳能帆板
-  - 废弃原因：整条功能已随 2026-11 清理批次（`NF-6`，2026-11-20）删除——`CompFoldableSolarArray` / `CompProperties_FoldableSolarArray` 与 `DMSNF_Electricity.xml` 中的注释块全部清除，8 张四向贴图暂留。
+  - 废弃原因：整条功能已随 2026-11 清理批次（`NF-6`，2026-11-20）删除——`CompFoldableSolarArray` / `CompProperties_FoldableSolarArray` 与 `DMSNF_Electricity.xml` 中的注释块全部清除；8 张四向贴图当时暂留，后已在 2026-12 无引用贴图清理中删除。
   - 原关联文件：`1.7/Defs/Things_buildings/DMSNF_Electricity.xml`（原注释块），`Source/DMSNF/FoldableSolarArray/`（已删除）
 
 ## 已完成

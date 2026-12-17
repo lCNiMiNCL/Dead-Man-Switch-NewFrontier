@@ -10,6 +10,12 @@
 - CI 拆分为托管 `checks`（单测、配置校验、格式、参考 DLL 守卫）与自托管 `build` / `release`（完整构建与发布）；本机以 `tools/verify-all.ps1` 与 `tools/verify-deterministic.ps1` 完成完整验证。
 - 清理文档与配置中的个人路径与内部协作痕迹，新增脱敏的 RimWorld 1.7 迁移备忘。
 
+### 清理：删除无引用的可折叠太阳能帆板贴图
+
+- 删除 `Textures/Things/Building/FoldableSolarArray/` 下 8 张四向贴图（`FoldSolarArray_{east,north,south,west}.png`、`FoldableSolarArray_{east,north,south,west}.png`）。
+- 核对依据：可折叠太阳能帆板功能已在 2026-11 清理批次 `NF-6` 整线删除（见上文第一批清理与 `Source/DMSNF/Docs/archive/TODO_CodeReview.md` 的 `NF-6`），全仓 `1.7/` XML 与 `Source/` 代码均无 `FoldableSolarArray` / `FoldSolarArray` 引用；8 张贴图无任何加载入口。
+- 未删除 `Textures/Things/Resource/Ceramet/Ceramet_{a,b,c}.png`（`DMSNF_Ceramet` 使用 `Graphic_StackCount` 的 `texPath=Things/Resource/Ceramet`）与 `MassDriverRocket.png`（无 XML/代码引用但仍待实机确认，保留待议）。
+
 ### 修复：自动钻井矿机 / 禁区护盾 贴图与占地对位
 
 - 自动钻井矿机 `DMSNF_DeepDrill_Auto`：贴图为 2160×3840（9:16），原 `drawSize (6.5, 6.5)` 把 9:16 贴图铺进正方片，横向被拉伸约 1.78×；`drawOffset (0,0,-0.5)` 又把整机下压半格，底座落到 3×3 占地之外。改为 `(3.656, 6.5)`（= 6.5 × 2160/3840，保比例）与 `(-0.025, 0, 1.435)`：内容底边（alpha bbox y=3653）压到占地南线；水平按底座板（housing x304-1883，中心 1094）居中，不按含左侧悬臂的整图 bbox（中心 1056）——实机首版用 `+0.041` 时底座整体偏右约 5px。
@@ -24,7 +30,7 @@
 - 删除自建的火箭重建链（`JobDriver_RebuildRocket` / `WorkGiver_RebuildRocket` / `RocketRebuildCost` / `RocketRebuildFrameUtility` / `RocketRebuildResourceUtility` / `RocketReturnedRebuildPatch` / `DMSNFLaunchPadDefOf`，以及 Def `DMSNF_RebuildRocket`、`DMSNF_DesignateRebuildRocket`）。重建改由 PioneerFrameworkLite 的 `GroundAssembly` 承接。
 - 删除第一级回收整链：`RocketBoosterReturnUtility`、`MapComponent_DMSNFRocketBoosterReturnScheduler`、3 个 `DMSNF_Building_CVxR_Returned` 回收舱、6 个 `*_Booster` 坠落物、发射台的返回触发与相关放置校验分支。回收改由 PFL 的 `CompReturnedBooster` / `RocketRecoveryDef` 负责；发射台与发射/离港特效保留。
 - 删除改进型深钻井整条线：`ThingDef DMSNF_Improved_Deep_Drill`、`JobDef OperateImprovedDeepDrill`、`WorkGiverDef DrillImproved`、`CompImprovedDeepDrill`（含 CompProperties、DefOf、JobDriver、WorkGiver 四个源文件）与贴图 `Improved_Deepdrill.png`。自动深钻 `DMSNF_DeepDrill_Auto` 不受影响。
-- 删除可折叠太阳能帆板整条线：`CompFoldableSolarArray` 与 `CompProperties_FoldableSolarArray`，以及 `DMSNF_Electricity.xml` 中 `<!-- 可折叠太阳能帆板 暂时搁置 -->` 整段注释块（两个 ThingDef + 两处 comp 引用，约 140 行）。8 张四向贴图暂留。
+- 删除可折叠太阳能帆板整条线：`CompFoldableSolarArray` 与 `CompProperties_FoldableSolarArray`，以及 `DMSNF_Electricity.xml` 中 `<!-- 可折叠太阳能帆板 暂时搁置 -->` 整段注释块（两个 ThingDef + 两处 comp 引用，约 140 行）。8 张四向贴图当时暂留，后已删除（见「清理：删除无引用的可折叠太阳能帆板贴图」）。
 - 同步清理中英文 `DMSNF_LaunchPad_Keys.xml` 中全部回收/重建文案（仅保留 4 条发射台放置校验 key），并重建 `Assemblies/DMSNF.dll`。
 - 不提供旧存档兼容：已存在的回收舱、重建 designation、带宽 hediff 等会以 missing def 报错，本分支不做迁移。
 
