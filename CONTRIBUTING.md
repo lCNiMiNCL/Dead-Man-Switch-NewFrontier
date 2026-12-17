@@ -7,20 +7,30 @@
 - **RimWorld：** 1.7
 - **.NET：** .NET 10（`net10.0`），使用 .NET SDK 10.0.302（由根目录 `global.json` 固定）
 - **IDE：** Visual Studio 2022 / Rider / VS Code + C# Dev Kit 均可
-- **依赖 DLL：** 统一放在 `Source/DMSNF/Libs/` 下，不依赖本机绝对路径
+- **依赖 DLL：** 编译期参考 DLL 不入库，由 `tools/sync-libs.ps1` 从本机 RimWorld 1.7 与 Harmony 创意工坊模组同步到 `Source/DMSNF/Libs/`；Fortified Features Framework 不内置，构建时从本机已安装的 AOBA.Framework 外部引用
 
-首次拉取后，请确认 `Source/DMSNF/Libs/` 中的依赖 DLL 完整：
+首次拉取后，先运行同步脚本（需要本机已安装 RimWorld 1.7 与 Fortified Features Framework，并订阅 Harmony）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+```
+
+脚本会生成以下布局，`DMSNF.csproj` 的引用路径保持不变：
 
 - `Libs/0Harmony/0Harmony.dll`
-- `Libs/Fortified/Fortified.dll`
 - `Libs/RimWorld/Assembly-CSharp.dll`
 - `Libs/UnityStubs/UnityStubs.dll`
 - `Libs/Waylith/Waylith.dll`
 - `Libs/Waylith/Waylith.UnityCompat.dll`
 
+`Fortified` 不会出现在 `Libs/` 中。同步脚本只检测本机 AOBA.Framework 并把其 DLL 路径写入被忽略的 `Source/DMSNF/Fortified.local.props`，构建外部引用该 DLL；该 props 文件不得提交。
+
 ## 常用命令
 
 ```powershell
+# 同步编译期参考 DLL（首次拉取、游戏或创意工坊依赖更新后执行）
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+
 # 构建 Debug / Release
 dotnet build Source/DMSNF/DMSNF.csproj -c Debug
 dotnet build Source/DMSNF/DMSNF.csproj -c Release
@@ -104,6 +114,7 @@ git switch -c feat/xxx origin/main
 ## 注意事项
 
 - 不要提交 `Assemblies/*.pdb`。
+- 不要提交 `Source/DMSNF/Libs/**/*.dll`（已被 `.gitignore` 忽略，且游戏程序集不可再分发）；不要提交 `Source/DMSNF/Fortified.local.props`；`Fortified.dll` 在任何路径都不得进入 Git；不要使用 `git add -f` 绕过。
 - 不要提交个人本地脚本（`tools/*.local.ps1` 已被忽略）。
 - 不要直接修改 `Assemblies/DMSNF.dll`；应通过源码构建后由脚本生成。
 - 不要使用 `git add -A`；只暂存明确审查过的路径。

@@ -1,0 +1,81 @@
+name: Build (self-hosted)
+
+# 需要已安装正版 RimWorld 1.7、订阅 Harmony 创意工坊模组并安装 Fortified
+# Features Framework 的自托管 runner，标签：self-hosted, windows, rimworld。
+# 该 workflow 只由工作流手动触发，不处理 fork 的 pull request。
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: [self-hosted, windows, rimworld]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.302
+          cache: true
+          cache-dependency-path: Source/DMSNF/DMSNF.csproj
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync reference DLLs from the local RimWorld install
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+
+      - name: Build DMSNF (Debug)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Debug -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_debug -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Build DMSNF (Release)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_release -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Verify deterministic Release build
+        shell: pwsh
+        run: |
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_a -p:AppendTargetFrameworkToOutputPath=false
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_b -p:AppendTargetFrameworkToOutputPath=false
+          $hashA = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          $hashB = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_b/DMSNF.dll").Hash
+          if ($hashA -ne $hashB) {
+            Write-Host "hashA=$hashA"
+            Write-Host "hashB=$hashB"
+            throw "Deterministic build check failed: same source produced different DLL bytes"
+          }
+
+      - name: Verify committed DLL consistency
+        shell: pwsh
+        run: |
+          $committed = (Get-FileHash "Assemblies/DMSNF.dll").Hash
+          $built = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          if ($committed -ne $built) {
+            Write-Host "committed=$committed"
+            Write-Host "built    =$built"
+            throw "Committed Assemblies/DMSNF.dll differs from the Release build. Rebuild with tools/rebuild-dll.ps1 in this environment and commit it separately."
+          }
+
+      - name: Run unit tests
+        run: dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj --configuration Debug -v:minimal
+
+      - name: Validate XML / DefOf / localization
+        run: python tools/validate_config.py
+
+      - name: Verify formatting (test project)
+        run: dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
+
+      - name: Upload DMSNF.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmsnf-dll
+          path: ${{ runner.temp }}/dmsnf_release/DMSNF.dll

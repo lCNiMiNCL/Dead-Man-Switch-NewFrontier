@@ -2,36 +2,55 @@
 
 ## 1) 依赖 DLL 放置规则
 
-将编译所需依赖统一放在项目内，避免每个人本地路径不同导致无法编译：
+**`Libs/` 下的参考 DLL 不随仓库分发**，因为其中游戏程序集受 RimWorld EULA 限制。首次拉取后，使用本机合法安装的 RimWorld 1.7 与已订阅的 Harmony 创意工坊模组，运行同步脚本把 DLL 复制到固定位置（`Libs/**/*.dll` 已被 `.gitignore` 忽略）：
 
-- `Source/DMSNF/Libs/0Harmony/0Harmony.dll` — 来自 Harmony 1.7（brrainz.harmony 创意工坊 `1.7/Assemblies/`），模组版本 3.0.1.0 / 程序集版本 3.0.0.0-rc.3
-- `Source/DMSNF/Libs/Fortified/Fortified.dll` — 来自 Fortified Feature Framework 1.7（AOBA.Framework 创意工坊 `1.7/Assemblies/`），当前构建版本 1.0.0+b81b26e
-- `Source/DMSNF/Libs/RimWorld/Assembly-CSharp.dll` — 来自 RimWorld 1.7 游戏根目录，当前为 1.7.9810.32479
-- `Source/DMSNF/Libs/UnityStubs/UnityStubs.dll` — 1.7 的 Unity 兼容层（游戏根目录），当前为 1.0.0+a3b7c119
-- `Source/DMSNF/Libs/Waylith/Waylith.dll` — 1.7 自研引擎程序集（游戏根目录），当前为 1.0.0+628d8b79
-- `Source/DMSNF/Libs/Waylith/Waylith.UnityCompat.dll` — 1.7 引擎兼容层（游戏根目录），当前为 1.0.0+628d8b79
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+
+# 可选：显式指定路径或设置对应的环境变量
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 `
+  -RimWorldDir "D:\Steam\steamapps\common\RimWorld" `
+  -WorkshopDir "D:\Steam\steamapps\workshop\content\294100"
+```
+
+脚本按原有目录布局复制，`DMSNF.csproj` 中的 `<HintPath>` 不需要改动：
+
+- `Source/DMSNF/Libs/0Harmony/0Harmony.dll` — 来自 Harmony 1.7（brrainz.harmony 创意工坊 `1.7/Assemblies/`），当前模组版本 3.0.5.0 / 程序集版本 3.0.0.0-rc.11
+- `Source/DMSNF/Libs/RimWorld/Assembly-CSharp.dll` — 来自 RimWorld 1.7 游戏根目录，当前为 1.7.9846.31964
+- `Source/DMSNF/Libs/UnityStubs/UnityStubs.dll` — 1.7 的 Unity 兼容层（游戏根目录），当前为 1.0.0+957eb954
+- `Source/DMSNF/Libs/Waylith/Waylith.dll` — 1.7 引擎程序集（游戏根目录），当前为 1.0.0+f624e02c
+- `Source/DMSNF/Libs/Waylith/Waylith.UnityCompat.dll` — 1.7 引擎兼容层（游戏根目录），当前为 1.0.0+f624e02c
 
 > 1.7 起不再使用 Unity 的拆分模块（`UnityEngine.*.dll`）；这些文件在 RimWorld 1.7 目录中已不存在。
+> 游戏根目录的 4 个程序集必须来自同一游戏构建，更新时用脚本一次性同步，不要只替换其中一个。
 > 若后续新增依赖，也统一放在 `Source/DMSNF/Libs/<PackageName>/` 下，并在对应目录放 `.gitkeep` 占位。
 > 移除依赖时，同步删除 csproj 中的 `<Reference>` 节点与 `Libs/` 下对应目录。
+> **任何情况下都不要提交 `Libs/**/*.dll`，也不要使用 `git add -f` 绕过忽略规则。**
+
+### Fortified Features Framework（外部前置，不内置）
+
+- Fortified **不在 `Libs/`、不在 Git、不在发布包**。运行游戏时仍需玩家单独安装 `AOBA.Framework`（1.7）；`About/About.xml` 保留该外部 mod 依赖。
+- 构建时必须在本机已安装 Fortified Features Framework。`tools/sync-libs.ps1` 会定位 `3498575851` 创意工坊模组，并把 `1.7/Assemblies/Fortified.dll` 的**本机绝对路径**写入被忽略的 `Source/DMSNF/Fortified.local.props`；`DMSNF.csproj` 导入该文件后以 `<HintPath>` 外部引用，**不复制 DLL**。该 props 文件不得提交。
+- 不使用同步脚本时，也可设置环境变量 `RIMWORLD_FORTIFIED_DLL`，或向 MSBuild 传入 `-p:FortifiedReferencePath=<Fortified.dll 路径>`。
+- 缺少外部引用时构建会在 `EnsureFortifiedReference` 目标处失败并给出明确提示；不会退回从仓库读取 Fortified DLL。
 
 ## 1.5) 版本要求
 
-- **RimWorld**：1.7（`Assembly-CSharp` 1.7.9810.32479）
+- **RimWorld**：1.7（`Assembly-CSharp` 1.7.9846.31964）
 - **.NET**：10（csproj 中 `<TargetFramework>net10.0</TargetFramework>`）
 - **.NET SDK**：10.0.302（由根目录 `global.json` 固定，`rollForward` 为 `latestPatch`）
-- **Harmony**：3.0.1.0（程序集版本 3.0.0.0-rc.3，与 RimWorld 1.7 的 brrainz.harmony 一致）
-- **Fortified Feature Framework**：1.7 版（AOBA.Framework，`1.0.0+b81b26e`）
-- **UnityStubs / Waylith**：随当前游戏版本同步更新（`UnityStubs 1.0.0+a3b7c119`，`Waylith 1.0.0+628d8b79`）
+- **Harmony**：3.0.5.0（程序集版本 3.0.0.0-rc.11，与 RimWorld 1.7 的 brrainz.harmony 一致）
+- **Fortified Feature Framework（外部前置，不内置）**：1.7 版（AOBA.Framework，`1.0.0+5a9b2b0`）；DLL 不进入 Libs、Git 或发布包
+- **UnityStubs / Waylith**：随当前游戏版本同步更新（`UnityStubs 1.0.0+957eb954`，`Waylith / Waylith.UnityCompat 1.0.0+f624e02c`）
 - **IDE 建议**：Visual Studio 2022 / Rider 2023.3+ / VS Code + C# Dev Kit
 
 ## 2) 本地环境要求
 
 项目不再依赖 `RIMWORLD_MANAGED_DIR` 或 `Directory.Build.props`。
-拉取仓库后，只要 `Libs` 目录中的 DLL 完整即可直接编译。
+拉取仓库后，先按第 1 节运行 `tools/sync-libs.ps1`，把本机游戏与 Harmony 中的参考 DLL 同步到 `Libs`，并为外部 Fortified 生成本地引用文件，再直接编译。
 
-> 首次拉取后需检查 `Libs/` 下各 DLL 是否存在；当前 0Harmony、Fortified、Assembly-CSharp、UnityStubs 与 Waylith 系列 DLL 已随仓库提交。
-> 若缺失，按 `1)` 的说明从 RimWorld 1.7 游戏根目录或对应创意工坊 `1.7/Assemblies/` 复制。
+> `Libs/` 下的 DLL 不再随仓库提交；若缺失，重新运行 `tools/sync-libs.ps1`。
+> 脚本需要本机已安装 RimWorld 1.7、订阅 Harmony（2009463077），并已安装外部 Fortified Features Framework（3498575851）。Fortified 只用于生成本机引用路径，不会被复制。缺少任一来源时脚本会明确报错。
 
 IDE 配置建议：
 - VS：「工具 → 选项 → 文本编辑器 → C# → 制表符」建议设为「插入空格」，大小 4（项目主流风格）
@@ -40,9 +59,12 @@ IDE 配置建议：
 ## 2.5) 常见构建问题排查
 
 - **错误：找不到 `Assembly-CSharp.dll`**
-  - 检查 `Libs/RimWorld/Assembly-CSharp.dll` 是否存在；若缺失，从 RimWorld 1.7 游戏根目录复制
+  - 运行 `powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1`，确认 `Libs/RimWorld/Assembly-CSharp.dll` 已生成
 - **错误：找不到 `UnityStubs` / `Waylith`**
-  - 1.7 的 Unity 类型在 `UnityStubs.dll`，引擎类型在 `Waylith.dll`；两者都从游戏根目录复制
+  - 1.7 的 Unity 类型在 `UnityStubs.dll`，引擎类型在 `Waylith.dll`；运行 `tools/sync-libs.ps1` 从游戏根目录同步
+- **错误：`EnsureFortifiedReference` / 找不到 Fortified 类型**
+  - 确认本机已安装 Fortified Features Framework 1.7，并重新运行 `tools/sync-libs.ps1` 生成（被忽略的）`Source/DMSNF/Fortified.local.props`
+  - 或设置 `RIMWORLD_FORTIFIED_DLL`，或向 `dotnet build` 传入 `-p:FortifiedReferencePath="<Fortified.dll 路径>"`
 - **错误：找不到类型或命名空间 `DMSNF.ColonialOffice`**
   - SDK 风格项目默认包含 `Source/DMSNF/` 下所有 `.cs`；确认文件确实位于该目录内，且文件名/命名空间正确
 - **编译成功但游戏内报错**
@@ -51,6 +73,14 @@ IDE 配置建议：
 - **单元测试提示 testhost 无法查询父进程或父进程权限异常**
   - 仅在本机环境执行 `dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj -p:_MSTestEnableParentProcessQuery=false`，或使用 `tools/verify-all.ps1 -DisableMSTestParentProcessQuery`
   - CI 继续使用不带该参数的普通 `dotnet test` 命令
+
+## 2.6) CI 与公开仓库
+
+- GitHub 托管 runner 无法获得游戏 DLL：`.github/workflows/ci.yml` 的 `checks` job 在 `windows-latest` 上运行单测、配置校验、格式检查，以及“`Libs` 下 DLL、任意位置的 `Fortified.dll` 与 `Fortified.local.props` 不得被 Git 跟踪”的守卫。它是 `main` 分支保护要求的必需检查上下文。
+- 完整编译与发布在自托管 runner 上运行：`.github/workflows/build.yml`（手动触发）与 `.github/workflows/release.yml`（tag / 手动触发），需要标签 `self-hosted`、`windows`、`rimworld`；该机器须安装 RimWorld 1.7、订阅 Harmony，并安装外部 Fortified Features Framework。workflow 会在构建前执行 `tools/sync-libs.ps1`；它同步游戏/Harmony 引用，并只生成本机 Fortified 引用路径，不把 Fortified.dll 纳入仓库。
+- 当前未注册自托管 runner；注册前请在本机用 `tools/verify-all.ps1` 完成同样的完整验证（Release 构建、DLL 一致性、确定性构建、单测、配置校验、格式）。
+- 自托管 workflow 只由手动触发或 tag 触发，不处理 fork 的 pull request；不要把自托管 runner 直接暴露给不受信任的 PR 代码。
+- 停止跟踪只影响之后的提交。公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
 
 ## 3) 编译输出
 
@@ -69,6 +99,9 @@ Debug/Release 默认输出到：
 工程化辅助脚本（位于仓库根目录 `tools/`）：
 
 ```powershell
+# 从本机 RimWorld 与创意工坊同步编译期参考 DLL（首次拉取、游戏/模组更新后执行）
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+
 # 重建并提交 DLL
 powershell -ExecutionPolicy Bypass -File tools/rebuild-dll.ps1
 

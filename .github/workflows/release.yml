@@ -8,8 +8,11 @@ on:
 
 jobs:
   build-release:
-    runs-on: windows-latest
-    timeout-minutes: 20
+    # 需要已安装正版 RimWorld 1.7、订阅 Harmony 创意工坊模组并安装 Fortified
+    # Features Framework 的自托管 runner，标签：self-hosted, windows, rimworld。
+    # tag 与 workflow_dispatch 属于受信任触发；不要把该 runner 暴露给 fork PR。
+    runs-on: [self-hosted, windows, rimworld]
+    timeout-minutes: 30
     permissions:
       contents: write
 
@@ -20,12 +23,18 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.302
+          dotnet-version: |
+            8.0.x
+            10.0.302
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Sync reference DLLs from the local RimWorld install
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
 
       - name: Build DMSNF (Release)
         run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/release_out -p:AppendTargetFrameworkToOutputPath=false
@@ -60,6 +69,16 @@ jobs:
           Copy-Item "LICENSE" $stage
           Write-Host "Staged files:"
           Get-ChildItem $stage | Select-Object Name
+
+      - name: Verify package does not bundle Fortified
+        shell: pwsh
+        run: |
+          $stage = "$env:RUNNER_TEMP/dmsnf_package"
+          $bundled = @(Get-ChildItem $stage -Recurse -File -Filter "Fortified.dll")
+          if ($bundled.Count -gt 0) {
+            $bundled | ForEach-Object { Write-Host "bundled: $($_.FullName)" }
+            throw "Fortified.dll must not be bundled in the release package. Keep AOBA.Framework as an external mod dependency."
+          }
 
       - name: Create release archive
         shell: pwsh
