@@ -6,6 +6,10 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: "nuget"
     directory: "/Source/DMSNF.Tests"
@@ -13,3 +17,7 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 5
+    groups:
+      nuget-test:
+        patterns:
+          - "*"
