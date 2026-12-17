@@ -78,9 +78,9 @@ IDE 配置建议：
 
 ## 2.6) CI 与公开仓库
 
-- GitHub 托管 runner 无法获得游戏 DLL：`.github/workflows/ci.yml` 的 `checks` job 在 `windows-latest` 上运行单测、配置校验、格式检查，以及“`Libs` 下 DLL、任意位置的 `Fortified.dll` 与 `Fortified.local.props` 不得被 Git 跟踪”的守卫。它是 `main` 分支保护要求的必需检查上下文。
+- GitHub 托管 runner 无法获得游戏 DLL：`.github/workflows/ci.yml` 的 `checks` job 在 `windows-latest` 上运行单测、配置校验、格式检查，以及“`Libs` 下 DLL、任意位置的 `Fortified.dll` 与 `Fortified.local.props` 不得被 Git 跟踪”的守卫。它是 `main` 分支保护要求的必需检查上下文。`checks` **不编译模组源码**，涉及 C#/XML/Def 的改动请在本机先跑 `tools/verify-all.ps1`。
 - 完整编译与发布在自托管 runner 上运行：`.github/workflows/build.yml`（手动触发）与 `.github/workflows/release.yml`（tag / 手动触发），需要标签 `self-hosted`、`windows`、`rimworld`；该机器须安装 RimWorld 1.7、订阅 Harmony，并安装外部 Fortified Features Framework。workflow 会在构建前执行 `tools/sync-libs.ps1`；它同步游戏/Harmony 引用，并只生成本机 Fortified 引用路径，不把 Fortified.dll 纳入仓库。
-- 当前未注册自托管 runner；注册前请在本机执行 `tools/verify-all.ps1`（完成 Release 构建、DLL 一致性、单测、配置校验；格式检查失败仅提示）并另跑 `tools/verify-deterministic.ps1`（确定性构建）完成完整验证。发布流程见 [Docs/RELEASE.md](Docs/RELEASE.md)。
+- 当前未注册自托管 runner；注册前请在本机执行 `tools/verify-all.ps1`（完成 Release 构建、DLL 一致性、单测、配置校验、确定性构建；格式检查失败仅提示）完成完整验证；发布打包用 `tools/package-release.ps1`，流程见 [Docs/RELEASE.md](Docs/RELEASE.md)。
 - 自托管 workflow 只由手动触发或 tag 触发，不处理 fork 的 pull request；不要把自托管 runner 直接暴露给不受信任的 PR 代码。
 - 停止跟踪只影响之后的提交。公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
 
@@ -105,7 +105,8 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1             # 同�
 powershell -ExecutionPolicy Bypass -File tools/rebuild-dll.ps1          # 重建并提交 DLL
 powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1  # 校验仓库 DLL 与本地 Release 构建一致
 powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1 # 校验确定性构建
-powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1           # 本地完整验证（范围见 §2.6）
+powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1           # 本地完整验证（含确定性构建；范围见 §2.6）
+powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag vX.Y.Z  # 本机打出发布包
 python tools/validate_config.py                                          # XML / DefOf / 翻译键 / LoadFolders 校验
 dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj                        # 纯逻辑单元测试
 dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes  # 校验测试项目格式

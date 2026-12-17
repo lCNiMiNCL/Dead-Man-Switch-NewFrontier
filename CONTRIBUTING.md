@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File tools/rebuild-dll.ps1
 # 校验仓库 DLL 与本地构建一致
 powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1
 
-# 或者一条龙（构建 → 部署 → 制品一致 → 单测 → 配置校验 → 格式提示）：
+# 或者一条龙（构建 → 部署 → 制品一致 → 单测 → 配置校验 → 格式提示 → 确定性构建）：
 powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1
 
 # 本机 testhost 父进程查询权限异常时，本地可使用：
@@ -49,6 +49,9 @@ powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1 -DisableMSTestPare
 
 # 校验确定性构建
 powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1
+
+# 本机打出发布包（未注册自托管 runner 时手动发布；先完成本地验证）
+powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag vX.Y.Z
 
 # 校验 XML / DefOf / 翻译键
 python tools/validate_config.py
@@ -96,11 +99,12 @@ git switch -c feat/xxx origin/main
 - `dev` 已废弃，统一使用 `main`。
 - PR 描述按 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) 完整填写。
 - 本仓库公开前做过干净历史重建：旧 PR 号、旧分支与旧提交哈希均已不可用，请勿在 Issue、PR 或文档中引用。旧历史保留在旧归档库；仓库文档中不要写本机路径或内部协作痕迹。
+- PR 至少需通过托管 runner 上的 `checks`（单测 / `validate_config.py` / `dotnet format` / 参考 DLL 与 Fortified 不入库守卫），它是 `main` 分支保护要求的必需检查；`checks` 不编译模组源码，涉及 C#/XML/Def 的改动请先在本机跑 `tools/verify-all.ps1`（含 Release 构建与确定性构建）。
 
 ### 同步与合并
 
 - 已推送、已进入审查的 PR 分支需要同步主干时，使用 `git merge origin/main`，不要 rebase 后 force-push。
-- 不对任何分支 force-push。不删除本地/远端分支或 worktree；确需清理时，先用 `git branch -vv`、`git log --oneline origin/main..<branch>`、`git worktree list` 确认无独有提交并获得维护者明确同意，优先 `git branch -d`，不要自动执行 `git remote prune` / `git worktree prune`。
+- 不对任何分支 force-push。PR 合并后 GitHub 会自动删除该 PR 的 head 分支（`delete_branch_on_merge=true`）；未合并分支、本地分支与 worktree 的删除仍需先确认：用 `git branch -vv`、`git log --oneline origin/main..<branch>`、`git worktree list` 确认无独有提交并获得维护者明确同意，优先 `git branch -d`，不要自动执行 `git remote prune` / `git worktree prune`。
 - 合并同步提交后至少执行：Release 构建、`python tools/validate_config.py`、`dotnet test`；涉及 DLL 时按 [DLL 二进制冲突](#dll-二进制冲突)的步骤重建并校验。
 
 ### Worktree 安全提醒
@@ -163,7 +167,7 @@ Git 自动合并成功不等于语义正确。以下文件发生自动合并时�
 - 不要提交 `Source/DMSNF/Libs/**/*.dll`（游戏程序集不可再分发）；不要提交 `Source/DMSNF/Fortified.local.props`；`Fortified.dll` 在任何路径都不得进入 Git；不要使用 `git add -f` 绕过。
 - 不要提交个人本地脚本（`tools/*.local.ps1` 已被忽略）。
 - 不要直接修改 `Assemblies/DMSNF.dll`；应通过源码构建后由脚本生成。
-- 不 force-push；不删除未确认的分支或 worktree。
+- 不 force-push；不手动删除未确认的分支或 worktree（PR 合并后由 GitHub 自动删除 head 分支）。
 - DLL 冲突、文档删除、自动合并文件复核与未跟踪文件处理见本文档[合并冲突处理](#合并冲突处理)与[未跟踪文件与暂存](#未跟踪文件与暂存)。
 
 发布前请参考 [Source/DMSNF/Docs/RELEASE.md](Source/DMSNF/Docs/RELEASE.md) 的检查清单。
