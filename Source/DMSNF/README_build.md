@@ -2,7 +2,7 @@
 
 ## 1) 依赖 DLL 放置规则
 
-**`Libs/` 下的参考 DLL 不随仓库分发**，因为其中游戏程序集受 RimWorld EULA 限制。首次拉取后，使用本机合法安装的 RimWorld 1.7 与已订阅的 Harmony 创意工坊模组，运行同步脚本把 DLL 复制到固定位置（`Libs/**/*.dll` 已被 `.gitignore` 忽略）：
+**`Libs/` 下的参考 DLL 不随仓库分发**，因为其中游戏程序集受 RimWorld EULA 限制。依赖的期望版本与 SHA256 记录在 [`tools/rimworld-baseline.json`](../../tools/rimworld-baseline.json)（唯一事实来源，不含任何 DLL）。首次拉取后，使用本机合法安装的 RimWorld 1.7 与已订阅的 Harmony 创意工坊模组，运行同步脚本把 DLL 复制到固定位置（`Libs/**/*.dll` 已被 `.gitignore` 忽略）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 `
 - `Source/DMSNF/Libs/Waylith/Waylith.dll` — 1.7 引擎程序集（游戏根目录）
 - `Source/DMSNF/Libs/Waylith/Waylith.UnityCompat.dll` — 1.7 引擎兼容层（游戏根目录）
 
-各程序集当前版本统一记录在 §1.5 版本要求。
+各程序集当前版本以 `tools/rimworld-baseline.json` 为准，并在 §1.5 版本要求中概述。
 
 > 1.7 起不再使用 Unity 的拆分模块（`UnityEngine.*.dll`）；这些文件在 RimWorld 1.7 目录中已不存在。
 > 游戏根目录的 4 个程序集必须来自同一游戏构建，更新时用脚本一次性同步，不要只替换其中一个。
@@ -36,20 +36,34 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 `
 - 不使用同步脚本时，也可设置环境变量 `RIMWORLD_FORTIFIED_DLL`，或向 MSBuild 传入 `-p:FortifiedReferencePath=<Fortified.dll 路径>`。
 - 缺少外部引用时构建会在 `EnsureFortifiedReference` 目标处失败并给出明确提示；不会退回从仓库读取 Fortified DLL。
 
+### 依赖基线、预检与升级流程
+
+- 唯一事实来源是 `tools/rimworld-baseline.json`：记录 `Version.txt`、4 个游戏程序集的 FileVersion/ProductVersion/SHA256、Harmony 的模组版本/程序集版本/哈希、Fortified 1.7 的 ProductVersion/哈希。文件内不含任何二进制 DLL。
+- `tools/sync-libs.ps1` 会先读取基线并逐项比对版本与 SHA256；**只有全部匹配才会复制到 `Source/DMSNF/Libs/`**，Fortified 仍只写外部引用路径、不复制。任一项不匹配立即失败，并指出具体是哪一个依赖的哪一项不匹配；此时不会修改已有的 `Libs/` 或 `Fortified.local.props`。
+- `tools/sync-libs.ps1 -VerifyOnly` 是只读预检：同时检查本机依赖、`Libs/` 中的副本以及构建会解析到的 Fortified 外部引用是否都等于当前基线。`verify-all.ps1`、`rebuild-dll.ps1`、`check-committed-dll.ps1`、`verify-deterministic.ps1` 在构建前都会先调用它；不匹配即停止并提示先运行同步。
+- Fortified 引用的覆盖优先级：`-p:FortifiedReferencePath=...`（命令行最高） > 环境变量 `RIMWORLD_FORTIFIED_DLL` > 被忽略的 `Fortified.local.props`（由同步脚本生成） > 明确失败。
+- 官方 1.7 小版本更新或 Harmony/Fortified 更新后：更新 `tools/rimworld-baseline.json` 与相关文档 → 运行 `tools/sync-libs.ps1` → 重新构建 → 运行 `tools/rebuild-dll.ps1` 并提交新的 `Assemblies/DMSNF.dll`。不要用未记录的旧 DLL 或只替换其中一个游戏程序集。
+
 ## 1.5) 版本要求
 
-- **RimWorld**：1.7（`Assembly-CSharp` 1.7.9846.31964）
+- **RimWorld**：1.7（当前基线 `1.7.5041 rev1065`，`Assembly-CSharp` `1.7.9846.31964`；以 `tools/rimworld-baseline.json` 为准）
 - **.NET**：10（csproj 中 `<TargetFramework>net10.0</TargetFramework>`）
 - **.NET SDK**：10.0.302（由根目录 `global.json` 固定，`rollForward` 为 `latestPatch`）
-- **Harmony**：3.0.5.0（程序集版本 3.0.0.0-rc.11，与 RimWorld 1.7 的 brrainz.harmony 一致）
-- **Fortified Feature Framework（外部前置，不内置）**：1.7 版（AOBA.Framework，`1.0.0+5a9b2b0`）；DLL 不进入 Libs、Git 或发布包
-- **UnityStubs / Waylith**：随当前游戏版本同步更新（`UnityStubs 1.0.0+957eb954`，`Waylith / Waylith.UnityCompat 1.0.0+f624e02c`）
+- **Harmony**：3.0.5.0（程序集版本 3.0.0.0，ProductVersion `3.0.0.0-rc.11+dbf4b152...`，与 RimWorld 1.7 的 brrainz.harmony 一致；以基线文件为准）
+- **Fortified Feature Framework（外部前置，不内置）**：1.7 版（AOBA.Framework，`1.0.0+5a9b2b048c110c1fd56467207a9f97a68442f0cb`）；DLL 不进入 Libs、Git 或发布包
+- **UnityStubs / Waylith**：随当前游戏版本同步更新（当前基线 `UnityStubs 1.0.0+957eb954`，`Waylith / Waylith.UnityCompat 1.0.0+f624e02c`；以基线文件为准）
 - **IDE 建议**：Visual Studio 2022 / Rider 2023.3+ / VS Code + C# Dev Kit
+
+### 1.6) 没有游戏安装的机器能做什么
+
+- **可以**：运行静态配置校验（`python tools/validate_config.py`）、运行纯逻辑单元测试（`dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj`；该测试工程只链接纯逻辑源码，不引用游戏 DLL）、代码格式检查，以及 GitHub 托管 runner 上的 `checks` 全部步骤。
+- **不能**：构建主程序集 `Source/DMSNF/DMSNF.csproj`。它需要 4 个游戏程序集、Harmony 与 Fortified 的编译期引用；缺少这些引用时 `EnsureFortifiedReference` 会明确失败，且绝不会回退到仓库内置副本。
+- **提交版 DLL 的约束**：`Assemblies/DMSNF.dll` 必须能由当前基线（`tools/rimworld-baseline.json`）对应的参考集，通过 `tools/rebuild-dll.ps1` 重建，并由 `tools/check-committed-dll.ps1` / 自托管 CI 校验 hash。
 
 ## 2) 本地环境要求
 
 项目不再依赖 `RIMWORLD_MANAGED_DIR` 或 `Directory.Build.props`。
-拉取仓库后，先按第 1 节运行 `tools/sync-libs.ps1`，把本机游戏与 Harmony 中的参考 DLL 同步到 `Libs`，并为外部 Fortified 生成本地引用文件，再直接编译。
+拉取仓库后，先按第 1 节运行 `tools/sync-libs.ps1`，把本机游戏与 Harmony 中的参考 DLL 同步到 `Libs`，并为外部 Fortified 生成本地引用文件，再直接编译。只做预检可运行 `tools/sync-libs.ps1 -VerifyOnly`；它不会写入任何文件。
 
 > `Libs/` 下的 DLL 不再随仓库提交；若缺失，重新运行 `tools/sync-libs.ps1`。
 > 脚本需要本机已安装 RimWorld 1.7、订阅 Harmony（2009463077），并已安装外部 Fortified Features Framework（3498575851）。Fortified 只用于生成本机引用路径，不会被复制。缺少任一来源时脚本会明确报错。
@@ -62,6 +76,9 @@ IDE 配置建议：
 
 - **错误：找不到 `Assembly-CSharp.dll`**
   - 运行 `powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1`，确认 `Libs/RimWorld/Assembly-CSharp.dll` 已生成
+- **错误：依赖基线校验失败 / 指出 FileVersion、ProductVersion 或 SHA256 不匹配**
+  - 若提示本机依赖不匹配：确认本机 RimWorld/Harmony/Fortified 是否为基线版本；若官方已更新，按“依赖基线、预检与升级流程”更新 `tools/rimworld-baseline.json`、文档并重建 DLL
+  - 若提示 `Libs` 或 Fortified 外部引用不匹配：先运行 `tools/sync-libs.ps1`（不带 `-VerifyOnly`）同步，再重试
 - **错误：找不到 `UnityStubs` / `Waylith`**
   - 1.7 的 Unity 类型在 `UnityStubs.dll`，引擎类型在 `Waylith.dll`；运行 `tools/sync-libs.ps1` 从游戏根目录同步
 - **错误：`EnsureFortifiedReference` / 找不到 Fortified 类型**
@@ -79,7 +96,7 @@ IDE 配置建议：
 ## 2.6) CI 与公开仓库
 
 - GitHub 托管 runner 无法获得游戏 DLL：`.github/workflows/ci.yml` 的 `checks` job 在 `windows-latest` 上运行单测、配置校验、格式检查，以及“`Libs` 下 DLL、任意位置的 `Fortified.dll` 与 `Fortified.local.props` 不得被 Git 跟踪”的守卫。它是 `main` 分支保护要求的必需检查上下文。`checks` **不编译模组源码**，涉及 C#/XML/Def 的改动请在本机先跑 `tools/verify-all.ps1`。
-- 完整编译与发布在自托管 runner 上运行：`.github/workflows/build.yml`（手动触发）与 `.github/workflows/release.yml`（tag / 手动触发），需要标签 `self-hosted`、`windows`、`rimworld`；该机器须安装 RimWorld 1.7、订阅 Harmony，并安装外部 Fortified Features Framework。workflow 会在构建前执行 `tools/sync-libs.ps1`；它同步游戏/Harmony 引用，并只生成本机 Fortified 引用路径，不把 Fortified.dll 纳入仓库。
+- 完整编译与发布在自托管 runner 上运行：`.github/workflows/build.yml`（手动触发）与 `.github/workflows/release.yml`（tag / 手动触发），需要标签 `self-hosted`、`windows`、`rimworld`；该机器须安装 RimWorld 1.7、订阅 Harmony，并安装外部 Fortified Features Framework。workflow 会在构建前执行 `tools/sync-libs.ps1` 同步并校验依赖基线，再执行 `-VerifyOnly` 只读复检；Fortified.dll 不纳入仓库。
 - 当前未注册自托管 runner；注册前请在本机执行 `tools/verify-all.ps1`（完成 Release 构建、DLL 一致性、单测、配置校验、确定性构建；格式检查失败仅提示）完成完整验证；发布打包用 `tools/package-release.ps1`，流程见 [Docs/RELEASE.md](Docs/RELEASE.md)。
 - 自托管 workflow 只由手动触发或 tag 触发，不处理 fork 的 pull request；不要把自托管 runner 直接暴露给不受信任的 PR 代码。
 - 停止跟踪只影响之后的提交。公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
@@ -102,6 +119,7 @@ Debug/Release 默认输出到：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1             # 同步本机参考 DLL 与外部 Fortified 引用
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 -VerifyOnly # 只读预检依赖基线
 powershell -ExecutionPolicy Bypass -File tools/rebuild-dll.ps1          # 重建并提交 DLL
 powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1  # 校验仓库 DLL 与本地 Release 构建一致
 powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1 # 校验确定性构建

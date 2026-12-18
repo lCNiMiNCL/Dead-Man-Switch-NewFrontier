@@ -1,4 +1,4 @@
-# Verify that building the same source twice produces identical DMSNF.dll.
+﻿# Verify that building the same source twice produces identical DMSNF.dll.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1
 #   powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1 -Configuration Debug
@@ -13,6 +13,13 @@ $outB = Join-Path $env:TEMP "dmsnf_det_b"
 
 Push-Location $root
 try {
+    try {
+        & (Join-Path $PSScriptRoot "sync-libs.ps1") -VerifyOnly
+    }
+    catch {
+        throw "Dependency baseline preflight failed. Run tools/sync-libs.ps1 first. $($_.Exception.Message)"
+    }
+
     Remove-Item -Recurse -Force $outA, $outB -ErrorAction SilentlyContinue
     dotnet build "Source/DMSNF/DMSNF.csproj" --configuration $Configuration -v:minimal -t:Rebuild -p:OutputPath=$outA -p:AppendTargetFrameworkToOutputPath=false
     if ($LASTEXITCODE -ne 0) { throw "first build failed" }

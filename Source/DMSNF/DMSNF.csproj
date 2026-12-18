@@ -30,7 +30,8 @@
   -->
   <Import Project="Fortified.local.props" Condition="Exists('Fortified.local.props')" />
   <PropertyGroup>
-    <FortifiedReferencePath Condition="'$(FortifiedReferencePath)' == '' and '$(RIMWORLD_FORTIFIED_DLL)' != ''">$(RIMWORLD_FORTIFIED_DLL)</FortifiedReferencePath>
+    <!-- A command-line -p:FortifiedReferencePath wins as an MSBuild global property; otherwise RIMWORLD_FORTIFIED_DLL overrides the generated props value. -->
+    <FortifiedReferencePath Condition="'$(RIMWORLD_FORTIFIED_DLL)' != ''">$(RIMWORLD_FORTIFIED_DLL)</FortifiedReferencePath>
   </PropertyGroup>
 
   <Target Name="EnsureFortifiedReference" BeforeTargets="PrepareForBuild" Condition="'$(FortifiedReferencePath)' == '' or !Exists('$(FortifiedReferencePath)')">

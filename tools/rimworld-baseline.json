@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "rimworldVersion": "1.7.5041 rev1065",
+  "gameAssemblies": [
+    {
+      "fileName": "Assembly-CSharp.dll",
+      "fileVersion": "1.7.9846.31964",
+      "productVersion": "1.7.9846.31964+957eb95440f598084bd55f174a0c057c75c2496a",
+      "sha256": "031463bb992f011de23fa06302181735c4b80b3546c683d33ada090d3bae28ab"
+    },
+    {
+      "fileName": "UnityStubs.dll",
+      "fileVersion": "1.0.0.0",
+      "productVersion": "1.0.0+957eb95440f598084bd55f174a0c057c75c2496a",
+      "sha256": "0c2925458e3b1a0cda32c91e1a90113339bf463709bd14e1299eddc83c65de05"
+    },
+    {
+      "fileName": "Waylith.dll",
+      "fileVersion": "1.0.0.0",
+      "productVersion": "1.0.0+f624e02ce8688e7f3c5d104fe5f36fd63648c999",
+      "sha256": "f86fd0d318b4dfa3b9b35e4726e80d2a74f3276a41f924ff4161b66f4169cb96"
+    },
+    {
+      "fileName": "Waylith.UnityCompat.dll",
+      "fileVersion": "1.0.0.0",
+      "productVersion": "1.0.0+f624e02ce8688e7f3c5d104fe5f36fd63648c999",
+      "sha256": "abcd1c170091b5e87344b1a680856583b5a590c89db6044fba69da09f5a3f9d7"
+    }
+  ],
+  "harmony": {
+    "packageId": "brrainz.harmony",
+    "modDirName": "2009463077",
+    "modVersion": "3.0.5.0",
+    "assemblyVersion": "3.0.0.0",
+    "fileVersion": "3.0.0.0",
+    "productVersion": "3.0.0.0-rc.11+dbf4b15272b8400feebcf5ec7809817489826bb2",
+    "sha256": "14f05294c3d35ea3e45b15e73de5ada2e5ffe61c6a867dcefd07dadcea517981"
+  },
+  "fortified": {
+    "packageId": "AOBA.Framework",
+    "modDirName": "3498575851",
+    "fileVersion": "1.0.0.0",
+    "productVersion": "1.0.0+5a9b2b048c110c1fd56467207a9f97a68442f0cb",
+    "sha256": "369cfa5441bad412b60b026a2256fbb98e833ffb46b83a72ae5dcb113c168cc9"
+  }
+}
