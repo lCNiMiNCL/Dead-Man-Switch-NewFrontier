@@ -974,7 +974,7 @@
 
 | 任务 | 状态 | 结果 |
 |---|---|---|
-| `RIMSAGE-01` RimSage 官方索引重建 | ✅ 已完成 | RimWorld `1.7.5013 rev95`；C# 源文件 `11447`、类型索引 `12668`；Def XML `1562`、Def 索引 `13436`；旧索引备份至 `D:\PJ\RimSage_DB\backups\dist_1.7.5005_rev1082`。 |
+| `RIMSAGE-01` RimSage 官方索引重建 | ✅ 已完成 | RimWorld `1.7.5013 rev95`；C# 源文件 `11447`、类型索引 `12668`；Def XML `1562`、Def 索引 `13436`；旧索引备份至仓库外归档（不随仓库分发）。 |
 | `RIMSAGE-02` 当前窗口绘制接口检索 | ✅ 已完成 | 当前游戏内窗口仍以 `Verse.Window` / `Verse.WindowStack` 为入口，`DoWindowContents(Rect)` 为内容绘制契约；自定义窗口框架使用 `Verse.IWindowDrawing` / `DefaultWindowDrawing`。当前绘制后端为 `UnityStubs.Gui.IGuiBackend` / `GuiBackend.Current`，由 `RimWorld.Imgui.ImGuiGuiBackend` 实现；`RimWorld.Imgui` 为当前 ImGui 后端命名空间。`Waylith.Windowing` 是独立原生窗口层，不是游戏内 UI 窗口 API。 |
 
 关键路径：

@@ -148,7 +148,7 @@ python build_cooperation_nav_draft.py <变体>
 
 - 改内容只改文件顶部「内容区」那一段；几何常量在「几何」段，改一处 SVG 与 PNG 同时生效。
 - 每次输出末尾会打印 `[check]`：字号三级 / 颜色全 token / 冷青 0 / `·` 0 / 同基线叠字 / 左列越界。**必须是「通过」才能往下走。**
-- 依赖只有 Pillow（`C:\Windows\Fonts\msyh.ttc`），不需要浏览器——本机 Chrome headless 被沙箱挡住。
+- 依赖只有 Pillow（使用系统自带的微软雅黑字体 `msyh.ttc`），不需要浏览器——本机 Chrome headless 被沙箱挡住。
 
 ---
 

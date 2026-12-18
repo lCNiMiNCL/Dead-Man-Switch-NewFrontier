@@ -20,7 +20,7 @@ RimWorld 模组 DMSNF「殖民办公室一体化联络平台」的**产业概况
 
 | 项 | 位置 |
 |---|---|
-| 工程根 | `D:\ModDev\NewFrontier-dev` |
+| 工程根 | 仓库根目录（克隆后的本地路径不写入文档） |
 | 页面 UI 代码 | `Source/DMSNF/ColonialOffice/`（IMGUI，`Dialog_DMSColonialOffice.cs` 为壳层） |
 | 基线卡（权威） | `Source/DMSNF/Docs/ColonialOffice_UI_Baseline_Card_V1.md`（**V1.3**） |
 | 页面规格文档 | `Source/DMSNF/Docs/ColonialOffice_UI_Framework/` |

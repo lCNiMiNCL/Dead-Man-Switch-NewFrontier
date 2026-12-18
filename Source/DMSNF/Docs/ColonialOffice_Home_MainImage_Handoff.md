@@ -18,8 +18,8 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `Source/DMSNF/Docs/ui-review-assets/home-portal/HomeMainVisual_v3.png` |
-| 绝对路径（开发库） | `D:\ModDev\NewFrontier-dev\Source\DMSNF\Docs\ui-review-assets\home-portal\HomeMainVisual_v3.png` |
-| 绝对路径（Steam 侧） | `D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier\Source\DMSNF\Docs\ui-review-assets\home-portal\HomeMainVisual_v3.png` |
+| 历史参考图（开发库） | 已从仓库移除的本机路径；该图不在当前仓库树中 |
+| 历史参考图（Steam 侧） | 已从仓库移除的本机路径；该图不在当前仓库树中 |
 | 像素尺寸 | **2032 × 1086**（2×；落位 1016 × 543） |
 | 比例 | **1.871 : 1** |
 | 格式 | PNG，sRGB，**不透明**（无 alpha 需求） |

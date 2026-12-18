@@ -41,7 +41,7 @@
 
 ## 4. 断点资产（仓库外，勿删）
 
-归档目录：`D:\PJ\新边疆\_pause_2026-11-23\`
+归档目录：仓库外外部归档（本机路径不写入仓库；不随仓库分发）
 
 | 内容 | 说明 |
 |---|---|
@@ -71,12 +71,12 @@ git status --short          # 确认只剩未跟踪的评审资产
 powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1   # 游戏必须关闭
 ```
 
-确认 §5 全部满足后，再开 PR 到 `main`；PR 描述里写明外部归档位置 `D:\PJ\新边疆\_pause_2026-11-23\`（仓库手册 §4.2 要求）。
+确认 §5 全部满足后，再开 PR 到 `main`；PR 描述里写明外部归档说明（本机路径不写入仓库；仓库手册 §4.2 要求）。
 
 ## 7. 已知债务与风险
 
 1. **约 180 张 `Docs/ui-review-assets/` 下的评审资产仍未跟踪**（旧稿与中间稿）。暂停期间未删除、未忽略、未提交——下次处理时按仓库手册 §6 三类分治，不要 `git add -A`。
 2. **本机 `git fetch` 凭据失效**（`schannel: SEC_E_NO_CREDENTIALS`）。本次暂停的快照提交因此**可能未推送成功**，恢复前先在 Git Credential Manager 里重新登录并 `git push`。
-3. **三个 worktree 共享同一份 Git 元数据**（`D:/ModDev/NewFrontier-rel/.git`）；`NewFrontier-rel` 当前停在 detached HEAD `ebc5d81`。暂停期间不要在其中做 `rebase`、`force-push`、`prune`。
+3. **暂停时的历史工作区结构**（记录，不随仓库分发）：当时三个 worktree 共享同一份 Git 元数据，且 `NewFrontier-rel` 停在 detached HEAD `ebc5d81`。迁移后开发应以迁移克隆中的目标分支为准，不要在旧 worktree 中做 `rebase`、`force-push`、`prune`。
 4. **Git 元数据在工作区之外**，在本机沙箱下 `git add`/`commit` 需要超出 workspace 的写权限，否则报 `index.lock: Permission denied`（不是 NTFS 权限问题，ACL 本身允许写）。
 5. 新增的 `Page_IndustryOverview.cs` 在暂停前才首次入库；它已参与编译，但尚未实机验收。

@@ -81,7 +81,7 @@ cd Source\DMSNF\Docs\ui-review-assets\home-portal
 python build_home_portal_final.py
 
 # 2) 编译（须 0 警告 0 错误）
-cd D:\ModDev\NewFrontier-dev
+cd <仓库根目录>
 dotnet build Source\DMSNF\DMSNF.csproj -v m
 ```
 

@@ -33,7 +33,7 @@
 
 | 项 | 位置 |
 |---|---|
-| 工程根 | `D:\ModDev\NewFrontier-dev` |
+| 工程根 | 仓库根目录（克隆后的本地路径不写入文档） |
 | 页面代码 | `Source/DMSNF/ColonialOffice/Pages/`（`Page_Cooperation.cs` 1260 行 / 51.5 KB） |
 | 壳层 | `Source/DMSNF/ColonialOffice/Shell/Dialog_DMSColonialOffice.cs`（导航、页脚、安全区） |
 | 基线卡（权威） | `Source/DMSNF/Docs/ColonialOffice_UI_Baseline_Card_V1.md` **V1.3** |

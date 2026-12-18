@@ -27,7 +27,7 @@
 
 | 项 | 值 |
 |---|---|
-| 仓库 | `D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier` |
+| 仓库 | 公开仓库 `Dead-Man-Switch-NewFrontier`（历史本机路径已移除） |
 | 当前分支 | `feat/colonial-office-ui-rework` |
 | 当前 HEAD | `b9af346` |
 | 框架声明的代码基线 | `origin/main` @ `df6efc7` |
@@ -42,15 +42,15 @@
 用户给出的研究文档路径为：
 
 ```text
-D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier\Source\DMSNF\Docs\UI_Style_Research_LoneTrail_Critique_v1.md
+（历史本机路径已移除）Source\DMSNF\Docs\UI_Style_Research_LoneTrail_Critique_v1.md
 ```
 
 实际检索到的位置为：
 
 ```text
-D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier\Docs\UI_Style_Research_LoneTrail_Critique_v1.md
-D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier\Docs\ui-review-assets\screenshots.md
-D:\Steam\steamapps\common\RimWorld\Mods\The-Deadman-s-Switch-New-Frontier\Docs\ui-review-assets\lonetrail\event_ui_evidence.md
+（历史本机路径已移除）Docs\UI_Style_Research_LoneTrail_Critique_v1.md
+（历史本机路径已移除）Docs\ui-review-assets\screenshots.md
+（历史本机路径已移除）Docs\ui-review-assets\lonetrail\event_ui_evidence.md
 ```
 
 本审计使用实际存在的位置；不移动、不复制这些研究文件。后续 TODO 引用时使用仓库相对路径或 `../../../Docs/...` 形式。

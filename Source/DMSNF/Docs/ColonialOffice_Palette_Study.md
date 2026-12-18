@@ -437,7 +437,7 @@ A 里铜仍是唯一暖色，但**不能放在 raise 上当文字**（3.05）。
 ## 10. 复现
 
 ```powershell
-cd D:\ModDev\NewFrontier-dev\Source\DMSNF\Docs\ui-review-assets\palette
+cd <仓库根目录>/Source/DMSNF/Docs/ui-review-assets/palette
 python build_palette_v2.py
 ```
 
