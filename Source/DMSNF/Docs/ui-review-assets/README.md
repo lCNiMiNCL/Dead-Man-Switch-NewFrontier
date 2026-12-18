@@ -20,6 +20,13 @@
 
 - `archive/prototypes/` 下的 6 个 HTML 与 1 个 Audit 文档为单文件参考稿，未发现外部链接依赖；仅作历史参考，不得照抄其字号/颜色/布局。
 
+## 评审图生成器字体依赖（2026-12-19 结论）
+
+- `cooperation-nav/build_cooperation_nav_draft.py` 与 `home-layout/build_industry_draft.py` 使用 Pillow 生成离线评审 PNG/SVG，当前硬编码字体路径 `C:\Windows\Fonts\msyh.ttc`；这些脚本与评审资产不参与 `DMSNF.csproj` 编译、CI 构建或游戏运行时。
+- 游戏内文本使用 RimWorld 的 `GameFont`（`Verse.Text` 加载游戏字体资源）；DMSNF 不加载 `msyh.ttc`，也不内嵌字体文件。
+- 迁移改进项 I-10 中的字体路径项按**可选的工具健壮性改进**处理：不纳入 RimWorld 1.7 适配必做项，也不纳入验收/回归项。
+- **方案 A（2026-12-19）**：保留两个脚本现有的硬编码路径，不做防御性改进，不新增环境变量或字体文件支持；如未来需要在其他机器/环境重新生成评审图，再单独评估。
+
 ## 约束
 
 - 本目录资产不参与 `DMSNF.csproj` 编译、不写入发布包（发布包清单不含 `Source/DMSNF/Docs`）。
