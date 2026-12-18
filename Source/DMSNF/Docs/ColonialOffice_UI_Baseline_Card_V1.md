@@ -17,7 +17,7 @@
 | 3 | **本卡 D 层**（派生规则） | 可增补，需登记 |
 | 4 | 各页规格（如 `ColonialOffice_Home_UI_V10_Spec.md`） | 页面级落地 |
 | 5 | 框架文档 `04 / 07 / 08` | 描述性，落后于本卡时以本卡为准 |
-| 6 | 历史文档（`ColonialOffice.md`、`DMSNF_ColonialOffice_Frontend_DevGuide.md`） | 只读参考，**不得作为依据** |
+| 6 | 历史文档（`ColonialOffice.md`） | 只读参考，**不得作为依据** |
 
 ---
 

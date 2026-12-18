@@ -35,7 +35,7 @@
 ### 0.2 文档与实现口径
 
 1. 2026-11 UI 重构以 `ColonialOffice_UI_Framework.md` 及其 `01`～`10` 子文档为实现规格；其中 `01`、`02`、`03`、`10` 为实现前必读。
-2. `ColonialOffice.md` 与 `DMSNF_ColonialOffice_Frontend_DevGuide.md` 描述当前实现与现有视觉基线；视觉继承的强制口径以 §1.0 和 `COUI-VISUAL-01` 为准。若它们与新框架冲突，以新框架为准；现有实现细节仍用于定位代码、评估兼容和回归。
+2. `ColonialOffice.md` 描述当前实现与现有视觉基线（旧 `DMSNF_ColonialOffice_Frontend_DevGuide.md` 已在 target 文档收敛中删除）；视觉继承的强制口径以 §1.0 和 `COUI-VISUAL-01` 为准。若它们与新框架冲突，以新框架为准；现有实现细节仍用于定位代码、评估兼容和回归。
 3. `09_Known_Gaps_And_Open_Questions.md` 只登记差异和开放问题，不替代本 TODO。未决内容不得在实现中临时猜测。
 4. 历史 `✅` 表示当时验收通过，不代表 2026-11 新框架已经实现。旧壳层/旧页面在新框架下仍需重构或回归。
 5. 文档冻结阶段结束；自本轮起允许并优先修改前端 UI 源码与本地化 Key。后端业务逻辑除前端契约所必需外暂缓，不得以“等后端完成”阻塞前端结构、视觉和文案工作。
@@ -113,7 +113,7 @@
 #### 1.0.2 视觉权威源
 
 1. 颜色唯一权威源：`Source/DMSNF/ColonialOffice/Shell/ColonialOfficeUIUtility.cs` 的实际颜色常量。
-2. 现有 `ColonialOffice.md` 和 `DMSNF_ColonialOffice_Frontend_DevGuide.md` 只用于解释现有实现；若与新框架冲突，以新框架为准；若颜色文档与代码常量冲突，以当前代码常量为准。
+2. 现有 `ColonialOffice.md` 只用于解释现有实现；若与新框架冲突，以新框架为准；若颜色文档与代码常量冲突，以当前代码常量为准。
 3. 禁止在页面代码中新写 `new Color(...)` 或 `#RRGGBB`；必须引用 `ColonialOfficeUIUtility` 常量。
 4. 如确实需要新语义色，必须先登记到 `ColonialOfficeUIUtility` 和本 TODO，再使用；不得在页面局部创建近似色。
 5. 不要按常量名称猜测颜色；例如 `SpecShareCyan` 的实际值是 `#D48C3C`（暖铜），`SpecAccentCyan` 是 `SpecAccentMilitary` 的别名。
@@ -870,7 +870,7 @@
 - **来源文档**：
   - `ColonialOffice_UI_Rework_TODO.md` §1.0
   - [ColonialOffice.md](./ColonialOffice.md) 的视觉、布局和 UI 实况章节
-  - [DMSNF_ColonialOffice_Frontend_DevGuide.md](./DMSNF_ColonialOffice_Frontend_DevGuide.md)
+  - [ColonialOffice.md](./ColonialOffice.md)（旧 Frontend DevGuide 已在 target 文档收敛中删除）
   - [07_Copy_Terminology_And_Localization.md](./ColonialOffice_UI_Framework/07_Copy_Terminology_And_Localization.md) §1～§14
 - **关联代码路径**：
   - `Source/DMSNF/ColonialOffice/Shell/ColonialOfficeUIUtility.cs`
@@ -1010,7 +1010,7 @@
 - **优先级**：T3
 - **暂缓原因**：本项来自旧 TODO，旧文中的“GAP-03”与本轮框架 `COUI-GAP-03`（支援页关系标签）不是同一编号事项；`01`～`10` 未定义以下四个 TipCard 场景。需在 UI 重构后由产品重新确认。
 - **依赖**：2026-11 COUI 页面结构稳定后，再确认提示卡入口、触发时机和存档 flag。
-- **来源文档**：本条历史草案；[DMSNF_ColonialOffice_Frontend_DevGuide.md](./DMSNF_ColonialOffice_Frontend_DevGuide.md) §10.2；新框架无对应条目。
+- **来源文档**：本条历史草案；原 `DMSNF_ColonialOffice_Frontend_DevGuide.md` §10.2（该文档已在 target 文档收敛中删除）；新框架无对应条目。
 - **关联代码路径**：
   - `Source/DMSNF/ColonialOffice/Shell/ColonialOfficeTipCard.cs`
   - `Source/DMSNF/ColonialOffice/Pages/Page_QualificationNotice.cs`
@@ -1029,7 +1029,7 @@
 ### 2.2 历史遗留备注
 
 - `CO-018` 的派系过滤已实现并实机验证，但原版特殊制作/发射调用路径仍建议后续做源码级抽查；该事项为 T3 复核建议，不阻塞本轮 UI 重构。
-- `ColonialOffice.md` 与 `DMSNF_ColonialOffice_Frontend_DevGuide.md` 中仍保留旧六 Tab、旧主页三卡等当前实现描述；它们是现状参考，不是本轮目标状态。本轮不顺手修改这些文档，待代码实现后再同步。
+- `ColonialOffice.md` 中仍保留旧六 Tab、旧主页三卡等当前实现描述（旧 Frontend DevGuide 已删除）；它们是现状参考，不是本轮目标状态。本轮不顺手修改这些文档，待代码实现后再同步。
 
 ---
 
@@ -1077,8 +1077,8 @@
   - 备注：2026-08-13 全部 6 子项人工目视验收通过。B-4 经核查已含 `DrawPanelChrome`，无需改动；B-3 验收标准中「顶栏类别选中态左 2px 暖铜微条」并入 B-5 统一为 4px 绿条动画方案，不再单独实现。
 
 - ✅ `CO-006`（T3）— 跑马灯默认开关文档矛盾修复
-  - 验收标准：`ColonialOffice_NewChat_Handoff.md` 中跑马灯默认开关描述统一为「默认 true」（与代码 `DMSNF_ModSettings.cs:27,37` 一致）。
-  - 关联文件：`Source/DMSNF/Docs/ColonialOffice_NewChat_Handoff.md`
+  - 验收标准：跑马灯默认开关以代码 `DMSNF_ModSettings.cs:27,37` 的「默认 true」为准（旧 `ColonialOffice_NewChat_Handoff.md` 已删除，不再维护）。
+  - 关联文件：（原关联文档 `ColonialOffice_NewChat_Handoff.md` 已在 target 文档收敛中删除，以代码 `DMSNF_ModSettings.cs` 为准）
   - 备注：2026-08-02 已通过 CR-D1 完成。文档变更摘要表（L244）与末次构建记录（L285）两处「默认关」统一为「Mod 设置默认开」；UseDynamicDiplomaticRelations 默认关在同格备注已明确区分。
 
 - ✅ `CO-001`（原 `WN-003`，T2）— 通讯入口与多页 UI 壳层
@@ -1188,5 +1188,5 @@
 - 已知差异与开放问题：[09_Known_Gaps_And_Open_Questions.md](./ColonialOffice_UI_Framework/09_Known_Gaps_And_Open_Questions.md)
 - 实现契约：[10_Implementation_Contracts.md](./ColonialOffice_UI_Framework/10_Implementation_Contracts.md)
 - 当前实现说明：[ColonialOffice.md](./ColonialOffice.md)
-- 当前前端开发资料：[DMSNF_ColonialOffice_Frontend_DevGuide.md](./DMSNF_ColonialOffice_Frontend_DevGuide.md)
+- 当前前端开发资料：[ColonialOffice.md](./ColonialOffice.md)
 - 瑞士国际主义设计参考：[ColonialOffice_UI_Swiss_Design_Reference.md](./ColonialOffice_UI_Swiss_Design_Reference.md)

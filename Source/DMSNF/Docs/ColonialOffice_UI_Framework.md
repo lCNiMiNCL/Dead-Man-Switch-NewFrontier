@@ -17,7 +17,7 @@
 实现殖民办公室 UI 时，除本目录外还必须阅读：
 
 - `Source/DMSNF/Docs/ColonialOffice.md`：当前实现、页面结构、业务数据、性能和已知限制；
-- `Source/DMSNF/Docs/DMSNF_ColonialOffice_Frontend_DevGuide.md`：当前前端实现说明；仅用于定位旧代码，不作为视觉验收规范；
+
 - `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md`：任务表、三风格强制基线与现有验收项；其中 §1.0.1 是三风格分层的唯一权威口径；
 - `Source/DMSNF/Docs/ColonialOffice_UI_Swiss_Design_Reference.md`：瑞士国际主义结构规则、海报图例与 IMGUI 转化规则；必须与 TODO §1.0.1 配套使用；
 - `Source/DMSNF/ColonialOffice/`：当前 C# 实现；
@@ -133,7 +133,7 @@ VEF 外部雇佣 / 合同属于业务页中的独立外部区域，不进入主�
 
 - [ ] 代码基线仍为 `df6efc7` 或已按新基线核对差异；
 - [ ] 当前分支仍为 `feat/colonial-office-ui-rework` 或已同步到最新主干；
-- [ ] 已阅读 `ColonialOffice.md` 与 `DMSNF_ColonialOffice_Frontend_DevGuide.md`；
+- [ ] 已阅读 `ColonialOffice.md` 与 `ColonialOffice_UI_Framework.md`；
 - [ ] 已确认 `01` 的最终导航结构，不再存在备选方案；
 - [ ] 已确认 `03` 的检测对象和 `10` 的实现契约；
 - [ ] 文案 Key 与中文模板已按 `07` 建立；
