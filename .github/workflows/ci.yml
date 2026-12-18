@@ -53,17 +53,17 @@ jobs:
           }
           Write-Host "Dependency baseline manifest is well-formed."
 
-      - name: Verify reference DLLs are not tracked
+      - name: Verify no third-party DLLs, PDBs or props are tracked
         shell: pwsh
         run: |
           $tracked = @(git ls-files | Where-Object {
-            $_ -match '^Source/DMSNF/Libs/.*\.dll$' -or
-            $_ -match '(^|/)Fortified\.dll$' -or
+            ($_ -match '\.dll$' -and $_ -ne 'Assemblies/DMSNF.dll') -or
+            $_ -match '\.pdb$' -or
             $_ -match '(^|/)Fortified\.local\.props$'
           })
           if ($tracked.Count -gt 0) {
             $tracked | ForEach-Object { Write-Host "tracked: $_" }
-            throw "Non-redistributable reference DLLs (Libs DLLs or Fortified.dll) and Fortified.local.props must not be committed."
+            throw "Only Assemblies/DMSNF.dll may be tracked among DLLs. Third-party DLLs, PDBs and Fortified.local.props must not be committed."
           }
 
       - name: Run unit tests
