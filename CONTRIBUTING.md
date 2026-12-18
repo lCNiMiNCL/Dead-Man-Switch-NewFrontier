@@ -108,7 +108,7 @@ git switch -c feat/xxx origin/main
 - `dev` 已废弃，统一使用 `main`。
 - PR 描述按 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) 完整填写。
 - 本仓库公开前做过干净历史重建：旧 PR 号、旧分支与旧提交哈希均已不可用，请勿在 Issue、PR 或文档中引用。旧历史保留在旧归档库；仓库文档中不要写本机路径或内部协作痕迹。
-- PR 至少需通过托管 runner 上的 `checks`（单测 / `validate_config.py` / `dotnet format` / 参考 DLL 与 Fortified 不入库守卫），它是 `main` 分支保护要求的必需检查；`checks` 不编译模组源码，涉及 C#/XML/Def 的改动请先在本机跑 `tools/verify-all.ps1`（含 Release 构建与确定性构建）。
+- PR 至少需通过托管 runner 上的 `checks`（单测 / `validate_config.py` / `dotnet format` / 参考 DLL 与 Fortified 不入库守卫），它是 `main` 分支保护要求的必需检查；`checks` 不编译模组源码，涉及 C#/XML/Def 的改动请先在本机跑 `tools/verify-all.ps1`（含 Release 构建与确定性构建）。`.github/workflows/ci.yml` 另含受信任的 `build` job（自托管 `self-hosted, windows, rimworld` runner，仅同仓库分支的 push/PR），负责同步并校验依赖基线、编译、单测与 DLL 一致性；runner 尚未注册或尚未设为必需检查时，以本机 `verify-all.ps1` 结果为准。
 
 ### 同步与合并
 
