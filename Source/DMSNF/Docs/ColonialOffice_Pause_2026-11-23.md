@@ -58,7 +58,7 @@
 - [ ] 主视觉终稿过 5 条验收（散热器 4 片正十字 / 三舰舰艏全朝左下 / 主舰短粗后舰细长 / 左 45% 平坦且更亮且右上角干净 / 2:1 冷灰无字）
 - [ ] 终稿落位 1016×543 并在实机首页确认不被标题、正文、导航压住
 - [ ] `tools/check-committed-dll.ps1` 通过
-- [ ] `TODO_ColonialOffice.md` 中 ⏸ 项逐条重新确认优先级
+- [ ] `ColonialOffice_UI_Rework_TODO.md` 中 ⏸ 项逐条重新确认优先级
 - [ ] 分支已 `git merge origin/main` 且 CI 绿
 
 ## 6. 恢复步骤

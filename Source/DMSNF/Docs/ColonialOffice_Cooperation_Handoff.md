@@ -39,7 +39,7 @@
 | 基线卡（权威） | `Source/DMSNF/Docs/ColonialOffice_UI_Baseline_Card_V1.md` **V1.3** |
 | 页面规格 | `Source/DMSNF/Docs/ColonialOffice_UI_Framework/06_Business_And_Support_Pages.md`（395 行，**本页的唯一规格来源**） |
 | 中文 Keyed | `1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml`（**172 条 `Support_*` 已存在**） |
-| 任务清单 | `Source/DMSNF/Docs/TODO_ColonialOffice.md`（`COUI-SUPPORT-01`、`COUI-VEF-01`、`GAP-01…04`） |
+| 任务清单 | `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md`（`COUI-SUPPORT-01`、`COUI-VEF-01`、`GAP-01…04`） |
 | 现有设计稿 | **无**。`ui-review-assets/` 下没有任何合作事务/支援页的 SVG |
 
 **基线卡是权威**：任何改动引用编号（I-xx / D-xx / P-xx / F-xx），不用散文描述。
@@ -52,7 +52,7 @@
 
 保持：瑞士搭骨架、磁带盒做控件、复古定色彩；三者不是三套皮肤。
 
-本页专属的色彩分工（`TODO_ColonialOffice.md:153`）：
+本页专属的色彩分工（`ColonialOffice_UI_Rework_TODO.md:153`）：
 
 > 合作事务/支援页：**军绿为结构强调；暖铜只用于成本；琥珀只用于不可用/暂停；危险红只用于失败。**
 

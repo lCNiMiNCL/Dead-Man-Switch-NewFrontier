@@ -1,7 +1,7 @@
 # 殖民办公室 UI · 基线卡 V1
 
 > 版本：V1.9（2026-11-21 骨架 V2 + 首页门面落地）｜生效范围：殖民办公室全部页面与覆盖层｜基准：1280×720
-> 依据：`V10` 主页定稿（`Docs/ui-review-assets/home-layout/*_V10_*`）+ `TODO_ColonialOffice.md §1.0`
+> 依据：`V10` 主页定稿（`Docs/ui-review-assets/home-layout/*_V10_*`）+ `ColonialOffice_UI_Rework_TODO.md §1.0`
 > 用法：**任何页面设计、规格、实现都必须引用本卡编号**（如「违反 I-09」「按 D-03」），不再用散文描述约定。
 
 ---
@@ -195,14 +195,14 @@
 | 10 | `04_Home_Page.md` | §6 空状态 | 无公告 / 无权益 | 改为 FAQ 空与关于我们正文缺失 | **已执行** |
 | 11 | `04_Home_Page.md` | §9.4 入口行为 | 两个入口按钮、公告数据源 | 关于我们原地展开 + 顶部导航 | **已执行** |
 | 12 | `04_Home_Page.md` | §9.5 / §9.6 | 旧空状态与验收 | 重写 | **已执行** |
-| 13 | `TODO_ColonialOffice.md` | §1.0.3 `SpecColdCyan` 用途 | 技术信息、殖民发展页结构强调 | 仅物资申领界面左栏 | 待执行 |
-| 14 | `TODO_ColonialOffice.md` | §1.0.3 L 形角标颜色 | `SpecDivider` | 暖铜（§1.0.4 已定，此处同步） | 待执行 |
+| 13 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.3 `SpecColdCyan` 用途 | 技术信息、殖民发展页结构强调 | 仅物资申领界面左栏 | 待执行 |
+| 14 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.3 L 形角标颜色 | `SpecDivider` | 暖铜（§1.0.4 已定，此处同步） | 待执行 |
 | 15 | `07_Copy_Terminology_And_Localization.md` | §12 Key 表 | 缺 13 项新文案 | 补全 + 长度预算（FAQ 分类名 ≤7 字） | 待执行 |
 | 16 | `08_Acceptance_And_Test_Plan.md` | 用例 | 无覆盖层/滚动/悬停/对比度/灰度 | 补 6 类用例 | 待执行 |
-| 17 | `TODO_ColonialOffice.md` | §1.0.4 发展页结构强调 | 冷青 | 冷青已禁用；发展页零结构强调色（I-18） | 待执行 |
-| 18 | `TODO_ColonialOffice.md` | §1.0.4 发展页方面行选中 | 冷青左侧强调 | 冷青已禁用；如保留选中态，用 `SpecPanelBgHighlight` 填充，不加色条 | 待执行 |
-| 19 | `TODO_ColonialOffice.md` | §1.0.4 L 形角标页别色 | 发展页冷青 | 统一暖铜（I-21）；普通面板 0 个 | 待执行 |
-| 20 | `TODO_ColonialOffice.md` | §1.0.4 发展页范围摘要含「管理基地范围」按钮 | 页面内再放一个军绿按钮 | 顶栏已有「基地范围」入口，页面只保留摘要文字，不设第二个门 | 待执行 |
+| 17 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.4 发展页结构强调 | 冷青 | 冷青已禁用；发展页零结构强调色（I-18） | 待执行 |
+| 18 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.4 发展页方面行选中 | 冷青左侧强调 | 冷青已禁用；如保留选中态，用 `SpecPanelBgHighlight` 填充，不加色条 | 待执行 |
+| 19 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.4 L 形角标页别色 | 发展页冷青 | 统一暖铜（I-21）；普通面板 0 个 | 待执行 |
+| 20 | `ColonialOffice_UI_Rework_TODO.md` | §1.0.4 发展页范围摘要含「管理基地范围」按钮 | 页面内再放一个军绿按钮 | 顶栏已有「基地范围」入口，页面只保留摘要文字，不设第二个门 | 待执行 |
 
 ---
 

@@ -46,7 +46,7 @@ python build_cooperation_nav_draft.py s1     # 出支援页可用态
 | 基线卡（权威） | `Source/DMSNF/Docs/ColonialOffice_UI_Baseline_Card_V1.md` **V1.3** |
 | 页面规格 | `ColonialOffice_UI_Framework/06_Business_And_Support_Pages.md` |
 | 历史稿归档 | `Source/DMSNF/Docs/ui-review-assets/archive/`（132 个旧版稿打包成 zip + 早期 HTML 原型）。**不是当前依据**，只在需要查"某一版长什么样"时解压 |
-| 任务清单 | `Source/DMSNF/Docs/TODO_ColonialOffice.md`（`COUI-NAV-01`、`COUI-SUPPORT-01`、`COUI-COPY-01`） |
+| 任务清单 | `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md`（`COUI-NAV-01`、`COUI-SUPPORT-01`、`COUI-COPY-01`） |
 | 中文 Keyed | `1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml`（173 条 `Support_*`） |
 
 > 仓库里 `.chrome-headless-profile/` 是历史遗留的 Chrome 临时目录，**不要提交**。

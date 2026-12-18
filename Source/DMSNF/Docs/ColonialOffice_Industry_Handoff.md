@@ -28,7 +28,7 @@ RimWorld 模组 DMSNF「殖民办公室一体化联络平台」的**产业概况
 | **设计稿生成器** | `ui-review-assets/home-layout/build_industry_draft.py` + `icons/` |
 | 中文 Keyed | `1.7/Languages/ChineseSimplified/Keyed/DMSNF_ColonialOffice.xml` |
 | 物资申领目录 | `1.7/Defs/ColonialOffice/DMSNF_MaterielCatalog.xml` |
-| 任务清单 | `Source/DMSNF/Docs/TODO_ColonialOffice.md`（§1.3.9 COUI-DEV-01） |
+| 任务清单 | `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md`（§1.3.9 COUI-DEV-01） |
 
 **基线卡是权威**：任何页面改动必须引用编号（I-xx / D-xx / P-xx / F-xx）。
 

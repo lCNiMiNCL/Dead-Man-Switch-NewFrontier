@@ -18,7 +18,7 @@
 
 - `Source/DMSNF/Docs/ColonialOffice.md`：当前实现、页面结构、业务数据、性能和已知限制；
 - `Source/DMSNF/Docs/DMSNF_ColonialOffice_Frontend_DevGuide.md`：当前前端实现说明；仅用于定位旧代码，不作为视觉验收规范；
-- `Source/DMSNF/Docs/TODO_ColonialOffice.md`：任务表、三风格强制基线与现有验收项；其中 §1.0.1 是三风格分层的唯一权威口径；
+- `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md`：任务表、三风格强制基线与现有验收项；其中 §1.0.1 是三风格分层的唯一权威口径；
 - `Source/DMSNF/Docs/ColonialOffice_UI_Swiss_Design_Reference.md`：瑞士国际主义结构规则、海报图例与 IMGUI 转化规则；必须与 TODO §1.0.1 配套使用；
 - `Source/DMSNF/ColonialOffice/`：当前 C# 实现；
 - `1.7/Defs/ColonialOffice/`：当前 Def 数据；
@@ -33,7 +33,7 @@
 
 ### 1.3 文档状态标记
 
-- **开发规格**：可直接据此设计和实现；视觉规则以 `TODO_ColonialOffice.md` §1.0.1 的三风格分层为最高约束；
+- **开发规格**：可直接据此设计和实现；视觉规则以 `ColonialOffice_UI_Rework_TODO.md` §1.0.1 的三风格分层为最高约束；
 - **现状说明**：只用于定位当前代码，不得作为新视觉规则的依据；
 - **开发规格（CPCB 映射后置）**：结构已定，具体 CPCB 映射可在重构阶段补充，不阻塞页面骨架；
 - **开发规格（文案可润色）**：结构、Key 和状态已定，中文措辞可后续润色；
@@ -125,7 +125,7 @@ VEF 外部雇佣 / 合同属于业务页中的独立外部区域，不进入主�
 4. 文案实现按 `07`；
 5. 开发完成后按 `08` 验收；
 6. 未决事项记录到 `09`，不得在实现中临时更改已定框架；
-7. 任务拆分和优先级使用 `TODO_ColonialOffice.md`，本目录不直接维护排期。
+7. 任务拆分和优先级使用 `ColonialOffice_UI_Rework_TODO.md`，本目录不直接维护排期。
 
 ---
 

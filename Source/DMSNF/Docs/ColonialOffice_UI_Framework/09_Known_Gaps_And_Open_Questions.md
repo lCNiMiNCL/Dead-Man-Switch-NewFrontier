@@ -190,7 +190,7 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 
 ## 5. 与 TODO 的衔接
 
-后续应使用 `Source/DMSNF/Docs/TODO_ColonialOffice.md` 建立任务：
+后续应使用 `Source/DMSNF/Docs/ColonialOffice_UI_Rework_TODO.md` 建立任务：
 
 任务分组：
 
@@ -246,4 +246,4 @@ VEF 外部雇佣 / 合同当前已经在支援页有独立 `External` 通道，�
 - `COUI-COPY-01`：文案 Key 与英文回退；
 - `COUI-TEST-01`：验收测试。
 
-具体优先级、依赖、负责人和验证方式在 `TODO_ColonialOffice.md` 中安排。
+具体优先级、依赖、负责人和验证方式在 `ColonialOffice_UI_Rework_TODO.md` 中安排。

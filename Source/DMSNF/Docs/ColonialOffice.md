@@ -1,6 +1,6 @@
 # 殖民办公室 UI（DMSNF）
 
-> **文档性质：当前实现说明，不是视觉验收规范。** 本文记录旧 UI 的现状与历史效果；与 `TODO_ColonialOffice.md` §1.0 或 `ColonialOffice_UI_Swiss_Design_Reference.md` 冲突时，以三风格规则文档为准。特别地，标题叠影、纤维纹理、双线、硬编码颜色、卡片化表述和字符化控件均为待收敛旧实现，不得作为新设计依据。
+> **文档性质：当前实现说明，不是视觉验收规范。** 本文记录旧 UI 的现状与历史效果；与 `ColonialOffice_UI_Rework_TODO.md` §1.0 或 `ColonialOffice_UI_Swiss_Design_Reference.md` 冲突时，以三风格规则文档为准。特别地，标题叠影、纤维纹理、双线、硬编码颜色、卡片化表述和字符化控件均为待收敛旧实现，不得作为新设计依据。
 
 本文说明 **The Dead Man's Switch - New Frontier（DMSNF）** 模组内「殖民舰队殖民办公室」交互界面的**定位、行为、代码结构、当前 UI 实况与后续计划**。界面为 **暖调暗色夜间色板（v2.1，唯一规范色板）+ 直角 IMGUI** 壳层，含 **六分区导航（含主页）**、**主页 / FAQ / 值班官** 叙事入口。该功能属于 **DMSNF**，**不属于** DMS Core；不将 VEF 列为 `modDependencies`，雇佣/合同通过**运行时检测 + 反射**对接。
 
