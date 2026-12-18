@@ -86,6 +86,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - 公开 API 尽量添加 XML 文档注释或清晰注释。
 - 新增翻译键时，必须同时维护 `1.7/Languages/ChineseSimplified/Keyed/` 与 `1.7/Languages/English/Keyed/`。
 - 修改 Def/翻译/兼容 Patch 后，提交前运行 `python tools/validate_config.py`。
+- 修改 Fortified 相关直接引用/反射目标后，同步更新 `Source/DMSNF/Docs/Fortified_Interop_Inventory.md` 与运行时自检；升级 Fortified 时按该清单回归。
 
 ## 分支、PR 与合并同步
 

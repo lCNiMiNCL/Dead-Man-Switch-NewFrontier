@@ -35,6 +35,7 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 `
 - 构建时必须在本机已安装 Fortified Features Framework。`tools/sync-libs.ps1` 会定位 `3498575851` 创意工坊模组，并把 `1.7/Assemblies/Fortified.dll` 的**本机绝对路径**写入被忽略的 `Source/DMSNF/Fortified.local.props`；`DMSNF.csproj` 导入该文件后以 `<HintPath>` 外部引用，**不复制 DLL**。该 props 文件不得提交。
 - 不使用同步脚本时，也可设置环境变量 `RIMWORLD_FORTIFIED_DLL`，或向 MSBuild 传入 `-p:FortifiedReferencePath=<Fortified.dll 路径>`。
 - 缺少外部引用时构建会在 `EnsureFortifiedReference` 目标处失败并给出明确提示；不会退回从仓库读取 Fortified DLL。
+- Fortified 的类型/成员/反射目标使用面与升级检查项见 [`Source/DMSNF/Docs/Fortified_Interop_Inventory.md`](Docs/Fortified_Interop_Inventory.md)；游戏启动时会对清单中的 12 个反射目标做一次存在性自检。
 
 ### 依赖基线、预检与升级流程
 

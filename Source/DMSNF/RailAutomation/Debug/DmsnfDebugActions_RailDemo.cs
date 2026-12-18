@@ -34,7 +34,7 @@ namespace DMSNF
                 return;
             }
 
-            Log.Message("[DMSNF] 轨道反射自检通过：TickInterval / PlayEffecter / TryFindBestBillIngredientsInSet 均可解析。");
+            Log.Message("[DMSNF] 轨道反射自检通过：Fortified 互操作 12 个反射目标 / TickInterval 委托 / TryFindBestBillIngredientsInSet 均可解析。");
         }
 
         [DebugAction("DMSNF", "DMSNF: 生成轨道自动化演示 (Rail demo)", false, false, true, false, false, 110, false,
