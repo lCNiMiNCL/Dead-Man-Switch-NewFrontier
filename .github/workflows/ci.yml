@@ -76,3 +76,82 @@ jobs:
 
       - name: Verify formatting (test project)
         run: dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
+
+  # Self-hosted compile gate. Requires a trusted runner with a licensed
+  # RimWorld 1.7 install, the Harmony Workshop mod, and an externally installed
+  # Fortified Features Framework. Never runs for fork pull requests.
+  build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, windows, rimworld]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.302
+          cache: true
+          cache-dependency-path: Source/DMSNF/DMSNF.csproj
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Sync and verify dependencies from the local RimWorld install
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+          if ($LASTEXITCODE -ne 0) { throw "sync-libs.ps1 failed" }
+          powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 -VerifyOnly
+          if ($LASTEXITCODE -ne 0) { throw "dependency baseline verification failed" }
+
+      - name: Build DMSNF (Debug)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Debug -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_debug -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Build DMSNF (Release)
+        run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/dmsnf_release -p:AppendTargetFrameworkToOutputPath=false
+
+      - name: Verify deterministic Release build
+        shell: pwsh
+        run: |
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_a -p:AppendTargetFrameworkToOutputPath=false
+          dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -t:Rebuild -p:OutputPath=$env:RUNNER_TEMP/dmsnf_b -p:AppendTargetFrameworkToOutputPath=false
+          $hashA = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          $hashB = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_b/DMSNF.dll").Hash
+          if ($hashA -ne $hashB) {
+            Write-Host "hashA=$hashA"
+            Write-Host "hashB=$hashB"
+            throw "Deterministic build check failed: same source produced different DLL bytes"
+          }
+
+      - name: Verify committed DLL consistency
+        shell: pwsh
+        run: |
+          $committed = (Get-FileHash "Assemblies/DMSNF.dll").Hash
+          $built = (Get-FileHash "$env:RUNNER_TEMP/dmsnf_a/DMSNF.dll").Hash
+          if ($committed -ne $built) {
+            Write-Host "committed=$committed"
+            Write-Host "built    =$built"
+            throw "Committed Assemblies/DMSNF.dll differs from the Release build. Rebuild with tools/rebuild-dll.ps1 in this environment and commit it separately."
+          }
+
+      - name: Run unit tests
+        run: dotnet test Source/DMSNF.Tests/DMSNF.Tests.csproj --configuration Debug -v:minimal
+
+      - name: Validate XML / DefOf / localization
+        run: python tools/validate_config.py
+
+      - name: Verify formatting (test project)
+        run: dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
+
+      - name: Upload DMSNF.dll artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dmsnf-dll
+          path: ${{ runner.temp }}/dmsnf_release/DMSNF.dll
