@@ -100,7 +100,7 @@ IDE 配置建议：
 - 完整编译与发布在自托管 runner 上运行：`.github/workflows/ci.yml` 的 `build` job（同仓库分支的 push 与受信任 PR）、`.github/workflows/build.yml`（手动触发）与 `.github/workflows/release.yml`（tag / 手动触发），需要标签 `self-hosted`、`windows`、`rimworld`；该机器须安装 RimWorld 1.7、订阅 Harmony，并安装外部 Fortified Features Framework。workflow 会在构建前执行 `tools/sync-libs.ps1` 同步并校验依赖基线，再执行 `-VerifyOnly` 只读复检；Fortified.dll 不纳入仓库。
 - 若自托管 runner 尚未注册，`ci.yml` 的 `build` job 会等待 runner；注册前请在本机执行 `tools/verify-all.ps1`（完成 Release 构建、DLL 一致性、单测、配置校验、确定性构建；格式检查失败仅提示）完成完整验证，并在 runner 注册后将 `build` 设为 `main` 的必需检查；发布打包用 `tools/package-release.ps1`，流程见 [Docs/RELEASE.md](Docs/RELEASE.md)。
 - 自托管 runner 仅处理受信任触发（同仓库分支的 push / PR、手动触发与 tag），不处理 fork 的 pull request；不要把自托管 runner 直接暴露给不受信任的 PR 代码。
-- 停止跟踪只影响之后的提交。公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
+- `ci.yml` 的 `checks` 守卫禁止 Git 跟踪除 `Assemblies/DMSNF.dll` 外的任何 DLL、任何 `.pdb` 与 `Fortified.local.props`；`release.yml` 在打包后强制检查包内不含 `Fortified.dll`、`Libs` 下的 DLL、任何 `.pdb`，且除 `Assemblies/DMSNF.dll` 外不得包含其他 DLL。停止跟踪只影响之后的提交；公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
 
 ## 3) 编译输出
 

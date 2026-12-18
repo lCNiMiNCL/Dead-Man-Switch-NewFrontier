@@ -38,6 +38,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 
 - [ ] 合并到 `main`，确认托管 `checks` 通过
 - [ ] 本机完成 §2 的 `verify-all.ps1`（含确定性构建），Release 构建无警告
+- [ ] 发布包不含 `Fortified.dll`、`Libs` 下的 DLL、`.pdb` 或 `Assemblies/DMSNF.dll` 以外的 DLL
 - [ ] 确认 `About/About.xml` 的 `modVersion` 与计划创建的 tag 一致（如 `v0.4.0`）
 - [ ] 当前未注册自托管 runner：按以下步骤手动发布
   1. 在已通过验证的工作树执行 `powershell -ExecutionPolicy Bypass -File tools/package-release.ps1 -Tag vX.Y.Z`：按 `release.yml` 的清单打包（`About`、`1.7`、`Assemblies`、`Textures`、`LoadFolders.xml`、`Retrofit_Compatibility_Whitelist.txt`、`README.md`、`LICENSE`），自动校验不含 `Fortified.dll`、`Libs` 参考 DLL 与 `*.pdb`，输出 zip 路径与 SHA256。
