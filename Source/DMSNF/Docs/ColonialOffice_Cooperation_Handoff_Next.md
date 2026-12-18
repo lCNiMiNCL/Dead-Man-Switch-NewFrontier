@@ -33,10 +33,10 @@ python build_cooperation_nav_draft.py s1     # 出支援页可用态
 
 | 项 | 值 |
 |---|---|
-| 仓库 | `https://github.com/lCNiMiNCL/The-Deadman-s-Switch-New-Frontier`（**私有**，需先被邀请） |
+| 仓库 | `https://github.com/lCNiMiNCL/Dead-Man-Switch-NewFrontier`（公开仓库） |
 | 分支 | `feat/colonial-office-ui-rework`（已推到 origin） |
-| 分支页 | `https://github.com/lCNiMiNCL/The-Deadman-s-Switch-New-Frontier/tree/feat/colonial-office-ui-rework` |
-| 一步到位的克隆 | `git clone -b feat/colonial-office-ui-rework https://github.com/lCNiMiNCL/The-Deadman-s-Switch-New-Frontier.git` |
+| 分支页 | `https://github.com/lCNiMiNCL/Dead-Man-Switch-NewFrontier/tree/feat/colonial-office-ui-rework` |
+| 一步到位的克隆 | `git clone -b feat/colonial-office-ui-rework https://github.com/lCNiMiNCL/Dead-Man-Switch-NewFrontier.git` |
 | 起手命令（已克隆过） | `git fetch origin && git switch --track origin/feat/colonial-office-ui-rework` |
 | 本文件所在提交 | `docs(colonial-office): 合作事务导航骨架与支援页设计稿（方案 C 定稿）` |
 | 生成器 | `Source/DMSNF/Docs/ui-review-assets/cooperation-nav/build_cooperation_nav_draft.py` |
