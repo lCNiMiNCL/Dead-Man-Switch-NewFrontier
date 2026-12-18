@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan version="1" observeFramePerformance="false">
+  <TestCase id="DMSNF.Xml.FortifiedInterop">
+    <Arrange>
+      <EnsureGameReady />
+    </Arrange>
+    <Act>
+      <ReadLoadedDef defType="ThingDef" defName="DMSNF_Ceramet" result="ceramet" />
+      <CaptureRelevantLogs name="startup-fortified-interop" afterSequence="0" limit="500" result="startupLogs" />
+    </Act>
+    <Assert>
+      <AssertTrue value="$ceramet.exists" />
+      <AssertEquals actual="$startupLogs.newErrorCount" expected="0" />
+      <AssertNoErrorLog />
+    </Assert>
+  </TestCase>
+</TestPlan>

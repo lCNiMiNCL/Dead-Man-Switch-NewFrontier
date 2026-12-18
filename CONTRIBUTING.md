@@ -28,6 +28,8 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
 
 只做只读预检可运行 `tools/sync-libs.ps1 -VerifyOnly`；`verify-all.ps1`、`rebuild-dll.ps1`、`check-committed-dll.ps1`、`verify-deterministic.ps1` 在构建前会自动调用它。指向 Fortified 的优先级为 `-p:FortifiedReferencePath=...` > `RIMWORLD_FORTIFIED_DLL` > `Fortified.local.props`。
 
+**没有游戏安装的机器**可以运行静态检查与纯逻辑单测（`DMSNF.Tests` 只链接纯逻辑源码，不引用游戏 DLL），但不能构建主程序集 `DMSNF.csproj`；提交的 `Assemblies/DMSNF.dll` 必须能由同一基线通过 `tools/rebuild-dll.ps1` 重建，并由自托管 CI/校验脚本比对 hash。
+
 ## 常用命令
 
 ```powershell
@@ -86,6 +88,7 @@ dotnet format Source/DMSNF.Tests/DMSNF.Tests.csproj --verify-no-changes
 - 公开 API 尽量添加 XML 文档注释或清晰注释。
 - 新增翻译键时，必须同时维护 `1.7/Languages/ChineseSimplified/Keyed/` 与 `1.7/Languages/English/Keyed/`。
 - 修改 Def/翻译/兼容 Patch 后，提交前运行 `python tools/validate_config.py`。
+- 修改 Fortified 相关直接引用/反射目标后，同步更新 `Source/DMSNF/Docs/Fortified_Interop_Inventory.md` 与运行时自检；升级 Fortified 时按该清单回归。
 
 ## 分支、PR 与合并同步
 

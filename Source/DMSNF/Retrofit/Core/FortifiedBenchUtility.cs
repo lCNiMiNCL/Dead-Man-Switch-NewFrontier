@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using Verse;
 
@@ -48,15 +48,15 @@ namespace DMS.NF.Retrofit
         {
             error = null;
 
-            if (Harmony.Patch_Fortified_WorkTableAutonomous_TickCallBase.TickIntervalAction == null)
+            if (!DMSNF.FortifiedInteropCheck.TryValidate(out string? interopError))
             {
-                error = "Fortified.Building_WorkTableAutonomous.TickInterval 委托未绑定";
+                error = interopError;
                 return false;
             }
 
-            if (AccessTools.Method(typeof(Fortified.Building_WorkTableAutonomous), "PlayEffecter") == null)
+            if (Harmony.Patch_Fortified_WorkTableAutonomous_TickCallBase.TickIntervalAction == null)
             {
-                error = "Fortified.Building_WorkTableAutonomous.PlayEffecter 未找到";
+                error = "Fortified.Building_WorkTableAutonomous.TickInterval 委托未绑定";
                 return false;
             }
 
