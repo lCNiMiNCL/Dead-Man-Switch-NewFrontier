@@ -142,7 +142,7 @@
 - ✅ `SL-008`（T0）— 火箭贴图资源
   - 验收标准：补齐 `CV-3`、`CV-1` 火箭贴图资源，至少包含主体与返回舱两类贴图，并在游戏内显示正常。
   - 关联文件：`1.7/Defs/Things_buildings/SpaceProject/LaunchComplex/DMSNF_Rockets.xml`，`Textures/`
-  - 备注：已完成。`CV-3`(ZQ)、`CV-1`(R7) 的主体/返回舱贴图已到位（`SpaceLaunchTechnology/` 下共 14 个 png）；`CV-12`(SS)、`CV-10`(CZ)、`CV-8`(NG) 及三套重型贴图已随 `NF-8` 删除。
+  - 备注：已完成。`CV-3`(ZQ)、`CV-1`(R7) 的主体/返回舱贴图已到位（当前位于 `Textures/Things/Building/SpaceProject/LaunchComplex/R7_Rocket.png`、`Textures/Things/Building/SpaceProject/LaunchComplex/ZQ_Rocket.png`、`Textures/Things/Building/SpaceProject/Launch/R7ReturnCarbin.png`、`Textures/Things/Building/SpaceProject/Launch/ZQReturnCarbin.png`，共 4 张）；`CV-12`(SS)、`CV-10`(CZ)、`CV-8`(NG) 及三套重型贴图已随 `NF-8` 删除。
 
 ## 已废弃
 
