@@ -102,6 +102,10 @@ IDE 配置建议：
 - 自托管 runner 仅处理受信任触发（同仓库分支的 push / PR、手动触发与 tag），不处理 fork 的 pull request；不要把自托管 runner 直接暴露给不受信任的 PR 代码。
 - `ci.yml` 的 `checks` 守卫禁止 Git 跟踪除 `Assemblies/DMSNF.dll` 外的任何 DLL、任何 `.pdb` 与 `Fortified.local.props`；`release.yml` 在打包后强制检查包内不含 `Fortified.dll`、`Libs` 下的 DLL、任何 `.pdb`，且除 `Assemblies/DMSNF.dll` 外不得包含其他 DLL。停止跟踪只影响之后的提交；公开仓库前必须确认整个 Git 历史中都不含 `Source/DMSNF/Libs` 下的 DLL 或任意位置的 `Fortified.dll`；本仓库已按干净历史重建，后续不得把这些文件重新提交。
 
+### 2.7) 迁移分支的 DLL 约定
+
+> `feat/space-project-research`、`feat/colonial-office-ui-rework` 与 `wip/space-project-research-local` 的重放历史中，部分中间提交仍带有迁移前的 `Assemblies/DMSNF.dll` 快照，没有逐提交重建。**以各分支 tip 的 DLL 为权威**：它必须由当前基线经 `tools/rebuild-dll.ps1` 重建，并通过 `tools/check-committed-dll.ps1` / `tools/verify-all.ps1`（或自托管 CI）。需要构建、对照或排查回归时请使用 tip，不要用中间提交的二进制判断行为；若未来要求逐提交一致，需单独批准历史重写方案。
+
 ## 3) 编译输出
 
 Debug/Release 默认输出到：
