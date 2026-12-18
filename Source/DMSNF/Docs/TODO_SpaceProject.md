@@ -4,7 +4,7 @@
 
 太空项目整体：发射台、火箭、任务载荷、终端 UI、在轨逻辑、空间站、深空探索。
 
-> 注：本分表由原 `TODO_SpaceLaunch.md` 改名而来，范围从「航天这一条线」扩大为「太空项目整体」。源码目录与命名空间的改名已由 `SP-001` 完成（2026-11-28）：`Source/DMSNF/SpaceProject/Gameplay/Launch/` + `Source/DMSNF/SpaceProject/` → `Source/DMSNF/SpaceProject/`，命名空间 `DMSNF.SpaceLaunch.*` / `DMSNF.SpaceResearch` → `DMSNF.SpaceProject.*`。
+> 注：本分表由原 `TODO_SpaceLaunch.md` 改名而来，范围从「航天这一条线」扩大为「太空项目整体」。`SP-001`（2026-11-28）已完成目录与命名空间重排：旧源码目录 `Source/DMSNF/SpaceLaunch/` 与 `Source/DMSNF/SpaceResearch/` 统一迁入 `Source/DMSNF/SpaceProject/`（按 PFL 功能桶分为 `Gameplay/Launch`、`Gameplay/LaunchComplex`、`Gameplay/EngineTesting`、`Gameplay/Program`、`Platform/Defs`、`Presentation/Windows`、`Debug`），命名空间 `DMSNF.SpaceLaunch.*` / `DMSNF.SpaceResearch` → `DMSNF.SpaceProject.*`。
 
 > ⬜待办 🔵进行中 🟡待验证 ✅已完成 ⚪已废弃/已移交 ｜ 优先级 T0~T3（详见 [总表](../TODO.md)）
 
