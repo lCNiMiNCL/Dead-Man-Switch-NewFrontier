@@ -179,7 +179,7 @@ powershell -ExecutionPolicy Bypass -File tools/verify-deterministic.ps1
 git -c core.whitespace=cr-at-eol diff --check
 ```
 
-当前基线（2026-11-28 实测 `validate_config.py`）：106 XML / 265 defs / 1104 Keyed / 248 DefInjected；单测 145 条为最近一次 `verify-all.ps1` 结果（本次未重跑）；DLL `9F09BA3F…`（以 `check-committed-dll.ps1` 输出为准；本次只加 XML，未动 C#）。
+当前基线（2026-12-18 迁移后复测 `validate_config.py`）：106 XML / 265 defs / 1104 Keyed / 248 DefInjected；单测 145 条通过；DLL SHA256 `4D2FAF4A8BD4C90C44A7881C5BFC7B579A47A5FC73E2457361FC1EE79B56107B`（与 `tools/check-committed-dll.ps1` 输出及 `tools/rimworld-baseline.json` 一致）。
 
 ## 10. 验收记录
 
