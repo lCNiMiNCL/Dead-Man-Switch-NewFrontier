@@ -1,4 +1,4 @@
-# Check whether committed Assemblies/DMSNF.dll matches a fresh Release build.
+﻿# Check whether committed Assemblies/DMSNF.dll matches a fresh Release build.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1
 #   powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1 -Configuration Debug
@@ -13,6 +13,13 @@ $committedDll = Join-Path $root "Assemblies/DMSNF.dll"
 
 Push-Location $root
 try {
+    try {
+        & (Join-Path $PSScriptRoot "sync-libs.ps1") -VerifyOnly
+    }
+    catch {
+        throw "Dependency baseline preflight failed. Run tools/sync-libs.ps1 first. $($_.Exception.Message)"
+    }
+
     Remove-Item -Recurse -Force $out -ErrorAction SilentlyContinue
     dotnet build "Source/DMSNF/DMSNF.csproj" --configuration $Configuration -v:minimal -p:OutputPath=$out -p:AppendTargetFrameworkToOutputPath=false
     if ($LASTEXITCODE -ne 0) { throw "build failed" }

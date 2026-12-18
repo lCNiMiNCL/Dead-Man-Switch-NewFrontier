@@ -35,6 +35,24 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Validate dependency baseline manifest
+        shell: pwsh
+        run: |
+          $baseline = Get-Content "tools/rimworld-baseline.json" -Raw | ConvertFrom-Json
+          if ($baseline.schemaVersion -ne 1) {
+            throw "Unsupported tools/rimworld-baseline.json schemaVersion: $($baseline.schemaVersion)"
+          }
+          if (-not $baseline.rimworldVersion -or $baseline.rimworldVersion -notmatch '^1\.7\.') {
+            throw "tools/rimworld-baseline.json must record a RimWorld 1.7 Version.txt value."
+          }
+          if (@($baseline.gameAssemblies).Count -ne 4) {
+            throw "tools/rimworld-baseline.json must list exactly four game assemblies."
+          }
+          if (-not $baseline.harmony -or -not $baseline.fortified) {
+            throw "tools/rimworld-baseline.json must record Harmony and Fortified baselines."
+          }
+          Write-Host "Dependency baseline manifest is well-formed."
+
       - name: Verify reference DLLs are not tracked
         shell: pwsh
         run: |

@@ -36,6 +36,10 @@ jobs:
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
 
+      - name: Verify dependency baseline (read-only)
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 -VerifyOnly
+
       - name: Build DMSNF (Release)
         run: dotnet build Source/DMSNF/DMSNF.csproj --configuration Release -v:minimal -p:OutputPath=$env:RUNNER_TEMP/release_out -p:AppendTargetFrameworkToOutputPath=false
 

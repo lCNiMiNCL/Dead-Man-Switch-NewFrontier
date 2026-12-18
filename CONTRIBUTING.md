@@ -8,6 +8,7 @@
 - **.NET：** .NET 10（`net10.0`），使用 .NET SDK 10.0.302（由根目录 `global.json` 固定）
 - **IDE：** Visual Studio 2022 / Rider / VS Code + C# Dev Kit 均可
 - **依赖 DLL：** 编译期参考 DLL 不入库，由 `tools/sync-libs.ps1` 从本机 RimWorld 1.7 与 Harmony 创意工坊模组同步到 `Source/DMSNF/Libs/`；Fortified Features Framework 不内置，构建时从本机已安装的 AOBA.Framework 外部引用。来源与许可证说明见 [Libs/README.md](Source/DMSNF/Libs/README.md)。
+- **依赖基线：** `tools/rimworld-baseline.json` 记录 `Version.txt`、4 个游戏程序集、Harmony 与 Fortified 的期望版本/SHA256，是依赖版本的唯一事实来源；同步脚本只有在全部匹配基线时才复制文件，不匹配会立即失败并指出具体依赖项。
 
 首次拉取后，先运行同步脚本（需要本机已安装 RimWorld 1.7 与 Fortified Features Framework，并订阅 Harmony）：
 
@@ -25,11 +26,16 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
 
 `Fortified` 不会出现在 `Libs/` 中。同步脚本只检测本机 AOBA.Framework 并把其 DLL 路径写入被忽略的 `Source/DMSNF/Fortified.local.props`，构建外部引用该 DLL；该 props 文件不得提交。
 
+只做只读预检可运行 `tools/sync-libs.ps1 -VerifyOnly`；`verify-all.ps1`、`rebuild-dll.ps1`、`check-committed-dll.ps1`、`verify-deterministic.ps1` 在构建前会自动调用它。指向 Fortified 的优先级为 `-p:FortifiedReferencePath=...` > `RIMWORLD_FORTIFIED_DLL` > `Fortified.local.props`。
+
 ## 常用命令
 
 ```powershell
 # 同步编译期参考 DLL（首次拉取、游戏或创意工坊依赖更新后执行）
 powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
+
+# 只读预检依赖基线（不写任何文件）
+powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1 -VerifyOnly
 
 # 构建 Debug / Release
 dotnet build Source/DMSNF/DMSNF.csproj -c Debug
@@ -41,7 +47,7 @@ powershell -ExecutionPolicy Bypass -File tools/rebuild-dll.ps1
 # 校验仓库 DLL 与本地构建一致
 powershell -ExecutionPolicy Bypass -File tools/check-committed-dll.ps1
 
-# 或者一条龙（构建 → 部署 → 制品一致 → 单测 → 配置校验 → 格式提示 → 确定性构建）：
+# 或者一条龙（依赖预检 → 构建 → 部署 → 制品一致 → 单测 → 配置校验 → 格式提示 → 确定性构建）：
 powershell -ExecutionPolicy Bypass -File tools/verify-all.ps1
 
 # 本机 testhost 父进程查询权限异常时，本地可使用：
