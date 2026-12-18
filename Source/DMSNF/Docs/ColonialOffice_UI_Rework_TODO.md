@@ -5,7 +5,7 @@
 > 最后更新：2026-11-23
 > **状态：⏸ 暂停（2026-11-23 起）。恢复前先读 [ColonialOffice_Pause_2026-11-23.md](./ColonialOffice_Pause_2026-11-23.md) 的「恢复条件」。暂停期间本文所有未完成项不排期。**
 > 当前分支：`feat/colonial-office-ui-rework`（实际分支名；未使用 `docs/colonial-office-ui-framework`）
-> 代码基线：`origin/main` @ `df6efc7`
+> 代码基线：`origin/main` @ `e61c590`（2026-12-18 迁移后；原设计基线 `df6efc7`）
 > 文档基线：`b9af346`（`docs(colonial-office): add visual baseline to UI rework TODO`）
 > 当前阶段：前端重构准备阶段；文档冻结结束，前端 UI 可增量实现；后端业务逻辑可暂缓。
 > 本轮目标：以现有源码 UI 为唯一基座，前端优先完成导航、页面、视觉、文案与空状态；不新建平行窗口或页面框架，不保留玩家可见的占位字符、调试说明和临时文本。

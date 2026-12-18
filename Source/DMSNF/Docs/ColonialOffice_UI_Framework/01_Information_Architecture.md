@@ -1,6 +1,6 @@
 # 01 · 殖民办公室信息架构
 
-> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`e61c590`（2026-12-18 迁移后；原设计基线 `df6efc7`）
 
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：仅殖民办公室及其 UI

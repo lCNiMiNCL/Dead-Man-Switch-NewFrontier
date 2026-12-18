@@ -1,10 +1,10 @@
 # 10 · 实现契约
 
-> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`e61c590`（2026-12-18 迁移后；原设计基线 `df6efc7`）
 
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 状态：开发规格
-> 基线：`origin/main` @ `df6efc7`，文档版本 v1.1
+> 迁移后基线：`origin/main` @ `e61c590`，文档版本 v1.1（原设计基线 `df6efc7`）
 > 说明：本文件把设计决策落成可实现的页面 ID、状态、数据来源与判定规则；不包含代码实现。
 
 ---
@@ -491,7 +491,7 @@ DevelopmentState
 | 基地范围 | `GameComponent_DMSNFColonialOfficeColonyScope`、`Dialog_DMSColonialOfficeColonyScope`、`ColonialOfficeColonyScopeUtility` | 手动范围、主基地/附加地图、候选地图 |
 | 跑马灯/新闻 | `ColonialOfficeMarqueeText`、`NewsEntryDef` | 官网新闻与主页公告来源 |
 
-现有行为细节以 `ColonialOffice.md` 和代码基线 `df6efc7` 为准。
+现有行为细节以 `ColonialOffice.md` 和当前迁移后基线 `e61c590` 为准（原设计基线 `df6efc7`）。
 
 ## 10. Royalty 缺失行为
 

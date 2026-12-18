@@ -1,11 +1,11 @@
 # 09 · 已知差异、开放问题与实现前置条件
 
-> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`df6efc7`
+> 文档版本：v1.1｜最后更新：2026-11-17｜代码基线：`e61c590`（2026-12-18 迁移后；原设计基线 `df6efc7`）
 
 > 上级索引：[ColonialOffice_UI_Framework.md](../ColonialOffice_UI_Framework.md)
 > 范围：殖民办公室 UI 重构前的差异登记与开放问题
 > 状态：开放问题登记（不替代 TODO 表）
-> 基线：`origin/main` @ `df6efc7`，文档版本 v1.1
+> 迁移后基线：`origin/main` @ `e61c590`，文档版本 v1.1（原设计基线 `df6efc7`）
 > 实现契约：[10_Implementation_Contracts.md](./10_Implementation_Contracts.md)
 
 ## 1. 用途

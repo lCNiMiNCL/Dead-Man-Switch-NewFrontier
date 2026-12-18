@@ -2,7 +2,7 @@
 
 > **状态：⏸ 暂停（2026-11-23 起）**
 > 分支：`feat/colonial-office-ui-rework`（**未合并 `origin/main`**，暂停期间不要合并）
-> 暂停时 HEAD：`ba25a50`；基线：`origin/main` @ `df6efc7`（2026-11-16）
+> 暂停时 HEAD：`ba25a50`（迁移后对应 `3051bf4`）；原暂停基线：`origin/main` @ `df6efc7`（2026-11-16）；2026-12-18 迁移后基线：`origin/main` @ `e61c590`
 > 恢复入口：本文 §5「恢复条件」→ §6「恢复步骤」
 
 ---
@@ -15,9 +15,9 @@
 
 | 提交 | 内容 |
 |---|---|
-| `b3c8253` | 主页 `Page_Home`、壳层 `Dialog/Section/UIUtility`、新增 `Page_IndustryOverview.cs`；`Assemblies/DMSNF.dll` 已用 `tools/rebuild-dll.ps1` 重建并与 Build 校验一致 |
-| `c0311be` | 规格文档 8 份更新、11 份新增设计文档、评审资产同步 |
-| `ba25a50` | 补入 `Textures/UI/ColonialOffice/HomeMainVisual_v4.png`——`ColonialOfficeUIUtility.TryLoadHomeMainVisual()` 硬引用该路径，此前**从未入库**，全新克隆会缺图 |
+| `d696576`（原 `b3c8253`） | 主页 `Page_Home`、壳层 `Dialog/Section/UIUtility`、新增 `Page_IndustryOverview.cs`；`Assemblies/DMSNF.dll` 已用 `tools/rebuild-dll.ps1` 重建并与 Build 校验一致 |
+| `8e84478`（原 `c0311be`） | 规格文档 8 份更新、11 份新增设计文档、评审资产同步 |
+| `3051bf4`（原 `ba25a50`） | 补入 `Textures/UI/ColonialOffice/HomeMainVisual_v4.png`——`ColonialOfficeUIUtility.TryLoadHomeMainVisual()` 硬引用该路径，此前**从未入库**，全新克隆会缺图 |
 
 验证状态：`dotnet build -c Release` 0 错 0 警；`check-committed-dll.ps1` 通过（hash `7832E275…`）；`git diff --check` 干净。
 
