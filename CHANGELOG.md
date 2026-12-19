@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 构建：依赖基线清单与第三方 DLL 供给校验
+
+- 新增 `tools/rimworld-baseline.json`，记录 RimWorld 1.7 正式版 `Version.txt`、4 个游戏程序集、Harmony 与 Fortified 1.7 的期望版本与 SHA256；文件不含任何 DLL。
+- `tools/sync-libs.ps1` 改为先逐项校验基线、全部匹配才同步 `Source/DMSNF/Libs/`，并支持 `-VerifyOnly` 只读预检；Fortified 仍只写入外部引用路径、绝不复制。
+- `verify-all.ps1`、`rebuild-dll.ps1`、`check-committed-dll.ps1`、`verify-deterministic.ps1` 在构建前调用 `-VerifyOnly`，基线不匹配时立即停止并提示先同步。
+- 完整构建与发布继续在自托管 `build` / `release` workflow 中执行，并在同步依赖后追加 `-VerifyOnly` 复检。
+- 补充 Fortified 互操作清单 `Source/DMSNF/Docs/Fortified_Interop_Inventory.md` 及启动时反射目标自检（12 个目标）。
+- 参考集基线更新到 RimWorld `1.7.5041 rev1065` / `Assembly-CSharp 1.7.9846.31964`；构建说明补充“无游戏安装时只能做静态检查与纯逻辑测试，不能构建主程序集”。
+
 ### 文档与仓库维护
 
 - 收敛协作文档：分支、冲突与未跟踪文件规则统一并入 `CONTRIBUTING.md`，删除重复流程文档；历史设计与审查资料移入 `Source/DMSNF/Docs/archive/`。

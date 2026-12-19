@@ -28,6 +28,8 @@ powershell -ExecutionPolicy Bypass -File tools/sync-libs.ps1
 
 只做只读预检可运行 `tools/sync-libs.ps1 -VerifyOnly`；`verify-all.ps1`、`rebuild-dll.ps1`、`check-committed-dll.ps1`、`verify-deterministic.ps1` 在构建前会自动调用它。指向 Fortified 的优先级为 `-p:FortifiedReferencePath=...` > `RIMWORLD_FORTIFIED_DLL` > `Fortified.local.props`。
 
+**没有游戏安装的机器**可以运行静态检查与纯逻辑单测（`DMSNF.Tests` 只链接纯逻辑源码，不引用游戏 DLL），但不能构建主程序集 `DMSNF.csproj`；提交的 `Assemblies/DMSNF.dll` 必须能由同一基线通过 `tools/rebuild-dll.ps1` 重建，并由自托管 CI/校验脚本比对 hash。
+
 ## 常用命令
 
 ```powershell
