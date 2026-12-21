@@ -2,8 +2,8 @@
 <Defs>
     <ThingDef ParentName="BuildingBase">
         <defName>DMSNF_LaunchpadS</defName>
-        <label>小型发射台</label>
-        <description>一个基础的火箭发射台，配备简易燃料储罐与小型导流槽，可容纳1000单位化合燃料。仅能发射运输仓或常规运载火箭。</description>
+        <label>轻型运载发射工位</label>
+        <description>轻型发射工位没有高耸的固定勤务塔，多采用简易桁架结构或牵制释放装置，可发射运输舱或常规运载火箭。</description>
         <thingClass>DMSNF.SpaceProject.LaunchComplex.Building_DMSNFLaunchPadS</thingClass>
         <graphicData>
             <texPath>Things/Building/SpaceProject/LaunchComplex/LaunchPadS</texPath>
@@ -72,8 +72,8 @@
 
     <ThingDef ParentName="BuildingBase">
         <defName>DMSNF_LaunchpadL</defName>
-        <label>大型发射台</label>
-        <description>一座航天发射综合体，包含一座综合辅助塔、大型导流槽与地下燃料库，可容纳3000单位化合燃料。</description>
+        <label>超重型运载发射工位</label>
+        <description>超重型发射工位是复杂且庞大的发射复合，拥有更丰富的加注系统与地下双面导流槽，同时还有大型综合辅助塔。</description>
         <drawDamagedOverlay>false</drawDamagedOverlay>
         <thingClass>DMSNF.SpaceProject.LaunchComplex.Building_DMSNFLaunchPadL</thingClass>
         <graphicData>

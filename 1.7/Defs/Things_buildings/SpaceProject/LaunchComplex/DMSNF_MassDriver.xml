@@ -3,7 +3,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_MassDriver</defName>
     <label>质量加速器</label>
-    <description>一座巨大的质量加速器。</description>
+    <description>质量加速器是一座固定在地面的电磁轨道，利用外部电能将载荷直接弹射至轨道或深空。</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>

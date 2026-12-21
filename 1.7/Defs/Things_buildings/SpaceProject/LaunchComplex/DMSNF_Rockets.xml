@@ -7,8 +7,8 @@
     <defName>DMSNF_Building_CV3R</defName>
     <dropPodActive>DMSNF_ActivePod_CV3R</dropPodActive>
     <dropPodFaller>DMSNF_DropPodIncoming_CV3R</dropPodFaller>
-    <label>CV-3"信使"级常规运载火箭</label>
-    <description>由奈良重工研制的运载火箭。它主要负责殖民地与高轨道设施之间的人员轮换、常规补给以及小型卫星的部署，是殖民办公室推广标准化物流体系的关键一环。</description>
+    <label>CV-3「信使」级常规运载火箭</label>
+    <description>奈良重工面向殖民地办公室推广的标准所专门开发的轻型运载火箭，主要任务是殖民地与在轨空间站之间的人员轮换，同时负责空间站补给和小型卫星的部署。</description>
     <graphicData>
       <texPath>Things/Building/SpaceProject/LaunchComplex/ZQ_Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -50,8 +50,8 @@
     <defName>DMSNF_Building_CV1R</defName>
     <dropPodActive>DMSNF_ActivePod_CV1R</dropPodActive>
     <dropPodFaller>DMSNF_DropPodIncoming_CV1R</dropPodFaller>
-    <label>CV-1"开拓者"级常规运载火箭</label>
-    <description>作为殖民舰队装备历史最悠久、技术最成熟的运载火箭，其原型是于地球时期设计的洲际弹道导弹。尽管运力有限且不可回收，但其极高的可靠性和对简陋发射场地的适应性，使其在无数个初生的殖民世界上空划出了第一道航迹。</description>
+    <label>CV-1「开拓者」级常规运载火箭</label>
+    <description>该型火箭是太空竞赛中的早期运载火箭，同时是殖民舰队的联盟号原型火箭，虽然设计落后也早已被殖民舰队淘汰，但凭借部分设计简单所带来的高可靠性，使得成为大部分文明世界跃过卡门线的第一枚箭。</description>
     <graphicData>
       <texPath>Things/Building/SpaceProject/LaunchComplex/R7_Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>

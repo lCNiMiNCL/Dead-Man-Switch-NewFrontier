@@ -13,8 +13,8 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_EngineTestStand</defName>
-    <label>火箭试车台</label>
-    <description>一座用于发动机静态点火的试车台：混凝土基座、钢制承力架与中央试车工位。研究员可在此完成化学、电推进与热核发动机试车。</description>
+    <label>露天式发动机试车台</label>
+    <description>用于发动机热试车的试车台：研究员在这可以完成化学推进，离子电推进与热核发动机热试车不同的发动机工作。</description>
     <thingClass>DMSNF.SpaceProject.EngineTesting.Building_EngineTestStand</thingClass>
     <graphicData>
       <texPath>Things/Building/SpaceProject/EngineTesting/EngineTestStand</texPath>

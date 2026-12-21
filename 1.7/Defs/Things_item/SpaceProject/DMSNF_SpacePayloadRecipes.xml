@@ -17,8 +17,8 @@
   <!-- 民用 T1：空间目标监视载荷（350 kg / 市价 712） -->
   <RecipeDef>
     <defName>DMSNF_Make_SpaceSurveillancePayload</defName>
-    <label>制造空间目标监视载荷</label>
-    <description>在洁净车间里装配轨道监视载荷：传感器组件、承力结构与接口支架。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
+    <label>高精度天基空间目标监视系统载荷</label>
+    <description>在无菌车间内装配轨道监视载荷：传感器组件、承力结构与接口支架。金属陶瓷需经烧结炉炼制；装配间需无菌且无污渍，环境不满足时工序自动暂停，清扫后在加工台手动继续。</description>
     <jobString>装配监视载荷。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>
@@ -82,8 +82,8 @@
   <!-- 民用 T1：数据中继载荷（300 kg / 市价 340） -->
   <RecipeDef>
     <defName>DMSNF_Make_DataRelayPayload</defName>
-    <label>制造数据中继载荷</label>
-    <description>在洁净车间里装配数据中继载荷：收发信机、天线阵面与电源模块。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
+    <label>中继卫星系统载荷</label>
+    <description>在无菌车间里装配数据中继载荷：收发信机、天线阵面与电源模块。核心微波组件的金属陶瓷需经烧结炉炼制；装配间须无菌且无污渍，环境参数超标时工序将自动暂停，清扫后需在加工台手动恢复。</description>
     <jobString>装配中继载荷。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>
@@ -147,8 +147,8 @@
   <!-- 民用 T1：太空站模块载荷（12000 kg / 市价 6000） -->
   <RecipeDef>
     <defName>DMSNF_Make_SpaceStationModulePayload</defName>
-    <label>制造太空站模块载荷</label>
-    <description>在洁净车间里总装太空站模块：加压舱段、对接环与内部支架，体积和重量都按整段在轨总装设计。金属陶瓷需烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
+    <label>太空实验室舱段模块载荷</label>
+    <description>在无菌车间里总装空间站模块：加压舱段、对接环与内部支架，其体积与重量均按整段入轨发射与在轨对接要求设计。内部精密组件的金属陶瓷需经高温烧结炉炼制；装配间须铺洁净地面（如无菌地砖）且无污渍，环境不满足时工序会自动暂停，清扫后需在加工台手动恢复。</description>
     <jobString>总装站模块。</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>ConstructMetal</effectWorking>

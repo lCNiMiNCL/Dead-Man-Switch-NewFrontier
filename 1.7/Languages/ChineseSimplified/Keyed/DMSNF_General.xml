@@ -236,27 +236,27 @@
   <DMSNF_RailBaseStation_AutoDockThreshold>入库电量</DMSNF_RailBaseStation_AutoDockThreshold>
   <DMSNF_RailBaseStation_NoMaintenanceNeeded>不需要维修或补电，路过基站</DMSNF_RailBaseStation_NoMaintenanceNeeded>
   <DMSNF_RailBaseStation_AutoDockDisabledByRelease>自动放出已关闭，按需入库同步停用</DMSNF_RailBaseStation_AutoDockDisabledByRelease>
-  <DMSNF_AerospaceDataRequirement>航天数据：{0} / {1}</DMSNF_AerospaceDataRequirement>
-  <DMSNF_AerospaceTestRecordsHeader>试验记录</DMSNF_AerospaceTestRecordsHeader>
-  <DMSNF_AerospaceTestRecordsMissing>缺少试验记录：</DMSNF_AerospaceTestRecordsMissing>
+  <DMSNF_AerospaceDataRequirement>航天信息数据：{0} / {1}</DMSNF_AerospaceDataRequirement>
+  <DMSNF_AerospaceTestRecordsHeader>试验数据</DMSNF_AerospaceTestRecordsHeader>
+  <DMSNF_AerospaceTestRecordsMissing>缺少试验数据：</DMSNF_AerospaceTestRecordsMissing>
   <DMSNF_AerospaceResearchLocked>研究条件未满足</DMSNF_AerospaceResearchLocked>
   <DMSNF_AerospaceRequirementsUnmet>研究条件未满足：{0}</DMSNF_AerospaceRequirementsUnmet>
   <DMSNF_AerospaceProgram_Title>空天计划 · {0}</DMSNF_AerospaceProgram_Title>
   <DMSNF_AerospaceProgram_Hint>发动机试车由研究员在试车控制台远程推进（人不必站在试车台旁）；飞行任务由 PFL/原版飞行事件自动记录。研究员的「研究」工作会推进试车进度。</DMSNF_AerospaceProgram_Hint>
-  <DMSNF_AerospaceProgram_Data>航天数据：{0}</DMSNF_AerospaceProgram_Data>
-  <DMSNF_AerospaceProgram_Records>试验记录：{0} / {1}</DMSNF_AerospaceProgram_Records>
+  <DMSNF_AerospaceProgram_Data>航天信息数据：{0}</DMSNF_AerospaceProgram_Data>
+  <DMSNF_AerospaceProgram_Records>试验数据：{0} / {1}</DMSNF_AerospaceProgram_Records>
   <DMSNF_AerospaceProgram_Fuel>化合燃料：{0} / {1}</DMSNF_AerospaceProgram_Fuel>
   <DMSNF_AerospaceProgram_NoFuelTank>该设施没有化合燃料接口。</DMSNF_AerospaceProgram_NoFuelTank>
   <DMSNF_AerospaceProgram_OperationsTestStand>发动机试车</DMSNF_AerospaceProgram_OperationsTestStand>
   <DMSNF_AerospaceProgram_OperationsLaunchPad>飞行任务</DMSNF_AerospaceProgram_OperationsLaunchPad>
-  <DMSNF_AerospaceProgram_RecordsHeader>试验记录</DMSNF_AerospaceProgram_RecordsHeader>
+  <DMSNF_AerospaceProgram_RecordsHeader>试验数据</DMSNF_AerospaceProgram_RecordsHeader>
   <DMSNF_AerospaceProgram_Active>进行中：{0}（{1}）</DMSNF_AerospaceProgram_Active>
   <DMSNF_AerospaceProgram_ActiveShort>进行中</DMSNF_AerospaceProgram_ActiveShort>
   <DMSNF_AerospaceProgram_Remaining>剩余工作量：{0}</DMSNF_AerospaceProgram_Remaining>
   <DMSNF_AerospaceProgram_Start>开始</DMSNF_AerospaceProgram_Start>
   <DMSNF_AerospaceProgram_Cancel>取消</DMSNF_AerospaceProgram_Cancel>
   <DMSNF_AerospaceProgram_Close>关闭</DMSNF_AerospaceProgram_Close>
-  <DMSNF_AerospaceProgram_WaitingPfl>等待 PFL 发射事件</DMSNF_AerospaceProgram_WaitingPfl>
+  <DMSNF_AerospaceProgram_WaitingPfl>等待 PFL 发射事件中</DMSNF_AerospaceProgram_WaitingPfl>
   <DMSNF_AerospaceProgram_Pfl>PFL</DMSNF_AerospaceProgram_Pfl>
   <DMSNF_AerospaceProgram_Ready>可开始</DMSNF_AerospaceProgram_Ready>
   <DMSNF_AerospaceProgram_Busy>当前已有进行中的试验</DMSNF_AerospaceProgram_Busy>
@@ -273,24 +273,24 @@
   <DMSNF_AerospaceProgram_Started>已开始「{0}」，研究员将自动推进。</DMSNF_AerospaceProgram_Started>
   <DMSNF_AerospaceProgram_Cancelled>已取消「{0}」。</DMSNF_AerospaceProgram_Cancelled>
   <DMSNF_AerospaceProgram_CompletedLetterLabel>空天试验完成：{0}</DMSNF_AerospaceProgram_CompletedLetterLabel>
-  <DMSNF_AerospaceProgram_CompletedLetterText>「{0}」完成，获得 {1} 航天数据{2}。</DMSNF_AerospaceProgram_CompletedLetterText>
-  <DMSNF_AerospaceProgram_RecordSuffix>，并取得试验记录</DMSNF_AerospaceProgram_RecordSuffix>
-  <DMSNF_AerospaceProgram_InspectData>航天数据：{0}</DMSNF_AerospaceProgram_InspectData>
-  <DMSNF_AerospaceProgram_InspectRecords>试验记录：{0} / {1}</DMSNF_AerospaceProgram_InspectRecords>
+  <DMSNF_AerospaceProgram_CompletedLetterText>「{0}」完成，获得 {1} 航天信息数据{2}。</DMSNF_AerospaceProgram_CompletedLetterText>
+  <DMSNF_AerospaceProgram_RecordSuffix>，成功取得试验数据</DMSNF_AerospaceProgram_RecordSuffix>
+  <DMSNF_AerospaceProgram_InspectData>航天信息数据：{0}</DMSNF_AerospaceProgram_InspectData>
+  <DMSNF_AerospaceProgram_InspectRecords>试验数据：{0} / {1}</DMSNF_AerospaceProgram_InspectRecords>
   <DMSNF_AerospaceProgram_InspectActive>进行中：{0}（{1}）</DMSNF_AerospaceProgram_InspectActive>
   <DMSNF_AerospaceProgram_Gizmo>空天计划</DMSNF_AerospaceProgram_Gizmo>
   <DMSNF_AerospaceProgram_GizmoDesc>查看航天数据与试验记录，安排发动机试车。</DMSNF_AerospaceProgram_GizmoDesc>
-  <DMSNF_AerospaceProgram_TestFailedConsole>「{0}」试车失败：控制台被拆除或摧毁，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedConsole>
-  <DMSNF_AerospaceProgram_TestFailedStand>「{0}」试车失败：试车台被拆除或摧毁，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedStand>
-  <DMSNF_AerospaceProgram_TestFailedUnlink>「{0}」试车失败：控制台断开连接，燃料已损失，未取得任何数据。</DMSNF_AerospaceProgram_TestFailedUnlink>
-  <DMSNF_AerospaceProgram_InspectNoConsole>未连接试车控制台。</DMSNF_AerospaceProgram_InspectNoConsole>
+  <DMSNF_AerospaceProgram_TestFailedConsole>「{0}」试车失败：试车测控控制台被拆除或摧毁，燃料已损失，未获得数据。</DMSNF_AerospaceProgram_TestFailedConsole>
+  <DMSNF_AerospaceProgram_TestFailedStand>「{0}」试车失败：试车台被拆除或摧毁，燃料已损失，未获得数据。</DMSNF_AerospaceProgram_TestFailedStand>
+  <DMSNF_AerospaceProgram_TestFailedUnlink>「{0}」试车失败：试车测控控制台信号丢失，燃料已损失，未获得数据。</DMSNF_AerospaceProgram_TestFailedUnlink>
+  <DMSNF_AerospaceProgram_InspectNoConsole>未连接试车测控控制台。</DMSNF_AerospaceProgram_InspectNoConsole>
   <DMSNF_AerospaceProgram_InspectConsole>控制台：{0}</DMSNF_AerospaceProgram_InspectConsole>
   <DMSNF_AerospaceConsole_Gizmo>空天计划</DMSNF_AerospaceConsole_Gizmo>
   <DMSNF_AerospaceConsole_GizmoDesc>选择发动机试车、查看进度与燃料。</DMSNF_AerospaceConsole_GizmoDesc>
   <DMSNF_AerospaceConsole_LinkGizmo>连接试车台</DMSNF_AerospaceConsole_LinkGizmo>
-  <DMSNF_AerospaceConsole_LinkGizmoDesc>点选一座尚未连线的火箭试车台。</DMSNF_AerospaceConsole_LinkGizmoDesc>
+  <DMSNF_AerospaceConsole_LinkGizmoDesc>点选一座尚未连线的露天式发动机试车台。</DMSNF_AerospaceConsole_LinkGizmoDesc>
   <DMSNF_AerospaceConsole_UnlinkGizmo>断开连接</DMSNF_AerospaceConsole_UnlinkGizmo>
-  <DMSNF_AerospaceConsole_UnlinkGizmoDesc>断开与当前试车台的连接。若正在试车，本次试车判定失败、燃料不退。</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
+  <DMSNF_AerospaceConsole_UnlinkGizmoDesc>试车进入主级工况，发动机正在运行时请勿断开连接，在热试车中断开连接可能会导致发动机失控。</DMSNF_AerospaceConsole_UnlinkGizmoDesc>
   <DMSNF_AerospaceConsole_NotLinked>未连接试车台</DMSNF_AerospaceConsole_NotLinked>
   <DMSNF_AerospaceConsole_InspectNoLink>未连接试车台。</DMSNF_AerospaceConsole_InspectNoLink>
   <DMSNF_AerospaceConsole_InspectLinked>已连接：{0}（进度 {1}）</DMSNF_AerospaceConsole_InspectLinked>
@@ -298,11 +298,11 @@
   <DMSNF_AerospaceConsole_Linked>已连接试车台：{0}</DMSNF_AerospaceConsole_Linked>
   <DMSNF_AerospaceConsole_NoCandidate>附近没有可连接的试车台。</DMSNF_AerospaceConsole_NoCandidate>
   <DMSNF_AerospaceConsole_NoTarget>无效的目标。</DMSNF_AerospaceConsole_NoTarget>
-  <DMSNF_AerospaceConsole_NotTestStand>目标不是火箭试车台。</DMSNF_AerospaceConsole_NotTestStand>
+  <DMSNF_AerospaceConsole_NotTestStand>目标不是露天式发动机试车台。</DMSNF_AerospaceConsole_NotTestStand>
   <DMSNF_AerospaceConsole_ConsoleBusy>本控制台已连接：{0}</DMSNF_AerospaceConsole_ConsoleBusy>
   <DMSNF_AerospaceConsole_StandBusy>该试车台已被其它控制台连接（{0}）</DMSNF_AerospaceConsole_StandBusy>
   <!-- 试车台窗口（分步式） -->
-  <DMSNF_EngineTestStand_Title>火箭试车台</DMSNF_EngineTestStand_Title>
+  <DMSNF_EngineTestStand_Title>露天式发动机试车台</DMSNF_EngineTestStand_Title>
   <DMSNF_EngineTestStand_Meta>{0}　工质 {1} 到 {2}</DMSNF_EngineTestStand_Meta>
   <DMSNF_EngineTestStand_NotResearched>研究未完成</DMSNF_EngineTestStand_NotResearched>
   <DMSNF_EngineTestStand_Fuel>工质</DMSNF_EngineTestStand_Fuel>
@@ -314,7 +314,7 @@
   <DMSNF_EngineTestStand_InStock>库存化合燃料 {0}</DMSNF_EngineTestStand_InStock>
   <DMSNF_EngineTestStand_Progress>进度</DMSNF_EngineTestStand_Progress>
   <DMSNF_EngineTestStand_Remaining>剩余 {0}</DMSNF_EngineTestStand_Remaining>
-  <DMSNF_EngineTestStand_ExpectedData>预计航天数据获得</DMSNF_EngineTestStand_ExpectedData>
+  <DMSNF_EngineTestStand_ExpectedData>预计航天信息数据获得</DMSNF_EngineTestStand_ExpectedData>
   <DMSNF_EngineTestStand_Fire>火灾</DMSNF_EngineTestStand_Fire>
   <DMSNF_EngineTestStand_Explosion>爆炸</DMSNF_EngineTestStand_Explosion>
   <DMSNF_EngineTestStand_Separation>脱落</DMSNF_EngineTestStand_Separation>
@@ -326,21 +326,21 @@
   <DMSNF_EngineTestStand_DataCap>上限 {0}</DMSNF_EngineTestStand_DataCap>
   <!-- 操纵台开始与拒绝原因 -->
   <DMSNF_AerospaceConsole_StartTest>开始试车</DMSNF_AerospaceConsole_StartTest>
-  <DMSNF_AerospaceConsole_StartTestDesc>在已加注的试车台上点火。</DMSNF_AerospaceConsole_StartTestDesc>
+  <DMSNF_AerospaceConsole_StartTestDesc>在已准备的试车台进行热试车。</DMSNF_AerospaceConsole_StartTestDesc>
   <DMSNF_AerospaceProgram_NoStaged>尚未选定试车</DMSNF_AerospaceProgram_NoStaged>
-  <DMSNF_AerospaceProgram_Roofed>台体上方有屋顶，无法点火</DMSNF_AerospaceProgram_Roofed>
+  <DMSNF_AerospaceProgram_Roofed>受限空间无法点火试车</DMSNF_AerospaceProgram_Roofed>
   <DMSNF_AerospaceProgram_NotLoaded>工质尚未加注完成（{0} / {1}）</DMSNF_AerospaceProgram_NotLoaded>
   <DMSNF_AerospaceProgram_NotSupplied>整备件尚未搬齐</DMSNF_AerospaceProgram_NotSupplied>
   <DMSNF_AerospaceProgram_InspectFixture>整备：{0} {1} / {2}，{3} {4} / {5}</DMSNF_AerospaceProgram_InspectFixture>
   <DMSNF_AerospaceProgram_InspectLoading>装填中：{0}，工质 {1} / {2}</DMSNF_AerospaceProgram_InspectLoading>
   <!-- 左上角消息与事故信件 -->
-  <DMSNF_Notice_FuelLoaded>试车台加注完成：{0}</DMSNF_Notice_FuelLoaded>
-  <DMSNF_Notice_StagingCancelled>已取消试车准备：{0}</DMSNF_Notice_StagingCancelled>
+  <DMSNF_Notice_FuelLoaded>试车台加注作业结束：{0}</DMSNF_Notice_FuelLoaded>
+  <DMSNF_Notice_StagingCancelled>已取消试车准备工作：{0}</DMSNF_Notice_StagingCancelled>
   <DMSNF_Notice_AccidentLabel>试车事故：{0}</DMSNF_Notice_AccidentLabel>
-  <DMSNF_Notice_AccidentText>{0} 在试车中发生{1}。</DMSNF_Notice_AccidentText>
+  <DMSNF_Notice_AccidentText>{0} 发生试车事故：{1}。</DMSNF_Notice_AccidentText>
   <DMSNF_Notice_AccidentFire>火灾</DMSNF_Notice_AccidentFire>
   <DMSNF_Notice_AccidentExplosion>爆炸</DMSNF_Notice_AccidentExplosion>
   <DMSNF_Notice_AccidentSeparation>脱落</DMSNF_Notice_AccidentSeparation>
   <DMSNF_Notice_EngineCrashLabel>发动机坠落</DMSNF_Notice_EngineCrashLabel>
-  <DMSNF_Notice_EngineCrashText>试车台上脱落的发动机正从空中砸向地面。</DMSNF_Notice_EngineCrashText>
+  <DMSNF_Notice_EngineCrashText>发动机从试车台上脱落，正从半空中砸向地面。</DMSNF_Notice_EngineCrashText>
 </LanguageData>

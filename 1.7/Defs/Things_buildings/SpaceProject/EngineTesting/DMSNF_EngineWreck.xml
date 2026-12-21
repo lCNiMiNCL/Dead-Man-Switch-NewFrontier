@@ -11,8 +11,8 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_EngineWreck</defName>
-    <label>发动机残骸</label>
-    <description>脱落的发动机摔在地面上留下的残骸，拆开能捡回一点钢渣，顺便清出地面。</description>
+    <label>热毁伤部件残骸</label>
+    <description>脱落的发动机从试车台上飞出摔在地面，回收也许能从中获得点钢渣？</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/SpaceProject/EngineTesting/EngineWreck</texPath>

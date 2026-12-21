@@ -11,8 +11,8 @@
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_TestStandConsole</defName>
-    <label>试车控制台</label>
-    <description>火箭试车台的远程操作台。研究员在这里监控试车数据、推进试验进度；点火后的高温与浓烟全在试车台那边，人不必靠近。</description>
+    <label>试车测控控制台</label>
+    <description>由多项子系统组成，负责监控发动机的各项详细数据；研究员在这便可执行点火与关机。</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/SpaceProject/Shared/DMSNF_Control_Terminal</texPath>

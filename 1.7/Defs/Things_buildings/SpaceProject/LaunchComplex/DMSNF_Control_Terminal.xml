@@ -3,8 +3,8 @@
 
 <ThingDef ParentName="BuildingBase">
     <defName>DMSNF_Control_Terminal</defName>
-    <label>轨道设施控制终端</label>
-    <description>轨道设施控制终端。</description>
+    <label>在轨综合指挥控制终端</label>
+    <description>依托综合电子系统与指令与数据处理系统，监控着多项子系统数据以及与来访飞船进行交会对接的授权。</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/SpaceProject/Shared/DMSNF_Control_Terminal</texPath>

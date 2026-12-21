@@ -3,8 +3,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_AtmosphericTestFlight</defName>
-    <label>大气层试验飞行器</label>
-    <description>第一代可回收试验飞行器：把发动机、结构和控制律放进同一台机器里跑一遍，确认它能起飞、能回来。</description>
+    <label>试验有翼航天器</label>
+    <description>可重复使用的有翼航天器：相较于大部可回收火箭来说拥有着更大的运力和便携性。</description>
     <baseCost>800</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -19,8 +19,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_RocketPropulsion</defName>
-    <label>火箭推进</label>
-    <description>化学火箭的燃烧室、喷管与推进剂体系。是所有后续运载方案的基础。</description>
+    <label>发射工位与发射复合系统</label>
+    <description>发射工位、露天式发动机试车台与加注设施共同构成地面系统。所有推进器都必须先在地面完成试车才能装上飞行器。</description>
     <baseCost>600</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -34,8 +34,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_SuborbitalSounding</defName>
-    <label>亚轨道探空技术</label>
-    <description>把载荷送到大气层外再落回，验证弹道、分离与回收流程。</description>
+    <label>亚轨道飞行系统</label>
+    <description>亚轨道技术验证与回收试验，将载荷送入卡门线，用于测试各项子系统。</description>
     <baseCost>1200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -59,7 +59,7 @@
   <ResearchProjectDef>
     <defName>DMSNF_ASP_OrbitalLaunch</defName>
     <label>轨道运载</label>
-    <description>真正入轨：级间分离、入轨精度与整流罩抛离。</description>
+    <description>有效载荷精确入轨控制，将载荷送入卡门线在外空间执行各项科学实验。</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -85,8 +85,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_ReentryThermalProtection</defName>
-    <label>大气再入与热防护</label>
-    <description>再入走廊、烧蚀层与热结构。没有它，入轨只是一张单程票。</description>
+    <label>再入气动控制系统与热防护系统</label>
+    <description>大气再入是航天器返航必要的一环。热防护系统由热隔离层和热保护层组成。</description>
     <baseCost>2400</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -111,8 +111,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_SatellitePlatform</defName>
-    <label>卫星平台</label>
-    <description>标准化星体平台：姿控、供电、热控与载荷接口。</description>
+    <label>通用卫星平台</label>
+    <description>卫星平台通常根据任务安装子系统，定制化的平台架构支撑起了海量的数据流传。</description>
     <baseCost>2200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -136,8 +136,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_OrbitalCommsNavigation</defName>
-    <label>通信导航</label>
-    <description>星间链路与导航星座，让地面知道自己在哪、卫星知道自己在哪。</description>
+    <label>通导一体化星座</label>
+    <description>该卫星不仅为全球提供全天候的天基宽带通信，更通过低轨导航增强定位。</description>
     <baseCost>2200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -160,8 +160,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_OrbitalSensingScience</defName>
-    <label>感知科学</label>
-    <description>在轨观测平台与遥感数据处理。</description>
+    <label>遥感卫星星座</label>
+    <description>由多颗不同轨道，不同配置的遥感卫星与地面接收中心组成的庞大网络体系。</description>
     <baseCost>2400</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -186,8 +186,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_OrbitalLogisticsHabitation</defName>
-    <label>物流居住</label>
-    <description>长期在轨的人与货：补给、居住舱与轮换。</description>
+    <label>近地轨道人居基础设施</label>
+    <description>由在轨居住舱和环境控制与生命保障系统组成，同时包含各项任务的子系统。</description>
     <baseCost>3000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -212,8 +212,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_ElectricPropulsion</defName>
-    <label>电推进技术</label>
-    <description>高比冲电推进，慢但省，深空任务的必需品。</description>
+    <label>离子电推进系统</label>
+    <description>离子推进系统是与化学推进完全不同的技术路线，主要面向深空作业和轨道基础设施建设。</description>
     <baseCost>2600</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -237,8 +237,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_HeavyLiftOrbitalAssembly</defName>
-    <label>重型运载与轨道组装</label>
-    <description>把上百吨的东西送上轨道，并在轨道上把它拼起来。</description>
+    <label>超重型运载与空间在轨组装</label>
+    <description>超重型火箭负责将百吨级巨型模块突破大气层送进预定轨道，而在轨组装系统则将不同模块拼接为庞大且复杂的作业节点。</description>
     <baseCost>5000</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -268,8 +268,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_NuclearThermalPropulsion</defName>
-    <label>热核推进</label>
-    <description>把反应堆塞进发动机。效率极高，代价写在另一份文件里。</description>
+    <label>热核推进技术</label>
+    <description>一种用核裂变热能替换化学能的推进方式，提供了化学推进无法企及的高比冲和电推进无法企及的大推力。</description>
     <baseCost>6000</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
@@ -295,8 +295,8 @@
 
   <ResearchProjectDef>
     <defName>DMSNF_ASP_DeepSpaceOperations</defName>
-    <label>深空作业</label>
-    <description>离开行星圈之后的长期任务：导航、维生、通信延迟与返航窗口。</description>
+    <label>深空作业体系</label>
+    <description>由不同的技术体系所构建起在地外空间执行不同类别任务，是正式迈向深空的第一步。</description>
     <baseCost>8000</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>DMSNF_AerospaceProgramTab</tab>
